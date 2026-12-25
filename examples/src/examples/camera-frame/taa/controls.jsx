@@ -19,22 +19,22 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Scene Rendering'>
-                <LabelGroup text='mode'>
+            <Panel headerText='장면 렌더링'>
+                <LabelGroup text='모드'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.scene.mode' }}
                         type='string'
                         options={[
-                            { v: 'full', t: 'Full res' },
-                            { v: 'scaled', t: 'Scaled' },
-                            { v: 'sharpen', t: 'Scaled + sharpen' },
-                            { v: 'temporal', t: 'Temporal' },
-                            { v: 'temporalSharpen', t: 'Temporal + sharpen' }
+                            { v: 'full', t: '전체 해상도' },
+                            { v: 'scaled', t: '해상도 조정' },
+                            { v: 'sharpen', t: '해상도 조정 + 선명화' },
+                            { v: 'temporal', t: '시간 기반' },
+                            { v: 'temporalSharpen', t: '시간 기반 + 선명화' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='resolution'>
+                <LabelGroup text='해상도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.scene.scale' }}
@@ -43,7 +43,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Bloom'>
+                <LabelGroup text='블룸'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -52,14 +52,14 @@ export function Controls({ observer }) {
                 </LabelGroup>
             </Panel>
             <Panel headerText='TAA'>
-                <LabelGroup text='enabled'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.taa.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='sharpness'>
+                <LabelGroup text='선명도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.scene.sharpness' }}
@@ -68,7 +68,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='jitter'>
+                <LabelGroup text='지터'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.taa.jitter' }}

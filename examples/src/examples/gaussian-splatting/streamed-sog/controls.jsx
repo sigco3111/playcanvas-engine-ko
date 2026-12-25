@@ -22,16 +22,16 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Scene'>
+            <Panel headerText='장면'>
                 <LabelGroup text='URL'>
                     <TextInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'url' }}
                         value={observer.get('url') || ''}
-                        placeholder='Enter gsplat URL...'
+                        placeholder='스플랫 URL 입력…'
                     />
                 </LabelGroup>
-                <LabelGroup text='Orientation'>
+                <LabelGroup text='방향'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'orientation' }}
@@ -44,26 +44,26 @@ export function Controls({ observer }) {
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Environment'>
+                <LabelGroup text='환경'>
                     <SelectInput
                         type='string'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'environment' }}
                         value={observer.get('environment') || 'none'}
                         options={[
-                            { v: 'none', t: 'None' },
-                            { v: 'rosendal', t: 'Rosendal Sunset' },
-                            { v: 'industrial-sunset', t: 'Industrial Sunset' },
-                            { v: 'partly-cloudy', t: 'Partly Cloudy' },
-                            { v: 'moonlit', t: 'Moonlit Sky' },
-                            { v: 'sunflowers', t: 'Sunflowers' },
-                            { v: 'table-mountain', t: 'Table Mountain' },
-                            { v: 'cloud-layers', t: 'Cloud Layers' },
-                            { v: 'night', t: 'Night Sky' }
+                            { v: 'none', t: '없음' },
+                            { v: 'rosendal', t: '로센달 일몰' },
+                            { v: 'industrial-sunset', t: '산업 단지 일몰' },
+                            { v: 'partly-cloudy', t: '구름 조금' },
+                            { v: 'moonlit', t: '달빛 하늘' },
+                            { v: 'sunflowers', t: '해바라기' },
+                            { v: 'table-mountain', t: '테이블산' },
+                            { v: 'cloud-layers', t: '구름 레이어' },
+                            { v: 'night', t: '밤하늘' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Fog Density'>
+                <LabelGroup text='안개 밀도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'fogDensity' }}
@@ -74,8 +74,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Camera'>
-                <LabelGroup text='Camera Frame'>
+            <Panel headerText='카메라'>
+                <LabelGroup text='카메라 프레임'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -83,7 +83,7 @@ export function Controls({ observer }) {
                         value={observer.get('cameraFrame') || false}
                     />
                 </LabelGroup>
-                <LabelGroup text='FOV'>
+                <LabelGroup text='시야각'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'cameraFov' }}
@@ -92,7 +92,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Fisheye'>
+                <LabelGroup text='어안'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'fisheye' }}
@@ -102,7 +102,7 @@ export function Controls({ observer }) {
                         step={0.0001}
                     />
                 </LabelGroup>
-                <LabelGroup text='Vertical Correction'>
+                <LabelGroup text='수직 보정'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'verticalCorrection' }}
@@ -112,7 +112,7 @@ export function Controls({ observer }) {
                         step={0.01}
                     />
                 </LabelGroup>
-                <LabelGroup text='High Res'>
+                <LabelGroup text='높은 해상도'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -120,26 +120,26 @@ export function Controls({ observer }) {
                         value={observer.get('highRes') || false}
                     />
                 </LabelGroup>
-                <LabelGroup text='Tonemapping'>
+                <LabelGroup text='톤 매핑'>
                     <SelectInput
                         type='number'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'toneMapping' }}
                         value={observer.get('toneMapping') ?? 0}
                         options={[
-                            { v: 0, t: 'Linear' },
+                            { v: 0, t: '선형' },
                             { v: 1, t: 'Filmic' },
                             { v: 2, t: 'Hejl' },
                             { v: 3, t: 'ACES' },
                             { v: 4, t: 'ACES2' },
-                            { v: 5, t: 'Neutral' },
-                            { v: 6, t: 'None' },
+                            { v: 5, t: '중립' },
+                            { v: 6, t: '없음' },
                             { v: 7, t: 'AgX' },
-                            { v: 8, t: 'AgX Punchy' }
+                            { v: 8, t: 'AgX 고대비' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Exposure'>
+                <LabelGroup text='노출'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'exposure' }}
@@ -150,21 +150,21 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Settings'>
-                <LabelGroup text='Renderer'>
+            <Panel headerText='설정'>
+                <LabelGroup text='렌더러'>
                     <SelectInput
                         type='number'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'renderer' }}
                         value={observer.get('renderer') ?? 0}
                         options={[
-                            { v: 0, t: 'Auto' },
-                            { v: 1, t: 'Raster (CPU Sort)' },
-                            { v: 2, t: 'Raster (GPU Sort)' }
+                            { v: 0, t: '자동' },
+                            { v: 1, t: '래스터 (CPU 정렬)' },
+                            { v: 2, t: '래스터 (GPU 정렬)' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Min Pixel Size'>
+                <LabelGroup text='최소 픽셀 크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'minPixelSize' }}
@@ -173,7 +173,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Min Contribution'>
+                <LabelGroup text='최소 기여도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'minContribution' }}
@@ -182,7 +182,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Alpha Clip'>
+                <LabelGroup text='알파 자르기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'alphaClipForward' }}
@@ -191,7 +191,7 @@ export function Controls({ observer }) {
                         precision={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='Radial'>
+                <LabelGroup text='방사형'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -199,7 +199,7 @@ export function Controls({ observer }) {
                         value={observer.get('radialSorting') ?? true}
                     />
                 </LabelGroup>
-                <LabelGroup text='Stochastic'>
+                <LabelGroup text='확률적'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -207,23 +207,23 @@ export function Controls({ observer }) {
                         value={observer.get('stochastic') || false}
                     />
                 </LabelGroup>
-                <LabelGroup text='Dither'>
+                <LabelGroup text='디더링'>
                     <SelectInput
                         type='string'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'dither' }}
                         value={observer.get('dither') || 'bluenoise'}
                         options={[
-                            { v: 'bluenoise', t: 'Blue Noise' },
+                            { v: 'bluenoise', t: '블루 노이즈' },
                             { v: 'bayer2', t: 'Bayer 2' },
                             { v: 'bayer4', t: 'Bayer 4' },
                             { v: 'bayer8', t: 'Bayer 8' },
                             { v: 'bayer16', t: 'Bayer 16' },
-                            { v: 'ignnoise', t: 'Gradient Noise' }
+                            { v: 'ignnoise', t: '그라데이션 노이즈' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Compact'>
+                <LabelGroup text='간단히'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -233,33 +233,33 @@ export function Controls({ observer }) {
                 </LabelGroup>
             </Panel>
             <Panel headerText='LOD'>
-                <LabelGroup text='LOD Preset'>
+                <LabelGroup text='LOD 프리셋'>
                     <SelectInput
                         type='string'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'lodPreset' }}
                         value={observer.get('lodPreset') || 'desktop'}
                         options={[
-                            { v: 'desktop-max', t: 'Desktop Max (0-20)' },
-                            { v: 'desktop', t: 'Desktop (1-20)' },
-                            { v: 'mobile-max', t: 'Mobile Max (2-20)' },
-                            { v: 'mobile', t: 'Mobile (3-20)' }
+                            { v: 'desktop-max', t: '데스크톱 최고(0~20)' },
+                            { v: 'desktop', t: '데스크톱(1~20)' },
+                            { v: 'mobile-max', t: '모바일 최고(2~20)' },
+                            { v: 'mobile', t: '모바일(3~20)' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Budget Mode'>
+                <LabelGroup text='한도 모드'>
                     <SelectInput
                         type='string'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'splatBudgetMode' }}
                         value={observer.get('splatBudgetMode') || 'target'}
                         options={[
-                            { v: 'target', t: 'Target' },
-                            { v: 'limit', t: 'Limit' }
+                            { v: 'target', t: '목표' },
+                            { v: 'limit', t: '한도' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='LOD Base Distance'>
+                <LabelGroup text='LOD 기준 거리'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'lodBaseDistance' }}
@@ -269,7 +269,7 @@ export function Controls({ observer }) {
                         step={0.1}
                     />
                 </LabelGroup>
-                <LabelGroup text='LOD Multiplier'>
+                <LabelGroup text='LOD 배율'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'lodMultiplier' }}
@@ -279,7 +279,7 @@ export function Controls({ observer }) {
                         step={0.01}
                     />
                 </LabelGroup>
-                <LabelGroup text='Splat Budget'>
+                <LabelGroup text='스플랫 한도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'splatBudget' }}
@@ -290,44 +290,44 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Debug'>
-                <LabelGroup text='Debug Render'>
+            <Panel headerText='디버그'>
+                <LabelGroup text='디버그 렌더링'>
                     <SelectInput
                         type='number'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'debug' }}
                         value={observer.get('debug') ?? 0}
                         options={[
-                            { v: 0, t: 'None' },
+                            { v: 0, t: '없음' },
                             { v: 1, t: 'LOD' },
-                            { v: 2, t: 'SH Update' },
-                            { v: 4, t: 'AABBs' },
-                            { v: 5, t: 'Node AABBs' }
+                            { v: 2, t: '구면 조화 함수 갱신' },
+                            { v: 4, t: '축 정렬 경계 상자' },
+                            { v: 5, t: '노드 경계 상자' }
                         ]}
                     />
                 </LabelGroup>
                 <Button
-                    text='Log Textures'
+                    text='텍스처 기록'
                     onClick={() => {
                         observer.emit('logTextures');
                     }}
                 />
                 <Button
-                    text='Log Buffers'
+                    text='버퍼 기록'
                     onClick={() => {
                         observer.emit('logBuffers');
                     }}
                 />
             </Panel>
-            <Panel headerText='Stats'>
-                <LabelGroup text='Resolution'>
+            <Panel headerText='통계'>
+                <LabelGroup text='해상도'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.resolution' }}
                         value={observer.get('data.stats.resolution')}
                     />
                 </LabelGroup>
-                <LabelGroup text='GSplat Count'>
+                <LabelGroup text='가우시안 스플랫 수'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.gsplats' }}

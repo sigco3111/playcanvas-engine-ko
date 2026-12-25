@@ -1,7 +1,7 @@
 // @config
 //
-// A crowd of animated characters, which skip evaluating their animation while off-screen, and
-// evaluate it less often when far away.
+// 애니메이션이 적용된 캐릭터 군중입니다. 화면 밖에서는 애니메이션 계산을 건너뛰고, 멀리 있는 캐릭터는 계산 빈도를 낮춥니다.
+//
 //
 // @credit
 // title: Sparse Grass

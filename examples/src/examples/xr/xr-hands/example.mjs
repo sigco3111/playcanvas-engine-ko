@@ -220,7 +220,10 @@ const createCanvas = (width, height) => {
     return { canvas: c, ctx: /** @type {CanvasRenderingContext2D} */ (c.getContext('2d')) };
 };
 
-const FONT = "'Helvetica Neue', Roboto, Arial, sans-serif";
+const FONT = "'PlayCanvas XR Korean', 'Helvetica Neue', Roboto, Arial, sans-serif";
+// Load the registered family before the first canvas measurement or draw.
+await document.fonts.load(`400 32px ${FONT}`, '가나다');
+await document.fonts.load(`600 44px ${FONT}`, '가나다');
 const WHITE = '#f5f4f1';
 const DIM = 'rgba(245, 244, 241, 0.55)';
 const ORANGE = new Color().fromString('#ff6600');
@@ -490,8 +493,8 @@ function drawLabels() {
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#26272b';
     ctx.font = `600 64px ${FONT}`;
-    ctx.fillText(showJoints ? 'Show hands' : 'Show joints', 256, 58);
-    ctx.fillText('Clear', 768, 58);
+    ctx.fillText(showJoints ? '손 보기' : '관절 보기', 256, 58);
+    ctx.fillText('지우기', 768, 58);
     labelsMaterial.texture.upload();
 }
 drawLabels();
@@ -619,12 +622,12 @@ const drawPanel = () => {
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = WHITE;
     ctx.font = `600 44px ${FONT}`;
-    ctx.fillText('Hands', 56, 104);
+    ctx.fillText('손 추적', 56, 104);
 
     ctx.font = `32px ${FONT}`;
     let y = wrapText(
         ctx,
-        'Pinch your thumb and index finger together, and move them, to draw in the air.',
+        '엄지와 검지를 모은 채 움직여 허공에 그림을 그리세요.',
         56,
         172,
         912,
@@ -632,7 +635,7 @@ const drawPanel = () => {
     );
     y = wrapText(
         ctx,
-        'Poke an orange button with a fingertip to show the joints of your hands, or to clear your drawing.',
+        '손끝으로 주황색 버튼을 눌러 손의 관절을 표시하거나 그림을 지우세요.',
         56,
         y + 16,
         912,
@@ -655,12 +658,12 @@ const findStatus = () => {
     // the engine asks for hand tracking with every session, and the headset may turn it down
     const features = app.xr.session?.enabledFeatures;
     if (features && !features.includes('hand-tracking')) {
-        return 'Hand tracking is off. Turn it on in the settings of your headset, then enter VR again.';
+        return '손 추적이 꺼져 있습니다. 헤드셋 설정에서 켠 뒤 VR을 다시 시작하세요.';
     }
 
     const inputSources = app.xr.input.inputSources;
     if (inputSources.some((s) => s.hand)) return '';
-    return inputSources.length ? 'Put your controllers down to use your hands. You can draw with a trigger, too.' : '';
+    return inputSources.length ? '손을 사용하려면 컨트롤러를 내려놓으세요. 트리거로도 그림을 그릴 수 있습니다.' : '';
 };
 
 drawPanel();
@@ -697,7 +700,7 @@ if (app.xr.supported) {
     const available = () => app.xr.isAvailable(XRTYPE_VR);
     const update = () => {
         button.disabled = !available();
-        message(available() ? '' : 'Immersive VR is not available. Open this page in the browser of a VR headset.');
+        message(available() ? '' : '몰입형 VR을 사용할 수 없습니다. VR 헤드셋 브라우저로 이 페이지를 여세요.');
     };
 
     // a browser can find out that VR is available after the page loads, or later stop offering it
@@ -708,7 +711,7 @@ if (app.xr.supported) {
         if (!available()) return;
         camera.camera.startXr(XRTYPE_VR, XRSPACE_LOCALFLOOR, {
             callback: (err) => {
-                if (err) message(`Immersive VR failed to start: ${err.message}`);
+                if (err) message(`몰입형 VR을 시작하지 못했습니다: ${err.message}`);
             }
         });
     });
@@ -736,5 +739,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다.');
 }

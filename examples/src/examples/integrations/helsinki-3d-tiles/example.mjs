@@ -1,10 +1,7 @@
 // @config
 //
-// The city of Helsinki, streamed as {accent:3D Tiles} by the
-// [3DTilesRendererJS](https://github.com/NASA-AMMOS/3DTilesRendererJS) library from the city's
-// photogrammetry model. The tileset is positioned on the globe, so a small plugin re-centers it
-// on the city in double precision before the engine sees any of it. The sun of the dynamic sky
-// matches the shadows baked into the photographs.
+// 헬싱키의 사진 측량 모델을 [3DTilesRendererJS](https://github.com/NASA-AMMOS/3DTilesRendererJS) 라이브러리가 {accent:3D Tiles}로 스트리밍합니다. 타일 세트가 지구 좌표로 배치되어 있으므로, 작은 플러그인이 배정밀도로 헬싱키를 기준으로 중심을 다시 잡은 뒤 엔진에 넘깁니다. 동적 하늘의 태양 위치는 사진에 담긴 그림자와 맞습니다.
+//
 //
 // @credit
 // title: Helsinki 3D Mesh 2024

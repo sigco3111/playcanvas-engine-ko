@@ -1,6 +1,6 @@
 // @config
 //
-// Corner brackets outline the bounds of the box, faint where it hides them
+// 모서리 표시가 상자의 경계를 그립니다. 상자에 가려지는 부분은 희미하게 보입니다.
 
 import {
     AppBase,

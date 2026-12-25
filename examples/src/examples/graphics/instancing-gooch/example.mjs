@@ -1,7 +1,7 @@
 // @config
 //
-// This example demonstrates how a custom shader can be used to render instanced geometry, but also
-// skinned, morphed and static geometry. A simple Gooch shading shader is used.
+// 사용자 정의 Gooch 셰이딩으로 인스턴싱 지오메트리, 스키닝 지오메트리, 모핑 지오메트리 및 정적 지오메트리를 그립니다.
+//
 //
 // @credit
 // title: Low-poly Tree with Twisting Branches

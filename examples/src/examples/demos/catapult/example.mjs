@@ -1,9 +1,7 @@
 // @config
 //
-// Move to aim, click to launch a burning boulder at the army marching up the valley. Every group you
-// wipe out sends two more, and the bodies stay where they fall - the whole crowd is one instanced
-// draw call using a {accent:VAT} (Vertex Animation Texture), so a corpse costs no more than a frozen
-// animation frame.
+// 포인터로 조준하고 클릭하면 골짜기를 따라 다가오는 군대에 불붙은 돌을 발사합니다. 무리를 하나 물리칠 때마다 두 무리가 더 오고, 쓰러진 병사는 그 자리에 남습니다. 전체 군중을 {accent:VAT}(정점 애니메이션 텍스처) 기반 인스턴싱 드로우 콜 한 번으로 그리므로 쓰러진 병사도 정지된 애니메이션 프레임만큼만 비용이 듭니다.
+//
 //
 // @credit
 // title: Catapult
@@ -233,7 +231,7 @@ const FOG_STEPS_DEFAULT = 12;
 
 const assets = {
     catapult: new Asset('catapult', 'container', { url: './assets/models/catapult.glb' }),
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' })
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' })
 };
 
 const gfxOptions = {
@@ -2072,8 +2070,8 @@ const scoreLabel = addText(BOTTOM, CENTER, -COLUMN, PANEL_BOTTOM + 62, 12, 1.6);
 const statusLabel = addText(BOTTOM, CENTER, COLUMN, PANEL_BOTTOM + 62, 12, 1.6);
 const scoreText = addText(BOTTOM, CENTER, -COLUMN, PANEL_BOTTOM + 34, 32);
 const statusText = addText(BOTTOM, CENTER, COLUMN, PANEL_BOTTOM + 34, 32);
-scoreLabel.element.text = 'GROUPS DESTROYED';
-statusLabel.element.text = 'ENEMIES LEFT';
+scoreLabel.element.text = '쓰러뜨린 부대';
+statusLabel.element.text = '남은 적';
 scoreLabel.element.opacity = 0.55;
 statusLabel.element.opacity = 0.55;
 
@@ -2141,7 +2139,7 @@ const updateHud = (dt) => {
     if (score !== flashedScore) {
         flashedScore = score;
         flashClock = 0;
-        flashText.element.text = 'FORMATION DESTROYED';
+        flashText.element.text = '적 부대 격파';
     }
     if (flashClock >= 0) {
         flashClock += dt;
@@ -2157,7 +2155,7 @@ const updateHud = (dt) => {
     // the banner waits until the machine has actually gone, so it does not cover the explosion, and
     // then settles into place as the screen dips into red
     const ending = overrunClock >= OVERRUN_EXPLOSION_DURATION * 0.35;
-    bannerText.element.text = ending ? 'OVERRUN' : '';
+    bannerText.element.text = ending ? '방어 실패' : '';
     scrim.enabled = ending;
     if (ending) {
         const enter = math.clamp((overrunClock - OVERRUN_EXPLOSION_DURATION * 0.35) / 0.4, 0, 1);
@@ -2169,10 +2167,10 @@ const updateHud = (dt) => {
     }
 
     // the hint retires once the player has clearly got the idea, but the restart prompt always shows
-    let message = 'Move to aim, click to fire';
+    let message = '마우스로 조준하고 클릭해 발사하세요';
     let visible = shotsFired < HINT_SHOTS ? 1 : 0;
     if (gameOver) {
-        message = 'Click to try again';
+        message = '클릭해서 다시 시작하세요';
         visible = 1;
     }
     hintAlpha = math.lerp(hintAlpha, visible, math.clamp(dt * HINT_FADE, 0, 1));

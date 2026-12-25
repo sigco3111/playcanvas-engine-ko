@@ -1,7 +1,6 @@
 // @config
 //
-// This example demonstrates the clear coat material. Visually, the Coated column should contain
-// highlights from both the Base and Boating layers.
+// 클리어 코트 머티리얼을 비교합니다. 코팅된 열에는 기본 머티리얼과 코팅층의 하이라이트가 모두 나타나야 합니다.
 
 import {
     AppBase,

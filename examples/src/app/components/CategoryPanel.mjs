@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 
 import { fragment, jsx } from '../jsx.mjs';
+import { categoryLabel } from '../ko-labels.mjs';
 
 /**
  * @import { ComponentProps, ReactElement, ReactNode } from 'react'
@@ -49,8 +50,8 @@ function CategoryPanel({ category, collapsed, onExpandAll, parent, children }) {
     const control = onExpandAll ? jsx('button', {
         type: 'button',
         className: 'category-share',
-        title: 'Show all categories',
-        'aria-label': 'Show all categories',
+        title: '모든 분류 보기',
+        'aria-label': '모든 분류 보기',
         onClick: (event) => {
             event.stopPropagation();
             onExpandAll();
@@ -58,8 +59,8 @@ function CategoryPanel({ category, collapsed, onExpandAll, parent, children }) {
     }, icon) : jsx(Link, {
         to: `/${category}`,
         className: 'category-share',
-        title: 'Share category',
-        'aria-label': `Share ${category.split('-').join(' ')} category`,
+        title: '분류 공유',
+        'aria-label': `${categoryLabel(category)} 분류 공유`,
         onClick: event => event.stopPropagation()
     }, icon);
 
@@ -68,7 +69,7 @@ function CategoryPanel({ category, collapsed, onExpandAll, parent, children }) {
             id,
             parent,
             class: 'categoryPanel',
-            headerText: category.split('-').join(' ').toUpperCase(),
+            headerText: categoryLabel(category),
             collapsible: true,
             collapsed
         }, children),

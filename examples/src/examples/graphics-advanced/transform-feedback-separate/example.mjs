@@ -1,11 +1,6 @@
 // @config
 //
-// A GPU flock simulated with transform feedback in separate-buffer mode, where each captured varying
-// is written into its own vertex buffer. That lets every buffer take the role it actually needs:
-// position and velocity are read and written each step, per-agent constants are read only and never
-// copied, and a fourth buffer is written only, holding just the world position and heading the
-// instanced cone draw consumes. The render pass never binds the simulation buffers at all. Cone
-// color comes from the heading, so the value stored in the instancing buffer is visible.
+// 분리 버퍼 모드의 변환 피드백으로 무리를 GPU에서 시뮬레이션합니다. 캡처한 varying마다 별도의 정점 버퍼에 씁니다. 위치와 속도는 매 단계 읽고 쓰고, 개체별 상수는 복사하지 않고 읽기만 합니다. 네 번째 버퍼에는 인스턴싱 원뿔 렌더링이 읽는 월드 위치와 진행 방향만 적습니다. 렌더 패스는 시뮬레이션 버퍼를 바인딩하지 않습니다. 원뿔 색이 진행 방향을 나타내므로 인스턴싱 버퍼의 해당 값을 눈으로 볼 수 있습니다.
 //
 // @flag WEBGPU_DISABLED
 

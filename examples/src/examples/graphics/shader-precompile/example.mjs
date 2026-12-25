@@ -1,4 +1,6 @@
-// @config DESCRIPTION Many StandardMaterial variants, each needing its own shaders. With precompile enabled, the shaders and render pipelines are prepared before the first frame, and after adding materials, so that they compile in parallel, with a progress bar. The camera sits inside a ring of objects, so most of them start outside of its view. The shaders are made unique on each run, so that the browser cannot reuse previously compiled ones.
+// @config
+//
+// 서로 다른 셰이더가 필요한 StandardMaterial 변형을 많이 생성합니다. 사전 컴파일을 켜면 첫 프레임 전에, 그리고 머티리얼을 추가한 뒤에 셰이더와 렌더 파이프라인을 병렬로 준비하고 진행률을 표시합니다. 카메라가 물체의 고리 안에 있어 시작 시 대부분의 물체가 시야 밖에 있습니다. 실행마다 셰이더를 다르게 만들어 브라우저가 이전 결과를 재사용하지 못하게 합니다.
 import {
     AppBase,
     AppOptions,
@@ -352,7 +354,7 @@ app.root.addChild(lamp);
 const progressPanel = document.createElement('div');
 progressPanel.style.cssText =
     'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:320px;padding:16px;' +
-    'background:rgba(0,0,0,0.75);border-radius:8px;color:#fff;font:14px sans-serif;display:none;';
+    'background:rgba(0,0,0,0.75);border-radius:8px;color:#fff;font:14px "PlayCanvas Korean", sans-serif;display:none;';
 const progressLabel = document.createElement('div');
 progressLabel.style.cssText = 'margin-bottom:8px;';
 const progressTrack = document.createElement('div');
@@ -365,12 +367,12 @@ document.body.appendChild(progressPanel);
 
 app.on('precompile:start', () => {
     progressBar.style.width = '0';
-    progressLabel.textContent = 'Compiling shaders… 0%';
+    progressLabel.textContent = '셰이더 컴파일 중… 0%';
     progressPanel.style.display = 'block';
 });
 app.on('precompile:progress', (/** @type {number} */ progress) => {
     progressBar.style.width = `${progress * 100}%`;
-    progressLabel.textContent = `Compiling shaders… ${Math.round(progress * 100)}%`;
+    progressLabel.textContent = `셰이더 컴파일 중… ${Math.round(progress * 100)}%`;
 });
 app.on('precompile:end', () => {
     progressPanel.style.display = 'none';

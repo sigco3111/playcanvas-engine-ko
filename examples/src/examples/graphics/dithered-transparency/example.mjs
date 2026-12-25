@@ -1,10 +1,6 @@
 // @config
 //
-// Alpha blending and opacity dithering are controlled independently. **Opacity** sets the strength
-// of the alpha blend, while **Alpha Dither** sets the strength of the dither, both for the
-// surface and for its shadow. **Dither Color** and **Dither Shadow** select the dither pattern
-// used for the surface and for its shadow.
-//
+// 알파 블렌딩과 불투명도 디더링을 독립적으로 조절합니다. **불투명도**는 알파 블렌딩 강도를, **알파 디더링**은 표면과 그림자의 디더링 강도를 설정합니다. **표면 디더링**과 **그림자 디더링**은 각각 표면과 그림자에 적용할 디더링 패턴을 선택합니다.
 
 import {
     AppBase,

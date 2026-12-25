@@ -12,8 +12,8 @@ import { BindingTwoWay, BooleanInput, LabelGroup, Panel } from '@playcanvas/pcui
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Real-time lights'>
-                <LabelGroup text='🔵 Dynamic only'>
+            <Panel headerText='실시간 광원'>
+                <LabelGroup text='🔵 동적만'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -21,7 +21,7 @@ export function Controls({ observer }) {
                         value={observer.get('data.dynamicOnly')}
                     />
                 </LabelGroup>
-                <LabelGroup text='🔴 Baked only'>
+                <LabelGroup text='🔴 베이크됨만'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -29,7 +29,7 @@ export function Controls({ observer }) {
                         value={observer.get('data.lightmappedOnly')}
                     />
                 </LabelGroup>
-                <LabelGroup text='⚪ Affect all'>
+                <LabelGroup text='⚪ 모두에 적용'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -38,8 +38,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Baked light'>
-                <LabelGroup text='🟢 Bake only'>
+            <Panel headerText='베이크된 광원'>
+                <LabelGroup text='🟢 베이크만'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

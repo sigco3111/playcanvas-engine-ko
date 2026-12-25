@@ -1,8 +1,6 @@
 // @config
 //
-// Watch a field of objects build and dissolve as entities, materials, vertex buffers and textures
-// are allocated and released. A user counter plots a sine wave independently of the engine stats.
-// Click category headings to collapse or expand them, or elsewhere to cycle through three views.
+// 엔티티, 머티리얼, 정점 버퍼, 텍스처를 할당하고 해제할 때 다수의 객체가 나타났다 사라지는 장면입니다. 사용자 카운터는 엔진 통계와 별도로 사인파를 그립니다. 분류 제목을 클릭하면 펼치거나 접을 수 있고, 나머지 부분을 클릭하면 세 가지 표시 방식이 순서대로 바뀝니다.
 
 import {
     AppBase,

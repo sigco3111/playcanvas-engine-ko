@@ -134,15 +134,15 @@ class ShareDialog extends TypedComponent {
             className: 'share-dialog',
             role: 'dialog',
             'aria-modal': true,
-            'aria-label': 'Share this page'
+            'aria-label': '이 페이지 공유'
         },
         jsx('div', { className: 'share-dialog-header' },
-            jsx('h2', { className: 'share-dialog-title' }, 'Share this page'),
+            jsx('h2', { className: 'share-dialog-title' }, '이 페이지 공유'),
             jsx('button', {
                 type: 'button',
                 className: 'share-dialog-close',
                 onClick: onClose,
-                'aria-label': 'Close'
+                'aria-label': '닫기'
             }, jsx('svg', {
                 viewBox: '0 0 24 24',
                 fill: 'none',
@@ -164,7 +164,7 @@ class ShareDialog extends TypedComponent {
                 className: 'share-dialog-social',
                 style: { backgroundColor: social.color },
                 onClick: () => this._onSocialClick(social),
-                'aria-label': `Share on ${social.name}`
+                'aria-label': `${social.name}에 공유`
             }, jsx('svg', {
                 viewBox: '0 0 24 24',
                 fill: 'currentColor',
@@ -173,12 +173,13 @@ class ShareDialog extends TypedComponent {
             }, jsx('path', { d: social.path }))))
         ),
         jsx('div', { className: 'share-dialog-divider' },
-            jsx('span', null, 'OR COPY LINK')
+            jsx('span', null, '또는 링크를 복사하세요')
         ),
         jsx('div', { className: 'share-dialog-copy' },
             jsx('input', {
                 className: 'share-dialog-input',
                 type: 'text',
+                'aria-label': '공유 링크',
                 readOnly: true,
                 value: url,
                 onFocus: e => e.target.select()
@@ -204,7 +205,7 @@ class ShareDialog extends TypedComponent {
                     jsx('path', { key: 'p', d: 'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1' })
                 ]
             ),
-            jsx('span', null, copied ? 'Copied' : 'Copy')
+            jsx('span', null, copied ? '복사 완료' : '복사')
             )
         )
         ));

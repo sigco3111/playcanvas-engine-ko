@@ -120,7 +120,7 @@ const assets = {
         { url: './assets/cubemaps/xr-studio-env-atlas.png' },
         { type: TEXTURETYPE_RGBP, mipmaps: false }
     ),
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
     click: new Asset('click', 'audio', { url: './assets/sounds/click.mp3' }),
     buttonTexture: new Asset('button', 'texture', { url: './assets/ui/menu-button.png' }, { srgb: true })
 };
@@ -336,11 +336,11 @@ const xrMenu = /** @type {XrMenu} */ (
     menu.script.create(XrMenu, {
         properties: {
             menuItems: [
-                { label: 'SIZE: 100%' },
-                { label: 'TRUE SIZE', eventName: 'menu:true-size' },
+                { label: '크기: 100%' },
+                { label: '실제 크기', eventName: 'menu:true-size' },
                 // XrManipulation puts the chair back where it started on this event
-                { label: 'RESET', eventName: 'xr:manipulation:reset' },
-                { label: 'EXIT VR', eventName: 'menu:exit' }
+                { label: '초기화', eventName: 'xr:manipulation:reset' },
+                { label: 'VR 종료', eventName: 'menu:exit' }
             ],
             clickSound: assets.click,
             fontAsset: assets.font,
@@ -351,7 +351,7 @@ const xrMenu = /** @type {XrMenu} */ (
 app.root.addChild(menu);
 
 const showSize = () => {
-    xrMenu.setItemLabel(MENU_SIZE, `SIZE: ${Math.round(chair.getLocalScale().x * 100)}%`);
+    xrMenu.setItemLabel(MENU_SIZE, `크기: ${Math.round(chair.getLocalScale().x * 100)}%`);
 };
 app.on('xr:manipulation:active', (/** @type {boolean} */ active) => {
     if (!active) showSize();
@@ -379,8 +379,8 @@ if (app.xr.supported) {
         });
         message(
             any
-                ? 'In VR or AR, squeeze both grips, or make fists with both hands, to move, turn and scale the chair.'
-                : 'Immersive VR and AR are not available. Open this page in the browser of an XR headset.'
+                ? 'VR 또는 AR에서 양쪽 그립을 쥐거나 양손으로 주먹을 쥐면 의자의 위치, 방향 및 크기를 바꿀 수 있습니다.'
+                : '몰입형 VR 또는 AR을 사용할 수 없습니다. XR 헤드셋의 브라우저로 이 페이지를 여세요.'
         );
     };
 
@@ -394,7 +394,7 @@ if (app.xr.supported) {
             if (!app.xr.isAvailable(type)) return;
             camera.camera.startXr(type, XRSPACE_LOCALFLOOR, {
                 callback: (err) => {
-                    if (err) message(`${button.textContent} failed: ${err.message}`);
+                    if (err) message(`${button.textContent} 실패: ${err.message}`);
                 }
             });
         });
@@ -407,7 +407,7 @@ if (app.xr.supported) {
         const ar = app.xr.type === XRTYPE_AR;
         studio.enabled = !ar;
         camera.camera.clearColor = ar ? transparent : backdrop;
-        xrMenu.setItemLabel(MENU_EXIT, ar ? 'EXIT AR' : 'EXIT VR');
+        xrMenu.setItemLabel(MENU_EXIT, ar ? 'AR 종료' : 'VR 종료');
     });
 
     // the chair goes back where it started, for the view on the desktop
@@ -425,5 +425,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다.');
 }

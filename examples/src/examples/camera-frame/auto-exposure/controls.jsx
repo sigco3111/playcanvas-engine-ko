@@ -31,41 +31,41 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Rendering'>
-                <LabelGroup text='tonemapping'>
+            <Panel headerText='렌더링'>
+                <LabelGroup text='톤 매핑'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.toneMapping' }}
                         type='number'
                         options={[
-                            { v: TONEMAP_LINEAR, t: 'LINEAR' },
+                            { v: TONEMAP_LINEAR, t: '선형' },
                             { v: TONEMAP_FILMIC, t: 'FILMIC' },
                             { v: TONEMAP_HEJL, t: 'HEJL' },
                             { v: TONEMAP_ACES, t: 'ACES' },
                             { v: TONEMAP_ACES2, t: 'ACES2' },
-                            { v: TONEMAP_NEUTRAL, t: 'NEUTRAL' },
+                            { v: TONEMAP_NEUTRAL, t: '중립' },
                             { v: TONEMAP_AGX, t: 'AGX' },
-                            { v: TONEMAP_AGX_PUNCHY, t: 'AGX_PUNCHY' }
+                            { v: TONEMAP_AGX_PUNCHY, t: 'AgX 고대비' }
                         ]}
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Auto Exposure'>
-                <LabelGroup text='enabled'>
+            <Panel headerText='자동 노출'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='exposure'>
+                <LabelGroup text='노출'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.readout' }}
                         value={observer.get('data.readout')}
                     />
                 </LabelGroup>
-                <LabelGroup text='compensation'>
+                <LabelGroup text='보정'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.compensation' }}
@@ -74,7 +74,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='min EV'>
+                <LabelGroup text='최소 EV'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.minEv' }}
@@ -83,7 +83,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='max EV'>
+                <LabelGroup text='최대 EV'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.maxEv' }}
@@ -93,8 +93,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Adaptation'>
-                <LabelGroup text='dark to light'>
+            <Panel headerText='적응'>
+                <LabelGroup text='어두운 곳에서 밝은 곳으로'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.speedDarkToLight' }}
@@ -103,7 +103,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='light to dark'>
+                <LabelGroup text='밝은 곳에서 어두운 곳으로'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.speedLightToDark' }}
@@ -113,8 +113,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Metering'>
-                <LabelGroup text='low percent'>
+            <Panel headerText='측광'>
+                <LabelGroup text='하위 백분율'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.lowPercent' }}
@@ -123,7 +123,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='high percent'>
+                <LabelGroup text='상위 백분율'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.highPercent' }}
@@ -132,7 +132,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='center weight'>
+                <LabelGroup text='중앙 가중치'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.centerWeight' }}
@@ -141,7 +141,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='histogram'>
+                <LabelGroup text='히스토그램'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

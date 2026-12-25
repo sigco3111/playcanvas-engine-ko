@@ -1,7 +1,6 @@
 // @config
 //
-// This example demonstrates the functionality of the EXT_mesh_gpu_instancing extension, which enables
-// GPU instancing of meshes stored in a glTF file.
+// glTF 파일의 메시를 GPU 인스턴싱으로 그릴 수 있게 하는 `EXT_mesh_gpu_instancing` 확장 기능을 보여 줍니다.
 
 import {
     AppBase,

@@ -1,7 +1,7 @@
 // @config
 //
-// A frosted glass shader refracting the scene color map, which the Depth layer grabs with mipmaps.
-// The rougher the glass, the more blurred the mip level it samples.
+// 반투명 유리 셰이더가 장면 색상 맵을 굴절시킵니다. 깊이 레이어가 밉맵과 함께 색상 맵을 캡처합니다. 유리가 거칠수록 더 흐린 밉 레벨을 샘플링합니다.
+//
 //
 // @credit
 // title: Wide Street 02

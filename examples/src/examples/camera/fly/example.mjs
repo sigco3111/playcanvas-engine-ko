@@ -1,6 +1,6 @@
 // @config
 //
-// `WASDQE` Move · Hold `Shift` Move fast · Hold `Ctrl` Move slow · `LMB` / `RMB` Fly
+// `WASDQE` 이동 · `Shift`를 누르면 빠르게 · `Ctrl`을 누르면 느리게 · `LMB` / `RMB` 비행
 
 import {
     AppBase,

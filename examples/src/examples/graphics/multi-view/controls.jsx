@@ -26,23 +26,23 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Debug Shader Rendering'>
-                <LabelGroup text='Mode'>
+            <Panel headerText='셰이더 렌더링 디버그'>
+                <LabelGroup text='모드'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.shaderPassName' }}
                         type='string'
                         options={[
-                            { v: SHADERPASS_FORWARD, t: 'None' },
-                            { v: SHADERPASS_ALBEDO, t: 'Albedo' },
-                            { v: SHADERPASS_OPACITY, t: 'Opacity' },
-                            { v: SHADERPASS_WORLDNORMAL, t: 'World Normal' },
-                            { v: SHADERPASS_SPECULARITY, t: 'Specularity' },
-                            { v: SHADERPASS_GLOSS, t: 'Gloss' },
-                            { v: SHADERPASS_METALNESS, t: 'Metalness' },
+                            { v: SHADERPASS_FORWARD, t: '없음' },
+                            { v: SHADERPASS_ALBEDO, t: '알베도' },
+                            { v: SHADERPASS_OPACITY, t: '불투명도' },
+                            { v: SHADERPASS_WORLDNORMAL, t: '월드 공간 법선' },
+                            { v: SHADERPASS_SPECULARITY, t: '정반사' },
+                            { v: SHADERPASS_GLOSS, t: '광택' },
+                            { v: SHADERPASS_METALNESS, t: '금속성' },
                             { v: SHADERPASS_AO, t: 'AO' },
-                            { v: SHADERPASS_EMISSION, t: 'Emission' },
-                            { v: SHADERPASS_LIGHTING, t: 'Lighting' },
+                            { v: SHADERPASS_EMISSION, t: '발광' },
+                            { v: SHADERPASS_LIGHTING, t: '조명' },
                             { v: SHADERPASS_UV0, t: 'UV0' }
                         ]}
                     />

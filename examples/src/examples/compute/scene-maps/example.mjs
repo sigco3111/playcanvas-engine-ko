@@ -1,7 +1,6 @@
 // @config
 //
-// A compute shader reads the scene depth and color maps to draw a scanner pulse sweeping through
-// the scene.
+// 컴퓨트 셰이더가 장면의 깊이 맵과 색상 맵을 읽어 장면 전체를 훑는 스캐너 펄스를 그립니다.
 //
 // @flag WEBGL_DISABLED
 //

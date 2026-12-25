@@ -1,6 +1,6 @@
 // @config
 //
-// Shows view-dependent color effects using spherical harmonics with Gaussian Splats.
+// 가우시안 스플랫과 구면 조화 함수(SH)를 이용해 시점에 따라 색이 달라지는 효과를 보여 줍니다.
 
 import {
     AppBase,

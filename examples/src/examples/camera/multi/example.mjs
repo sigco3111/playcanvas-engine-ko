@@ -1,6 +1,6 @@
 // @config
 //
-// `WASDQE` Move · Hold `Shift` Move fast · Hold `Ctrl` Move slow · `LMB` / `RMB` Orbit / fly · Hold `Shift` / `MMB` Pan · `Wheel` / `Pinch` Zoom · `F` Focus · `R` Reset
+// `WASDQE` 이동 · `Shift`를 누르면 빠르게 · `Ctrl`을 누르면 느리게 · `LMB` / `RMB` 오빗 또는 비행 · `Shift`를 누르거나 `MMB`로 평행 이동 · `Wheel` / `Pinch` 확대·축소 · `F` 초점 맞추기 · `R` 초기화
 
 import {
     AppBase,

@@ -12,29 +12,29 @@ import { BindingTwoWay, BooleanInput, LabelGroup, Panel } from '@playcanvas/pcui
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Layers'>
-                <LabelGroup text='World'>
+            <Panel headerText='레이어'>
+                <LabelGroup text='월드'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.world' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='X-Ray'>
+                <LabelGroup text='엑스레이'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.xray' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Character'>
+                <LabelGroup text='캐릭터'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.character' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Front'>
+                <LabelGroup text='앞쪽'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -42,8 +42,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Options'>
-                <LabelGroup text='Front clears depth'>
+            <Panel headerText='옵션'>
+                <LabelGroup text='앞쪽 레이어 깊이 지우기'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

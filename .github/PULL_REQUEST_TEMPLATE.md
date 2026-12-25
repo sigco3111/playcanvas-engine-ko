@@ -1,9 +1,11 @@
-## Description
-Brief description of what this PR does.
+## 설명
+
+이 PR의 변경 사항을 간단히 설명해 주세요.
 
 Fixes #
 
-## Checklist
-- [ ] I have read the [contributing guidelines](https://github.com/playcanvas/engine/blob/master/.github/CONTRIBUTING.md)
-- [ ] My code follows the project's coding standards
-- [ ] This PR focuses on a single change
+## 확인 목록
+
+- [ ] [기여 안내](CONTRIBUTING.md)를 읽었습니다.
+- [ ] 변경한 코드는 프로젝트 코딩 규칙을 따릅니다.
+- [ ] 이 PR은 하나의 변경 사항에 집중합니다.

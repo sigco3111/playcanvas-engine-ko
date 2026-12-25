@@ -1,7 +1,6 @@
 // @config
 //
-// This example demonstrates anisotropy rotation. Visually, the model showcases the effects of
-// anisotropic highlights as the light interacts with the surface.
+// 이방성 방향을 회전시킵니다. 빛이 표면을 비출 때 이방성 하이라이트가 어떻게 달라지는지 확인할 수 있습니다.
 
 import {
     AppBase,

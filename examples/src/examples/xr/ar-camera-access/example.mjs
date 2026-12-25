@@ -118,7 +118,7 @@ const assets = {
         { url: './assets/cubemaps/xr-studio-env-atlas.png' },
         { type: TEXTURETYPE_RGBP, mipmaps: false }
     ),
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' })
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' })
 };
 
 await new Promise((resolve) => {
@@ -515,9 +515,9 @@ hint.enabled = false;
 const hintElement = /** @type {ElementComponent} */ (hintText.element);
 
 const HINTS = {
-    phone: 'Tap to take a photo.\nEach one stays where you took it.',
-    headset: 'Pull the trigger or pinch to take a photo.\nEach one stays where you took it.',
-    unavailable: "The browser doesn't give this page the\ncamera image, so it can't take photos"
+    phone: '화면을 탭해 사진을 찍으세요.\n사진은 찍은 위치에 남습니다.',
+    headset: '트리거를 당기거나 손가락을 모아 사진을 찍으세요.\n사진은 찍은 위치에 남습니다.',
+    unavailable: "브라우저가 이 페이지에 카메라 영상을 제공하지 않아\n사진을 찍을 수 없습니다."
 };
 
 let hinting = false;
@@ -584,8 +584,8 @@ if (app.xr.supported) {
         button.disabled = !available();
         message(
             available()
-                ? 'In AR, tap, pull the trigger or pinch to take a photo of your room: it hangs in the air where you took it. Here, click to take one of the Studio.'
-                : 'Immersive AR is not available. Open this page in the browser of an AR phone or headset. Here, click to take a photo of the Studio.'
+                ? 'AR에서 화면을 탭하거나 트리거를 당기거나 손가락을 모으면 방 사진을 찍습니다. 사진은 찍은 위치에 떠 있습니다. 여기서는 클릭하면 스튜디오 사진을 찍을 수 있습니다.'
+                : '몰입형 AR을 사용할 수 없습니다. AR을 지원하는 휴대전화나 헤드셋의 브라우저로 이 페이지를 여세요. 여기서는 클릭하면 스튜디오 사진을 찍을 수 있습니다.'
         );
     };
 
@@ -599,7 +599,7 @@ if (app.xr.supported) {
             // ask for the camera image
             cameraColor: true,
             callback: (err) => {
-                if (err) message(`Immersive AR failed to start: ${err.message}`);
+                if (err) message(`몰입형 AR을 시작하지 못했습니다: ${err.message}`);
             }
         });
     });
@@ -631,5 +631,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR. Here, click to take a photo of the Studio.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다. 여기서는 클릭하면 스튜디오 사진을 찍을 수 있습니다.');
 }

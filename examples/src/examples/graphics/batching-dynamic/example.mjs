@@ -1,7 +1,6 @@
 // @config
 //
-// A kinetic sculpture of hundreds of moving shapes, rendered in a few draw calls by a dynamic batch
-// group. Turn batching off to compare the number of draw calls.
+// 움직이는 도형 수백 개로 이루어진 키네틱 조형물입니다. 동적 배치 그룹으로 몇 번의 드로우 콜만 사용합니다. 배칭을 끄고 드로우 콜 수를 비교할 수 있습니다.
 
 import {
     AppBase,

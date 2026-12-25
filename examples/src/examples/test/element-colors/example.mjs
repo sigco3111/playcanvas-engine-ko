@@ -1,12 +1,6 @@
 // @config
 //
-// Hidden test for independent element colors on shared materials (#9338). Every tile, label and
-// band animates its own color and opacity, and none may take on a neighbor's. The two COLOR FLOW
-// rows must match, CLIPPED must not be masked, and in the material switch the left square keeps
-// the material's color while the right one follows the element's. Pause to compare, in screen
-// or world space. Even letter spacing switches the spaced out titles between letterSpacing, the
-// same space between every pair of letters, and spacing, which scales the advance of each letter
-// and so leaves wide letters further apart than narrow ones.
+// 공유 머티리얼을 쓰는 요소의 독립적인 색상을 확인하는 숨김 테스트입니다(#9338). 타일, 레이블, 띠마다 독립적으로 색상과 불투명도가 움직이며 옆 요소의 값으로 바뀌면 안 됩니다. `COLOR FLOW` 두 행은 동일해야 하고, `CLIPPED`는 마스킹되면 안 됩니다. 머티리얼 전환 시 왼쪽 사각형은 머티리얼 색을 유지하고 오른쪽은 요소의 색을 따릅니다. 화면 공간이나 월드 공간에서 일시 정지해 비교할 수 있습니다. 일정한 자간 옵션은 모든 글자 사이에 같은 간격을 적용하는 `letterSpacing`과, 각 글자의 전진 거리를 늘려 넓은 글자의 간격이 좁은 글자보다 더 크게 벌어지는 `spacing` 사이를 전환합니다.
 //
 // @flag HIDDEN
 

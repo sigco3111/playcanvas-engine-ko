@@ -1,13 +1,8 @@
 // @config
 //
-// Compares the standard depth buffer (left) with reverse-z (right, CameraComponent#reverseZ) over
-// distances from 1 m to 300 km, with a near clip of 0.1 and a far clip of a million. The gain needs
-// a floating point depth buffer: with 32-bit float depth, reverse-z stays clean to 300 km, while
-// fixed-point depth gains little.
+// 근거리 클리핑 0.1, 원거리 클리핑 100만을 설정하고 거리 1m부터 300km까지 일반 깊이 버퍼(왼쪽)와 리버스 Z(오른쪽, `CameraComponent#reverseZ`)를 비교합니다. 리버스 Z의 효과를 보려면 부동소수점 깊이 버퍼가 필요합니다. 32비트 부동소수점에서는 300km까지 정확하지만 고정소수점에서는 차이가 작습니다.
 //
-// Notes: the gap between the squares of a panel grows with its distance (1 cm up close), to stay
-// above the precision of the 32-bit vertex positions, which no depth buffer can improve. WebGPU
-// leaves the storage of the 24-bit format to the GPU, and some store it as a float.
+// 패널의 사각형 간격은 거리가 멀어질수록 벌어집니다(가까이서는 1cm). 깊이 버퍼로 개선할 수 없는 32비트 정점 좌표의 정밀도보다 크게 잡기 위해서입니다. WebGPU는 24비트 형식의 저장 방식을 GPU에 맡기며 일부 GPU는 부동소수점으로 저장합니다.
 //
 // @flag HIDDEN
 // @flag WEBGL_DISABLED

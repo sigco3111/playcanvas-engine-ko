@@ -19,27 +19,27 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <LabelGroup text='Renderer'>
+            <LabelGroup text='렌더러'>
                 <SelectInput
                     type='number'
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'renderer' }}
                     value={observer.get('renderer') ?? 0}
                     options={[
-                        { v: 0, t: 'Auto' },
-                        { v: 1, t: 'Raster (CPU Sort)' },
-                        { v: 2, t: 'Raster (GPU Sort)' }
+                        { v: 0, t: '자동' },
+                        { v: 1, t: '래스터 (CPU 정렬)' },
+                        { v: 2, t: '래스터 (GPU 정렬)' }
                     ]}
                 />
             </LabelGroup>
-            <LabelGroup text='Precise'>
+            <LabelGroup text='정밀'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'precise' }}
                 />
             </LabelGroup>
-            <LabelGroup text='Edge Scale'>
+            <LabelGroup text='가장자리 배율'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'edgeScale' }}
@@ -49,7 +49,7 @@ export function Controls({ observer }) {
                 />
             </LabelGroup>
             <Button
-                text='Pause / Play'
+                text='일시 정지 / 재생'
                 onClick={() => {
                     observer.emit('togglePause');
                 }}

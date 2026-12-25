@@ -1,7 +1,7 @@
 // @config
 //
-// This example demonstrates gsplat flipbook animation using dynamically loaded splat sequence of ply
-// files.
+// PLY 파일로 이루어진 스플랫 시퀀스를 동적으로 불러와 스플랫 플립북 애니메이션을 재생합니다.
+//
 //
 // @credit
 // title: Mirror's Edge Apartment - Interior Scene

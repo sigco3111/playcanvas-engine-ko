@@ -3,12 +3,12 @@ import { Texture } from '../../platform/graphics/texture.js';
 import { FILTER_LINEAR } from '../../platform/graphics/constants.js';
 
 class WordAtlas {
-    constructor(device, words) {
+    constructor(device, words, korean = false) {
         const canvas = document.createElement('canvas');
         const context = canvas.getContext('2d', { alpha: true });
         const fonts = [
-            '400 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-            '600 28px "SFMono-Regular", Consolas, "Liberation Mono", monospace'
+            `400 22px ${korean ? '"PlayCanvas Korean", ' : ''}-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`,
+            `600 28px "SFMono-Regular", Consolas, "Liberation Mono", ${korean ? '"PlayCanvas Korean", ' : ''}monospace`
         ];
         const glyphs = new Set(words);
         for (const word of words) {

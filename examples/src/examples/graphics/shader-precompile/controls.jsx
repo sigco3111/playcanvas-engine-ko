@@ -37,15 +37,15 @@ export function Controls({ observer }) {
 
     return (
         <>
-            <Panel headerText='Settings'>
-                <LabelGroup text='Precompile'>
+            <Panel headerText='설정'>
+                <LabelGroup text='사전 컴파일'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.precompile' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Frustum culling'>
+                <LabelGroup text='절두체 컬링'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -61,20 +61,20 @@ export function Controls({ observer }) {
                 >
                     {reloadHint}
                 </div>
-                <LabelGroup text='Rotate'>
+                <LabelGroup text='회전'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.rotate' }}
                     />
                 </LabelGroup>
-                <Button text='Add materials' onClick={() => observer.emit('add')} />
+                <Button text='머티리얼 추가' onClick={() => observer.emit('add')} />
             </Panel>
-            <Panel headerText='Stats'>
-                <LabelGroup text='Shaders'>{value('stats.shaders')}</LabelGroup>
-                <LabelGroup text='Pipelines'>{value('stats.pipelines')}</LabelGroup>
-                <LabelGroup text='Precompile'>{value('stats.time')}</LabelGroup>
-                <LabelGroup text='Compile stalls'>{value('stats.stalls')}</LabelGroup>
+            <Panel headerText='통계'>
+                <LabelGroup text='셰이더'>{value('stats.shaders')}</LabelGroup>
+                <LabelGroup text='파이프라인'>{value('stats.pipelines')}</LabelGroup>
+                <LabelGroup text='사전 컴파일'>{value('stats.time')}</LabelGroup>
+                <LabelGroup text='컴파일 중단 시간'>{value('stats.stalls')}</LabelGroup>
             </Panel>
         </>
     );

@@ -25,7 +25,7 @@ const deviceTypeNames = {
     [DEVICETYPE_WEBGPU_BARE]: 'WebGPU Bare',
     [DEVICETYPE_WEBGL2]: 'WebGL 2',
     [DEVICETYPE_WEBGL2_BARE]: 'WebGL 2 Bare',
-    [DEVICETYPE_NULL]: 'Null'
+    [DEVICETYPE_NULL]: '렌더링 없음'
 };
 
 /**
@@ -136,7 +136,7 @@ class DeviceSelector extends TypedComponent {
         } else if (isWebGPU(preferredDevice) && !isWebGPU(activeDevice)) {
             const fallbackOrder = [DEVICETYPE_WEBGL2];
             const disabledOptions = {
-                [preferredDevice]: `${deviceTypeNames[preferredDevice] || 'WebGPU'} (not supported)`
+                [preferredDevice]: `${deviceTypeNames[preferredDevice] || 'WebGPU'} (지원하지 않음)`
             };
             this.mergeState({ fallbackOrder, disabledOptions, activeDevice });
         } else {
@@ -152,10 +152,8 @@ class DeviceSelector extends TypedComponent {
      */
     updateMiniStats(value) {
         const disableMiniStats = value === DEVICETYPE_NULL;
-        const button = /** @type {any} */ (document.getElementById('showMiniStatsButton'));
-        const miniStatsEnabled = button?.ui.class.contains('selected');
-        if (disableMiniStats && miniStatsEnabled) {
-            button?.ui.class.remove('selected');
+        if (disableMiniStats) {
+            document.getElementById('showMiniStatsButton')?.classList.remove('selected');
         }
     }
 
@@ -202,7 +200,7 @@ class DeviceSelector extends TypedComponent {
             fallbackOrder: fallbackOrder ?? undefined,
             disabledOptions: disabledOptions ?? undefined,
             onSelect: this.onSetPreferredGraphicsDevice.bind(this),
-            prefix: 'Active Device: '
+            prefix: '현재 그래픽 장치: '
         });
     }
 }

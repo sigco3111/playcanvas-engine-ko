@@ -11,8 +11,8 @@ import { BindingTwoWay, BooleanInput, LabelGroup, Panel } from '@playcanvas/pcui
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Settings'>
-            <LabelGroup text='Light Shapes'>
+        <Panel headerText='설정'>
+            <LabelGroup text='광원 모양'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}

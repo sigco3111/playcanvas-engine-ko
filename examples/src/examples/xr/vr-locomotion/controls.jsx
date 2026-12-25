@@ -18,15 +18,15 @@ import {
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Locomotion'>
-            <LabelGroup text='Teleport'>
+        <Panel headerText='이동'>
+            <LabelGroup text='순간이동'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'data.teleport' }}
                 />
             </LabelGroup>
-            <LabelGroup text='Move speed'>
+            <LabelGroup text='이동 속도'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'data.speed' }}
@@ -36,25 +36,25 @@ export function Controls({ observer }) {
                     step={0.5}
                 />
             </LabelGroup>
-            <LabelGroup text='Turn'>
+            <LabelGroup text='돌기'>
                 <SelectInput
                     options={[
-                        { v: 'snap', t: 'Snap' },
-                        { v: 'smooth', t: 'Smooth' },
-                        { v: 'none', t: 'Off' }
+                        { v: 'snap', t: '스냅' },
+                        { v: 'smooth', t: '부드럽게' },
+                        { v: 'none', t: '꺼짐' }
                     ]}
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'data.turn' }}
                 />
             </LabelGroup>
-            <LabelGroup text='Follow ground'>
+            <LabelGroup text='지면 따라가기'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'data.followGround' }}
                 />
             </LabelGroup>
-            <LabelGroup text='Snap up and down'>
+            <LabelGroup text='높이 스냅'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}

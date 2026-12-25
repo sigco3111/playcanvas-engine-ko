@@ -1,167 +1,114 @@
-![PlayCanvas](http://static.playcanvas.com/images/logo/Playcanvas_LOGOSET_SMALL-06.png)
+![PlayCanvas](https://static.playcanvas.com/images/logo/Playcanvas_LOGOSET_SMALL-06.png)
 
-# Examples
+# PlayCanvas 엔진 예제
 
-A selection of simple examples to get you up and running
+엔진을 처음 사용하는 분을 위한 실행 가능한 예제입니다. [원작 예제 사이트](https://playcanvas.github.io/)에도 같은 예제를 볼 수 있습니다. 이 문서는 폴더 구성과 개발 방법을 설명합니다.
 
-See them <a href="https://playcanvas.github.io/">running live</a>
+## 로컬 예제 브라우저 개발
 
-## Local examples browser development
-This section covers how to locally develop the examples browser application. For information on how to develop individual examples please see the following section.
+Node.js를 설치하고 저장소 루트에서 `npm ci`를 실행합니다. 그다음 `examples/`에서 아래 명령을 실행하고, 터미널에 표시된 URL을 브라우저에서 엽니다.
 
-Ensure you have Node.js installed. Then, install all of the required Node.js dependencies:
-```
-npm install
-```
-Now run the following command:
-```
+```sh
+npm ci
 npm run dev
 ```
-Visit the url mentioned in your terminal to view the examples browser.
 
-To run without automatic browser and example reloads:
-```
-npm run develop
-```
+브라우저와 예제를 자동으로 새로 고치지 않으려면 `npm run develop`을 실행합니다. 특정 ESM 엔진 파일을 사용하려면 `ENGINE_PATH`를 지정합니다.
 
-You can also run the examples browser with a specific version of the engine by running the following command:
-
-```
+```sh
 ENGINE_PATH=../build/playcanvas.mjs npm run dev
 ```
 
-Where `../build/playcanvas.mjs` is the path to the ESM version of the engine.
+소스 모듈을 직접 지정할 수도 있습니다.
 
-Or directly from the source:
-
-```
+```sh
 ENGINE_PATH=../src/index.js npm run dev
 ```
 
-The dev server binds to `0.0.0.0:5555` by default. Use `EXAMPLES_HOST` or
-`EXAMPLES_PORT` to override those values.
+기본 수신 주소와 포트는 `0.0.0.0:5555`입니다. `EXAMPLES_HOST`와 `EXAMPLES_PORT`로 바꿀 수 있습니다.
 
-## HTTPS dev for mobile / XR device testing
+## 모바일 및 XR 기기에서 HTTPS 개발
 
-`npm run dev` serves the examples browser over plain HTTP on `localhost`,
-which is enough for everyday work — browsers treat `localhost` as a secure
-context, so WebGPU and WebXR features that require one still work.
+PC에서 평소 작업할 때는 `npm run dev`가 제공하는 `localhost`의 HTTP 주소로 충분합니다. 브라우저는 `localhost`를 보안 컨텍스트로 취급하므로 사용 중인 브라우저와 장치가 지원하면 WebGPU 및 WebXR을 사용할 수 있습니다.
 
-For testing on a phone, tablet, Quest, or Apple Vision Pro you need to reach
-the dev server over the LAN, and the device will require HTTPS for WebXR (and
-exposes WebGPU only in a secure context). This is what `npm run dev:https` is
-for. Use `npm run develop:https` when automatic reloads should be disabled.
-Certs are generated locally with [mkcert](https://github.com/FiloSottile/mkcert);
-none are committed to the repo.
+휴대전화, 태블릿, Quest, Apple Vision Pro 등으로 LAN을 통해 접속할 때는 `npm run dev:https`를 사용합니다. 이 기기에서 WebXR이나 WebGPU를 사용하려면 보안 컨텍스트가 필요합니다. 자동 새로 고침을 끄려면 `npm run develop:https`를 실행합니다. 개발용 인증서는 [mkcert](https://github.com/FiloSottile/mkcert)로 로컬에서 생성하며 저장소에 커밋하지 않습니다.
 
-### One-time setup
+### 처음 한 번 설정
 
-1. **Install mkcert:**
-   - macOS: `brew install mkcert nss` (`nss` only needed if Firefox testing)
-   - Windows: `choco install mkcert` (or `scoop install mkcert`)
-   - Linux: see [mkcert install docs](https://github.com/FiloSottile/mkcert#installation)
-2. **Trust the local root CA on this machine** — run once, ever:
-   ```
+1. 운영체제에 맞게 mkcert를 설치합니다.
+   - macOS: `brew install mkcert nss` (`nss`는 Firefox를 테스트할 때 필요합니다.)
+   - Windows: `choco install mkcert` 또는 `scoop install mkcert`
+   - Linux: [mkcert 설치 문서](https://github.com/FiloSottile/mkcert#installation)
+2. 작업 컴퓨터의 신뢰 저장소에 로컬 루트 CA를 등록합니다. macOS는 키체인, Windows는 인증서 저장소, Linux는 NSS 등의 저장소에 등록됩니다. 그 CA로 만든 개발 인증서를 브라우저가 신뢰하게 됩니다.
+
+   ```sh
    mkcert -install
    ```
-   This writes mkcert's root CA into the OS trust store (macOS Keychain,
-   Windows certificate store, Linux NSS). Existing certs become trusted by
-   Safari, Chrome, etc. automatically.
-3. **Generate dev certs** (rerun whenever your machine's `.local` hostname
-   changes, or if you delete the `.cert/` folder):
-   ```
+
+3. 개발 인증서를 만듭니다. 컴퓨터의 `.local` 이름이 바뀌었거나 `.cert/`를 삭제했다면 다시 실행합니다.
+
+   ```sh
    npm run cert
    ```
-   Output: `examples/.cert/cert.pem` and `key.pem`. The script prints
-   the LAN URL to open.
 
-### Day-to-day
+   `examples/.cert/cert.pem`과 `key.pem`을 생성하며, 접속할 LAN 주소가 출력됩니다. **개발 인증서와 개인 키를 커밋하거나 공유하지 마세요.**
 
-```
+### 평소 실행
+
+```sh
 npm run dev:https
 ```
 
-Opens on:
-- `https://localhost:5555` — this Mac.
-- `https://<hostname>.local:5555` — other devices on the same LAN. Find your
-  hostname with `scutil --get LocalHostName` (macOS) or `hostname` (Windows /
-  Linux).
+- 현재 컴퓨터에서 `https://localhost:5555`로 엽니다.
+- 같은 LAN의 다른 기기는 `https://<hostname>.local:5555`로 접속합니다. macOS는 `scutil --get LocalHostName`, Windows와 Linux는 `hostname`으로 호스트 이름을 확인할 수 있습니다.
+- 인증서 파일이 없으면 개발 서버가 시작되지 않습니다. 이 경우 `npm run cert`를 먼저 실행합니다.
 
-If the cert files are missing, the dev server fails immediately with a hint
-to run `npm run cert`.
+### 테스트 기기에서 인증서 신뢰 설정
 
-### Trusting the cert on devices
-
-The Mac already trusts the mkcert root from `mkcert -install`. Other devices
-need the root CA installed once. The root file lives at
-`$(mkcert -CAROOT)/rootCA.pem`.
+`mkcert -install`을 실행한 개발 컴퓨터는 이미 해당 루트 CA를 신뢰합니다. 다른 테스트 기기에서는 `$(mkcert -CAROOT)/rootCA.pem`을 한 번 등록해야 합니다. 등록할 파일은 **공개 루트 인증서**인 `rootCA.pem`입니다. `rootCA-key.pem`은 복사하거나 공유하지 않습니다.
 
 **iPhone / iPad / Apple Vision Pro (Safari):**
-1. AirDrop `rootCA.pem` to the device.
-2. Settings → General → VPN & Device Management → install the profile.
-3. **Settings → General → About → Certificate Trust Settings → toggle the
-   mkcert root to ON.** This step is easy to miss and is the #1 source of
-   "Not Secure" warnings.
-4. Open `https://<hostname>.local:5555`.
+
+1. AirDrop으로 `rootCA.pem`을 보냅니다.
+2. **설정 → 일반 → VPN 및 기기 관리**에서 프로필을 설치합니다.
+3. **설정 → 일반 → 정보 → 인증서 신뢰 설정**에서 mkcert 루트 인증서에 대한 신뢰를 켭니다. 프로필 설치 후 이 단계를 건너뛰면 브라우저에 보안 연결 경고가 뜰 수 있습니다.
+4. `https://<hostname>.local:5555`를 엽니다.
 
 **Android (Chrome):**
-1. Copy `rootCA.pem` to the device (USB, email, Drive — no AirDrop).
-2. Settings → Security → Encryption & credentials → Install a certificate →
-   CA certificate. Search Settings for "CA certificate" if the path differs
-   on your OEM.
-3. Open `https://<hostname>.local:5555`. If `.local` doesn't resolve, fall
-   back to the Mac's LAN IP and regenerate certs that include it
-   (`npm run cert -- <ip>`, see "Adding extra hostnames or LAN IPs" below).
 
-**Quest 3:** Quest Browser does not honor user-installed CAs reliably. The
-recommended workflow is the Chrome insecure-origin flag, set via ADB:
-```
-adb shell am start -a android.intent.action.VIEW \
-  -d "chrome://flags/#unsafely-treat-insecure-origin-as-secure"
-```
-Add `https://<hostname>.local:5555` (or `http://<lan-ip>:5555`) to the
-allowed list and restart the browser. This bypasses cert validation and is
-fine for local dev only.
+1. USB, 이메일 또는 Drive로 `rootCA.pem`을 기기에 복사합니다.
+2. **설정 → 보안 → 암호화 및 사용자 인증 정보 → 인증서 설치 → CA 인증서**에서 설치합니다. 메뉴 이름은 기종에 따라 다를 수 있습니다.
+3. `https://<hostname>.local:5555`를 엽니다. `.local` 이름이 확인되지 않으면 개발 컴퓨터의 LAN IP로 접속하고 해당 IP가 포함되도록 인증서를 다시 만듭니다.
 
-### Adding extra hostnames or LAN IPs
+**Quest 3:** Quest Browser는 사용자가 설치한 CA를 일관되게 신뢰하지 않습니다. [원작의 Quest 로컬 개발 설정](https://github.com/playcanvas/engine/blob/main/examples/README.md#trusting-the-cert-on-devices)은 로컬 개발 주소에 한해 별도로 안내합니다. 그 설정을 공개 사이트나 평상시 탐색에 적용하지 마세요.
 
-If `<hostname>.local` doesn't resolve on a device (common on Android / Quest),
-use the Mac's LAN IP and regenerate certs to include it. Pass extra SANs as
-positional args (the `--` is required so `npm` forwards them to the script):
+### 호스트 이름 또는 LAN IP 더 넣기
 
-```
+`.local` 주소가 확인되지 않으면 개발 컴퓨터의 LAN IP를 사용하고 인증서의 추가 SAN(주체 대체 이름)에 그 주소를 넣습니다. npm에 인수를 넘기려면 `--` 뒤에 붙입니다.
+
+```sh
 npm run cert -- 10.0.0.42 192.168.1.50
 ```
 
-These are added on top of the defaults (`localhost`, `127.0.0.1`, `::1`,
-`<hostname>.local`). Already-trusted devices stay trusted — the leaf cert is
-re-signed by the same root CA, no re-install needed.
+기본값인 `localhost`, `127.0.0.1`, `::1`, `<hostname>.local`에 위 두 주소가 추가됩니다. 루트 CA가 같으면 기기에 다시 등록할 필요가 없습니다.
 
-### What's expensive vs cheap to lose
+### 루트 CA와 개발 인증서의 차이
 
-- **Root CA** (in `$(mkcert -CAROOT)`) — expensive. Re-creating it means
-  re-trusting on every device. Back this up if you care.
-- **Leaf certs** in `examples/.cert/` — cheap. Regenerate with `npm run cert`;
-  devices keep trusting them because they're signed by the same root CA.
+- **루트 CA (`$(mkcert -CAROOT)`):** 재생성하면 모든 테스트 기기에서 다시 신뢰 설정을 해야 합니다. 필요하면 안전한 위치에 백업합니다.
+- **개발 인증서 (`examples/.cert/`):** `npm run cert`로 다시 만들면 됩니다. 같은 루트 CA이면 기기의 신뢰 설정을 유지할 수 있습니다.
 
-### Troubleshooting
+### 문제 해결
 
-- **"site can't be reached"** from a device — check the Mac's firewall allows
-  inbound on port 5555, and verify `ping <hostname>.local` resolves from the
-  device. On corp WiFi, AP isolation often blocks client-to-client traffic;
-  a personal hotspot or portable router (e.g. Netgear M6) sidesteps that.
-- **"Not Secure" warning** on Apple devices — the mkcert profile is installed
-  but not trusted. Re-check Certificate Trust Settings (step 3 above).
-- **Vite 403** on a custom hostname — add it to `allowedHosts` in
-  `vite.config.mjs` or stick to `<hostname>.local`.
-- **mDNS doesn't resolve** on Android / Quest / Windows — use the LAN IP
-  directly and regenerate certs to cover it (`npm run cert -- <ip>`).
+- **사이트에 연결할 수 없음:** 개발 컴퓨터의 방화벽에서 포트 5555로 들어오는 연결을 허용하는지 확인합니다. 기기가 호스트에 도달하는지 확인합니다. 회사 Wi-Fi에서 기기 간 접속을 막는 경우 테스트용 별도 네트워크를 사용합니다.
+- **보안 연결 경고:** mkcert 프로필이 설치됐고 인증서 신뢰 설정도 켜졌는지 다시 확인합니다.
+- **사용자 정의 호스트에서 Vite 403:** `vite.config.mjs`의 `allowedHosts`에 추가하거나 `<hostname>.local`을 사용합니다.
+- **Android, Quest 또는 Windows에서 mDNS 주소가 확인되지 않음:** LAN IP를 직접 사용하고 `npm run cert -- <ip>`로 그 IP를 포함한 인증서를 만듭니다.
 
-## Creating an example
+## 예제 만들기
 
-Each example lives in its own folder, `./src/examples/<category>/<exampleName>/`, which holds all of its files and its thumbnails:
+각 예제는 `./src/examples/<category>/<exampleName>/`에 들어 있습니다. 같은 폴더에 소스와 미리보기를 둡니다.
 
-```
+```text
 src/examples/gaussian-splatting/editor/
     example.mjs
     controls.jsx
@@ -170,9 +117,7 @@ src/examples/gaussian-splatting/editor/
     thumbnail-small.webp
 ```
 
-To create a new example you can copy the folder of any of the existing examples as a template.
-
-Each example consists of two modules to define its behavior:
+기존 예제 폴더 하나를 복사해 시작할 수 있습니다. 동작은 보통 다음 두 모듈로 구성합니다.
 
 ### `example.mjs`
 
@@ -185,18 +130,19 @@ window.focus();
 const app = new Application(canvas, {});
 ```
 
-This is the only file that's required to run an example. The code defined in this function is executed each time the example play button is pressed. It takes the example's canvas element from the DOM and usually begins by creating a new PlayCanvas `Application` or `AppBase` using that canvas.
-The examples loader finds and destroys applications registered to canvases it owns, so the `app` does not need to be exported. Export a `destroy` function only when the example creates non-app resources such as timers, DOM overlays, or animation frames that need cleanup. An example that creates its own `MiniStats` (to pass custom options) should export it as `miniStats`, so the examples browser toolbar toggle drives that instance instead of adding a second overlay.
+실행에 필수인 파일은 `example.mjs`뿐입니다. 예제의 실행 버튼을 누를 때마다 코드가 실행됩니다. 일반적으로 DOM에서 예제의 캔버스를 가져와 PlayCanvas `Application` 또는 `AppBase`를 만듭니다.
 
-Examples can also contain comments which allow you to define the default configuration for your examples as well as overrides to particular settings such as `deviceType`. Check the possible values to set in `ExampleConfig` in `utils/example-source.mjs` file for the full list.
+예제 로더가 자신이 관리하는 캔버스에 등록된 앱을 찾아 제거하므로 `app`을 내보내지 않아도 됩니다. 타이머, DOM 오버레이, 애니메이션 프레임처럼 앱 외부에 정리할 리소스가 있으면 `destroy` 함수를 내보냅니다. 옵션을 바꾼 `MiniStats`를 예제에서 직접 만든다면 `miniStats`로 내보냅니다. 그래야 툴바 버튼이 보조 오버레이를 하나 더 만드는 대신 예제가 만든 인스턴스를 켜고 끕니다.
+
+설명이나 기본 장치 등 설정값을 `@config` 주석에 적을 수 있습니다. 전체 설정 목록은 `utils/example-source.mjs`의 `ExampleConfig`에 있습니다.
 
 ```js
 // @config
 //
 // @keybinds
-// WASD: Move
-// Space: Jump
-// Mouse: Look
+// WASD: 이동
+// Space: 점프
+// Mouse: 시점 이동
 //
 // @credit
 // title: Example Asset
@@ -210,24 +156,21 @@ Examples can also contain comments which allow you to define the default configu
 // @flag NO_MINISTATS
 // @flag WEBGPU_DISABLED
 // @flag WEBGL_DISABLED
-// @flag PREFERRED_DEVICE webgpu
+// @flag PREFERRED_DEVICE=webgpu
 import { Application } from 'playcanvas';
-...
 ```
 
-External ESM packages can be imported directly:
+외부 ESM 패키지를 직접 가져올 수도 있습니다.
 
 ```js
 import confetti from 'https://esm.sh/canvas-confetti@1.6.0';
 ```
 
-However, depending on external URLs is maybe not what you want as it breaks your examples once your internet connection is gone. Where possible, add shared files to the examples tree and import them directly.
-
-Legacy non-module scripts should define any loading helper they need inside the example.
+외부 URL을 쓰면 오프라인에서 실행할 수 없습니다. 가능하면 예제 트리에 공유 파일을 넣어 직접 가져옵니다. 레거시 비모듈 스크립트에 로딩 함수가 필요하면 예제 안에 정의합니다.
 
 ### `controls.jsx`
 
-This file defines a PCUI based control panel — a React component used to display stats from your example or to give users a way of controlling it. It is a real `.jsx` file: import the components you need from `@playcanvas/pcui/react` and write JSX. The component must be named `Controls` and its only prop is the [pcui observer](https://playcanvas.github.io/pcui/data-binding/using-observers/).
+PCUI를 쓰는 React 조작 패널입니다. 통계를 표시하거나 사용자가 예제를 조작할 수 있게 합니다. 일반 JSX 파일이므로 필요한 컴포넌트를 `@playcanvas/pcui/react`에서 가져옵니다. 컴포넌트 이름은 `Controls`여야 하고, 유일한 prop은 [PCUI의 `observer`](https://playcanvas.github.io/pcui/data-binding/using-observers/)입니다.
 
 ```jsx
 import { Button } from '@playcanvas/pcui/react';
@@ -238,22 +181,22 @@ import { Button } from '@playcanvas/pcui/react';
  */
 
 /**
- * @param {{ observer: Observer }} props - The control panel props.
- * @returns {ReactElement} The control panel.
+ * @param {{ observer: Observer }} props - 조작 패널의 속성.
+ * @returns {ReactElement} 조작 패널.
  */
 export function Controls({ observer }) {
     return (
         <Button
-            text='Flash'
+            text='깜박이기'
             onClick={() => observer.set('flash', !observer.get('flash'))}
         />
     );
 }
 ```
 
-Bind PCUI inputs to the observer with `binding={new BindingTwoWay()}` and `link={{ observer, path: 'some.path' }}`. Check this [link](https://playcanvas.github.io/pcui/examples/todo/) for an example of how to create and use PCUI. React hooks (`useState`, `useEffect`, …) can be imported from `react` if you need local state.
+PCUI 입력을 `binding={new BindingTwoWay()}`와 `link={{ observer, path: 'some.path' }}`로 연결합니다. [PCUI 예제](https://playcanvas.github.io/pcui/examples/todo/)도 참고할 수 있습니다. 로컬 상태가 필요하면 `react`에서 `useState`, `useEffect` 등의 React 훅을 가져옵니다.
 
-The same observer is made available as an import from `examples/context` to use in the example file:
+예제 파일에서는 `examples/context`에서 같은 observer를 가져올 수 있습니다.
 
 ```js
 import { data } from 'examples/context';
@@ -261,9 +204,9 @@ import { data } from 'examples/context';
 console.log(data.get('flash'));
 ```
 
-### Additional files
+### 파일 추가
 
-Any other file you wish to include in your example can be added to its folder (e.g. `shader.vert` and `shader.frag`). These files can be imported from the example using their relative file name:
+`shader.vert`나 `shader.frag` 등의 추가 파일은 예제 폴더에 넣고 상대 경로로 가져옵니다.
 
 ```js
 import { Asset } from 'playcanvas';
@@ -278,64 +221,52 @@ const assets = {
 };
 ```
 
-Sidecar text files with `.frag`, `.vert`, `.wgsl`, `.glsl`, `.html`, `.css`, and `.txt` extensions are imported as strings. JSON files are imported as parsed values. Shared example assets use plain runtime URLs starting with `./assets/...`, shared engine ESM scripts are imported from `playcanvas/scripts/esm/...`, and local `.mjs` files are imported as standard JavaScript modules. Classic scripts are loaded as script assets from `./scripts/...`. When using these modules outside the examples browser, configure your bundler to load text extensions as strings.
+- `.frag`, `.vert`, `.wgsl`, `.glsl`, `.html`, `.css`, `.txt`는 문자열로 가져옵니다. JSON은 파싱된 값을 가져옵니다.
+- 예제 공용 에셋의 실행 시 URL은 `./assets/...`로 시작합니다.
+- 엔진의 공용 ES 모듈 스크립트는 `playcanvas/scripts/esm/...`에서 가져옵니다. 로컬 `.mjs`는 표준 JavaScript 모듈로 가져옵니다.
+- 클래식 스크립트는 `./scripts/...`에서 스크립트 에셋으로 불러옵니다.
+- 예제 브라우저 밖에서 이 모듈을 쓰려면 텍스트 확장자를 문자열로 가져오도록 번들러를 구성합니다.
 
-### Images
+### 이미지
 
-PNG and JPEG files are committed losslessly optimized. Before you commit new or changed images, run:
-```
+PNG와 JPEG는 무손실로 최적화한 뒤 커밋합니다. 이미지를 추가하거나 수정했으면 다음을 실행합니다.
+
+```sh
 npm run optimize:images
 ```
 
-It rewrites the images changed on your branch, but only those that shrink by at least 5% and 2 KB with exactly the same pixels, keeping their metadata. JPEG files need `jpegtran` from libjpeg-turbo (`brew install jpeg-turbo`, or `apt install libjpeg-turbo-progs`). CI fails when an image a pull request adds or changes would shrink. To run the same check locally:
-```
+현재 브랜치에서 바뀐 이미지 중 픽셀과 메타데이터를 보존하면서 용량을 최소 5% 및 2KB 줄일 수 있는 파일만 다시 씁니다. JPEG에는 libjpeg-turbo의 `jpegtran`이 필요합니다(macOS `brew install jpeg-turbo`, Debian/Ubuntu `apt install libjpeg-turbo-progs`). CI는 변경 이미지에 더 줄일 수 있는 파일이 남으면 실패합니다. 다음 명령으로 같은 검사를 실행할 수 있습니다.
+
+```sh
 npm run check:images
 ```
 
-### Testing your example
-Run `npm run dev` from the `Local examples browser development` section to serve the examples browser with Vite. Use `npm run develop` when automatic reloads should be disabled.
+### 예제 테스트
 
-You can view an individual iframe directly, for example [http://localhost:5555/iframe/misc_hello-world.html]().
+Vite 예제 브라우저를 열려면 `npm run dev`를, 자동 새로 고침 없이 열려면 `npm run develop`을 실행합니다. [회전 큐브 iframe](http://localhost:5555/iframe/misc_hello-world.html)처럼 개별 iframe을 직접 열 수도 있습니다.
 
-### Built engine development
-By default, `npm run dev` and `npm run develop` serve the engine from `../src/index.js`. To test against a built ESM engine instead, pass `ENGINE_PATH`, for example `ENGINE_PATH=../build/playcanvas.mjs npm run dev`.
+기본적으로 두 개발 명령 모두 `../src/index.js`의 엔진을 제공합니다. 빌드한 ESM 엔진을 사용하려면 `ENGINE_PATH=../build/playcanvas.mjs npm run dev`처럼 지정합니다.
 
-## Example Modules
+## 예제 모듈
 
-The example script allows you to import examples-only modules that interact with the environment such as the device selector and controls. These are listed below:
+예제 전용 모듈로 그래픽 장치 및 조작 패널과 연동합니다.
 
-- `examples/context` - The observer object `data` and selected graphics `deviceType`.
-- `examples/assets/*` - Shared example modules. Use `./assets/...` when a runtime asset URL string is needed.
-- `playcanvas/scripts/*` - Shared engine script modules. Use `./scripts/...` when a runtime script URL string is needed.
+- `examples/context`: observer인 `data`와 선택된 그래픽 `deviceType`
+- `examples/assets/*`: 예제의 공용 에셋 모듈. 실행할 때 쓸 에셋 URL이 필요하면 `./assets/...` 사용
+- `playcanvas/scripts/*`: 공용 엔진 스크립트 모듈. 실행할 때 쓸 스크립트 URL이 필요하면 `./scripts/...` 사용
 
-## Deployment
+## 배포용 빌드
 
-1) **Install Engine packages** by running the following in the `/engine` directory:
-```
-npm install
-```
+1. `/engine`에서 `npm install`로 엔진 의존성을 설치합니다.
+2. `/engine/examples`에서 `npm install`, `npm run build`, `npm run serve`를 실행합니다.
+3. 새 예제나 미리보기 변경이 있는 경우에만 `npm run build:thumbnails`를 실행합니다. 아직 없는 `thumbnail-large.webp`와 `thumbnail-small.webp`를 각 예제 폴더에 만듭니다. 이 명령은 포트 12321에 자체 서버를 실행합니다. CI는 미리보기 파일이 누락되면 실패하므로 `npm run check:thumbnails`로 미리 확인할 수 있습니다.
 
-2) **Build the examples browser and launch the server** by running the following in the `/engine/examples` directory:
-```
-npm install
-npm run build
-npm run serve
-```
+원작 배포 절차에서는 `dist/`의 내용을 [playcanvas.github.io](https://github.com/playcanvas/playcanvas.github.io) 저장소 루트에 복사하되 `pcui/`는 지우지 않습니다. `git commit -m "Update to Engine 1.XX.X"`로 커밋하고 PR을 만듭니다. 한국어 포크를 다른 경로에 배포할 때는 예제 브라우저를 빌드하면서 `EXAMPLES_PUBLIC_URL`에 실제 공개 기본 URL을 지정하면 공유 카드가 올바른 썸네일과 링크를 사용합니다.
 
-3) **Generate thumbnails (Case-by-case basis)** This step writes `thumbnail-large.webp` and `thumbnail-small.webp` into each example folder that does not have them yet. This only needs to be run if the examples thumbnails are updated or new examples are added.
-```
-npm run build:thumbnails
-```
+## 캔버스 한글 글꼴 갱신
 
-This command spawns its own `serve` instance on port 12321, so you don't need to care about that.
+HTML 예제 브라우저는 번들된 Noto Sans KR 웹 폰트를 사용합니다. 엔진의 텍스트 요소를 사용하는 예제는 별도의 `roboto-hangul-*.json` 에셋을 사용합니다. 이 에셋은 기존 Roboto 페이지를 그대로 두고 예제에 쓰인 한글 글리프의 SDF 페이지를 추가합니다. 두 글꼴의 라이선스는 `assets/fonts/`에 있습니다.
 
-CI fails when an example is missing either of its thumbnails. To run the same check locally:
-```
-npm run check:thumbnails
-```
+새 한글 글자를 추가했다면 Python 환경에 Pillow, numpy, scipy, `fontTools[woff]`를 설치한 뒤 `examples/`에서 `python utils/build-ko-glyph-atlas.py`를 실행합니다. 아틀라스는 소스에 이미 있는 글자를 담으므로 사용자가 입력하는 임의의 한글을 모두 지원하지 않습니다. 동적 입력에는 브라우저 글꼴을 사용하는 `CanvasFont` 등을 따로 검토하세요.
 
-4) Copy the contents of the `./dist` directory to the root of the [playcanvas.github.io](https://github.com/playcanvas/playcanvas.github.io) repository. Be sure not to wipe the contents of the `pcui` subdirectory in that repository.
-
-5) Run `git commit -m "Update to Engine 1.XX.X"` in the `playcanvas.github.io` repo
-
-6) Create a PR for this new commit
+이모지 예제는 시스템에 컬러 이모지 글꼴이 없는 브라우저에서도 같은 문자를 표시합니다. `DemoColorEmoji.woff2`는 Noto Emoji의 `Noto-COLRv1-noflags.ttf`(커밋 `3f09871afd5de7289104b2feb6192f5c196af32a`)에서 예제에 쓰는 문자만 골라 이름을 바꾼 OFL 1.1 글꼴입니다. 원본에서 다시 만들려면 `python utils/build-demo-emoji-font.py <원본-TTF>`를 실행합니다. 글꼴과 함께 `DemoColorEmoji-OFL.txt`를 유지합니다.

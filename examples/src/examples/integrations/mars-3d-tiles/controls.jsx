@@ -12,8 +12,8 @@ import { BindingTwoWay, LabelGroup, Panel, SliderInput } from '@playcanvas/pcui/
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Tiles'>
-                <LabelGroup text='Error Target'>
+            <Panel headerText='타일'>
+                <LabelGroup text='목표 오차'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.tiles.errorTarget' }}
@@ -23,8 +23,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Lighting'>
-                <LabelGroup text='Sun Elevation'>
+            <Panel headerText='조명'>
+                <LabelGroup text='태양 고도각'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.sun.elevation' }}
@@ -33,7 +33,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Sun Azimuth'>
+                <LabelGroup text='태양 방위각'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.sun.azimuth' }}
@@ -42,7 +42,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Haze'>
+                <LabelGroup text='연무'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.fog.density' }}
@@ -52,8 +52,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Rover'>
-                <LabelGroup text='Speed'>
+            <Panel headerText='탐사차'>
+                <LabelGroup text='속도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.rover.speed' }}

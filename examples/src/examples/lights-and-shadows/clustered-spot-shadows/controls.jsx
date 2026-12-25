@@ -30,8 +30,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Atlas'>
-                <LabelGroup text='Resolution'>
+            <Panel headerText='아틀라스'>
+                <LabelGroup text='해상도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.shadowAtlasResolution' }}
@@ -40,20 +40,20 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Split'>
+                <LabelGroup text='분할'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.atlasSplit' }}
                         type='number'
                         options={[
-                            { v: 0, t: 'Automatic' },
-                            { v: 1, t: '7 Shadows' },
-                            { v: 2, t: '12 Shadows' },
-                            { v: 3, t: '16 Shadows' }
+                            { v: 0, t: '자동' },
+                            { v: 1, t: '그림자 7개' },
+                            { v: 2, t: '그림자 12개' },
+                            { v: 3, t: '그림자 16개' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Filter'>
+                <LabelGroup text='필터'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.shadowType' }}
@@ -69,8 +69,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Lights'>
-                <LabelGroup text='Shadows On'>
+            <Panel headerText='광원'>
+                <LabelGroup text='그림자 켜기'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -78,7 +78,7 @@ export function Controls({ observer }) {
                         value={observer.get('settings.shadowsEnabled')}
                     />
                 </LabelGroup>
-                <LabelGroup text='Cookies On'>
+                <LabelGroup text='쿠키 켜기'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -86,7 +86,7 @@ export function Controls({ observer }) {
                         value={observer.get('settings.cookiesEnabled')}
                     />
                 </LabelGroup>
-                <LabelGroup text='Static'>
+                <LabelGroup text='정적'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -94,7 +94,7 @@ export function Controls({ observer }) {
                         value={observer.get('settings.static')}
                     />
                 </LabelGroup>
-                <LabelGroup text='Shadow Intensity'>
+                <LabelGroup text='그림자 강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.shadowIntensity' }}
@@ -103,7 +103,7 @@ export function Controls({ observer }) {
                         value={observer.get('settings.shadowIntensity')}
                     />
                 </LabelGroup>
-                <LabelGroup text='Cookie Intensity'>
+                <LabelGroup text='쿠키 강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.cookieIntensity' }}
@@ -112,16 +112,16 @@ export function Controls({ observer }) {
                         value={observer.get('settings.cookieIntensity')}
                     />
                 </LabelGroup>
-                <Button text='Add Light' onClick={() => observer.emit('add')} />
-                <Button text='Remove Light' onClick={() => observer.emit('remove')} />
-                <LabelGroup text='Light Count'>
+                <Button text='광원 추가' onClick={() => observer.emit('add')} />
+                <Button text='광원 제거' onClick={() => observer.emit('remove')} />
+                <LabelGroup text='광원 수'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.numLights' }}
                         value={observer.get('settings.numLights')}
                     />
                 </LabelGroup>
-                <LabelGroup text='16bit Index'>
+                <LabelGroup text='16비트 인덱스'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -129,7 +129,7 @@ export function Controls({ observer }) {
                         value={observer.get('settings.use16BitIndex')}
                     />
                 </LabelGroup>
-                <LabelGroup text='Max Lights'>
+                <LabelGroup text='최대 광원 수'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.maxLightsInfo' }}
@@ -137,8 +137,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Debug'>
-                <LabelGroup text='Cells'>
+            <Panel headerText='디버그'>
+                <LabelGroup text='셀'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -146,7 +146,7 @@ export function Controls({ observer }) {
                         value={observer.get('settings.debug')}
                     />
                 </LabelGroup>
-                <LabelGroup text='Atlas'>
+                <LabelGroup text='아틀라스'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

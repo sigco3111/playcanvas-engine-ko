@@ -1,6 +1,7 @@
 // @config
 //
-// Digital rain on gaussian splats, some of which become glyphs.
+// 가우시안 스플랫에 디지털 빗방울 효과를 적용합니다. 일부 스플랫은 글리프로 바뀝니다.
+//
 //
 // @credit
 // title: SA3D_R&D_XP47

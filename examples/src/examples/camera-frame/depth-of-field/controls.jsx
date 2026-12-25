@@ -20,39 +20,39 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Scene Rendering'>
-                <LabelGroup text='Debug'>
+            <Panel headerText='장면 렌더링'>
+                <LabelGroup text='디버그'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.scene.debug' }}
                         type='number'
                         options={[
-                            { v: 0, t: 'NONE' },
-                            { v: 1, t: 'BLOOM' },
-                            { v: 2, t: 'VIGNETTE' },
-                            { v: 3, t: 'DOF-COC' },
-                            { v: 4, t: 'DOF-BLUR' },
-                            { v: 5, t: 'SCENE' }
+                            { v: 0, t: '없음' },
+                            { v: 1, t: '블룸' },
+                            { v: 2, t: '비네트' },
+                            { v: 3, t: 'DOF 착란원' },
+                            { v: 4, t: 'DOF 흐림' },
+                            { v: 5, t: '장면' }
                         ]}
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Depth of Field'>
-                <LabelGroup text='Enabled'>
+            <Panel headerText='피사계 심도'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.dof.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Near Blur'>
+                <LabelGroup text='가까운 곳 흐림'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.dof.nearBlur' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Focus Distance'>
+                <LabelGroup text='초점 거리'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.dof.focusDistance' }}
@@ -61,7 +61,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Focus Range'>
+                <LabelGroup text='초점 범위'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.dof.focusRange' }}
@@ -70,14 +70,14 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='High Quality'>
+                <LabelGroup text='고품질'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.dof.highQuality' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Blur Radius'>
+                <LabelGroup text='흐림 반지름'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.dof.blurRadius' }}
@@ -86,7 +86,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Blur Rings'>
+                <LabelGroup text='흐림 링 수'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.dof.blurRings' }}
@@ -95,7 +95,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Blur Ring Points'>
+                <LabelGroup text='흐림 링의 점 수'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.dof.blurRingPoints' }}
@@ -105,8 +105,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='DOF Stats'>
-                <LabelGroup text='Blur Samples'>
+            <Panel headerText='피사계 심도 통계'>
+                <LabelGroup text='흐림 샘플'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.blurSamples' }}
@@ -114,15 +114,15 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='TAA (Work in Progress)'>
-                <LabelGroup text='Enabled'>
+            <Panel headerText='TAA (개발 중)'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.taa.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='jitter'>
+                <LabelGroup text='지터'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.taa.jitter' }}

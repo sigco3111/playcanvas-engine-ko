@@ -12,8 +12,8 @@ import { BindingTwoWay, BooleanInput, LabelGroup, Panel } from '@playcanvas/pcui
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Lights'>
-                <LabelGroup text='🟢 Omni'>
+            <Panel headerText='광원'>
+                <LabelGroup text='🟢 전방향'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -21,7 +21,7 @@ export function Controls({ observer }) {
                         value={observer.get('data.lights.omni')}
                     />
                 </LabelGroup>
-                <LabelGroup text='🔴 Spot'>
+                <LabelGroup text='🔴 스포트라이트'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -29,7 +29,7 @@ export function Controls({ observer }) {
                         value={observer.get('data.lights.spot')}
                     />
                 </LabelGroup>
-                <LabelGroup text='🟡 Directional'>
+                <LabelGroup text='🟡 방향성'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -37,7 +37,7 @@ export function Controls({ observer }) {
                         value={observer.get('data.lights.directional')}
                     />
                 </LabelGroup>
-                <LabelGroup text='    🟡 Soft'>
+                <LabelGroup text='🟡 부드러운 그림자'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

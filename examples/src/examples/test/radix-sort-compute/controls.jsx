@@ -20,8 +20,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Compute Radix Sort'>
-                <LabelGroup text='Elements (K)'>
+            <Panel headerText='컴퓨트 기수 정렬'>
+                <LabelGroup text='요소 수(천 단위)'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'options.elementsK' }}
@@ -30,37 +30,37 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Bits'>
+                <LabelGroup text='비트'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'options.bits' }}
                         options={[
-                            { v: 8, t: '8 bits' },
-                            { v: 16, t: '16 bits' },
-                            { v: 24, t: '24 bits' },
-                            { v: 32, t: '32 bits' }
+                            { v: 8, t: '8비트' },
+                            { v: 16, t: '16비트' },
+                            { v: 24, t: '24비트' },
+                            { v: 32, t: '32비트' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Radix mode'>
+                <LabelGroup text='기수 정렬 모드'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'options.mode' }}
                         type='string'
                         options={[
-                            { v: '4-shared-mem', t: '4-bit shared (portable)' },
-                            { v: 'onesweep', t: 'OneSweep (fused, NVIDIA)' }
+                            { v: '4-shared-mem', t: '4비트 공유 방식(여러 플랫폼 지원)' },
+                            { v: 'onesweep', t: 'OneSweep(통합 방식, NVIDIA)' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Render'>
+                <LabelGroup text='렌더링'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'options.render' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Validation'>
+                <LabelGroup text='검증'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -68,8 +68,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Benchmark'>
-                <LabelGroup text='Run up to'>
+            <Panel headerText='벤치마크'>
+                <LabelGroup text='최대 실행 규모'>
                     <SelectInput
                         type='number'
                         binding={new BindingTwoWay()}
@@ -95,13 +95,13 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
                 <Button
-                    text='Run'
+                    text='실행'
                     onClick={() => {
                         observer.emit('benchmark');
                     }}
                 />
                 <Button
-                    text='Validate'
+                    text='검증'
                     onClick={() => {
                         observer.emit('validate');
                     }}

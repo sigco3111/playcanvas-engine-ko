@@ -19,8 +19,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Attributes'>
-                <LabelGroup text='Rotate speed'>
+            <Panel headerText='속성'>
+                <LabelGroup text='회전 속도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'attr.rotateSpeed' }}
@@ -29,7 +29,7 @@ export function Controls({ observer }) {
                         step={0.01}
                     />
                 </LabelGroup>
-                <LabelGroup text='Rotate joystick sensitivity'>
+                <LabelGroup text='회전 조이스틱 감도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'attr.rotateJoystickSens' }}
@@ -39,7 +39,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Move speed'>
+                <LabelGroup text='이동 속도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'attr.moveSpeed' }}
@@ -47,7 +47,7 @@ export function Controls({ observer }) {
                         max={10}
                     />
                 </LabelGroup>
-                <LabelGroup text='Move fast speed'>
+                <LabelGroup text='빠른 이동 속도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'attr.moveFastSpeed' }}
@@ -55,7 +55,7 @@ export function Controls({ observer }) {
                         max={10}
                     />
                 </LabelGroup>
-                <LabelGroup text='Move slow speed'>
+                <LabelGroup text='느린 이동 속도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'attr.moveSlowSpeed' }}
@@ -63,7 +63,7 @@ export function Controls({ observer }) {
                         max={10}
                     />
                 </LabelGroup>
-                <LabelGroup text='Rotate damping'>
+                <LabelGroup text='회전 감쇠'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'attr.rotateDamping' }}
@@ -73,7 +73,7 @@ export function Controls({ observer }) {
                         precision={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='Move damping'>
+                <LabelGroup text='이동 감쇠'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'attr.moveDamping' }}
@@ -83,28 +83,28 @@ export function Controls({ observer }) {
                         precision={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='Pitch range'>
+                <LabelGroup text='피치 범위'>
                     <VectorInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'attr.pitchRange' }}
                         dimensions={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Yaw range'>
+                <LabelGroup text='요 범위'>
                     <VectorInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'attr.yawRange' }}
                         dimensions={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Gamepad deadzone'>
+                <LabelGroup text='게임패드 데드존'>
                     <VectorInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'attr.gamepadDeadZone' }}
                         dimensions={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Mobile input layout'>
+                <LabelGroup text='모바일 입력 배치'>
                     <TextInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'attr.mobileInputLayout' }}

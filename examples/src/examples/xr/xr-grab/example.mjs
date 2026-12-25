@@ -250,7 +250,10 @@ const createCanvas = (width, height) => {
     return { canvas: c, ctx: /** @type {CanvasRenderingContext2D} */ (c.getContext('2d')) };
 };
 
-const FONT = "'Helvetica Neue', Roboto, Arial, sans-serif";
+const FONT = "'PlayCanvas XR Korean', 'Helvetica Neue', Roboto, Arial, sans-serif";
+// Load the registered family before the first canvas measurement or draw.
+await document.fonts.load(`400 32px ${FONT}`, '가나다');
+await document.fonts.load(`600 44px ${FONT}`, '가나다');
 const WHITE = '#f5f4f1';
 const ORANGE = new Color().fromString('#ff6600');
 
@@ -621,7 +624,7 @@ label.ctx.textAlign = 'center';
 label.ctx.textBaseline = 'middle';
 label.ctx.fillStyle = '#26272b';
 label.ctx.font = `600 64px ${FONT}`;
-label.ctx.fillText('Reset', 256, 58);
+label.ctx.fillText('초기화', 256, 58);
 labelMaterial.texture.upload();
 
 // ----- Grabbing -----
@@ -1411,14 +1414,14 @@ const wrapText = (ctx, text, x, y, width, lineHeight) => {
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = WHITE;
     ctx.font = `600 44px ${FONT}`;
-    ctx.fillText('Grab and throw', 56, 104);
+    ctx.fillText('물체 잡고 던지기', 56, 104);
 
     ctx.font = `32px ${FONT}`;
     let y = 172;
     for (const text of [
-        'Pinch anything orange to pick it up, or close your hand around it. With a controller, squeeze the grip or pull the trigger.',
-        'Aim at something out of reach, or look at it, and do the same to bring it to your hand.',
-        'Let go as you swing your arm to throw it. Poke the orange button to put everything back.'
+        '주황색 물체를 손가락으로 집거나 손으로 감싸 들어 올리세요. 컨트롤러를 쓰는 경우 그립을 쥐거나 트리거를 당기세요.',
+        '손이 닿지 않는 물체를 가리키거나 바라본 상태에서 같은 동작을 하면 물체를 손으로 가져옵니다.',
+        '팔을 휘두르면서 물체를 놓으면 던질 수 있습니다. 주황색 버튼을 누르면 물체를 모두 제자리로 돌려놓습니다.'
     ]) {
         y = wrapText(ctx, text, 56, y, 912, 44) + 16;
     }
@@ -1445,7 +1448,7 @@ if (app.xr.supported) {
     const available = () => app.xr.isAvailable(XRTYPE_VR);
     const update = () => {
         button.disabled = !available();
-        message(available() ? '' : 'Immersive VR is not available. Open this page in the browser of a VR headset.');
+        message(available() ? '' : '몰입형 VR을 사용할 수 없습니다. VR 헤드셋 브라우저로 이 페이지를 여세요.');
     };
 
     // a browser can find out that VR is available after the page loads, or later stop offering it
@@ -1456,7 +1459,7 @@ if (app.xr.supported) {
         if (!available()) return;
         camera.camera.startXr(XRTYPE_VR, XRSPACE_LOCALFLOOR, {
             callback: (err) => {
-                if (err) message(`Immersive VR failed to start: ${err.message}`);
+                if (err) message(`몰입형 VR을 시작하지 못했습니다: ${err.message}`);
             }
         });
     });
@@ -1490,5 +1493,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다.');
 }

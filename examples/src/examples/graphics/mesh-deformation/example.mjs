@@ -1,6 +1,6 @@
 // @config
 //
-// The vertex positions of the statue's meshes are modified on the CPU every frame.
+// CPU가 동상의 메시 정점 위치를 프레임마다 바꿉니다.
 
 import {
     AppBase,

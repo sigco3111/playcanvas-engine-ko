@@ -30,32 +30,32 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Renderer'>
-                <LabelGroup text='Renderer'>
+            <Panel headerText='렌더러'>
+                <LabelGroup text='렌더러'>
                     <SelectInput
                         type='number'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'renderer' }}
                         value={observer.get('renderer') ?? 0}
                         options={[
-                            { v: 0, t: 'Auto' },
-                            { v: 1, t: 'Raster (CPU Sort)' },
-                            { v: 2, t: 'Raster (GPU Sort)' }
+                            { v: 0, t: '자동' },
+                            { v: 1, t: '래스터 (CPU 정렬)' },
+                            { v: 2, t: '래스터 (GPU 정렬)' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Anti-alias'>
+                <LabelGroup text='안티앨리어싱'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.antialias' }}
                         options={[
-                            { v: 'auto', t: 'Auto (from file)' },
-                            { v: 'on', t: 'On' },
-                            { v: 'off', t: 'Off' }
+                            { v: 'auto', t: '자동(파일 설정)' },
+                            { v: 'on', t: '켜짐' },
+                            { v: 'off', t: '꺼짐' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='AA Filter Size'>
+                <LabelGroup text='안티앨리어싱 필터 크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.antiAliasFilterSize' }}
@@ -64,7 +64,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='SH Update Angle'>
+                <LabelGroup text='구면 조화 함수 갱신 각도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.colorUpdateAngle' }}
@@ -74,22 +74,22 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Scene'>
-                <LabelGroup text='Skydome'>
+            <Panel headerText='장면'>
+                <LabelGroup text='하늘 돔'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.skydome' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Compact'>
+                <LabelGroup text='간단히'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.compact' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Splat Budget'>
+                <LabelGroup text='스플랫 한도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.splatBudget' }}
@@ -99,7 +99,7 @@ export function Controls({ observer }) {
                         step={0.1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Orientation'>
+                <LabelGroup text='방향'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.orientation' }}
@@ -113,25 +113,25 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Tone & Color'>
-                <LabelGroup text='Tonemapping'>
+            <Panel headerText='톤과 색상'>
+                <LabelGroup text='톤 매핑'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.tonemapping' }}
                         type='number'
                         options={[
-                            { v: TONEMAP_LINEAR, t: 'LINEAR' },
+                            { v: TONEMAP_LINEAR, t: '선형' },
                             { v: TONEMAP_FILMIC, t: 'FILMIC' },
                             { v: TONEMAP_HEJL, t: 'HEJL' },
                             { v: TONEMAP_ACES, t: 'ACES' },
                             { v: TONEMAP_ACES2, t: 'ACES2' },
-                            { v: TONEMAP_NEUTRAL, t: 'NEUTRAL' },
+                            { v: TONEMAP_NEUTRAL, t: '중립' },
                             { v: TONEMAP_AGX, t: 'AGX' },
-                            { v: TONEMAP_AGX_PUNCHY, t: 'AGX_PUNCHY' }
+                            { v: TONEMAP_AGX_PUNCHY, t: 'AgX 고대비' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Exposure (EV)'>
+                <LabelGroup text='노출(EV)'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.grading.exposure' }}
@@ -140,7 +140,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Contrast'>
+                <LabelGroup text='대비'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.grading.contrast' }}
@@ -149,14 +149,14 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Bloom'>
+                <LabelGroup text='블룸'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.bloom.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Bloom Intensity'>
+                <LabelGroup text='블룸 강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.bloom.intensity' }}
@@ -166,15 +166,15 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Color Enhance'>
-                <LabelGroup text='enabled'>
+            <Panel headerText='색상 보정'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.colorEnhance.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='shadows'>
+                <LabelGroup text='어두운 영역'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.colorEnhance.shadows' }}
@@ -183,7 +183,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='highlights'>
+                <LabelGroup text='밝은 영역'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.colorEnhance.highlights' }}
@@ -192,7 +192,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='midtones'>
+                <LabelGroup text='중간 톤'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.colorEnhance.midtones' }}
@@ -201,7 +201,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='vibrance'>
+                <LabelGroup text='생동감'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.colorEnhance.vibrance' }}
@@ -210,7 +210,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='dehaze'>
+                <LabelGroup text='안개 제거'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.colorEnhance.dehaze' }}

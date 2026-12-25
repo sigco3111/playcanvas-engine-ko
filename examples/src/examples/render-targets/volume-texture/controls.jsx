@@ -18,8 +18,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Fog'>
-                <LabelGroup text='Density'>
+            <Panel headerText='안개'>
+                <LabelGroup text='밀도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.density' }}
@@ -28,7 +28,7 @@ export function Controls({ observer }) {
                         precision={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='Brightness'>
+                <LabelGroup text='밝기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.brightness' }}
@@ -38,22 +38,22 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Volume'>
-                <LabelGroup text='Dynamic'>
+            <Panel headerText='볼륨'>
+                <LabelGroup text='동적'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.dynamic' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Mipmaps'>
+                <LabelGroup text='밉맵'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.mipmaps' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Mip level'>
+                <LabelGroup text='밉 레벨'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.mipLevel' }}

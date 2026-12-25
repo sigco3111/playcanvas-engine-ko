@@ -1,8 +1,6 @@
 // @config
 //
-// Visual regression test for StandardMaterial texture transform grouping. Three channel-isolated
-// arrows show the diffuse, opacity and emissive inputs next to their combined output. Toggle exact
-// shared transforms or subpixel-distinct transforms while inspecting TRACEID_SHADER_ALLOC.
+// `StandardMaterial`의 텍스처 변환 그룹을 눈으로 확인하는 회귀 테스트입니다. 세 화살표는 디퓨즈, 불투명도, 발광 입력을 채널별로 분리해 합성 결과 옆에 표시합니다. `TRACEID_SHADER_ALLOC`을 확인하면서 정확히 동일한 변환과 1픽셀보다 작은 차이가 나는 변환 사이를 전환할 수 있습니다.
 //
 // @flag HIDDEN
 // @flag ENGINE=debug

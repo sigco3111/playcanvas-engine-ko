@@ -134,7 +134,7 @@ const assets = {
         { url: './assets/cubemaps/xr-studio-env-atlas.png' },
         { type: TEXTURETYPE_RGBP, mipmaps: false }
     ),
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
     click: new Asset('click', 'audio', { url: './assets/sounds/click.mp3' }),
     buttonTexture: new Asset('button', 'texture', { url: './assets/ui/menu-button.png' }, { srgb: true })
 };
@@ -153,9 +153,9 @@ app.start();
 // real one in AR included.
 /** @type {Record<string, { asset: typeof assets.clock, name: string }>} */
 const PIECES = {
-    wall: { asset: assets.clock, name: 'CLOCK' },
-    table: { asset: assets.lamp, name: 'LAMP' },
-    floor: { asset: assets.plant, name: 'PLANT' }
+    wall: { asset: assets.clock, name: '시계' },
+    table: { asset: assets.lamp, name: '램프' },
+    floor: { asset: assets.plant, name: '화분' }
 };
 
 // the hands of each clock: hour, minute and second
@@ -625,10 +625,10 @@ app.on('update', (/** @type {number} */ dt) => {
 // In AR, a hint floats in front of you until you place a piece
 const hint = createText(26);
 const HINTS = {
-    headset: 'Point at a wall, a table or the floor, and pull\nthe trigger or pinch to place a piece there',
-    phone: 'Move your phone slowly to find surfaces,\nthen tap to place a piece on the ring',
-    none: "No surfaces found yet. If your room isn't set up,\nset it up in your headset's settings",
-    unavailable: 'This browser finds no surfaces:\nit does not support hit testing'
+    headset: '벽, 탁자 또는 바닥을 가리킨 뒤 트리거를 당기거나\n손가락을 모아 그 자리에 물체를 놓으세요',
+    phone: '휴대전화를 천천히 움직여 표면을 찾으세요.\n그다음 탭하여 고리 위에 물체를 놓으세요',
+    none: "아직 표면을 찾지 못했습니다. 방을 설정하지 않았다면\n헤드셋 설정에서 방을 설정하세요",
+    unavailable: '이 브라우저는 히트 테스트를 지원하지 않아\n표면을 찾을 수 없습니다'
 };
 
 // on a headset, when no surface turns up for this long, the hint says why there may be none
@@ -680,8 +680,8 @@ menu.addComponent('script');
 menu.script.create(XrMenu, {
     properties: {
         menuItems: [
-            { label: 'CLEAR', eventName: 'menu:clear' },
-            { label: 'EXIT AR', eventName: 'menu:exit' }
+            { label: '지우기', eventName: 'menu:clear' },
+            { label: 'AR 종료', eventName: 'menu:exit' }
         ],
         clickSound: assets.click,
         fontAsset: assets.font,
@@ -721,8 +721,8 @@ if (app.xr.supported) {
         button.disabled = !available();
         message(
             available()
-                ? 'In AR, point at a wall, a table or the floor, and pull the trigger, pinch or tap to place a clock, a lamp or a plant there.'
-                : 'Immersive AR is not available. Open this page in the browser of an AR headset or phone.'
+                ? 'AR에서 벽, 탁자, 바닥 중 한 곳을 가리킨 뒤 트리거를 당기거나 손가락을 모으거나 화면을 탭하면 시계, 램프 또는 화분을 놓을 수 있습니다.'
+                : '몰입형 AR을 사용할 수 없습니다. AR 헤드셋이나 휴대전화의 브라우저로 이 페이지를 여세요.'
         );
     };
 
@@ -734,7 +734,7 @@ if (app.xr.supported) {
         if (!available()) return;
         camera.camera.startXr(XRTYPE_AR, XRSPACE_LOCALFLOOR, {
             callback: (err) => {
-                if (err) message(`Immersive AR failed to start: ${err.message}`);
+                if (err) message(`몰입형 AR을 시작하지 못했습니다: ${err.message}`);
             }
         });
     });
@@ -776,5 +776,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다.');
 }

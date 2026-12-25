@@ -1,7 +1,6 @@
 // @config
 //
-// Streams a large real-world city downtown (Lublin, Poland) reconstructed as Gaussian splats.
-// 259M splats at full detail (517M across 10 LOD levels), 20767 files, 6.1 GB for streaming.
+// 가우시안 스플랫으로 재구성한 폴란드 루블린 도심을 스트리밍합니다. 최고 상세도에서 스플랫 2억 5,900만 개, LOD 10단계 전체에서 5억 1,700만 개입니다. 스트리밍용 파일은 20,767개, 총 6.1GB입니다.
 //
 // @flag PREFERRED_DEVICE=webgpu
 //

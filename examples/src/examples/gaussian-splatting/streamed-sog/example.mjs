@@ -1,6 +1,7 @@
 // @config
 //
-// Demonstrates LOD streaming with radial reveal effect for progressive loading of Gaussian Splats.
+// LOD 스트리밍으로 가우시안 스플랫을 점차 불러오고, 중심에서 바깥으로 퍼지듯 표시합니다.
+//
 //
 // @credit
 // title: Roman Parish

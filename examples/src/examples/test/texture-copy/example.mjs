@@ -1,8 +1,6 @@
 // @config
 //
-// Hidden test for Texture.copy() - copies regions / mip levels between textures and verifies the
-// result by reading it back. The left column shows each source texture, the right column shows the
-// copied result. Runs on both WebGL2 and WebGPU.
+// `Texture.copy()` 숨김 테스트입니다. 텍스처 사이에서 영역 또는 밉 레벨을 복사하고 다시 읽어 결과를 검증합니다. 왼쪽에는 각 원본, 오른쪽에는 복사 결과가 표시됩니다. WebGL2와 WebGPU 모두에서 실행합니다.
 //
 // @flag HIDDEN
 

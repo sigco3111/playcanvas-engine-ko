@@ -20,22 +20,22 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Sand simulation'>
-                <LabelGroup text='Brush'>
+            <Panel headerText='모래 시뮬레이션'>
+                <LabelGroup text='브러시'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'options.brush' }}
                         type='number'
                         value={1}
                         options={[
-                            { v: 1, t: 'Sand' },
-                            { v: 2, t: 'Orange Sand' },
-                            { v: 3, t: 'Gray Sand' },
-                            { v: 4, t: 'Stone' }
+                            { v: 1, t: '모래' },
+                            { v: 2, t: '주황 모래' },
+                            { v: 3, t: '회색 모래' },
+                            { v: 4, t: '돌' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Brush size'>
+                <LabelGroup text='브러시 크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'options.brushSize' }}
@@ -46,7 +46,7 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
                 <Container flex flexGrow={1}>
-                    <Button text='Reset' onClick={() => observer.emit('reset')} />
+                    <Button text='초기화' onClick={() => observer.emit('reset')} />
                 </Container>
             </Panel>
         </>

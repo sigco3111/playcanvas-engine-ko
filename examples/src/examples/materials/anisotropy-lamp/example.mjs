@@ -1,7 +1,6 @@
 // @config
 //
-// This example demonstrates anisotropy effects on the lamp model. The anisotropic highlights on the
-// lamp's surface showcase the material's directional properties.
+// 램프 모델의 이방성 효과입니다. 램프 표면에 생기는 이방성 하이라이트에서 머티리얼의 방향성을 볼 수 있습니다.
 
 import {
     AppBase,

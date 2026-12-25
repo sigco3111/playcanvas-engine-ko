@@ -12,8 +12,8 @@ import { BindingTwoWay, LabelGroup, Panel, SliderInput } from '@playcanvas/pcui/
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Rings'>
-                <LabelGroup text='Width (px)'>
+            <Panel headerText='고리'>
+                <LabelGroup text='너비(px)'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'ringWidth' }}
@@ -23,7 +23,7 @@ export function Controls({ observer }) {
                         step={0.5}
                     />
                 </LabelGroup>
-                <LabelGroup text='Alpha'>
+                <LabelGroup text='알파'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'ringAlpha' }}

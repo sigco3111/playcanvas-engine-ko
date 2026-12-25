@@ -1,6 +1,6 @@
 // @config
 //
-// The frustum of a second camera, faint where the scene hides it
+// 두 번째 카메라의 절두체입니다. 장면에 가려진 부분은 희미하게 보입니다.
 
 import {
     AppBase,
@@ -128,8 +128,8 @@ frame.style.cssText = `
 const label = document.createElement('div');
 label.style.cssText = `
     position: absolute; top: 6px; left: 6px; padding: 2px 6px; border-radius: 3px;
-    font-family: Arial, sans-serif; font-size: 12px; color: white; background: rgba(0, 0, 0, 0.5);`;
-label.textContent = 'Subject camera';
+    font-family: "PlayCanvas Korean", Arial, sans-serif; font-size: 12px; color: white; background: rgba(0, 0, 0, 0.5);`;
+label.textContent = '피사체 카메라';
 frame.appendChild(label);
 document.body.appendChild(frame);
 

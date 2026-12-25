@@ -1,8 +1,6 @@
 // @config
 //
-// A multiplayer lobby whose name badges fit names of any length. Each badge is a text element
-// with **auto fit** on, which shrinks its font until the name fits, between a maximum and a
-// minimum size. Press *Join* to add players with longer names.
+// 길이가 다른 이름에 맞는 배지를 쓰는 멀티플레이어 대기실입니다. 배지는 **자동 맞춤**을 켠 텍스트 요소입니다. 최대 크기와 최소 크기 사이에서 이름이 들어갈 때까지 글자를 줄입니다. *참가*를 눌러 더 긴 이름을 가진 플레이어를 추가할 수 있습니다.
 
 import {
     AppBase,
@@ -37,8 +35,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -124,7 +122,7 @@ const createElement = (parent, name, properties) => {
 const title = createElement(screen, 'title', {
     type: ELEMENTTYPE_TEXT,
     fontAsset: assets.bold.id,
-    text: 'Lobby',
+    text: '대기실',
     fontSize: 44
 });
 
@@ -175,7 +173,7 @@ const join = () => {
 // Empty slots show a muted placeholder
 slots.forEach(({ badge, avatar }) => {
     avatar.enabled = false;
-    badge.element.text = 'Waiting…';
+    badge.element.text = '대기 중…';
     badge.element.color = MUTED;
 });
 
@@ -195,7 +193,7 @@ button.addComponent('button', {
 const label = createElement(button, 'label', {
     type: ELEMENTTYPE_TEXT,
     fontAsset: assets.bold.id,
-    text: 'Join',
+    text: '참가',
     fontSize: 28,
     color: new Color(0.1, 0.1, 0.1)
 });
@@ -203,7 +201,7 @@ button.button.on('click', () => {
     join();
     if (players === slots.length) {
         button.button.active = false;
-        label.element.text = 'Lobby full';
+        label.element.text = '정원 초과';
     }
 });
 

@@ -11,10 +11,10 @@ import { BindingTwoWay, BooleanInput, Button, LabelGroup, Panel } from '@playcan
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Asset'>
-            <Button text='Previous' onClick={() => observer.emit('previous')} />
-            <Button text='Next' onClick={() => observer.emit('next')} />
-            <LabelGroup text='Flat shading'>
+        <Panel headerText='에셋'>
+            <Button text='이전' onClick={() => observer.emit('previous')} />
+            <Button text='다음' onClick={() => observer.emit('next')} />
+            <LabelGroup text='평면 셰이딩'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}

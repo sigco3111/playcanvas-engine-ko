@@ -19,21 +19,21 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Shape'>
-                <LabelGroup text='Shape'>
+            <Panel headerText='모양'>
+                <LabelGroup text='모양'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'shape' }}
                         value={observer.get('shape') ?? 'cube'}
                         options={[
-                            { v: 'cube', t: 'Cube' },
-                            { v: 'gem', t: 'Gem' },
-                            { v: 'prism', t: 'Hex Prism' },
-                            { v: 'sphere', t: 'Sphere' }
+                            { v: 'cube', t: '정육면체' },
+                            { v: 'gem', t: '보석' },
+                            { v: 'prism', t: '육각기둥' },
+                            { v: 'sphere', t: '구' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Size'>
+                <LabelGroup text='크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'size' }}
@@ -43,15 +43,15 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Splat'>
-                <LabelGroup text='Offset'>
+            <Panel headerText='스플랫'>
+                <LabelGroup text='오프셋'>
                     <VectorInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'splatOffset' }}
                         dimensions={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='Scale'>
+                <LabelGroup text='배율'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'splatScale' }}
@@ -61,8 +61,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Visuals'>
-                <LabelGroup text='Exposure'>
+            <Panel headerText='표현'>
+                <LabelGroup text='노출'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'exposure' }}
@@ -71,7 +71,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Background'>
+                <LabelGroup text='배경'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'background' }}
@@ -80,7 +80,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Refraction Index'>
+                <LabelGroup text='굴절률'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'ior' }}
@@ -89,7 +89,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Dispersion'>
+                <LabelGroup text='분산'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'dispersion' }}
@@ -98,7 +98,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Thickness'>
+                <LabelGroup text='두께'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'thickness' }}
@@ -107,7 +107,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Reflection'>
+                <LabelGroup text='반사'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'reflection' }}
@@ -116,7 +116,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Frost'>
+                <LabelGroup text='서리'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'frost' }}

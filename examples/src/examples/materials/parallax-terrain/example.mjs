@@ -1,9 +1,9 @@
 // @config
 //
-// Parallax mapping on open ground, where one ground material is seen across a wide range of
-// distances and angles at once - the case the marched mode earns its cost in.
+// 탁 트인 지면에 시차 매핑을 적용합니다. 동일한 지면 머티리얼이 여러 거리와 각도에서 동시에 보이므로, 시선 광선을 따라 여러 번 높이 맵을 읽는 방식의 차이가 잘 드러납니다.
 //
-// `WASDQE` Move · Hold `Shift` Move fast · Hold `Ctrl` Move slow · `LMB` / `RMB` Orbit / fly · Hold `Shift` / `MMB` Pan · `Wheel` Zoom
+// `WASDQE` 이동 · `Shift`를 누르면 빠르게 · `Ctrl`을 누르면 느리게 · `LMB` / `RMB` 오빗 또는 비행 · `Shift`를 누르거나 `MMB`로 평행 이동 · `Wheel` 확대·축소
+//
 //
 // @credit
 // title: Low-poly Tree with Twisting Branches

@@ -1,8 +1,6 @@
 // @config
 //
-// A quest dialog, achievement toasts and a quest log, all drawn from small sprites: **sliced**
-// panels keep their corners as they stretch to any size, like the toasts that fit their text, and
-// the **tiled** paper of the log repeats its lines as the log grows. Accept a quest to try it.
+// 작은 스프라이트로 그린 퀘스트 대화상자, 업적 알림, 퀘스트 기록입니다. **슬라이스 방식** 패널은 알림 문구 길이에 맞출 때처럼 크기를 바꿔도 모서리를 유지합니다. **타일 방식** 퀘스트 기록의 종이는 기록이 늘어날수록 줄무늬를 반복합니다. 퀘스트를 수락해 보세요.
 
 import {
     AppBase,
@@ -39,8 +37,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -149,13 +147,14 @@ body.setLocalPosition(24, -66, 0);
 /**
  * Create one of the dialog's buttons, a sliced sprite as well.
  *
+ * @param {string} name - The internal entity name.
  * @param {string} label - The button text.
  * @param {number} x - The horizontal position.
  * @param {Color[]} colors - The color, hover tint and pressed tint of the button.
  * @returns {Entity} The button entity.
  */
-const createButton = (label, x, [color, hoverTint, pressedTint]) => {
-    const button = createElement(dialog, label, {
+const createButton = (name, label, x, [color, hoverTint, pressedTint]) => {
+    const button = createElement(dialog, name, {
         sprite: panelSprite,
         color,
         anchor: [0.5, 0, 0.5, 0],
@@ -169,8 +168,8 @@ const createButton = (label, x, [color, hoverTint, pressedTint]) => {
     createElement(button, 'label', { type: ELEMENTTYPE_TEXT, fontAsset: assets.bold.id, text: label, fontSize: 24 });
     return button;
 };
-const decline = createButton('Decline', -90, [SLATE, new Color(0.33, 0.37, 0.45), new Color(0.2, 0.22, 0.28)]);
-const accept = createButton('Accept', 90, [ORANGE, new Color(1, 0.7, 0.45), new Color(0.8, 0.4, 0.1)]);
+const decline = createButton('Decline', '거절', -90, [SLATE, new Color(0.33, 0.37, 0.45), new Color(0.2, 0.22, 0.28)]);
+const accept = createButton('Accept', '수락', 90, [ORANGE, new Color(1, 0.7, 0.45), new Color(0.8, 0.4, 0.1)]);
 /** @type {Entity} */ (accept.findByName('label')).element.color = INK;
 
 // A toast, sized to its message: only the middle of the sliced panel grows
@@ -208,7 +207,7 @@ const log = createElement(screen, 'quest log', {
 createElement(log, 'heading', {
     type: ELEMENTTYPE_TEXT,
     fontAsset: assets.bold.id,
-    text: 'Quest Log',
+    text: '퀘스트 기록',
     fontSize: 26,
     color: INK,
     anchor: [0.5, 1, 0.5, 1],
@@ -234,12 +233,12 @@ const logQuest = (/** @type {string} */ name) => {
     entries.forEach((entry, i) => entry.setLocalPosition(28, -80 - i * 32, 0));
     log.element.height = 96 + entries.length * 32;
 };
-logQuest('The Blacksmith’s Hammer');
+logQuest('대장장이의 망치');
 
 const quests = [
-    ['A Lost Heirloom', 'The innkeeper lost her ring near the old mill. Will you look for it?'],
-    ['Wolves at the Gate', 'Wolves prowl the east road. Drive them off before nightfall.'],
-    ['The Silent Bell', 'The chapel bell has not rung for a week. Find out why.']
+    ['잃어버린 가보', '여관 주인이 옛 방앗간 근처에서\n반지를 잃어버렸어요.\n반지를 찾아 주시겠어요?'],
+    ['성문 앞의 늑대', '동쪽 길을 늑대가 어슬렁거립니다.\n해가 지기 전에 쫓아내세요.'],
+    ['울리지 않는 종', '예배당의 종이 일주일째 잠잠합니다.\n이유를 알아보세요.']
 ];
 let quest = -1;
 
@@ -253,7 +252,7 @@ accept.button.on('click', () => {
     const name = quests[quest][0];
     logQuest(name);
 
-    message.element.text = `Quest accepted: ${name}`;
+    message.element.text = `퀘스트 수락: ${name}`;
     toast.element.width = message.element.width + 96;
     toastTime = 0;
 

@@ -214,8 +214,8 @@ const COLORS = {
 };
 
 const VILLA_LAYOUTS = [
-    { name: '3 bedroom', area: 118, beds: 3 },
-    { name: '4 bedroom', area: 146, beds: 4 }
+    { name: '침실 3개', area: 118, beds: 3 },
+    { name: '침실 4개', area: 146, beds: 4 }
 ];
 
 // a small deterministic generator, so the same apartments are available on every load
@@ -783,30 +783,30 @@ const thumb = `background-image: url(${PLAN_URL}); background-size: 538px auto; 
 
 // the rooms of the representative plan
 const ROOMS = {
-    'Ground floor': [
-        ['Entry', 5.6],
-        ['WC', 2.3],
-        ['Living / Dining / Kitchen', 40.9],
-        ['Bedroom', 11.7],
-        ['Utility', 6.5]
+    '1층': [
+        ['현관', 5.6],
+        ['화장실', 2.3],
+        ['거실 / 식당 / 주방', 40.9],
+        ['침실', 11.7],
+        ['다용도실', 6.5]
     ],
-    'First floor': [
-        ['Hallway', 6.7],
-        ['Master bedroom', 15.1],
-        ['Bathroom', 8.4],
-        ['Bedroom', 11.9],
-        ['Bedroom', 11.6],
-        ['Bedroom', 11.3]
+    '2층': [
+        ['복도', 6.7],
+        ['안방', 15.1],
+        ['욕실', 8.4],
+        ['침실', 11.9],
+        ['침실', 11.6],
+        ['침실', 11.3]
     ]
 };
 
 const SPECIFICATIONS = [
-    ['Construction', 'Brick and render, tiled roof'],
-    ['Heating', 'Heat pump, underfloor heating'],
-    ['Glazing', 'Double glazed aluminium'],
-    ['Energy rating', 'A'],
-    ['Parking', 'Garage and driveway'],
-    ['Completion', 'Autumn 2027']
+    ['시공', '벽돌과 미장 마감, 기와 지붕'],
+    ['난방', '히트 펌프, 바닥 난방'],
+    ['창호', '알루미늄 프레임 이중 유리'],
+    ['에너지 등급', 'A'],
+    ['주차', '차고 및 진입로'],
+    ['완공', '2027년 가을']
 ];
 
 // line icons for the specification tiles
@@ -822,8 +822,15 @@ const icon = (/** @type {string} */ name) =>
 
 const style = document.createElement('style');
 style.textContent = `
-    .apt-ui { font-family: Inter, system-ui, -apple-system, sans-serif; color: #e9eee9; }
+    @font-face {
+        font-family: 'PlayCanvas Demo Korean';
+        src: url('./assets/fonts/NotoSansKR.woff2') format('woff2');
+        font-weight: 100 900;
+        font-display: swap;
+    }
+    .apt-ui { font-family: 'PlayCanvas Demo Korean', Inter, system-ui, -apple-system, sans-serif; color: #e9eee9; }
     .apt-ui * { box-sizing: border-box; }
+    .apt-ui button { font-family: inherit; }
     .apt-ui ::-webkit-scrollbar { width: 6px; }
     .apt-ui ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 3px; }
     .apt-ui ::-webkit-scrollbar-track { background: transparent; }
@@ -902,10 +909,10 @@ style.textContent = `
         transition: transform 0.2s ease; }
     .apt-right .plan-thumb:hover { transform: scale(1.01); }
     .apt-right .caption { margin-top: 8px; font-size: 11.5px; opacity: 0.55; text-align: center; }
-    .apt-right table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .apt-right th { padding: 10px 4px 6px; text-align: left; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    .apt-right table { width: 100%; border-collapse: collapse; font-size: 13px; color: inherit; }
+    .apt-right th { color: inherit; padding: 10px 4px 6px; text-align: left; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
         font-weight: 500; opacity: 0.55; }
-    .apt-right td { padding: 6px 4px; border-top: 1px solid rgba(255,255,255,0.06); }
+    .apt-right td { color: inherit; padding: 6px 4px; border-top: 1px solid rgba(255,255,255,0.06); }
     .apt-right td:last-child { text-align: right; opacity: 0.8; font-variant-numeric: tabular-nums; }
     .apt-right .actions { display: flex; gap: 8px; margin: 14px 0 4px; }
     .apt-right .actions button { flex: 1; padding: 12px; border-radius: 10px; font-size: 13px; cursor: pointer;
@@ -926,7 +933,7 @@ style.textContent = `
         padding: 7px 12px; border-radius: 10px; font-size: 11.5px; white-space: nowrap;
         background: rgba(12, 17, 14, 0.7); border: 1px solid rgba(255,255,255,0.08); backdrop-filter: blur(10px); }
     .apt-help span { display: flex; align-items: center; gap: 6px; opacity: 0.85; }
-    .apt-help kbd { padding: 1px 6px; border-radius: 5px; font: 600 10px Inter, system-ui, sans-serif;
+    .apt-help kbd { padding: 1px 6px; border-radius: 5px; font: 600 10px 'PlayCanvas Demo Korean', Inter, system-ui, sans-serif;
         background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); border-bottom-width: 2px; }
 
     .apt-tooltip { position: absolute; padding: 8px 12px; pointer-events: none; display: none; font-size: 12px;
@@ -980,16 +987,16 @@ const bar = makeElement(
         ${CAPTURE.title}
     </div>
     <div class="numbers">
-        <span><i></i><b data-stat="available">0</b> available</span>
-        <span>from <b data-stat="from">-</b></span>
-        <span><b data-stat="sold">0</b> sold</span>
+        <span><i></i><b data-stat="available">0</b>채 분양 중</span>
+        <span>최저 <b data-stat="from">-</b></span>
+        <span><b data-stat="sold">0</b>채 분양 완료</span>
     </div>
-    <button class="contact">Contact us</button>`
+    <button class="contact">문의하기</button>`
 );
 const left = makeElement(
     'apt-ui apt-glass apt-left',
     `
-    <header><h2>Our villas</h2><span data-count></span></header>
+    <header><h2>빌라 목록</h2><span data-count></span></header>
     <div class="list"></div>`
 );
 const listView = /** @type {HTMLElement} */ (left.querySelector('.list'));
@@ -997,11 +1004,11 @@ const side = makeElement('apt-ui apt-glass apt-right');
 const help = makeElement(
     'apt-ui apt-help',
     `<div>${[
-        ['Drag', 'Rotate'],
-        ['Right drag', 'Move'],
-        ['Scroll', 'Zoom'],
-        ['Click', 'Select a villa'],
-        ['Esc', 'Overview']
+        ['드래그', '회전'],
+        ['오른쪽 버튼으로 드래그', '이동'],
+        ['스크롤', '확대·축소'],
+        ['클릭', '빌라 선택'],
+        ['Esc', '전체 보기']
     ]
         .map(([key, action]) => `<span><kbd>${key}</kbd>${action}</span>`)
         .join('')}</div>`
@@ -1020,12 +1027,12 @@ const plan = makeElement(
     <div class="sheet">
         <header>
             <div>
-                <div class="eyebrow">Floor plan · representative layout</div>
+                <div class="eyebrow">평면도 · 대표 구조</div>
                 <h3 data-plan="title"></h3>
             </div>
-            <button class="close" aria-label="Close">×</button>
+            <button class="close" aria-label="닫기">×</button>
         </header>
-        <div class="paper"><img src="${PLAN_URL}" alt="Floor plan"></div>
+        <div class="paper"><img src="${PLAN_URL}" alt="평면도"></div>
     </div>`
 );
 const planTitle = /** @type {HTMLElement} */ (plan.querySelector('[data-plan="title"]'));
@@ -1174,7 +1181,7 @@ let pick = () => {};
 // ------ The list of villas ------
 const buildList = () => {
     const shown = apartments.filter((a) => a.visible);
-    /** @type {HTMLElement} */ (left.querySelector('[data-count]')).textContent = `${shown.length} properties`;
+    /** @type {HTMLElement} */ (left.querySelector('[data-count]')).textContent = `빌라 ${shown.length}채`;
     listView.innerHTML = shown
         .map(
             (a) => `
@@ -1185,7 +1192,7 @@ const buildList = () => {
                 <div class="meta">${a.layout.name} · ${a.layout.area} m²</div>
                 ${a.status === 'available' ? `<div class="cost">${money(a.price)}</div>` : ''}
             </div>
-            ${a.status === 'sold' ? '<span class="badge">Sold</span>' : ''}
+            ${a.status === 'sold' ? '<span class="badge">분양 완료</span>' : ''}
         </div>`
         )
         .join('');
@@ -1222,34 +1229,33 @@ const showDetails = (/** @type {Apartment} */ apartment) => {
         .join('');
     side.innerHTML = `
         <div class="fade">
-            <span class="status"><i></i>Available</span>
+            <span class="status"><i></i>분양 중</span>
             <div class="heading"><h1>${apartment.tower}</h1><div class="price">${money(apartment.price)}</div></div>
-            <div class="sub">${layout.beds} bedrooms · 2 floors · ${layout.area} m²</div>
-            <p>A modern two storey villa with an open plan living area, ${layout.beds} bedrooms and a private garden
-            of ${apartment.plot} m², on a quiet lane with its own garage.</p>
+            <div class="sub">침실 ${layout.beds}개 · 2층 · ${layout.area} m²</div>
+            <p>한적한 골목에 있는 현대식 2층 빌라입니다. 개방형 거실 공간, 침실 ${layout.beds}개, ${apartment.plot} m²의 전용 정원과 전용 차고가 있습니다.</p>
             <div class="tiles">
-                <div class="tile">${icon('bed')}<b>${layout.beds}</b><span>Bedrooms</span></div>
-                <div class="tile">${icon('bath')}<b>2</b><span>Bathrooms</span></div>
-                <div class="tile">${icon('floors')}<b>2</b><span>Floors</span></div>
-                <div class="tile">${icon('area')}<b>${layout.area} m²</b><span>Total area</span></div>
-                <div class="tile">${icon('garden')}<b>${apartment.plot} m²</b><span>Garden</span></div>
+                <div class="tile">${icon('bed')}<b>${layout.beds}</b><span>침실</span></div>
+                <div class="tile">${icon('bath')}<b>2</b><span>욕실</span></div>
+                <div class="tile">${icon('floors')}<b>2</b><span>층수</span></div>
+                <div class="tile">${icon('area')}<b>${layout.area} m²</b><span>총면적</span></div>
+                <div class="tile">${icon('garden')}<b>${apartment.plot} m²</b><span>정원</span></div>
             </div>
             <div class="tabs-box">
                 <div class="tabs">
-                    <button class="active" data-tab="plan">Floor plan</button>
-                    <button data-tab="rooms">Room sizes</button>
-                    <button data-tab="specs">Specifications</button>
+                    <button class="active" data-tab="plan">평면도</button>
+                    <button data-tab="rooms">방별 면적</button>
+                    <button data-tab="specs">건물 사양</button>
                 </div>
                 <div class="pane active" data-pane="plan">
-                    <img class="plan-thumb" src="${PLAN_URL}" alt="Floor plan">
-                    <div class="caption">Representative layout · click to enlarge</div>
+                    <img class="plan-thumb" src="${PLAN_URL}" alt="평면도">
+                    <div class="caption">대표 구조 · 클릭하면 확대</div>
                 </div>
                 <div class="pane" data-pane="rooms"><table>${rooms}</table></div>
                 <div class="pane" data-pane="specs"><table>${SPECIFICATIONS.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table></div>
             </div>
             <div class="actions">
-                <button class="secondary" data-action="back">‹ All villas</button>
-                <button class="primary">Request a visit</button>
+                <button class="secondary" data-action="back">‹ 빌라 전체 보기</button>
+                <button class="primary">방문 신청</button>
             </div>
         </div>`;
 
@@ -1417,8 +1423,8 @@ app.on('update', (/** @type {number} */ dt) => {
         tooltip.style.top = `${pointer.y + 16}px`;
         tooltip.innerHTML =
             hovered.status === 'sold'
-                ? `<b>${hovered.tower}</b><span class="muted">Sold</span>`
-                : `<b>${hovered.villa ? hovered.tower : `Unit ${hovered.id}`}</b><span class="muted">${hovered.layout.name} · ${hovered.layout.area} m² · </span>${money(hovered.price)}`;
+                ? `<b>${hovered.tower}</b><span class="muted">분양 완료</span>`
+                : `<b>${hovered.villa ? hovered.tower : `${hovered.id}호`}</b><span class="muted">${hovered.layout.name} · ${hovered.layout.area} m² · </span>${money(hovered.price)}`;
     } else {
         tooltip.style.display = 'none';
     }

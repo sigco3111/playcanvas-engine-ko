@@ -20,8 +20,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Brushes'>
-                <LabelGroup text='Count'>
+            <Panel headerText='브러시'>
+                <LabelGroup text='개수'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.count' }}
@@ -30,7 +30,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Size'>
+                <LabelGroup text='크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.size' }}
@@ -39,7 +39,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Speed'>
+                <LabelGroup text='속도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.speed' }}
@@ -48,21 +48,21 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Blend'>
+                <LabelGroup text='혼합'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.blend' }}
                         type='string'
                         options={[
-                            { v: 'add', t: 'Additive' },
-                            { v: 'normal', t: 'Normal' },
-                            { v: 'lighten', t: 'Lighten' }
+                            { v: 'add', t: '가산' },
+                            { v: 'normal', t: '일반' },
+                            { v: 'lighten', t: '밝게' }
                         ]}
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Canvas'>
-                <LabelGroup text='Trail length'>
+            <Panel headerText='캔버스'>
+                <LabelGroup text='궤적 길이'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.trail' }}
@@ -71,14 +71,14 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Border'>
+                <LabelGroup text='테두리'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.border' }}
                     />
                 </LabelGroup>
-                <Button text='Clear' onClick={() => observer.emit('clear')} />
+                <Button text='지우기' onClick={() => observer.emit('clear')} />
             </Panel>
         </>
     );

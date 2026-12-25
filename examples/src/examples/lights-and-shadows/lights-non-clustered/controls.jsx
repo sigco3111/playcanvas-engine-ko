@@ -26,36 +26,36 @@ import {
 function LightControls({ observer, type, cookie = false }) {
     return (
         <>
-            <LabelGroup text='enabled'>
+            <LabelGroup text='활성화'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}
                     link={{ observer, path: `lights.${type}.enabled` }}
                 />
             </LabelGroup>
-            <LabelGroup text='intensity'>
+            <LabelGroup text='강도'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: `lights.${type}.intensity` }}
                 />
             </LabelGroup>
-            <LabelGroup text='shadow intensity'>
+            <LabelGroup text='그림자 강도'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: `lights.${type}.shadowIntensity` }}
                 />
             </LabelGroup>
             {cookie && (
-                <LabelGroup text='cookie'>
+                <LabelGroup text='쿠키'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: `lights.${type}.cookieIntensity` }}
                     />
                 </LabelGroup>
             )}
-            <Button text='Add Light' onClick={() => observer.emit('add', type)} />
-            <Button text='Remove Light' onClick={() => observer.emit('remove', type)} />
-            <LabelGroup text='light count'>
+            <Button text='광원 추가' onClick={() => observer.emit('add', type)} />
+            <Button text='광원 제거' onClick={() => observer.emit('remove', type)} />
+            <LabelGroup text='광원 수'>
                 <Label
                     binding={new BindingTwoWay()}
                     link={{ observer, path: `lights.${type}.count` }}
@@ -73,17 +73,17 @@ function LightControls({ observer, type, cookie = false }) {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='OMNI LIGHTS [KEY_1]'>
+            <Panel headerText='전방향 광원 [KEY_1]'>
                 <LightControls observer={observer} type='omni' cookie />
             </Panel>
-            <Panel headerText='SPOT LIGHTS [KEY_2]'>
+            <Panel headerText='스포트라이트 [KEY_2]'>
                 <LightControls observer={observer} type='spot' cookie />
             </Panel>
-            <Panel headerText='DIRECTIONAL LIGHTS [KEY_3]'>
+            <Panel headerText='방향성 광원 [KEY_3]'>
                 <LightControls observer={observer} type='directional' />
             </Panel>
-            <Panel headerText='MATERIAL'>
-                <LabelGroup text='flat shading'>
+            <Panel headerText='머티리얼'>
+                <LabelGroup text='평면 셰이딩'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -91,8 +91,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='DEBUG'>
-                <LabelGroup text='light shapes'>
+            <Panel headerText='디버그'>
+                <LabelGroup text='광원 모양'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

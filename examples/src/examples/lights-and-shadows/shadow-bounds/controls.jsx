@@ -31,19 +31,19 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Shadow'>
-                <LabelGroup text='Mode'>
+            <Panel headerText='그림자'>
+                <LabelGroup text='모드'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.shadow.mode' }}
                         type='string'
                         options={[
-                            { v: 'bounds', t: 'Shadow Bounds' },
-                            { v: 'frustum', t: 'Camera Frustum' }
+                            { v: 'bounds', t: '그림자 경계' },
+                            { v: 'frustum', t: '카메라 절두체' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Filter'>
+                <LabelGroup text='필터'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.shadow.type' }}
@@ -61,7 +61,7 @@ export function Controls({ observer }) {
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Resolution'>
+                <LabelGroup text='해상도'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.shadow.resolution' }}
@@ -75,7 +75,7 @@ export function Controls({ observer }) {
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Show Bounds'>
+                <LabelGroup text='경계 표시'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -83,8 +83,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Scene'>
-                <LabelGroup text='Sun Elevation'>
+            <Panel headerText='장면'>
+                <LabelGroup text='태양 고도각'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.sun.elevation' }}
@@ -93,14 +93,14 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Rotate Sun'>
+                <LabelGroup text='태양 회전'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.sun.rotate' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Bounce'>
+                <LabelGroup text='튕기기'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

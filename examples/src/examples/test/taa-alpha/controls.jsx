@@ -18,8 +18,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Scene'>
-                <LabelGroup text='resolution'>
+            <Panel headerText='장면'>
+                <LabelGroup text='해상도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.scene.scale' }}
@@ -30,7 +30,7 @@ export function Controls({ observer }) {
                 </LabelGroup>
             </Panel>
             <Panel headerText='TAA'>
-                <LabelGroup text='enabled'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

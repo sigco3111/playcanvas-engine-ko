@@ -81,7 +81,7 @@ const message = (msg) => {
 // VR. The switch loads the page again, with msaa=1 in its address for MSAA on.
 const params = new URLSearchParams(location.search);
 const msaa = params.get('msaa') === '1';
-msaaButton.textContent = `MSAA: ${msaa ? 'ON' : 'OFF'}`;
+msaaButton.textContent = `MSAA: ${msaa ? '켜짐' : '꺼짐'}`;
 msaaButton.setAttribute('aria-pressed', String(msaa));
 msaaButton.addEventListener('click', () => {
     if (msaa) {
@@ -169,7 +169,7 @@ const assets = {
         { url: './assets/cubemaps/xr-studio-night-env-atlas.png' },
         { type: TEXTURETYPE_RGBP, mipmaps: false }
     ),
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
     click: new Asset('click', 'audio', { url: './assets/sounds/click.mp3' }),
     buttonTexture: new Asset('button', 'texture', { url: './assets/ui/menu-button.png' }, { srgb: true })
 };
@@ -310,11 +310,11 @@ lamps.push(bulb);
 // How the Studio is lit, from the cheapest to the most expensive: raise it to drive the GPU past
 // its budget, then bring the frames back under it with the other settings
 const LIGHTINGS = [
-    { name: 'BAKED', description: 'LIGHT BAKED INTO IMAGES' },
-    { name: 'LIT', description: '12 LIGHTS' },
-    { name: 'SHADOWS', description: '12 LIGHTS, 4 CASTING SHADOWS' },
-    { name: 'ALL SHADOWS', description: '12 LIGHTS, 11 CASTING SHADOWS' },
-    { name: 'SOFT SHADOWS', description: '12 LIGHTS, 11 CASTING SOFT SHADOWS' }
+    { name: '베이크 조명', description: '이미지에 베이크한 조명' },
+    { name: '실시간 조명', description: '조명 12개' },
+    { name: '그림자', description: '조명 12개, 그림자 4개' },
+    { name: '모든 그림자', description: '조명 12개, 그림자 11개' },
+    { name: '부드러운 그림자', description: '조명 12개, 부드러운 그림자 11개' }
 ];
 
 // the shadows of all the lights share one texture, an atlas, split between them
@@ -475,14 +475,14 @@ createElement('Backing', 0, 0, {
     height: PANEL_HEIGHT,
     color: DARK
 });
-createText('Title', MARGIN, 790, 60, LIGHT, 'FRAME TIME');
+createText('Title', MARGIN, 790, 60, LIGHT, '프레임 시간');
 createText(
     'Device',
     PANEL_WIDTH - MARGIN,
     796,
     40,
     MUTED,
-    `${device.isWebGPU ? 'WEBGPU' : 'WEBGL 2'}  ·  MSAA ${msaa ? 'ON' : 'OFF'}`,
+    `${device.isWebGPU ? 'WEBGPU' : 'WEBGL 2'}  ·  MSAA ${msaa ? '켜짐' : '꺼짐'}`,
     [1, 0]
 );
 
@@ -582,10 +582,10 @@ const createNumber = (column, label) => {
     createText(`${label} label`, MARGIN + column * COLUMN, 230, 30, MUTED, label);
     return createText(label, MARGIN + column * COLUMN, 150, 68, LIGHT);
 };
-const fpsText = createNumber(0, 'FRAME RATE');
+const fpsText = createNumber(0, '프레임률');
 const cpuText = createNumber(1, 'CPU');
 const gpuText = createNumber(2, 'GPU');
-const missedText = createNumber(3, 'MISSED FRAMES');
+const missedText = createNumber(3, '놓친 프레임');
 
 // and the settings, along the bottom
 const settingsText = createText('Settings', MARGIN, 60, 32, MUTED);
@@ -613,29 +613,29 @@ const xrMenu = /** @type {XrMenu} */ (
     menu.script.create(XrMenu, {
         properties: {
             menuItems: [
-                { type: 'number', label: 'REFRESH', value: '', decEvent: 'menu:slower', incEvent: 'menu:faster' },
+                { type: 'number', label: '주사율', value: '', decEvent: 'menu:slower', incEvent: 'menu:faster' },
                 {
                     type: 'number',
-                    label: 'FOVEATION',
+                    label: '중심와 렌더링',
                     value: '',
                     decEvent: 'menu:foveation-down',
                     incEvent: 'menu:foveation-up'
                 },
                 {
                     type: 'number',
-                    label: 'RESOLUTION',
+                    label: '해상도',
                     value: '',
                     decEvent: 'menu:resolution-down',
                     incEvent: 'menu:resolution-up'
                 },
                 {
                     type: 'number',
-                    label: 'LIGHTING',
+                    label: '조명',
                     value: '',
                     decEvent: 'menu:lighting-down',
                     incEvent: 'menu:lighting-up'
                 },
-                { label: 'EXIT VR', eventName: 'menu:exit' }
+                { label: 'VR 종료', eventName: 'menu:exit' }
             ],
             // wide enough for the longest label, LIGHTING: SOFT SHADOWS, at full size
             buttonWidth: 0.13,
@@ -652,7 +652,7 @@ const showSettings = () => {
     const rate = app.xr.frameRate;
     const foveation = app.xr.fixedFoveation === null ? 'N/A' : `${data.get('data.foveation')}`;
     xrMenu.setItemValue(MENU_REFRESH, rate ? `${Math.round(rate)} HZ` : 'N/A');
-    xrMenu.setItemValue(MENU_FOVEATION, foveationWorks ? foveation : 'NO EFFECT');
+    xrMenu.setItemValue(MENU_FOVEATION, foveationWorks ? foveation : '효과 없음');
     xrMenu.setItemValue(MENU_RESOLUTION, `${Math.round(data.get('data.resolution') * 100)}%`);
     xrMenu.setItemValue(MENU_LIGHTING, LIGHTINGS[lighting].name);
 };
@@ -767,15 +767,15 @@ const formatTime = (ms) => `${ms.toFixed(1)} MS`;
 const describeSettings = (rate) => {
     const lightingText = LIGHTINGS[lighting].description;
     if (!app.xr.active) {
-        return `DESKTOP  ·  ${rate} HZ  ·  ${canvas.width} × ${canvas.height}  ·  ${lightingText}`;
+        return `데스크톱  ·  ${rate} HZ  ·  ${canvas.width} × ${canvas.height}  ·  ${lightingText}`;
     }
 
     // the size of each eye's view is the layer's, which the headset may have limited
     const viewport = app.xr.views.list[0]?.viewport;
-    const size = viewport ? `${viewport.z} × ${viewport.w} PER EYE  ·  ` : '';
+    const size = viewport ? `${viewport.z} × ${viewport.w} 눈당  ·  ` : '';
     const foveation = app.xr.fixedFoveation;
     const foveationText =
-        foveation === null ? 'NO FOVEATION' : foveationWorks ? `FOVEATION ${foveation}` : 'NO FOVEATION WITH MSAA';
+        foveation === null ? '중심와 렌더링 없음' : foveationWorks ? `중심와 렌더링 ${foveation}` : 'MSAA 사용 시 중심와 렌더링 없음';
     return `${rate} HZ  ·  ${foveationText}  ·  ${size}${lightingText}`;
 };
 
@@ -848,7 +848,7 @@ app.on('update', () => {
     const budgetY = GRAPH_Y + Math.min(refresh / GRAPH_MS, 1) * GRAPH_HEIGHT;
     budgetLine.setLocalPosition(GRAPH_X, budgetY, 2);
     budgetText.setLocalPosition(GRAPH_X + GRAPH_WIDTH, budgetY + 10, 2);
-    budgetText.element.text = `BUDGET ${formatTime(refresh)} AT ${Math.round(rate)} HZ`;
+    budgetText.element.text = `${Math.round(rate)} Hz 기준 시간: ${formatTime(refresh)}`;
     settingsText.element.text = describeSettings(Math.round(rate));
 
     count = 0;
@@ -866,8 +866,8 @@ if (app.xr.supported) {
         button.disabled = !available();
         message(
             available()
-                ? 'In VR, press X on the left controller, or turn your left palm toward you, for the settings.'
-                : 'Immersive VR is not available. Open this page in the browser of a VR headset.'
+                ? 'VR에서 왼쪽 컨트롤러의 X를 누르거나 왼손 손바닥을 자신 쪽으로 돌리면 설정이 열립니다.'
+                : '몰입형 VR을 사용할 수 없습니다. VR 헤드셋 브라우저로 이 페이지를 여세요.'
         );
     };
 
@@ -881,7 +881,7 @@ if (app.xr.supported) {
             // the session starts at the resolution chosen, which it can change as it goes
             framebufferScaleFactor: data.get('data.resolution'),
             callback: (err) => {
-                if (err) message(`Immersive VR failed to start: ${err.message}`);
+                if (err) message(`몰입형 VR을 시작하지 못했습니다: ${err.message}`);
             }
         });
     });
@@ -900,5 +900,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다.');
 }

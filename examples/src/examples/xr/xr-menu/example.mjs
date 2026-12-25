@@ -109,6 +109,7 @@ app.on('destroy', () => {
 // Each lighting also has an environment, which lights what moves in the room: your controllers
 // and hands.
 const LIGHTINGS = ['day', 'dusk', 'night'];
+const lightingLabels = new Map([['day', '낮'], ['dusk', '해질녘'], ['night', '밤']]);
 const PARTS = ['floor', 'walls', 'furniture', 'lights'];
 
 /** @type {Record<string, Asset<'texture'>>} */
@@ -137,7 +138,7 @@ for (const lighting of LIGHTINGS) {
 
 const assets = {
     studio: new Asset('studio', 'container', { url: './assets/models/xr-studio.glb' }),
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
     click: new Asset('click', 'audio', { url: './assets/sounds/click.mp3' }),
     buttonTexture: new Asset('button', 'texture', { url: './assets/ui/menu-button.png' }, { srgb: true })
 };
@@ -276,13 +277,13 @@ const xrMenu = /** @type {XrMenu} */ (
     menu.script.create(XrMenu, {
         properties: {
             menuItems: [
-                { label: 'LIGHTING' },
-                { label: 'DAY', eventName: 'menu:day' },
-                { label: 'DUSK', eventName: 'menu:dusk' },
-                { label: 'NIGHT', eventName: 'menu:night' },
-                { type: 'number', label: 'BRIGHTNESS', value: '', decEvent: 'menu:dimmer', incEvent: 'menu:brighter' },
-                { label: 'PIN TO VIEW', eventName: 'menu:pin' },
-                { label: 'EXIT VR', eventName: 'menu:exit' }
+                { label: '조명' },
+                { label: '낮', eventName: 'menu:day' },
+                { label: '해질녘', eventName: 'menu:dusk' },
+                { label: '밤', eventName: 'menu:night' },
+                { type: 'number', label: '밝기', value: '', decEvent: 'menu:dimmer', incEvent: 'menu:brighter' },
+                { label: '화면에 고정', eventName: 'menu:pin' },
+                { label: 'VR 종료', eventName: 'menu:exit' }
             ],
             // wide enough for BRIGHTNESS: 150% at full size, beside its - and + buttons
             buttonWidth: 0.12,
@@ -305,7 +306,7 @@ const BRIGHTNESS_STEP = 10;
 // The settings show on the menu, and take effect in the Studio
 const apply = () => {
     const lighting = data.get('data.lighting');
-    xrMenu.setItemLabel(MENU_LIGHTING, `LIGHTING: ${lighting.toUpperCase()}`);
+    xrMenu.setItemLabel(MENU_LIGHTING, `조명: ${lightingLabels.get(lighting) ?? lighting}`);
     xrMenu.setItemValue(MENU_BRIGHTNESS, `${data.get('data.brightness')}%`);
     brighten();
 };
@@ -332,7 +333,7 @@ app.on('menu:dimmer', () => stepBrightness(-1));
 app.on('menu:brighter', () => stepBrightness(1));
 app.on('menu:pin', () => {
     xrMenu.alwaysVisible = !xrMenu.alwaysVisible;
-    xrMenu.setItemLabel(MENU_PIN, xrMenu.alwaysVisible ? 'UNPIN' : 'PIN TO VIEW');
+    xrMenu.setItemLabel(MENU_PIN, xrMenu.alwaysVisible ? '고정 해제' : '화면에 고정');
 });
 app.on('menu:exit', () => app.xr.end());
 
@@ -344,8 +345,8 @@ if (app.xr.supported) {
         button.disabled = !available();
         message(
             available()
-                ? 'In VR, turn your left palm toward you, or press X on the left controller, for the menu.'
-                : 'Immersive VR is not available. Open this page in the browser of a VR headset.'
+                ? 'VR에서 왼손 손바닥을 자신 쪽으로 돌리거나 왼쪽 컨트롤러의 X를 누르면 메뉴가 열립니다.'
+                : '몰입형 VR을 사용할 수 없습니다. VR 헤드셋 브라우저로 이 페이지를 여세요.'
         );
     };
 
@@ -357,7 +358,7 @@ if (app.xr.supported) {
         if (!available()) return;
         camera.camera.startXr(XRTYPE_VR, XRSPACE_LOCALFLOOR, {
             callback: (err) => {
-                if (err) message(`Immersive VR failed to start: ${err.message}`);
+                if (err) message(`몰입형 VR을 시작하지 못했습니다: ${err.message}`);
             }
         });
     });
@@ -376,5 +377,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다.');
 }

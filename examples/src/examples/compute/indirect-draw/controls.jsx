@@ -11,8 +11,8 @@ import { BindingTwoWay, LabelGroup, Panel, SliderInput } from '@playcanvas/pcui/
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Flower'>
-            <LabelGroup text='Speed'>
+        <Panel headerText='꽃'>
+            <LabelGroup text='속도'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.speed' }}
@@ -21,7 +21,7 @@ export function Controls({ observer }) {
                     precision={2}
                 />
             </LabelGroup>
-            <LabelGroup text='Max Instances'>
+            <LabelGroup text='최대 인스턴스 수'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.instances' }}

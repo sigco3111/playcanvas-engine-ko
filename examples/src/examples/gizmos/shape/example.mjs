@@ -1,6 +1,6 @@
 // @config
 //
-// Shape gizmos edit a shape of their own, such as a volume to select within: a box, sphere, capsule, cylinder or cone
+// 도형 기즈모로 선택 범위 같은 볼륨을 조정합니다. 상자, 구, 캡슐, 원기둥, 원뿔을 편집할 수 있습니다.
 
 import {
     AppBase,

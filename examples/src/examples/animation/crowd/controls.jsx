@@ -20,8 +20,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Crowd'>
-                <LabelGroup text='Count'>
+            <Panel headerText='군중'>
+                <LabelGroup text='개수'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.count' }}
@@ -31,14 +31,14 @@ export function Controls({ observer }) {
                         step={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Custom AABB'>
+                <LabelGroup text='사용자 정의 경계 상자'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.customAabb' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Shadows'>
+                <LabelGroup text='그림자'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -46,26 +46,26 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Optimizations'>
-                <LabelGroup text='Off-screen'>
+            <Panel headerText='최적화'>
+                <LabelGroup text='화면 밖'>
                     <SelectInput
                         options={[
-                            { v: 'full', t: 'Full' },
-                            { v: 'state', t: 'State' },
-                            { v: 'none', t: 'None' }
+                            { v: 'full', t: '전체' },
+                            { v: 'state', t: '상태' },
+                            { v: 'none', t: '없음' }
                         ]}
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.offscreenUpdate' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Prediction'>
+                <LabelGroup text='예측'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.prediction' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Distance LOD'>
+                <LabelGroup text='거리 기반 LOD'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -73,26 +73,26 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Stats'>
-                <LabelGroup text='Anim update'>
+            <Panel headerText='통계'>
+                <LabelGroup text='애니메이션 갱신'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.animTime' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Evaluated'>
+                <LabelGroup text='평가됨'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.evaluated' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Off-screen'>
+                <LabelGroup text='화면 밖'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.offscreen' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='LOD skipped'>
+                <LabelGroup text='LOD로 건너뜀'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.skipped' }}

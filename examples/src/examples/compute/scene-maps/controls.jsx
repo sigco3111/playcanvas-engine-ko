@@ -21,8 +21,8 @@ import { PIXELFORMAT_RG11B10F, PIXELFORMAT_RGBA16F, PIXELFORMAT_RGBA32F } from '
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Scanner'>
-                <LabelGroup text='Speed'>
+            <Panel headerText='스캐너'>
+                <LabelGroup text='속도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.speed' }}
@@ -31,7 +31,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Band width'>
+                <LabelGroup text='띠 너비'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.bandWidth' }}
@@ -40,7 +40,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Grid size'>
+                <LabelGroup text='격자 크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.gridSize' }}
@@ -50,37 +50,37 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Scene Maps'>
-                <LabelGroup text='Renderer'>
+            <Panel headerText='장면 맵'>
+                <LabelGroup text='렌더러'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.renderer' }}
                         type='string'
                         options={[
-                            { v: 'forward', t: 'Forward' },
-                            { v: 'cameraFrame', t: 'CameraFrame' }
+                            { v: 'forward', t: '포워드' },
+                            { v: 'cameraFrame', t: '카메라 프레임' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Depth (frame)'>
+                <LabelGroup text='깊이(프레임)'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.depthSource' }}
                         type='string'
                         options={[
-                            { v: 'prepass', t: 'Prepass' },
-                            { v: 'scenePass', t: 'Scene pass (TAA)' }
+                            { v: 'prepass', t: '프리패스' },
+                            { v: 'scenePass', t: '장면 패스(TAA)' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='MSAA (frame)'>
+                <LabelGroup text='MSAA(프레임)'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.msaa' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Format (frame)'>
+                <LabelGroup text='형식(프레임)'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.renderFormat' }}

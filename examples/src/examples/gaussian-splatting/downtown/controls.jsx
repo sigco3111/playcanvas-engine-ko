@@ -19,8 +19,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Settings'>
-                <LabelGroup text='Splat Budget'>
+            <Panel headerText='설정'>
+                <LabelGroup text='스플랫 한도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'splatBudget' }}
@@ -30,7 +30,7 @@ export function Controls({ observer }) {
                         step={0.1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Colorize LODs'>
+                <LabelGroup text='LOD별로 색칠'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -39,22 +39,22 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Stats'>
-                <LabelGroup text='Total Splats'>
+            <Panel headerText='통계'>
+                <LabelGroup text='총 스플랫 수'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.splatsTotal' }}
                         value={observer.get('data.stats.splatsTotal')}
                     />
                 </LabelGroup>
-                <LabelGroup text='Active Splats'>
+                <LabelGroup text='활성 스플랫 수'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.gsplats' }}
                         value={observer.get('data.stats.gsplats')}
                     />
                 </LabelGroup>
-                <LabelGroup text='Resolution'>
+                <LabelGroup text='해상도'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.resolution' }}

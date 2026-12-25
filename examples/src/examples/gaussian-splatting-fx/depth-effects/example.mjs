@@ -1,7 +1,7 @@
 // @config
 //
-// Volumetric fog and depth of field in a Gaussian Splat scene, with no proxy geometry of any kind -
-// both read a scene depth the splats write themselves, see {accent:Scene#gsplat.sceneDepthWrite}.
+// 대체 지오메트리 없이 가우시안 스플랫 장면에 볼류메트릭 안개와 피사계 심도를 적용합니다. 두 효과는 스플랫이 직접 기록한 장면 깊이를 읽습니다. {accent:Scene#gsplat.sceneDepthWrite}를 참고하세요.
+//
 //
 // @credit
 // title: SplatGen_demo_addon

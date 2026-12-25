@@ -12,8 +12,8 @@ import { BindingTwoWay, BooleanInput, LabelGroup, Panel } from '@playcanvas/pcui
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Camera'>
-                <LabelGroup text='Camera Frame'>
+            <Panel headerText='카메라'>
+                <LabelGroup text='카메라 프레임'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

@@ -1,8 +1,6 @@
 // @config
 //
-// Ability buttons whose cooldown is drawn by a **ShaderMaterial** on an image element: a shaded
-// circle that sweeps away clockwise, driven by a uniform. Click an ability to cast it, then wait
-// for it to be ready again.
+// 이미지 요소의 **ShaderMaterial**로 능력 버튼의 재사용 대기 시간을 표시합니다. 유니폼 값에 따라 음영 원이 시계 방향으로 줄어듭니다. 능력을 클릭해 사용한 뒤 다시 쓸 수 있을 때까지 기다려 보세요.
 
 import {
     AppBase,
@@ -46,8 +44,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -171,14 +169,15 @@ const createElement = (parent, name, properties) => {
  * Create an ability: a round button with an icon, a cooldown drawn over it by the custom
  * material, and the seconds left.
  *
- * @param {string} name - The name of the ability.
+ * @param {string} name - The internal ability name.
+ * @param {string} label - The localized ability label.
  * @param {string} iconFrame - The frame of the icon in the UI kit.
  * @param {Color} color - The color of the icon.
  * @param {number} x - The horizontal position.
  * @param {number} duration - The cooldown in seconds.
  * @returns {object} The ability.
  */
-const createAbility = (name, iconFrame, color, x, duration) => {
+const createAbility = (name, label, iconFrame, color, x, duration) => {
     const button = createElement(screen, name, {
         sprite: circle,
         color: SLATE,
@@ -213,7 +212,7 @@ const createAbility = (name, iconFrame, color, x, duration) => {
     createElement(screen, `${name} label`, {
         type: ELEMENTTYPE_TEXT,
         fontAsset: assets.font.id,
-        text: name,
+        text: label,
         fontSize: 26,
         color: MUTED
     }).setLocalPosition(x, -98, 0);
@@ -238,8 +237,8 @@ const cast = (ability, left = ability.duration) => {
 createElement(screen, 'action bar', { sprite: rounded, color: PANEL, width: 520, height: 330 });
 
 const abilities = [
-    createAbility('Lightning', 'icon-bolt', new Color(1, 0.85, 0.3), -120, 3),
-    createAbility('Fireball', 'icon-flame', new Color(1, 0.5, 0.2), 120, 6)
+    createAbility('Lightning', '번개', 'icon-bolt', new Color(1, 0.85, 0.3), -120, 3),
+    createAbility('Fireball', '불덩이', 'icon-flame', new Color(1, 0.5, 0.2), 120, 6)
 ];
 abilities.forEach((ability) => ability.button.button.on('click', () => cast(ability)));
 app.on('destroy', () => {

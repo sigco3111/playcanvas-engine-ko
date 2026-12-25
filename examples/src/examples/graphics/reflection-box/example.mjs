@@ -1,11 +1,6 @@
 // @config
 //
-// A reflection probe renders the room into a cubemap at runtime, prefiltered into an environment
-// atlas that the room and the objects in it reflect, and are lit by. Turn the reflections off to see
-// what they add: the materials then use a constant ambient light. Box projection maps the
-// reflections onto the walls of the room, so they line up with what they reflect. Turn it off to
-// compare with a reflection at an infinite distance. The chrome sphere and the gold torus are on a
-// layer the probe does not render, so they do not appear in the reflections.
+// 반사 프로브가 실행 중에 방의 큐브맵을 만들고, 미리 필터링해 환경 아틀라스에 저장합니다. 방과 그 안의 물체는 이 환경을 반사하며 그 환경에서 빛을 받습니다. 반사를 끄면 머티리얼은 일정한 환경광만 사용합니다. 상자 투영은 반사를 방의 벽으로 매핑해 화면 속 물체와 반사를 맞춥니다. 투영을 끄면 무한히 먼 곳에서 반사하는 경우와 비교할 수 있습니다. 크롬 구와 금색 고리는 프로브가 렌더링하지 않는 레이어에 있어서 반사에 나타나지 않습니다.
 
 import {
     ADDRESS_CLAMP_TO_EDGE,

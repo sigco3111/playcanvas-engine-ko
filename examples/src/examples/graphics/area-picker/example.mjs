@@ -1,8 +1,6 @@
 // @config
 //
-// The picker finds the objects inside each colored rectangle, and the object under the mouse, and
-// highlights them. Left click to find the world space point under the mouse. Right click to stop the
-// camera and orbit it yourself.
+// 선택 도구가 색이 있는 사각형 각각의 내부 객체와 마우스 아래 객체를 찾아 강조합니다. 왼쪽 버튼을 클릭하면 마우스 아래의 월드 공간 위치를 찾습니다. 오른쪽 버튼을 클릭하면 카메라를 멈추고 직접 돌려 볼 수 있습니다.
 
 import {
     AppBase,

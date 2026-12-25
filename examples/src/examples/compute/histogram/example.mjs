@@ -1,10 +1,8 @@
 // @config
-// @flag WEBGL_DISABLED
 //
-// A compute shader counts the colors of every pixel the camera renders into a histogram of the red,
-// green and blue channels and the luminance. The panel draws the histogram straight from the GPU
-// buffer the compute shader wrote, so it is never read back to the CPU. Three colored spot lights
-// circle a ceramic knot, moving the channels apart and together.
+// 컴퓨트 셰이더가 카메라가 렌더링한 모든 픽셀을 집계해 빨강·초록·파랑 채널과 휘도의 히스토그램을 만듭니다. 패널은 셰이더가 쓴 GPU 버퍼에서 바로 히스토그램을 그리므로 CPU로 읽어 올 필요가 없습니다. 색이 다른 스포트라이트 세 개가 세라믹 매듭을 돌면 히스토그램 채널이 서로 가까워지거나 멀어집니다.
+//
+// @flag WEBGL_DISABLED
 
 import {
     AppBase,

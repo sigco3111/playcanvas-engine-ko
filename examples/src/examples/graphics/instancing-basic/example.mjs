@@ -1,7 +1,6 @@
 // @config
 //
-// This example shows how to use the instancing feature of a StandardMaterial to render multiple copies
-// of a mesh.
+// `StandardMaterial`의 인스턴싱 기능으로 같은 메시의 복사본을 여러 개 렌더링합니다.
 
 import {
     AppBase,

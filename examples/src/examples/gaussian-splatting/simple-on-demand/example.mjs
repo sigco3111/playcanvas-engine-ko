@@ -1,7 +1,6 @@
 // @config
 //
-// Basic example showing a simple Gaussian Splat with orbit camera controls, rendered on demand
-// instead of every frame.
+// 가우시안 스플랫과 오빗 카메라의 기본 예제입니다. 매 프레임 그리지 않고 필요할 때만 렌더링합니다.
 
 import {
     AppBase,

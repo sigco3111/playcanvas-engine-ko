@@ -11,8 +11,8 @@ import { BindingTwoWay, LabelGroup, Panel, SliderInput } from '@playcanvas/pcui/
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Tiles'>
-            <LabelGroup text='Error Target'>
+        <Panel headerText='타일'>
+            <LabelGroup text='목표 오차'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'data.tiles.errorTarget' }}

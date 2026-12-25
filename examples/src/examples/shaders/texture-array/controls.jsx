@@ -12,8 +12,8 @@ import { BindingTwoWay, LabelGroup, Panel, BooleanInput } from '@playcanvas/pcui
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Texture Arrays'>
-                <LabelGroup text='Show mipmaps'>
+            <Panel headerText='텍스처 배열'>
+                <LabelGroup text='밉맵 표시'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

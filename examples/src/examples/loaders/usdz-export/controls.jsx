@@ -10,5 +10,5 @@ import { Button } from '@playcanvas/pcui/react';
  * @returns {ReactElement} The control panel.
  */
 export function Controls({ observer }) {
-    return <Button text='Download USDZ' onClick={() => observer.emit('download')} />;
+    return <Button text='USDZ 다운로드' onClick={() => observer.emit('download')} />;
 }

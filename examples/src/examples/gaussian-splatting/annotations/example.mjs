@@ -1,7 +1,7 @@
 // @config
 //
-// Interactive 3D annotations on a gaussian splat model. Click hotspots to reveal product details with
-// tooltips that follow the 3D positions.
+// 가우시안 스플랫 모델에 인터랙티브한 3D 주석을 표시합니다. 핫스폿을 클릭하면 3D 위치를 따라다니는 말풍선에 제품 정보가 나타납니다.
+//
 //
 // @credit
 // title: Bicycle
@@ -130,6 +130,17 @@ bicycle.addComponent('gsplat', {
 bicycle.setLocalEulerAngles(0, 0, 180);
 app.root.addChild(bicycle);
 
+const koreanFont = new FontFace('PlayCanvas Annotation Korean', "url('./assets/fonts/NotoSansKR.woff2')", { weight: '100 900' });
+document.fonts.add(koreanFont);
+await koreanFont.load().catch(() => null);
+const koreanStyle = document.createElement('style');
+koreanStyle.textContent = `body .pc-annotation { font-family: 'PlayCanvas Annotation Korean', sans-serif; word-break: keep-all; }`;
+document.head.appendChild(koreanStyle);
+app.on('destroy', () => {
+    document.fonts.delete(koreanFont);
+    koreanStyle.remove();
+});
+
 // Add annotation manager to the bicycle entity
 bicycle.addComponent('script');
 const manager = bicycle.script.create(AnnotationManager);
@@ -161,58 +172,68 @@ data.on('*:set', (/** @type {string} */ path, /** @type {any} */ value) => {
 const annotations = [
     {
         pos: [0, -0.6, -0.86],
-        title: 'Smooth-Rolling Tires',
-        text: 'Wide, durable tires absorb road vibrations while rolling smoothly, offering a perfect balance of comfort, grip, and efficiency.'
+        name: 'Smooth-Rolling Tires',
+        title: '부드럽게 구르는 타이어',
+        text: '넓고 튼튼한 타이어가 노면의 진동을 흡수해 부드럽게 구릅니다. 승차감과 접지력, 주행 효율의 균형을 잡아 줍니다.'
     },
     {
         pos: [0, -0.88, -0.49],
-        title: 'Front Lighting System',
-        text: 'The built-in front light improves visibility in low-light conditions, helping you see and be seen for safer rides day or night.'
+        name: 'Front Lighting System',
+        title: '전조등',
+        text: '기본 장착된 전조등이 어두운 곳에서 시야를 밝히고 주변에서 자전거를 쉽게 알아볼 수 있게 해 줍니다.'
     },
     {
         pos: [0, -1.13, -0.31],
-        title: 'Upright Handlebar Position',
-        text: 'Raised handlebars promote an upright riding position, reducing strain on your back, shoulders, and wrists for longer, more enjoyable rides.'
+        name: 'Upright Handlebar Position',
+        title: '상체를 세울 수 있는 핸들바',
+        text: '높은 핸들바 덕분에 상체를 세우고 탈 수 있어 허리, 어깨, 손목의 부담이 줄어듭니다.'
     },
     {
         pos: [0, -0.656, -0.048],
-        title: 'Step-Through Frame',
-        text: 'The low step-through frame makes getting on and off effortless—ideal for everyday riding, commuting, or riders who value comfort and accessibility.'
+        name: 'Step-Through Frame',
+        title: '타고 내리기 편한 낮은 프레임',
+        text: '낮은 프레임은 발을 넘기기 쉬워 출퇴근이나 일상 주행에 편합니다.'
     },
     {
         pos: [-0.07, -0.391, 0.181],
-        title: 'Chain Guard',
-        text: 'The enclosed chain guard protects your clothing and reduces maintenance, so you can ride without worrying about grease or snagging.'
+        name: 'Chain Guard',
+        title: '체인 가드',
+        text: '체인을 감싸 옷이 끼거나 기름이 묻는 것을 막고, 관리 부담을 줄여 줍니다.'
     },
     {
         pos: [-0.062, -0.748, 0.234],
-        title: 'Adjustable Seat Height',
-        text: 'Easily adjust the seat height to match your riding style and body position, ensuring optimal comfort and control.'
+        name: 'Adjustable Seat Height',
+        title: '높이 조절식 안장',
+        text: '주행 방식이나 자세에 맞춰 안장 높이를 쉽게 조절할 수 있어 편안하게 조작할 수 있습니다.'
     },
     {
         pos: [0, -1.0, 0.309],
-        title: 'Ergonomic Saddle',
-        text: 'A wide, cushioned saddle provides excellent support, making every ride comfortable—no matter how long the journey.'
+        name: 'Ergonomic Saddle',
+        title: '인체공학적 안장',
+        text: '넓고 쿠션이 있는 안장이 몸을 받쳐 주어 오래 타도 편안합니다.'
     },
     {
         pos: [0, -0.58, 0.416],
-        title: 'Reliable Braking System',
-        text: 'High-quality brakes deliver consistent stopping power, giving you peace of mind in traffic, on hills, or in changing weather.'
+        name: 'Reliable Braking System',
+        title: '안정적인 제동 장치',
+        text: '브레이크가 꾸준한 제동력을 내므로 교통량이 많은 곳이나 내리막, 날씨가 변하는 상황에서도 안심하고 탈 수 있습니다.'
     },
     {
         pos: [0, -0.78, 0.596],
-        title: 'Rear Cargo Rack',
-        text: 'A sturdy rear rack makes it easy to transport bags, groceries, or accessories—perfect for commuting or daily errands.'
+        name: 'Rear Cargo Rack',
+        title: '뒤쪽 짐받이',
+        text: '튼튼한 짐받이에 가방이나 장 본 물건을 실을 수 있어 출퇴근이나 일상 용무에 쓰기 좋습니다.'
     },
     {
         pos: [0, -0.701, 0.816],
-        title: 'Full Coverage Fenders',
-        text: 'Full front and rear fenders protect you from splashes and debris, keeping your clothes clean in wet or unpredictable conditions.'
+        name: 'Full Coverage Fenders',
+        title: '바퀴를 넓게 감싸는 흙받이',
+        text: '앞뒤 흙받이가 물과 흙이 튀는 것을 줄여 젖은 길에서도 옷을 깨끗하게 유지합니다.'
     }
 ];
 
-annotations.forEach(({ pos, title, text }, index) => {
-    const annotation = new Entity(title);
+annotations.forEach(({ pos, name, title, text }, index) => {
+    const annotation = new Entity(name);
     annotation.setLocalPosition(pos[0], pos[1], pos[2]);
     annotation.addComponent('script');
     annotation.script.create(Annotation, {

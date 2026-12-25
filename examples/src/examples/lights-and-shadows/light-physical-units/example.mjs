@@ -1,6 +1,7 @@
 // @config
 //
-// Lights specified in physical units (lumens, lux), exposed through a camera with aperture, shutter and ISO.
+// 루멘과 럭스 등 물리 단위로 설정한 광원을 조리개, 셔터, ISO를 조절하는 카메라로 노출합니다.
+//
 //
 // @credit
 // title: Sheen Chair

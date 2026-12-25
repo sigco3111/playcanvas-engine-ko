@@ -1,7 +1,7 @@
 // @config
 //
-// Wind swaying of trees in a streamed gaussian splat scene, using the reusable GSplatTrees script.
-// Trees are marked by spheres; toggle Edit mode to position them and drive the wind from the controls.
+// 스트리밍 스플랫 장면에서 `GSplatTrees` 스크립트로 나무가 바람에 흔들리게 합니다. 나무 위치는 구체로 표시합니다. 편집 모드에서 위치를 바꾸고 조작 패널에서 바람을 제어할 수 있습니다.
+//
 //
 // @credit
 // title: Skatepark
@@ -275,12 +275,12 @@ style.textContent = `
     .trees-panel {
         position: absolute; top: 50%; left: 10px; transform: translateY(-50%);
         background: rgba(30, 30, 30, 0.9); border: 1px solid #444; border-radius: 5px;
-        padding: 10px; color: white; font-family: Arial, sans-serif; font-size: 12px;
+        padding: 10px; color: white; font-family: "PlayCanvas Korean", Arial, sans-serif; font-size: 12px;
         min-width: 170px; z-index: 1000; display: none;
     }
     .trees-title { font-weight: bold; margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px solid #555; }
     .trees-row { display: flex; gap: 6px; margin-bottom: 8px; }
-    .trees-btn { flex: 1; background: #333; border: 1px solid #555; color: white; padding: 4px; border-radius: 3px; cursor: pointer; }
+    .trees-btn { font-family: inherit; flex: 1; background: #333; border: 1px solid #555; color: white; padding: 4px; border-radius: 3px; cursor: pointer; }
     .trees-btn.active { background: #446; }
     .trees-list { max-height: 320px; overflow-y: auto; }
     .trees-item { display: flex; align-items: center; justify-content: space-between; padding: 5px 8px; margin: 2px 0; background: #333; border-radius: 3px; cursor: pointer; }
@@ -299,17 +299,17 @@ app.on('destroy', () => {
 
 const title = document.createElement('div');
 title.className = 'trees-title';
-title.textContent = 'Trees';
+title.textContent = '나무';
 panel.appendChild(title);
 
 const modeRow = document.createElement('div');
 modeRow.className = 'trees-row';
 const moveBtn = document.createElement('button');
 moveBtn.className = 'trees-btn';
-moveBtn.textContent = 'Move';
+moveBtn.textContent = '이동';
 const sizeBtn = document.createElement('button');
 sizeBtn.className = 'trees-btn';
-sizeBtn.textContent = 'Size';
+sizeBtn.textContent = '크기';
 modeRow.appendChild(moveBtn);
 modeRow.appendChild(sizeBtn);
 panel.appendChild(modeRow);
@@ -318,11 +318,11 @@ const addRow = document.createElement('div');
 addRow.className = 'trees-row';
 const addBtn = document.createElement('button');
 addBtn.className = 'trees-btn';
-addBtn.textContent = '+ Add tree';
+addBtn.textContent = '+ 나무 추가';
 addRow.appendChild(addBtn);
 const printBtn = document.createElement('button');
 printBtn.className = 'trees-btn';
-printBtn.textContent = 'Print';
+printBtn.textContent = '콘솔에 출력';
 addRow.appendChild(printBtn);
 panel.appendChild(addRow);
 
@@ -341,7 +341,7 @@ const updateList = () => {
         item.className = i === selectedIndex ? 'trees-item active' : 'trees-item';
 
         const name = document.createElement('span');
-        name.textContent = entity.name;
+        name.textContent = entity.name.replace(/^Tree (?=\d+$)/, '나무 ');
         name.onclick = () => {
             selectedIndex = i;
             attachGizmo();
@@ -351,7 +351,8 @@ const updateList = () => {
 
         const del = document.createElement('button');
         del.className = 'trees-del';
-        del.textContent = 'X';
+        del.textContent = '×';
+        del.setAttribute('aria-label', `${name.textContent} 삭제`);
         del.onclick = (e) => {
             e.stopPropagation();
             treeItems[i].destroy();

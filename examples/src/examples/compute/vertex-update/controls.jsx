@@ -17,8 +17,8 @@ import {
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Blob'>
-            <LabelGroup text='Amplitude'>
+        <Panel headerText='블롭'>
+            <LabelGroup text='진폭'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.amplitude' }}
@@ -27,7 +27,7 @@ export function Controls({ observer }) {
                     precision={2}
                 />
             </LabelGroup>
-            <LabelGroup text='Speed'>
+            <LabelGroup text='속도'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.speed' }}
@@ -36,7 +36,7 @@ export function Controls({ observer }) {
                     precision={2}
                 />
             </LabelGroup>
-            <LabelGroup text='Wireframe'>
+            <LabelGroup text='와이어프레임'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}

@@ -1,12 +1,8 @@
 // @config
 //
-// **Ocean Assault**, a vertical shooter drawn from one sprite sheet, with its sounds played from
-// one audio file. The game is 192 by 256 pixels, shown at the largest whole multiple that fits the
-// window, so every pixel of the art is a square of the screen. Raiders come in waves over the sea,
-// and an airship follows them: shoot them down, and collect the power ups the bombers drop for
-// more guns.
+// **Ocean Assault**는 스프라이트 시트 하나로 화면을 그리고 오디오 파일 하나로 소리를 재생하는 종스크롤 슈팅 게임입니다. 기본 해상도는 192×256 픽셀입니다. 창에 들어가는 가장 큰 정수 배율로 확대해 그림의 모든 픽셀이 화면에서 정사각형으로 보입니다. 바다 위로 적이 무리를 지어 날아오고 뒤이어 비행선이 등장합니다. 적을 격추하고 폭격기가 떨어뜨린 강화 아이템을 모아 무기를 늘리세요.
 //
-// `←` `→` `↑` `↓` Fly · `Space` Fire · or drag to fly and fire
+// `←` `→` `↑` `↓` 비행 · `Space` 발사 · 또는 드래그하여 비행과 발사를 동시에
 
 import {
     ADDRESS_CLAMP_TO_EDGE,

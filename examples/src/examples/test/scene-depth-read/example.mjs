@@ -1,14 +1,8 @@
 // @config
 //
-// Functional test of {accent:SceneDepthReader}. Three boxes stand at known distances from the camera,
-// the depth of each is read back over a patch of samples centered on it, and a fourth patch is read from
-// the empty space above them. The samples are compared against what the placement says they should be.
+// {accent:SceneDepthReader}의 기능을 테스트합니다. 카메라로부터 거리를 알고 있는 상자 세 개와, 그 위의 빈 공간 한 곳에서 각각 중앙 주변의 깊이 값을 읽어 배치에 따른 예상값과 비교합니다.
 //
-// Run once for each way the depth can be encoded, as the producers do not agree: the grab pass writes it
-// non-linearly, the prepass writes it outright, and the scene pass accumulates an average of its
-// reciprocal. Each is reached by configuring the camera rather than asked for directly, so the encoding
-// which actually turned up is reported as well - a device which cannot render one falls back to another,
-// and a silent fallback would otherwise read as a pass for a case which never ran.
+// 깊이를 쓰는 패스마다 인코딩이 달라 각 방식으로 한 번씩 실행합니다. 그랩 패스는 비선형 깊이를 쓰고, 프리패스는 깊이를 직접 씁니다. 장면 패스는 깊이의 역수 평균을 누적합니다. 패스를 직접 요청하지 않고 카메라 설정을 바꾸므로 실제 사용한 인코딩도 표시합니다. 기기가 특정 인코딩을 렌더링하지 못하면 다른 경로로 전환하기 때문에, 이를 표시하지 않으면 실행하지 않은 테스트가 성공한 것처럼 보일 수 있습니다.
 //
 // @flag HIDDEN
 

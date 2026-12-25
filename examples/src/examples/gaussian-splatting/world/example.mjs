@@ -1,6 +1,7 @@
 // @config
 //
-// Shows a large world scene with LOD streaming and additional moving splats.
+// LOD 스트리밍을 쓰는 대규모 월드에서 별도로 움직이는 스플랫도 표시합니다.
+//
 //
 // @credit
 // title: Skatepark

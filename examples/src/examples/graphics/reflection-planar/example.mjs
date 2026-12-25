@@ -1,10 +1,6 @@
 // @config
 //
-// The polished floor reflects the room with a planar reflection. A camera mirrored by the floor
-// renders the room into a texture each frame, and the planarReflectionMap of the floor material uses
-// it in place of its environment reflection. Unlike the cubemap baked from the empty room, it reflects the statue,
-// the drone and the spinning torus exactly, also where they touch the floor. Rougher floors blur
-// the reflection, using the mipmaps of the texture.
+// 연마된 바닥에 방의 모습이 평면 반사로 비칩니다. 바닥에 대해 대칭 배치한 카메라가 프레임마다 방을 텍스처로 렌더링하고, 바닥 머티리얼의 `planarReflectionMap`이 환경 반사 대신 이 텍스처를 사용합니다. 빈 방에서 베이크한 큐브맵과 달리 동상, 드론, 회전하는 고리와 바닥에 닿는 부분까지 정확하게 반사합니다. 바닥이 거칠수록 텍스처의 밉맵을 사용해 반사를 흐리게 합니다.
 
 import {
     AppBase,

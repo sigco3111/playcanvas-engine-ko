@@ -201,9 +201,12 @@ class ExampleLoader {
         // @ts-ignore
         win.pc = window.pc;
 
+        // Load the same cached font as the gallery before Canvas 2D can rasterize MiniStats.
+        const statsFont = document.fonts.load('400 22px PlayCanvas Korean', '드로우 콜').catch(() => []);
         await Inspector.load();
 
         await this._fetchFiles();
+        await statsFont;
 
         await this.load();
     }

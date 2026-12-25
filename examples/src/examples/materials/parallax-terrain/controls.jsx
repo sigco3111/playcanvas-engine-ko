@@ -29,21 +29,21 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Parallax'>
-                <LabelGroup text='Mode'>
+            <Panel headerText='시차'>
+                <LabelGroup text='모드'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.mode' }}
                         type='string'
                         options={[
                             // 'none' is not an engine mode - the example unassigns the height map
-                            { v: 'none', t: 'None' },
-                            { v: PARALLAX_OFFSET, t: 'Offset' },
-                            { v: PARALLAX_OCCLUSION, t: 'Occlusion' }
+                            { v: 'none', t: '없음' },
+                            { v: PARALLAX_OFFSET, t: '오프셋' },
+                            { v: PARALLAX_OCCLUSION, t: '차폐' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Samples'>
+                <LabelGroup text='샘플'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.samples' }}
@@ -52,7 +52,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Self Shadow'>
+                <LabelGroup text='자체 그림자'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.selfShadowSamples' }}
@@ -61,7 +61,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Height'>
+                <LabelGroup text='높이'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.height' }}
@@ -70,7 +70,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Base'>
+                <LabelGroup text='기본'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.base' }}
@@ -80,8 +80,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Light'>
-                <LabelGroup text='Rotation'>
+            <Panel headerText='광원'>
+                <LabelGroup text='회전'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.lightRotation' }}
@@ -90,14 +90,14 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Animate'>
+                <LabelGroup text='애니메이션 재생'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.animate' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Shadow Type'>
+                <LabelGroup text='그림자 유형'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.shadowType' }}
@@ -111,7 +111,7 @@ export function Controls({ observer }) {
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Num Cascades'>
+                <LabelGroup text='캐스케이드 수'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.numCascades' }}

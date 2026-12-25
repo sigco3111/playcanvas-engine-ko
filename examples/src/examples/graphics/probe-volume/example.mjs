@@ -1,9 +1,6 @@
 // @config
 //
-// A pavilion lit by a probe volume, with three lighting presets loaded from a baked file. Apart from
-// the sun, there are no lights: the glowing objects are emissive meshes, which light the scene only
-// through the probes. The Baking panel edits the probes and the lighting of a preset, and bakes them
-// again.
+// 프로브 볼륨으로 파빌리온을 비춥니다. 베이크된 파일에서 조명 프리셋 세 가지를 불러옵니다. 태양을 빼면 광원 없이 발광 메시만 있으며, 메시의 빛은 프로브를 통해서만 장면을 비춥니다. 베이킹 패널에서 프로브와 조명 프리셋을 수정하고 다시 베이크할 수 있습니다.
 
 import {
     AnimComponentSystem,

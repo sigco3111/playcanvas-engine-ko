@@ -1,8 +1,7 @@
 // @config
 //
-// Dynamic cookie textures with clustered lighting. Four spot lights project cookies onto the chess
-// board - two procedural (regenerated every few frames) and two video (updated every frame) - and
-// the shared cookie atlas (bottom-left) is re-rendered as their content changes.
+// 클러스터 조명에 동적 쿠키 텍스처를 사용합니다. 스포트라이트 네 개가 체스판에 무늬를 투사합니다. 두 개는 몇 프레임마다 다시 생성되는 절차적 무늬이고, 두 개는 매 프레임 갱신되는 동영상입니다. 내용이 바뀌면 왼쪽 아래의 공유 쿠키 아틀라스를 다시 렌더링합니다.
+//
 //
 // @credit
 // title: Chess Board

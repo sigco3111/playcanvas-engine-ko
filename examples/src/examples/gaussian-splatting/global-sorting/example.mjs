@@ -1,7 +1,6 @@
 // @config
 //
-// This example demonstrates global gsplat sorting, where individual gaussian splats across
-// multiple components are consistently sorted in a single order, rather than per component.
+// 가우시안 스플랫 전역 정렬 예제입니다. 각 컴포넌트를 따로 정렬하지 않고 여러 컴포넌트에 속한 스플랫을 하나의 순서로 정렬합니다.
 
 import {
     AppBase,

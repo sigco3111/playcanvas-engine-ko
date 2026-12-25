@@ -1,6 +1,7 @@
 // @config
 //
-// `WASDQE` Move · Hold `Shift` Move fast · `LMB` / `RMB` Orbit / fly · Hold `Shift` / `MMB` Pan · `Wheel` / `Pinch` Zoom · `F` Focus
+// `WASDQE` 이동 · `Shift`를 누르면 빠르게 · `LMB` / `RMB` 오빗 또는 비행 · `Shift`를 누르거나 `MMB`로 평행 이동 · `Wheel` / `Pinch` 확대·축소 · `F` 초점 맞추기
+//
 //
 // @credit
 // title: Mirror's Edge Apartment - Interior Scene

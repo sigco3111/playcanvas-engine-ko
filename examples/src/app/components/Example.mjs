@@ -12,7 +12,7 @@ import { SelectInput as OverlaySelectInput } from './OverlaySelectInput.mjs';
 import { COLOR_NAMES, INLINE_MD_PATTERN, SAFE_URL_PATTERN } from '../../../utils/inline-markdown.mjs';
 import { getFirstExample } from '../categories.mjs';
 import { CLOSE_SELECTS_EVENT } from '../constants.mjs';
-import { setExampleSnapshotProvider } from '../example-snapshot.mjs';
+import { notifyExampleSnapshot, setExampleSnapshotProvider } from '../example-snapshot.mjs';
 import { iframe } from '../iframe.mjs';
 import { jsx, fragment } from '../jsx.mjs';
 import { iframePath } from '../paths.mjs';
@@ -165,10 +165,10 @@ const renderInlineMarkdown = (text) => {
 
 /** @type {Record<string, string>} */
 const MOBILE_PANEL_TITLES = {
-    examples: 'Examples',
-    code: 'Source',
-    controls: 'Controls',
-    description: 'Info'
+    examples: '예제',
+    code: '소스 코드',
+    controls: '조작',
+    description: '정보'
 };
 
 const createState = () => {
@@ -514,13 +514,13 @@ class Example extends TypedComponent {
 
     componentDidMount() {
         this.setupControlPanel();
-        setExampleSnapshotProvider(() => ({
+        setExampleSnapshotProvider(() => this.snapshotReady ? ({
             files: this.state.files,
             category: this.props.match.params.category,
             example: this.props.match.params.example,
             data: this._captureControls(),
             credits: this.state.credits
-        }));
+        }) : null);
         window.addEventListener('resize', this._onLayoutChange);
         window.addEventListener('requestedFiles', this._handleRequestedFiles);
         window.addEventListener('orientationchange', this._onLayoutChange);
@@ -534,8 +534,9 @@ class Example extends TypedComponent {
 
     /**
      * @param {Props} prevProps - Previous component properties.
+     * @param {State} prevState - Previous component state.
      */
-    componentDidUpdate(prevProps) {
+    componentDidUpdate(prevProps, prevState) {
         const prevParams = prevProps.match.params;
         const params = this.props.match.params;
         if (prevParams.category !== params.category || prevParams.example !== params.example) {
@@ -543,7 +544,15 @@ class Example extends TypedComponent {
             this.bindObserver(null);
         }
 
+        if (prevState.exampleLoaded !== this.state.exampleLoaded || prevState.loadedPath !== this.state.loadedPath ||
+            prevParams.category !== params.category || prevParams.example !== params.example) {
+            notifyExampleSnapshot();
+        }
         this.setupControlPanel();
+    }
+
+    get snapshotReady() {
+        return !!(this.state.exampleLoaded && this.state.loadedPath === this.iframePath && this.state.files?.['example.mjs']);
     }
 
     componentWillUnmount() {
@@ -628,7 +637,7 @@ class Example extends TypedComponent {
         }
 
         const label = license.slice(0, match.index).trim().replace(/\s*\($/, '').trim();
-        return this.renderCreditLink(match[1], label || 'License');
+        return this.renderCreditLink(match[1], label || '라이선스');
     }
 
     /**
@@ -671,7 +680,7 @@ class Example extends TypedComponent {
             Panel,
             {
                 class: ['example-info-subpanel'],
-                headerText: 'Credits'
+                headerText: '출처 및 저작권'
             },
             jsx(
                 Container,
@@ -718,6 +727,9 @@ class Example extends TypedComponent {
             'div',
             {
                 id: 'exampleDescription',
+                role: 'region',
+                'aria-label': '예제 설명',
+                tabIndex: 0,
                 className: 'example-description-body'
             },
             renderInlineMarkdown(description)
@@ -913,7 +925,7 @@ class Example extends TypedComponent {
             },
             jsx(Button, {
                 key: 'examples',
-                text: 'Examples',
+                text: '예제',
                 class: mobilePanel === 'examples' ?
                     ['mobile-dock-button', 'mobile-dock-examples', 'selected'] :
                     ['mobile-dock-button', 'mobile-dock-examples'],
@@ -921,7 +933,7 @@ class Example extends TypedComponent {
             }),
             jsx(Button, {
                 key: 'code',
-                text: 'Source',
+                text: '소스 코드',
                 class: mobilePanel === 'code' ?
                     ['mobile-dock-button', 'mobile-dock-code', 'selected'] :
                     ['mobile-dock-button', 'mobile-dock-code'],
@@ -929,7 +941,7 @@ class Example extends TypedComponent {
             }),
             jsx(Button, {
                 key: 'controls',
-                text: 'Controls',
+                text: '조작',
                 class: mobilePanel === 'controls' ?
                     ['mobile-dock-button', 'mobile-dock-controls', 'selected'] :
                     ['mobile-dock-button', 'mobile-dock-controls'],
@@ -937,7 +949,7 @@ class Example extends TypedComponent {
             }),
             jsx(Button, {
                 key: 'description',
-                text: 'Info',
+                text: '정보',
                 enabled: Boolean(hasInfo),
                 class: mobilePanel === 'description' ?
                     ['mobile-dock-button', 'mobile-dock-description', 'selected'] :
@@ -987,7 +999,7 @@ class Example extends TypedComponent {
                         id: 'controlPanel',
                         class: ['desktop'],
                         resizable: 'top',
-                        headerText: 'Controls',
+                        headerText: '조작',
                         headerSize: 40,
                         collapsible: true,
                         collapsed
@@ -1031,11 +1043,11 @@ class Example extends TypedComponent {
                         className: 'example-loading-content'
                     },
                     error ? fragment(
-                        jsx('div', { className: 'example-loading-title' }, 'Example failed to load'),
+                        jsx('div', { className: 'example-loading-title' }, '예제를 불러올 수 없습니다'),
                         jsx('div', { className: 'example-loading-message' }, error.message)
                     ) : fragment(
                         jsx(Spinner, { size: 34 }),
-                        jsx('div', { className: 'example-loading-title' }, 'Loading')
+                        jsx('div', { className: 'example-loading-title' }, '불러오는 중')
                     )
                 )
             ),

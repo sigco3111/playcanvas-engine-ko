@@ -24,7 +24,7 @@ const animations = ['idle', 'walk', 'run', 'jump', 'hoverboard', 'portal', 'deat
 export function Controls({ observer }) {
     return (
         <Panel headerText='Spineboy'>
-            <LabelGroup text='Animation'>
+            <LabelGroup text='애니메이션'>
                 <SelectInput
                     type='string'
                     options={animations}
@@ -32,14 +32,14 @@ export function Controls({ observer }) {
                     link={{ observer, path: 'spine.animation' }}
                 />
             </LabelGroup>
-            <LabelGroup text='Aim'>
+            <LabelGroup text='조준'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'spine.aim' }}
                 />
             </LabelGroup>
-            <LabelGroup text='Speed'>
+            <LabelGroup text='속도'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'spine.speed' }}

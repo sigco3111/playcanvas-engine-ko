@@ -1,6 +1,6 @@
 // @config
 //
-// A car configurator in a showroom.
+// 전시장에 놓인 자동차의 옵션을 바꿔 보는 데모입니다.
 //
 // @flag CREDITS_HIDDEN
 //
@@ -1025,10 +1025,10 @@ const CLAMSHELLS_ICON =
 const settings = { lights: true, doors: false, clamshells: false, studio: true, taa: true, bloom: true, beams: true };
 
 const groups = [
-    { id: 'paint', label: 'Paint', options: PAINTS, selected: DEFAULT_PAINT },
-    { id: 'wheels', label: 'Wheels', options: WHEELS, selected: 0 },
-    { id: 'calipers', label: 'Calipers', options: CALIPERS, selected: 0 },
-    { id: 'interior', label: 'Interior', options: TRIMS, selected: trimOf(DEFAULT_PAINT) }
+    { id: 'paint', label: '외장 색상', options: PAINTS, selected: DEFAULT_PAINT },
+    { id: 'wheels', label: '휠', options: WHEELS, selected: 0 },
+    { id: 'calipers', label: '브레이크 캘리퍼', options: CALIPERS, selected: 0 },
+    { id: 'interior', label: '실내', options: TRIMS, selected: trimOf(DEFAULT_PAINT) }
 ];
 
 const applyRendering = () => {
@@ -1043,17 +1043,17 @@ const applyRendering = () => {
 
 const ui = new ConfiguratorUI({
     parent: document.body,
-    eyebrow: 'PlayCanvas Showroom',
-    title: 'Concept',
+    eyebrow: 'PlayCanvas 전시장',
+    title: '콘셉트카',
     groups,
     toggles: [
-        { id: 'lights', label: 'Lights', on: settings.lights, icon: LIGHTS_ICON, group: 'lighting' },
-        { id: 'studio', label: 'Studio', on: settings.studio, icon: STUDIO_ICON, group: 'lighting' },
-        { id: 'doors', label: 'Doors', on: settings.doors, icon: DOORS_ICON, group: 'opening' },
-        { id: 'clamshells', label: 'Shells', on: settings.clamshells, icon: CLAMSHELLS_ICON, group: 'opening' },
+        { id: 'lights', label: '차량 조명', on: settings.lights, icon: LIGHTS_ICON, group: 'lighting' },
+        { id: 'studio', label: '스튜디오 조명', on: settings.studio, icon: STUDIO_ICON, group: 'lighting' },
+        { id: 'doors', label: '도어', on: settings.doors, icon: DOORS_ICON, group: 'opening' },
+        { id: 'clamshells', label: '후드 및 후면 커버', on: settings.clamshells, icon: CLAMSHELLS_ICON, group: 'opening' },
         { id: 'taa', label: 'TAA', on: settings.taa },
-        { id: 'bloom', label: 'Bloom', on: settings.bloom },
-        { id: 'beams', label: 'Beams', on: settings.beams }
+        { id: 'bloom', label: '블룸', on: settings.bloom },
+        { id: 'beams', label: '빛줄기', on: settings.beams }
     ],
     onTab: (group) => {
         bodyView = group.id === 'paint';

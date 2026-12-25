@@ -17,15 +17,15 @@ import {
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Forest'>
-            <LabelGroup text='Show Trees'>
+        <Panel headerText='숲'>
+            <LabelGroup text='나무 표시'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.showTrees' }}
                 />
             </LabelGroup>
-            <LabelGroup text='Tree Count'>
+            <LabelGroup text='나무 개수'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.treeCount' }}
@@ -35,7 +35,7 @@ export function Controls({ observer }) {
                     step={1}
                 />
             </LabelGroup>
-            <LabelGroup text='Orbit Camera'>
+            <LabelGroup text='오빗 카메라'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}

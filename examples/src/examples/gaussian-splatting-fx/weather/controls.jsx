@@ -22,35 +22,35 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Renderer'>
-                <LabelGroup text='Renderer'>
+            <Panel headerText='렌더러'>
+                <LabelGroup text='렌더러'>
                     <SelectInput
                         type='number'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'renderer' }}
                         value={observer.get('renderer') ?? 0}
                         options={[
-                            { v: 0, t: 'Auto' },
-                            { v: 1, t: 'Raster (CPU Sort)' },
-                            { v: 2, t: 'Raster (GPU Sort)' }
+                            { v: 0, t: '자동' },
+                            { v: 1, t: '래스터 (CPU 정렬)' },
+                            { v: 2, t: '래스터 (GPU 정렬)' }
                         ]}
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Preset'>
-                <LabelGroup text='Type'>
+            <Panel headerText='프리셋'>
+                <LabelGroup text='유형'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'preset' }}
                         type='string'
                         options={[
-                            { v: 'none', t: 'None' },
-                            { v: 'snow', t: 'Snow' },
-                            { v: 'rain', t: 'Rain' }
+                            { v: 'none', t: '없음' },
+                            { v: 'snow', t: '눈' },
+                            { v: 'rain', t: '비' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Fog Density'>
+                <LabelGroup text='안개 밀도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'fogDensity' }}
@@ -60,7 +60,7 @@ export function Controls({ observer }) {
                         step={0.001}
                     />
                 </LabelGroup>
-                <LabelGroup text='Exposure'>
+                <LabelGroup text='노출'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'exposure' }}
@@ -70,15 +70,15 @@ export function Controls({ observer }) {
                         step={0.05}
                     />
                 </LabelGroup>
-                <LabelGroup text='Splat Fog'>
+                <LabelGroup text='스플랫 안개'>
                     <BooleanInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'useFog' }}
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Animation'>
-                <LabelGroup text='Speed'>
+            <Panel headerText='애니메이션'>
+                <LabelGroup text='속도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'speed' }}
@@ -88,7 +88,7 @@ export function Controls({ observer }) {
                         step={0.1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Drift'>
+                <LabelGroup text='흩날림'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'drift' }}
@@ -98,7 +98,7 @@ export function Controls({ observer }) {
                         step={0.01}
                     />
                 </LabelGroup>
-                <LabelGroup text='Angle'>
+                <LabelGroup text='각도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'angle' }}
@@ -109,11 +109,11 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Particle Properties'>
-                <LabelGroup text='Color'>
+            <Panel headerText='파티클 속성'>
+                <LabelGroup text='색상'>
                     <ColorPicker binding={new BindingTwoWay()} link={{ observer, path: 'color' }} />
                 </LabelGroup>
-                <LabelGroup text='Opacity'>
+                <LabelGroup text='불투명도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'opacity' }}
@@ -123,7 +123,7 @@ export function Controls({ observer }) {
                         step={0.05}
                     />
                 </LabelGroup>
-                <LabelGroup text='Min Size'>
+                <LabelGroup text='최소 크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'particleMinSize' }}
@@ -133,7 +133,7 @@ export function Controls({ observer }) {
                         step={0.01}
                     />
                 </LabelGroup>
-                <LabelGroup text='Max Size'>
+                <LabelGroup text='최대 크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'particleMaxSize' }}
@@ -143,7 +143,7 @@ export function Controls({ observer }) {
                         step={0.01}
                     />
                 </LabelGroup>
-                <LabelGroup text='Elongate'>
+                <LabelGroup text='길이 늘리기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'elongate' }}
@@ -154,15 +154,15 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Grid (rebuilds)'>
-                <LabelGroup text='Extents'>
+            <Panel headerText='격자(다시 생성)'>
+                <LabelGroup text='범위'>
                     <VectorInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'extents' }}
                         dimensions={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='Density'>
+                <LabelGroup text='밀도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'density' }}
@@ -173,8 +173,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Stats'>
-                <LabelGroup text='Particles'>
+            <Panel headerText='통계'>
+                <LabelGroup text='파티클'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'particles' }}

@@ -2,6 +2,7 @@ import { zipSync, strToU8, strFromU8 } from 'fflate';
 
 import { VERSION } from './constants.mjs';
 import { getExampleSnapshot } from './example-snapshot.mjs';
+import { categoryLabel, exampleLabel } from './ko-labels.mjs';
 import { readState } from './url-state.mjs';
 
 // matches the module specifier of `from '...'`, side-effect `import '...'`, and dynamic `import('...')`
@@ -16,23 +17,31 @@ const RAW_EXT = /\.(?:vert|frag|wgsl|glsl|html|css|txt)$/;
 // the `// @config` comment block (browser-safe copy of utils/example-source.mjs configRegex)
 const CONFIG_RE = /^[ \t]*\/\/ @config[ \t]*(?:\r?\n[ \t]*\/\/[^\r\n]*)*(?:\r?\n|$)/gm;
 
-const STATIC_BASE = '/static';
+// Resolve relative to the gallery so project downloads work on a GitHub Pages subpath.
+const STATIC_BASE = new URL('./static', document.baseURI).href;
 
 // install the newest published release; the exact dev/beta version the site runs is often unpublished
 const PC_RANGE = 'latest';
 
 const OBSERVER_VERSION = '1.7.1';
-const VITE_VERSION = '8.0.14';
+const VITE_VERSION = '8.4.5';
+const KOREAN_UI_FONT = '/assets/fonts/NotoSansKR.woff2';
 
 // license files whose terms require them to ship with the assets they cover, mapped to those
 // assets' url prefixes. attribution is preserved generally via @credit -> CREDITS.md; this
 // co-locates the actual file only when its assets are bundled, avoiding blanket sidecar probing.
 const COLOCATED_LICENSES = {
-    '/assets/spine/license.txt': ['/assets/spine/'],
+    '/assets/spine/celestial-circus/license.txt': ['/assets/spine/celestial-circus/'],
+    '/assets/spine/snowglobe/license.txt': ['/assets/spine/snowglobe/'],
+    '/assets/spine/spineboy/license.txt': ['/assets/spine/spineboy/'],
     '/assets/fonts/roboto-license.txt': [
         '/assets/fonts/roboto-regular.json',
-        '/assets/fonts/roboto-bold.json'
+        '/assets/fonts/roboto-bold.json',
+        '/assets/fonts/roboto-hangul-regular.json',
+        '/assets/fonts/roboto-hangul-bold.json'
     ],
+    '/assets/fonts/DemoColorEmoji-OFL.txt': ['/assets/fonts/DemoColorEmoji.woff2'],
+    '/assets/fonts/NotoSansKR-OFL.txt': ['/assets/fonts/roboto-hangul-', '/assets/fonts/NotoSansKR.woff2'],
     '/assets/fonts/roboto-extralight-license.txt': ['/assets/fonts/roboto-extralight.json']
 };
 
@@ -102,16 +111,22 @@ const scanAssetUrls = (sources) => {
 };
 
 /**
- * A JSON asset can load images from beside itself, which the example source never names. A font
+ * An asset can load images from beside itself, which the example source never names. A font
  * loads its texture pages: 'name.png', then 'name1.png', 'name2.png' and so on (mirrors
  * FontHandler). A sprite sheet loads the image its `meta.image` names (mirrors
- * TextureAtlasHandler).
+ * TextureAtlasHandler). A bundled Spine atlas lists its texture page filenames.
  *
  * @param {string} url - Url of a bundled asset.
  * @param {Uint8Array} bytes - The asset's contents.
- * @returns {string[]} The urls of the images, or none if the asset is not a font or sprite sheet.
+ * @returns {string[]} Same-directory image URLs referenced by the asset.
  */
-const jsonImages = (url, bytes) => {
+const companionImages = (url, bytes) => {
+    if (url.startsWith('/assets/spine/') && url.endsWith('.atlas')) {
+        const directory = url.slice(0, url.lastIndexOf('/') + 1);
+        return [...new Set(strFromU8(bytes).split(/\r?\n/)
+            .filter(line => /^[A-Za-z0-9][\w.-]*\.png[ \t]*$/.test(line))
+            .map(line => directory + line.trimEnd()))];
+    }
     if (!url.endsWith('.json')) {
         return [];
     }
@@ -163,21 +178,26 @@ const renderPackageJson = name => `${JSON.stringify({
 const VITE_CONFIG = /* javascript */ `import { defineConfig } from 'vite';
 
 export default defineConfig({
-    assetsInclude: ['**/*.glb', '**/*.bin', '**/*.wasm']
+    assetsInclude: ['**/*.glb', '**/*.bin', '**/*.wasm'],
+    server: { host: '127.0.0.1' },
+    preview: { host: '127.0.0.1' }
 });
 `;
 
 /**
  * @param {string} title - Page title.
+ * @param {boolean} hasKoreanUi - Whether the example uses the local Korean UI font.
  * @returns {string} The index.html contents.
  */
-const renderIndexHtml = title => /* html */ `<!DOCTYPE html>
-<html>
+const renderIndexHtml = (title, hasKoreanUi) => /* html */ `<!DOCTYPE html>
+<html lang="ko">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-        <title>${title}</title>
-        <style>
+        <title>${title.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')}</title>
+        <style>${hasKoreanUi ? `
+            @font-face { font-family: 'PlayCanvas Korean'; src: url('.${KOREAN_UI_FONT}') format('woff2'); font-weight: 100 900; font-display: swap; }
+            body { font-family: 'PlayCanvas Korean', system-ui, sans-serif; }` : ''}
             html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
             #appInner { position: absolute; inset: 0; }
             #application-canvas { width: 100%; height: 100%; display: block; }
@@ -190,6 +210,11 @@ const renderIndexHtml = title => /* html */ `<!DOCTYPE html>
         <script type="module" src="/src/main.mjs"></script>
     </body>
 </html>
+`;
+
+// Classic scripts shipped as assets expect the global `pc` namespace used by the gallery.
+const LEGACY_PLAYCANVAS_GLOBAL = /* javascript */ `import * as pc from 'playcanvas';
+globalThis.pc = pc;
 `;
 
 const MAIN = /* javascript */ `import seed from './data.json';
@@ -214,25 +239,25 @@ for (const [path, value] of Object.entries(seed)) {
 const renderReadme = (title, dynamic, failed) => {
     let md = /* markdown */ `# ${title}
 
-A standalone PlayCanvas example, exported as a Vite project.
+독립적으로 실행할 수 있는 PlayCanvas 예제입니다. Vite 프로젝트 형식으로 내보냈습니다.
 
 \`\`\`bash
 npm install
 npm run dev
 \`\`\`
 
-Then open the printed local URL.
+터미널에 출력된 로컬 URL을 브라우저에서 여세요.
 
-The example's current control values are captured in \`src/data.json\` and applied after it loads.
+내보낼 때의 조작 값은 \`src/data.json\`에 저장되어 있으며, 예제를 불러온 뒤 적용됩니다.
 `;
     if (VERSION) {
-        md += `\n> Depends on \`playcanvas@${PC_RANGE}\` (the newest published release). This example was authored against \`${VERSION}\`, so a newer release may behave slightly differently.\n`;
+        md += `\n> 배포된 최신 버전인 \`playcanvas@${PC_RANGE}\`를 사용합니다. 이 예제는 \`${VERSION}\`을 기준으로 작성되어 동작이 조금 다를 수 있습니다.\n`;
     }
     if (dynamic.length) {
-        md += `\n> **Heads up:** these assets are referenced dynamically and were not bundled — the example may need network access for them:\n${dynamic.map(d => `> - \`${d}\``).join('\n')}\n`;
+        md += `\n> **참고:** 아래 에셋은 실행 중에 경로를 정하므로 포함되지 않았습니다. 예제에서 에셋을 불러오려면 인터넷 연결이 필요할 수 있습니다.\n${dynamic.map(d => `> - \`${d}\``).join('\n')}\n`;
     }
     if (failed.length) {
-        md += `\n> **Warning:** these referenced assets could not be fetched and are missing:\n${failed.map(f => `> - \`${f}\``).join('\n')}\n`;
+        md += `\n> **경고:** 아래 에셋을 가져오지 못해 포함하지 않았습니다.\n${failed.map(f => `> - \`${f}\``).join('\n')}\n`;
     }
     return md;
 };
@@ -243,17 +268,17 @@ The example's current control values are captured in \`src/data.json\` and appli
  * @param {{ title: string, author: string, source?: string, license?: string }[]} credits - Parsed @credit entries.
  * @returns {string} The CREDITS.md contents.
  */
-const renderCredits = credits => `# Credits
+const renderCredits = credits => `# 출처 및 라이선스
 
-Third-party assets used by this example:
+이 예제에서 사용하는 타사 에셋:
 
 ${credits.map((c) => {
-        const lines = [`## ${c.title}`, `- **Author:** ${c.author}`];
+        const lines = [`## ${c.title}`, `- **제작자:** ${c.author}`];
         if (c.source) {
-            lines.push(`- **Source:** ${c.source}`);
+            lines.push(`- **출처:** ${c.source}`);
         }
         if (c.license) {
-            lines.push(`- **License:** ${c.license}`);
+            lines.push(`- **라이선스:** ${c.license}`);
         }
         return lines.join('\n');
     }).join('\n\n')}\n`;
@@ -272,7 +297,7 @@ ${credits.map((c) => {
  */
 export const buildProjectZip = async ({ files, category, exampleName, deviceType, data, credits }) => {
     const root = `${category}-${exampleName}`;
-    const title = `${category} / ${exampleName}`;
+    const title = `${categoryLabel(category)} / ${exampleLabel(category, exampleName)}`;
     /** @type {Record<string, Uint8Array>} */
     const out = {};
     /**
@@ -327,17 +352,26 @@ export const buildProjectZip = async ({ files, category, exampleName, deviceType
     };
     await Promise.all([...vendored].map(vendorModule));
 
+    // Discover assets before scaffolding so the standalone entry can initialize classic scripts.
+    const { urls, dynamic } = scanAssetUrls(Object.entries(files).filter(([name]) => /\.(m?js|css)$/.test(name)).map(([, src]) => src));
+    const hasKoreanUi = Object.values(files).some(source => /['"]PlayCanvas Korean['"]/.test(source));
+    if (hasKoreanUi && !urls.includes(KOREAN_UI_FONT)) {
+        urls.push(KOREAN_UI_FONT);
+    }
+
     // scaffold
     add('src/context.mjs', renderContextShim(deviceType));
     add('src/data.json', `${JSON.stringify(data ?? {}, null, 2)}\n`);
-    add('src/main.mjs', MAIN);
-    add('index.html', renderIndexHtml(title));
+    const requiresLegacyGlobal = urls.some(url => /^\/(?:assets\/)?scripts\/.*\.js$/.test(url));
+    if (requiresLegacyGlobal) {
+        add('src/legacy-globals.mjs', LEGACY_PLAYCANVAS_GLOBAL);
+    }
+    add('src/main.mjs', requiresLegacyGlobal ? `import './legacy-globals.mjs';\n${MAIN}` : MAIN);
+    add('index.html', renderIndexHtml(title, hasKoreanUi));
     add('package.json', renderPackageJson(root));
     add('vite.config.mjs', VITE_CONFIG);
 
-    // scan + fetch referenced assets into public/ (paths resolve unchanged under Vite), with the
-    // images any fonts or sprite sheets among them load
-    const { urls, dynamic } = scanAssetUrls([files['example.mjs']]);
+    // Copy referenced files and any associated font, sprite, or atlas pages into public/.
     /** @type {Set<string>} */
     const fetched = new Set();
     /**
@@ -356,7 +390,7 @@ export const buildProjectZip = async ({ files, category, exampleName, deviceType
         }
         const bytes = new Uint8Array(await res.arrayBuffer());
         out[`${root}/public${u}`] = bytes;
-        await Promise.all(jsonImages(u, bytes).map(fetchAsset));
+        await Promise.all(companionImages(u, bytes).map(fetchAsset));
     };
     await Promise.all(urls.map(fetchAsset));
 

@@ -1,6 +1,6 @@
 // @config
 //
-// A living sea of 100 sprites. Each jellyfish changes color, opacity, transform and animation frame independently.
+// 스프라이트 100개가 움직이는 바닷속입니다. 해파리마다 색상, 불투명도, 변환, 애니메이션 프레임을 독립적으로 바꿉니다.
 
 import {
     ADDRESS_CLAMP_TO_EDGE,

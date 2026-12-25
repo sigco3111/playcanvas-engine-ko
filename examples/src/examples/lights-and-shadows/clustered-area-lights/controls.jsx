@@ -52,15 +52,15 @@ export function Controls({ observer }) {
 
     return (
         <>
-            <Panel headerText='Lights'>
-                {toggle('Area Lights', 'lights.areaLights')}
-                {slider('Intensity', 'lights.intensity', 0, 3)}
-                {slider('Bloom', 'lights.bloom', 0, 0.3)}
-                {toggle('Animate', 'lights.animate')}
+            <Panel headerText='광원'>
+                {toggle('면 광원', 'lights.areaLights')}
+                {slider('강도', 'lights.intensity', 0, 3)}
+                {slider('블룸', 'lights.bloom', 0, 0.3)}
+                {toggle('애니메이션', 'lights.animate')}
             </Panel>
-            <Panel headerText='Floor'>
-                {slider('Gloss', 'floor.gloss', 0, 1)}
-                {slider('Metalness', 'floor.metalness', 0, 1)}
+            <Panel headerText='바닥'>
+                {slider('광택', 'floor.gloss', 0, 1)}
+                {slider('금속성', 'floor.metalness', 0, 1)}
             </Panel>
         </>
     );

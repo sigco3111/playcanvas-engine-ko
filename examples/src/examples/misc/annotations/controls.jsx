@@ -12,8 +12,8 @@ import { BindingTwoWay, ColorPicker, LabelGroup, Panel, SliderInput } from '@pla
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Annotations'>
-                <LabelGroup text='Hotspot Size'>
+            <Panel headerText='주석'>
+                <LabelGroup text='핫스폿 크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.hotspotSize' }}
@@ -21,19 +21,19 @@ export function Controls({ observer }) {
                         max={50}
                     />
                 </LabelGroup>
-                <LabelGroup text='Hotspot Color'>
+                <LabelGroup text='핫스폿 색상'>
                     <ColorPicker
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.hotspotColor' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Hover Color'>
+                <LabelGroup text='포인터를 올렸을 때 색상'>
                     <ColorPicker
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.hoverColor' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Opacity'>
+                <LabelGroup text='불투명도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.opacity' }}
@@ -42,7 +42,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Behind Opacity'>
+                <LabelGroup text='가려진 경우의 불투명도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.behindOpacity' }}

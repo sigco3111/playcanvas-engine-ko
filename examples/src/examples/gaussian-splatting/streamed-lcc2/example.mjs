@@ -1,6 +1,7 @@
 // @config
 //
-// Demonstrates streaming an XGRIDS LCC2 level of detail scene of Gaussian Splats, whose splat files can be stored as either SOG or SPZ.
+// XGRIDS LCC2 형식의 여러 상세도(LOD)를 가진 가우시안 스플랫 장면을 스트리밍합니다. 스플랫 파일은 SOG 또는 SPZ로 저장할 수 있습니다.
+//
 //
 // @credit
 // title: Tunis

@@ -1,7 +1,6 @@
 // @config
 //
-// Hidden test for element states the user interface examples don't exercise. Switch the states in
-// the controls, and pause to drag the scroll view.
+// UI 예제가 다루지 않는 요소 상태를 확인하는 숨김 테스트입니다. 조작 패널로 상태를 바꾸고, 일시 정지하여 스크롤 뷰를 드래그할 수 있습니다.
 //
 // @flag HIDDEN
 

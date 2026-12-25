@@ -1,8 +1,6 @@
 // @config
 //
-// An adventure log whose lines are styled with **markup** tags: colored names and loot, outlined
-// damage numbers and a shadowed critical hit. `\[` writes a bracket that doesn't start a tag, and
-// a line with a tag that is never closed is drawn as written.
+// **마크업** 태그로 이름과 전리품에 색을 입히고, 피해 수치에 윤곽선을 넣고, 치명타에는 그림자를 붙인 모험 기록입니다. `\[`로 여는 대괄호를 태그 시작으로 처리하지 않고 표시합니다. 닫히지 않은 태그가 있는 줄은 입력한 그대로 표시합니다.
 
 import {
     AppBase,
@@ -35,8 +33,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -123,24 +121,24 @@ const addLine = (name, properties) => {
     entries.push(line);
 };
 
-addLine('heading', { fontAsset: assets.bold.id, text: 'Adventure Log', fontSize: 30, color: new Color(1, 0.55, 0.2) });
+addLine('heading', { fontAsset: assets.bold.id, text: '모험 기록', fontSize: 30, color: new Color(1, 0.55, 0.2) });
 
 // Each line turns markup on. A tag styles the text up to its closing tag, and tags can be nested
 [
-    '[color="#9aa3b5"]You enter the Sunken Crypt.[/color]',
-    'You found the [color="#ffcc00"]golden key[/color]!',
-    '[color="#7fc8ff"]Aria[/color] hits the [color="#ff7a6e"]Cave Troll[/color] for ' +
-        '[outline color="#c43c2c" thickness="0.8"]42[/outline] damage.',
-    '[shadow color="#8a3000" offset="0.6"][color="#ffb347"]Critical hit![/color][/shadow] ' +
-        'The [color="#ff7a6e"]Cave Troll[/color] is defeated.',
-    '[color="#7fc8ff"]Brom[/color]: back in five, I am \\[AFK]'
+    '[color="#9aa3b5"]가라앉은 지하묘지에 들어왔습니다.[/color]',
+    '[color="#ffcc00"]황금 열쇠[/color]를 찾았습니다!',
+    '[color="#7fc8ff"]아리아[/color]가 [color="#ff7a6e"]동굴 트롤[/color]에게 피해를 ' +
+        '[outline color="#c43c2c" thickness="0.8"]42[/outline] 줬습니다.',
+    '[shadow color="#8a3000" offset="0.6"][color="#ffb347"]치명타![/color][/shadow] ' +
+        '[color="#ff7a6e"]동굴 트롤[/color]을 물리쳤습니다.',
+    '[color="#7fc8ff"]브롬[/color]: 5분 뒤에 올게. \\[AFK]'
 ].forEach((text, i) => addLine(`line ${i}`, { text, enableMarkup: true }));
 
 // A tag that is never closed is a markup error: the engine logs a warning and draws the whole
 // line as written, tags included
-addLine('broken line', { text: '[color="#88e088"]Quest complete: Wolves at the Gate', enableMarkup: true });
+addLine('broken line', { text: '[color="#88e088"]퀘스트 완료: 성문 앞의 늑대', enableMarkup: true });
 addLine('note', {
-    text: 'The line above never closes its color tag, so it is drawn as written.',
+    text: '윗줄의 색상 태그를 닫지 않았으므로 입력한 그대로 표시합니다.',
     fontSize: 20,
     color: MUTED
 });

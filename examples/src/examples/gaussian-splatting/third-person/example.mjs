@@ -1,6 +1,7 @@
 // @config
 //
-// `WASD` Move · `Shift` Sprint · `Space` Jump · `Q` Dance · `Mouse` Orbit camera · `Wheel` Zoom
+// `WASD` 이동 · `Shift` 달리기 · `Space` 점프 · `Q` 춤추기 · `Mouse` 카메라 돌리기 · `Wheel` 확대·축소
+//
 //
 // @credit
 // title: Sunnyvale Heritage Park Museum

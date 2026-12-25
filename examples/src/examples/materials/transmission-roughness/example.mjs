@@ -1,8 +1,6 @@
 // @config
 //
-// This example demonstrates the interaction between roughness and IOR in transmissive materials.
-// Higher IOR values cause more blurriness in transmission as roughness increases, while IOR=1.0
-// produces sharp transmission regardless of roughness.
+// 빛을 통과시키는 머티리얼의 거칠기와 굴절률(IOR)이 서로 어떤 영향을 주는지 보여 줍니다. 굴절률이 높으면 거칠기가 커질수록 투과된 상이 더 흐려집니다. 굴절률이 1.0이면 거칠기와 관계없이 상이 선명합니다.
 
 import {
     AppBase,

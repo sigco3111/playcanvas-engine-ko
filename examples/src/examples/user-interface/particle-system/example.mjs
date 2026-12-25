@@ -1,8 +1,6 @@
 // @config
 //
-// A daily reward card with a sparkling chest. Its **particle systems** are in screen space and on
-// the UI layer, so they are drawn in the hierarchy's order with the elements: over the card and
-// the chest, and under the text and button that come after them. Claim the reward for a burst.
+// 반짝이는 상자가 있는 일일 보상 카드입니다. **파티클 시스템**은 화면 공간의 UI 레이어 위에 있으므로 요소와 함께 계층 순서대로 그려집니다. 카드와 상자보다 위에, 그 뒤에 오는 텍스트와 버튼보다 아래에 그려집니다. 보상을 받으면 파티클이 터집니다.
 
 import {
     AppBase,
@@ -43,8 +41,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData),
     spark: new Asset('spark', 'texture', { url: './assets/textures/spark.png' }, { srgb: true })
 };
@@ -141,7 +139,7 @@ coins.setLocalPosition(-40, 0, 0);
 
 // The card, and the chest in the middle of it
 const card = createElement(screen, 'card', { sprite: panel, color: PANEL, width: 420, height: 500 });
-createElement(card, 'title', { ...text, text: 'Daily Reward', fontSize: 36 }).setLocalPosition(0, 200, 0);
+createElement(card, 'title', { ...text, text: '일일 보상', fontSize: 36 }).setLocalPosition(0, 200, 0);
 const day = createElement(card, 'day', { ...text, fontAsset: assets.font.id, fontSize: 24, color: MUTED });
 day.setLocalPosition(0, 158, 0);
 const chest = createElement(card, 'chest', { sprite: icons, spriteFrame: 0, color: GOLD, width: 160, height: 160 });
@@ -229,13 +227,13 @@ let shown = total;
 let today = 5;
 let next = 0;
 const offer = () => {
-    day.element.text = `Day ${today}`;
-    reward.element.text = `+${200 + today * 10} coins`;
-    label.element.text = 'Claim';
+    day.element.text = `${today}일 차`;
+    reward.element.text = `동전 +${200 + today * 10}`;
+    label.element.text = '받기';
     claim.button.active = true;
     sparkles.particlesystem.play();
 };
-coins.element.text = total.toLocaleString('en-US');
+coins.element.text = total.toLocaleString('ko-KR');
 offer();
 
 // Claiming bursts the sparks, stops the twinkling and adds the coins. The next reward is offered
@@ -246,7 +244,7 @@ claim.button.on('click', () => {
     sparkles.particlesystem.stop();
     total += 200 + today * 10;
     today++;
-    label.element.text = 'Claimed';
+    label.element.text = '받기 완료';
     claim.button.active = false;
     next = 3;
 });
@@ -255,7 +253,7 @@ claim.button.on('click', () => {
 app.on('update', (dt) => {
     if (shown < total) {
         shown = Math.min(shown + dt * 250, total);
-        coins.element.text = Math.floor(shown).toLocaleString('en-US');
+        coins.element.text = Math.floor(shown).toLocaleString('ko-KR');
     }
     if (next > 0) {
         next -= dt;

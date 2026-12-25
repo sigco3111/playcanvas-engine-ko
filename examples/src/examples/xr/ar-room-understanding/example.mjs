@@ -135,7 +135,7 @@ const assets = {
         { url: './assets/cubemaps/xr-studio-env-atlas.png' },
         { type: TEXTURETYPE_RGBP, mipmaps: false }
     ),
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
     click: new Asset('click', 'audio', { url: './assets/sounds/click.mp3' }),
     buttonTexture: new Asset('button', 'texture', { url: './assets/ui/menu-button.png' }, { srgb: true })
 };
@@ -544,6 +544,13 @@ const sizeOf = (thing) => {
     return `${measures.map((size) => size.toFixed(2)).join(' x ')} m`;
 };
 
+const labels = new Map([
+    ['FLOOR', '바닥'], ['WALL', '벽'], ['CEILING', '천장'], ['DOOR', '문'], ['WINDOW', '창문'],
+    ['WALL ART', '벽 장식'], ['TABLE', '탁자'], ['COUCH', '소파'], ['SHELF', '선반'], ['LAMP', '램프'],
+    ['OBJECT', '물체'], ['OTHER', '기타'], ['SURFACE', '표면'], ['HORIZONTAL SURFACE', '수평면'],
+    ['VERTICAL SURFACE', '수직면'], ['CHAIR', '의자'], ['BED', '침대'], ['DESK', '책상']
+]);
+
 const point = new Vec3();
 const middle = new Vec3();
 const inverse = new Quat();
@@ -591,7 +598,7 @@ const follow = (scan, thing) => {
         rotation.transformVector(middle, middle).add(position);
         thing.box.worldTransform = boxTransform.setTRS(middle, rotation, Vec3.ONE);
     }
-    thing.label = `${thing.name}\n${sizeOf(thing)}`;
+    thing.label = `${labels.get(thing.name) ?? thing.name}\n${sizeOf(thing)}`;
 };
 
 /**
@@ -1028,10 +1035,10 @@ app.on('update', () => {
 // happened when the room setup can't open
 const hint = createText(26);
 const HINTS = {
-    headset: 'Point at a wall, the floor or a piece of furniture\nto see what your headset knows it as',
-    phone: 'Move your phone slowly to find surfaces,\nthen aim the middle of the screen at one',
-    none: "Your headset hasn't shared any of this room.\nPress SET UP ROOM on the menu (left palm or X)",
-    nothing: "This page can't see your room: the browser\ndoesn't share it, or you didn't allow it"
+    headset: '벽, 바닥 또는 가구를 가리키면\n헤드셋이 인식한 종류가 표시됩니다.',
+    phone: '휴대전화를 천천히 움직여 표면을 찾으세요.\n그다음 화면 중앙을 찾은 표면에 맞추세요.',
+    none: "헤드셋이 방 정보를 공유하지 않았습니다.\n메뉴에서 방 설정을 누르세요(왼손 손바닥 또는 X).",
+    nothing: "이 페이지는 방을 확인할 수 없습니다.\n브라우저가 정보를 공유하지 않거나 권한이 없습니다."
 };
 
 // the hint shows for this long at least, and on a headset, when nothing of the room has turned up
@@ -1095,8 +1102,8 @@ menu.addComponent('script');
 menu.script.create(XrMenu, {
     properties: {
         menuItems: [
-            { label: 'SET UP ROOM', eventName: 'menu:setup' },
-            { label: 'EXIT AR', eventName: 'menu:exit' }
+            { label: '방 설정', eventName: 'menu:setup' },
+            { label: 'AR 종료', eventName: 'menu:exit' }
         ],
         buttonWidth: 0.1,
         clickSound: assets.click,
@@ -1106,19 +1113,19 @@ menu.script.create(XrMenu, {
 });
 app.root.addChild(menu);
 
-// SET UP ROOM opens the headset's room setup, where you mark out your walls and furniture. A session
+// 방 설정 opens the headset's room setup, where you mark out your walls and furniture. A session
 // can open it only once.
 let setUp = false;
 app.on('menu:setup', () => {
     if (setUp) {
-        showNotice('The room setup opens once each time you enter AR.\nLeave AR and enter again to open it again');
+        showNotice('방 설정은 AR을 시작할 때마다 한 번만 열 수 있습니다.\n다시 열려면 AR을 종료했다가 시작하세요.');
         return;
     }
     setUp = true;
     app.xr.initiateRoomCapture((err) => {
         if (!err) return;
         setUp = false;
-        showNotice(`The room setup did not open:\n${err.message}`);
+        showNotice(`방 설정을 열지 못했습니다.\n${err.message}`);
     });
 });
 app.on('menu:exit', () => app.xr.end());
@@ -1142,19 +1149,19 @@ if (app.xr.supported) {
     const update = () => {
         button.disabled = !available();
         if (!available()) {
-            message('Immersive AR is not available. Open this page in the browser of an AR headset or phone.');
+            message('몰입형 AR을 사용할 수 없습니다. AR 헤드셋이나 휴대전화의 브라우저로 이 페이지를 여세요.');
             return;
         }
         const planes = app.xr.planeDetection.supported;
         const meshes = app.xr.meshDetection.supported;
         if (!planes && !meshes) {
-            message('This browser shares nothing of your room in AR: it supports neither plane nor mesh detection.');
+            message('이 브라우저는 평면 감지와 메시 감지를 모두 지원하지 않아 AR에 방 정보를 제공하지 않습니다.');
             return;
         }
         let text =
-            'In AR, see the floor, walls and furniture that your headset knows of your room, and point at one to see what it is and how big.';
-        if (!meshes) text += ' This browser finds surfaces, but not furniture.';
-        if (!planes) text += ' This browser knows furniture, but not surfaces.';
+            'AR에서 헤드셋이 인식한 바닥, 벽과 가구를 볼 수 있습니다. 그중 하나를 가리키면 종류와 크기가 표시됩니다.';
+        if (!meshes) text += ' 이 브라우저는 표면을 찾을 수 있지만 가구는 인식하지 못합니다.';
+        if (!planes) text += ' 이 브라우저는 가구를 인식하지만 표면을 찾지 못합니다.';
         message(text);
     };
 
@@ -1168,7 +1175,7 @@ if (app.xr.supported) {
             planeDetection: true,
             meshDetection: true,
             callback: (err) => {
-                if (err) message(`Immersive AR failed to start: ${err.message}`);
+                if (err) message(`몰입형 AR을 시작하지 못했습니다: ${err.message}`);
             }
         });
     });
@@ -1212,5 +1219,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다.');
 }

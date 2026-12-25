@@ -12,8 +12,8 @@ import { BindingTwoWay, LabelGroup, Panel, SliderInput, SelectInput } from '@pla
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Indirect Radix Sort Test'>
-                <LabelGroup text='Elements (K)'>
+            <Panel headerText='간접 기수 정렬 테스트'>
+                <LabelGroup text='요소 수(천 단위)'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'options.elementsK' }}
@@ -22,19 +22,19 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Bits'>
+                <LabelGroup text='비트'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'options.bits' }}
                         options={[
-                            { v: 4, t: '4 bits (1 pass)' },
-                            { v: 8, t: '8 bits (2 passes)' },
-                            { v: 12, t: '12 bits (3 passes)' },
-                            { v: 16, t: '16 bits (4 passes)' },
-                            { v: 20, t: '20 bits (5 passes)' },
-                            { v: 24, t: '24 bits (6 passes)' },
-                            { v: 28, t: '28 bits (7 passes)' },
-                            { v: 32, t: '32 bits (8 passes)' }
+                            { v: 4, t: '4비트(1패스)' },
+                            { v: 8, t: '8비트(2패스)' },
+                            { v: 12, t: '12비트(3패스)' },
+                            { v: 16, t: '16비트(4패스)' },
+                            { v: 20, t: '20비트(5패스)' },
+                            { v: 24, t: '24비트(6패스)' },
+                            { v: 28, t: '28비트(7패스)' },
+                            { v: 32, t: '32비트(8패스)' }
                         ]}
                     />
                 </LabelGroup>

@@ -1,9 +1,8 @@
 // @config
-// @flag WEBGL_DISABLED
 //
-// A compute shader moves the vertices of a mesh every frame, turning it into a liquid, iridescent
-// blob. It writes the new positions and normals straight into the vertex buffer of the mesh, which
-// is then rendered as usual. The glowing wireframe draws the same mesh, showing its vertices move.
+// 컴퓨트 셰이더가 매 프레임 메시 정점을 이동시켜 무지갯빛 액체 덩어리를 만듭니다. 새 정점 위치와 법선을 메시의 정점 버퍼에 직접 기록한 다음 평소처럼 렌더링합니다. 빛나는 와이어프레임은 같은 메시를 그려 정점의 이동을 보여 줍니다.
+//
+// @flag WEBGL_DISABLED
 
 import {
     AppBase,

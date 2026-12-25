@@ -19,32 +19,32 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Debug'>
-                <LabelGroup text='View'>
+            <Panel headerText='디버그'>
+                <LabelGroup text='보기'>
                     <SelectInput
                         type='string'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.debug' }}
                         value={observer.get('settings.debug') || 'none'}
                         options={[
-                            { v: 'none', t: 'Composed frame' },
-                            { v: 'depth', t: 'Scene depth' },
-                            { v: 'scene', t: 'Scene color' },
-                            { v: 'dofcoc', t: 'DOF circle of confusion' },
-                            { v: 'dofblur', t: 'DOF blur' }
+                            { v: 'none', t: '합성 프레임' },
+                            { v: 'depth', t: '장면 깊이' },
+                            { v: 'scene', t: '장면 색상' },
+                            { v: 'dofcoc', t: '피사계 심도 착란원' },
+                            { v: 'dofblur', t: '피사계 심도 흐림' }
                         ]}
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Fog'>
-                <LabelGroup text='Enabled'>
+            <Panel headerText='안개'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Density'>
+                <LabelGroup text='밀도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.density' }}
@@ -53,7 +53,7 @@ export function Controls({ observer }) {
                         precision={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='Anisotropy'>
+                <LabelGroup text='이방성'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.anisotropy' }}
@@ -62,7 +62,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Intensity'>
+                <LabelGroup text='강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.intensity' }}
@@ -71,7 +71,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Max distance'>
+                <LabelGroup text='최대 거리'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.maxDistance' }}
@@ -80,7 +80,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Steps'>
+                <LabelGroup text='단계 수'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.steps' }}
@@ -90,15 +90,15 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Depth of field'>
-                <LabelGroup text='Enabled'>
+            <Panel headerText='피사계 심도'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.dof.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Focus size'>
+                <LabelGroup text='초점 크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.dof.focusSize' }}
@@ -107,7 +107,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Focus range'>
+                <LabelGroup text='초점 범위'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.dof.focusRange' }}
@@ -116,7 +116,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Blur radius'>
+                <LabelGroup text='흐림 반지름'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.dof.blurRadius' }}
@@ -126,8 +126,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Sky'>
-                <LabelGroup text='Time'>
+            <Panel headerText='하늘'>
+                <LabelGroup text='시간'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.sky.time' }}
@@ -136,7 +136,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Rotation'>
+                <LabelGroup text='회전'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.sky.rotation' }}
@@ -145,7 +145,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Exposure'>
+                <LabelGroup text='노출'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.sky.exposure' }}

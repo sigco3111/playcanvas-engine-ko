@@ -134,7 +134,7 @@ const assets = {
         { url: './assets/cubemaps/xr-studio-env-atlas.png' },
         { type: TEXTURETYPE_RGBP, mipmaps: false }
     ),
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
     click: new Asset('click', 'audio', { url: './assets/sounds/click.mp3' }),
     buttonTexture: new Asset('button', 'texture', { url: './assets/ui/menu-button.png' }, { srgb: true })
 };
@@ -152,9 +152,9 @@ app.start();
 // by the environment, each with a soft contact shadow.
 /** @type {Record<string, { asset: typeof assets.clock, name: string }>} */
 const PIECES = {
-    wall: { asset: assets.clock, name: 'CLOCK' },
-    table: { asset: assets.lamp, name: 'LAMP' },
-    floor: { asset: assets.plant, name: 'PLANT' }
+    wall: { asset: assets.clock, name: '시계' },
+    table: { asset: assets.lamp, name: '램프' },
+    floor: { asset: assets.plant, name: '화분' }
 };
 
 // the hands of each clock: hour, minute and second
@@ -485,8 +485,7 @@ try {
 }
 const store = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
 
-const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const DAYS = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
 
 /**
  * @param {number} time - When a piece was placed, in milliseconds since 1970.
@@ -496,12 +495,12 @@ const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', '
 const placedText = (time) => {
     const date = new Date(time);
     const now = new Date();
-    let day = `${date.getDate()} ${MONTHS[date.getMonth()]}`;
-    if (date.toDateString() === now.toDateString()) day = 'TODAY';
+    let day = `${date.getMonth() + 1}월 ${date.getDate()}일`;
+    if (date.toDateString() === now.toDateString()) day = '오늘';
     else if (now.getTime() - time < 6 * 24 * 3600 * 1000) day = DAYS[date.getDay()];
     const hours = String(date.getHours()).padStart(2, '0');
     const minutes = String(date.getMinutes()).padStart(2, '0');
-    return `PLACED ${day} ${hours}:${minutes}`;
+    return `배치: ${day} ${hours}:${minutes}`;
 };
 
 // ----- Placing -----
@@ -608,7 +607,7 @@ const anchorPiece = (entry) => {
         anchor.persist((err, uuid) => {
             const here = placed.includes(entry);
             if (!uuid) {
-                if (here) showNote(entry, 'NOT SAVED', 3);
+                if (here) showNote(entry, '저장되지 않음', 3);
                 return;
             }
 
@@ -621,7 +620,7 @@ const anchorPiece = (entry) => {
             entry.uuid = uuid;
             saved[uuid] = { surface: entry.surface, time: entry.time };
             store();
-            if (here) showNote(entry, 'SAVED', 2);
+            if (here) showNote(entry, '저장됨', 2);
         });
     });
 };
@@ -852,14 +851,14 @@ app.on('update', (/** @type {number} */ dt) => {
 // In AR, a hint floats in front of you until you place a piece. It says whether what you place
 // comes back next time: in a browser that keeps anchors between sessions, it does.
 const kept = app.xr.anchors.persistence
-    ? 'What you place will still be there next time'
-    : 'What you place stays put until you leave AR';
+    ? '다음에 AR을 시작해도 물체가 제자리에 나타납니다.'
+    : 'AR을 종료할 때까지 물체가 제자리에 있습니다.';
 const hint = createText(26);
 const HINTS = {
-    headset: `Point at a wall, a table or the floor, and pull\nthe trigger or pinch to place a piece there.\n${kept}`,
-    phone: `Move your phone slowly to find surfaces,\nthen tap to place a piece on the ring.\n${kept}`,
-    none: "No surfaces found yet. If your room isn't set up,\nset it up in your headset's settings",
-    unavailable: 'This browser finds no surfaces:\nit does not support hit testing'
+    headset: `벽, 탁자 또는 바닥을 가리킨 뒤 트리거를 당기거나\n손가락을 모아 그 자리에 물체를 놓으세요.\n${kept}`,
+    phone: `휴대전화를 천천히 움직여 표면을 찾으세요.\n그다음 탭하여 고리 위에 물체를 놓으세요.\n${kept}`,
+    none: "아직 표면을 찾지 못했습니다. 방을 설정하지 않았다면\n헤드셋 설정에서 방을 설정하세요",
+    unavailable: '이 브라우저는 히트 테스트를 지원하지 않아\n표면을 찾을 수 없습니다'
 };
 
 // on a headset, when no surface turns up for this long, the hint says why there may be none
@@ -911,8 +910,8 @@ menu.addComponent('script');
 menu.script.create(XrMenu, {
     properties: {
         menuItems: [
-            { label: 'CLEAR', eventName: 'menu:clear' },
-            { label: 'EXIT AR', eventName: 'menu:exit' }
+            { label: '지우기', eventName: 'menu:clear' },
+            { label: 'AR 종료', eventName: 'menu:exit' }
         ],
         clickSound: assets.click,
         fontAsset: assets.font,
@@ -950,15 +949,15 @@ if (app.xr.supported) {
     const available = () => app.xr.isAvailable(XRTYPE_AR);
     const update = () => {
         button.disabled = !available();
-        let text = 'Immersive AR is not available. Open this page in the browser of an AR headset or phone.';
+        let text = '몰입형 AR을 사용할 수 없습니다. AR 헤드셋이나 휴대전화의 브라우저로 이 페이지를 여세요.';
         if (available()) {
-            text = 'In AR, place a clock, a lamp or a plant on a wall, a table or the floor. ';
+            text = 'AR에서 시계, 램프 또는 화분을 벽, 탁자 또는 바닥에 놓을 수 있습니다. ';
             if (!app.xr.anchors.supported) {
-                text += 'This browser does not support anchors, so they may drift from where you put them.';
+                text += '이 브라우저는 앵커를 지원하지 않아 놓은 물체가 제자리에서 벗어날 수 있습니다.';
             } else if (!app.xr.anchors.persistence) {
-                text += 'They stay where you put them until you leave AR: this browser does not keep anchors.';
+                text += '이 브라우저는 앵커를 저장하지 않으므로 AR을 종료할 때까지만 물체가 제자리에 있습니다.';
             } else {
-                text += 'They stay where you put them, and come back the next time you enter AR.';
+                text += '물체가 제자리에 머무르며, 다음에 AR을 시작하면 같은 위치에 나타납니다.';
             }
         }
         message(text);
@@ -973,7 +972,7 @@ if (app.xr.supported) {
         camera.camera.startXr(XRTYPE_AR, XRSPACE_LOCALFLOOR, {
             anchors: true,
             callback: (err) => {
-                if (err) message(`Immersive AR failed to start: ${err.message}`);
+                if (err) message(`몰입형 AR을 시작하지 못했습니다: ${err.message}`);
             }
         });
     });
@@ -1017,5 +1016,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다.');
 }

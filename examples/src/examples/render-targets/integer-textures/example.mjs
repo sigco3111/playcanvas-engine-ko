@@ -1,6 +1,6 @@
 // @config
 //
-// `Click` Add sand · `Shift-click` Remove sand · `Space` Reset
+// `Click` 모래 추가 · `Shift-click` 모래 제거 · `Space` 초기화
 
 import {
     ADDRESS_CLAMP_TO_EDGE,

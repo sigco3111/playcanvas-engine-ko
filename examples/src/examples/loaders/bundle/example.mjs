@@ -1,8 +1,6 @@
 // @config
 //
-// Loads several assets from a single bundle: a tar archive of their files. The statue model with
-// its textures, and the environment atlas lighting the scene, are downloaded as one file, and each
-// asset is then loaded from the archive instead of being requested separately.
+// 여러 에셋 파일을 묶은 tar 아카이브에서 에셋을 불러옵니다. 동상과 그 텍스처, 장면의 조명에 쓰는 환경 아틀라스를 한 파일로 내려받은 다음, 별도로 요청하는 대신 아카이브 안에서 각각 불러옵니다.
 
 import {
     AppBase,

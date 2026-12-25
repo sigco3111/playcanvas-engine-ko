@@ -1,11 +1,10 @@
 // @config
 //
-// Blast a gaussian splat room apart into compute shader particles, which take on the colors of the
-// scene and bounce off its voxels. The reusable effect is in scene-particles-effect.mjs.
+// 스플랫으로 만든 방을 컴퓨트 셰이더 파티클로 분해합니다. 파티클은 장면의 색을 물려받으며 장면의 복셀에 닿으면 튕깁니다. 재사용할 수 있는 효과 코드는 `scene-particles-effect.mjs`에 있습니다.
+//
+// `LMB` 시점 이동 · `RMB` 폭발 효과 · `WASD` `QE` 이동 · `Shift` 빠르게 이동 · `Wheel` 브러시 크기 · `Space` 중력 우물
 //
 // @flag WEBGL_DISABLED
-//
-// `LMB` Look · `RMB` Blast · `WASD` `QE` Move · `Shift` Fast · `Wheel` Brush size · `Space` Gravity well
 //
 // @credit
 // title: SA3D_R&D_XP47

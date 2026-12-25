@@ -1,6 +1,7 @@
 // @config
 //
-// Procedural shapes rendered using gaussian splats. Demonstrates lines, text and image-based splats.
+// 절차적으로 만든 도형을 가우시안 스플랫으로 렌더링합니다. 선, 텍스트, 이미지 기반 스플랫을 보여 줍니다.
+//
 //
 // @credit
 // title: Bicycle

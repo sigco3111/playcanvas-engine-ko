@@ -1,7 +1,7 @@
 // @config
 //
-// This example shows how a custom shader created using {accent:ShaderMaterial} can cast shadows,
-// including shadows of skinned, morphed and alpha-tested meshes, for all supported shadow types.
+// {accent:ShaderMaterial}로 작성한 사용자 정의 셰이더가 지원되는 모든 그림자 유형에서 그림자를 드리우는 방법을 보여 줍니다. 스키닝, 모핑, 알파 테스트를 쓰는 메시를 포함합니다.
+//
 //
 // @credit
 // title: MorphStressTest

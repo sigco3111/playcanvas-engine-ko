@@ -1,6 +1,6 @@
 // @config
 //
-// Test example for ComputeRadixSort - GPU radix sort using 4-bit compute shaders
+// `ComputeRadixSort`를 검사합니다. 컴퓨트 셰이더를 사용하는 4비트 GPU 기수 정렬입니다.
 //
 // @flag WEBGL_DISABLED
 // @flag HIDDEN

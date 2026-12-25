@@ -1,6 +1,6 @@
 // @config
 //
-// This example demonstrates AABB-based cropping of gaussian splats with animated bounds.
+// 움직이는 축 정렬 경계 상자(AABB)를 기준으로 가우시안 스플랫을 자릅니다.
 
 import {
     AppBase,

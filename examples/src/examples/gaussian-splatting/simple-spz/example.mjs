@@ -1,8 +1,6 @@
 // @config
 //
-// Basic example showing a Gaussian Splat loaded from an spz file (https://github.com/nianticlabs/spz).
-// The spz parser is not part of the engine - it is registered with the gsplat resource handler by
-// the application.
+// [SPZ 파일](https://github.com/nianticlabs/spz)에서 가우시안 스플랫을 불러오는 기본 예제입니다. SPZ 파서는 엔진에 내장되어 있지 않으므로 앱에서 `gsplat` 리소스 핸들러에 등록합니다.
 
 import {
     AppBase,

@@ -20,21 +20,21 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Settings'>
-                <LabelGroup text='Renderer'>
+            <Panel headerText='설정'>
+                <LabelGroup text='렌더러'>
                     <SelectInput
                         type='number'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'renderer' }}
                         value={observer.get('renderer') ?? 0}
                         options={[
-                            { v: 0, t: 'Auto' },
-                            { v: 1, t: 'Raster (CPU Sort)' },
-                            { v: 2, t: 'Raster (GPU Sort)' }
+                            { v: 0, t: '자동' },
+                            { v: 1, t: '래스터 (CPU 정렬)' },
+                            { v: 2, t: '래스터 (GPU 정렬)' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Hue Animation'>
+                <LabelGroup text='색조 애니메이션'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -42,7 +42,7 @@ export function Controls({ observer }) {
                         value={observer.get('colorize')}
                     />
                 </LabelGroup>
-                <LabelGroup text='Splat Budget'>
+                <LabelGroup text='스플랫 한도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'splatBudget' }}
@@ -53,8 +53,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Stats'>
-                <LabelGroup text='GSplat Count'>
+            <Panel headerText='통계'>
+                <LabelGroup text='가우시안 스플랫 수'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.gsplats' }}

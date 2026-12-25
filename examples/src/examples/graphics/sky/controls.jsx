@@ -22,32 +22,32 @@ import { SKYTYPE_BOX, SKYTYPE_DOME, SKYTYPE_INFINITE } from 'playcanvas';
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Sky'>
-                <LabelGroup text='Preset'>
+            <Panel headerText='하늘'>
+                <LabelGroup text='프리셋'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.skybox.preset' }}
                         type='string'
                         options={[
-                            { v: 'Street Dome', t: 'Street Dome' },
-                            { v: 'Street Infinite', t: 'Street Infinite' },
-                            { v: 'Room', t: 'Room' }
+                            { v: 'Street Dome', t: '거리 돔' },
+                            { v: 'Street Infinite', t: '거리(무한)' },
+                            { v: 'Room', t: '방' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Type'>
+                <LabelGroup text='유형'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.skybox.type' }}
                         type='string'
                         options={[
-                            { v: SKYTYPE_INFINITE, t: 'Infinite' },
-                            { v: SKYTYPE_BOX, t: 'Box' },
-                            { v: SKYTYPE_DOME, t: 'Dome' }
+                            { v: SKYTYPE_INFINITE, t: '무한' },
+                            { v: SKYTYPE_BOX, t: '상자' },
+                            { v: SKYTYPE_DOME, t: '돔' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Exposure'>
+                <LabelGroup text='노출'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.skybox.exposure' }}
@@ -56,7 +56,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Rotation'>
+                <LabelGroup text='회전'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.skybox.rotation' }}
@@ -65,7 +65,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Scale'>
+                <LabelGroup text='배율'>
                     <VectorInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.skybox.scale' }}
@@ -73,7 +73,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Position'>
+                <LabelGroup text='위치'>
                     <VectorInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.skybox.position' }}
@@ -81,7 +81,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Tripod Y'>
+                <LabelGroup text='삼각대 Y'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.skybox.tripodY' }}
@@ -91,15 +91,15 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Color Enhance'>
-                <LabelGroup text='enabled'>
+            <Panel headerText='색상 보정'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.colorEnhance.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='shadows'>
+                <LabelGroup text='어두운 영역'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.colorEnhance.shadows' }}
@@ -108,7 +108,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='highlights'>
+                <LabelGroup text='밝은 영역'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.colorEnhance.highlights' }}
@@ -117,7 +117,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='midtones'>
+                <LabelGroup text='중간 톤'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.colorEnhance.midtones' }}
@@ -126,7 +126,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='vibrance'>
+                <LabelGroup text='생동감'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.colorEnhance.vibrance' }}
@@ -135,7 +135,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='dehaze'>
+                <LabelGroup text='안개 제거'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.colorEnhance.dehaze' }}

@@ -1,7 +1,7 @@
 // @config
 //
-// The same mesh uncompressed, and compressed with **meshopt** and **Draco**, each labeled with its
-// file size, vertices and triangles.
+// 같은 메시를 압축하지 않은 경우와 **meshopt**, **Draco**로 각각 압축한 경우로 나눠 보여 줍니다. 파일 크기, 정점 수, 삼각형 수를 각각 표시합니다.
+//
 //
 // @credit
 // title: Stanford Dragon
@@ -96,16 +96,16 @@ app.on('destroy', () => {
 
 // The same model in each format, in the order they stand in the scene
 const models = [
-    { name: 'Uncompressed', url: './assets/models/stanford-dragon.glb' },
-    { name: 'Meshopt', url: './assets/models/stanford-dragon-meshopt.glb' },
-    { name: 'Draco', url: './assets/models/stanford-dragon-draco.glb' }
+    { name: 'Uncompressed', label: '비압축', url: './assets/models/stanford-dragon.glb' },
+    { name: 'Meshopt', label: 'Meshopt', url: './assets/models/stanford-dragon-meshopt.glb' },
+    { name: 'Draco', label: 'Draco', url: './assets/models/stanford-dragon-draco.glb' }
 ];
 
 // Fetch each file to know its size, and hand its bytes to the asset so it isn't downloaded twice
 const loaded = await Promise.all(
-    models.map(async ({ name, url }) => {
+    models.map(async ({ name, label, url }) => {
         const contents = await (await fetch(url)).arrayBuffer();
-        return { name, size: contents.byteLength, asset: new Asset(name, 'container', { url, contents }) };
+        return { name, displayName: label, size: contents.byteLength, asset: new Asset(name, 'container', { url, contents }) };
     })
 );
 
@@ -116,8 +116,8 @@ const assets = {
         { url: './assets/cubemaps/helipad-env-atlas.png' },
         { type: TEXTURETYPE_RGBP, mipmaps: false }
     ),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
-    regular: new Asset('regular', 'font', { url: './assets/fonts/roboto-regular.json' })
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
+    regular: new Asset('regular', 'font', { url: './assets/fonts/roboto-hangul-regular.json' })
 };
 
 await new Promise((resolve) => {
@@ -185,7 +185,7 @@ const countGeometry = (asset) => {
 // Place the models side by side, each with a label under it
 const DARK = new Color(0.05, 0.05, 0.07);
 const bounds = new BoundingBox(new Vec3(), new Vec3());
-const placed = loaded.map(({ name, size, asset }, i) => {
+const placed = loaded.map(({ name, displayName, size, asset }, i) => {
     const entity = asset.resource.instantiateRenderEntity();
     app.root.addChild(entity);
     if (i === 0) {
@@ -206,7 +206,7 @@ const placed = loaded.map(({ name, size, asset }, i) => {
     createElement(label, 'name', {
         type: ELEMENTTYPE_TEXT,
         fontAsset: assets.bold.id,
-        text: name,
+        text: displayName,
         fontSize: 24,
         outlineColor: DARK,
         outlineThickness: 0.5,
@@ -217,9 +217,9 @@ const placed = loaded.map(({ name, size, asset }, i) => {
         type: ELEMENTTYPE_TEXT,
         fontAsset: assets.regular.id,
         text: [
-            `${(size / (1024 * 1024)).toFixed(2)} MB`,
-            `${vertices.toLocaleString()} vertices`,
-            `${triangles.toLocaleString()} triangles`
+            `${(size / (1024 * 1024)).toFixed(2)} MiB`,
+            `정점 ${vertices.toLocaleString('ko-KR')}개`,
+            `삼각형 ${triangles.toLocaleString('ko-KR')}개`
         ].join('\n'),
         fontSize: 16,
         lineHeight: 20,
@@ -283,7 +283,7 @@ app.on('update', () => {
         // Hide the label when its model is behind the camera
         camera.camera.viewMatrix.transformPoint(point, view);
         label.enabled = view.z < 0;
-        label.setLocalPosition(onCanvas.x * units, (canvas.clientHeight - lowest) * units - 8, 0);
+        label.setLocalPosition(onCanvas.x * units, (canvas.clientHeight - lowest) * units - 18, 0);
     });
 });
 

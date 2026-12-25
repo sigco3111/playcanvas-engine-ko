@@ -21,8 +21,8 @@ import { DEPTHRESOLVE_MAX, DEPTHRESOLVE_MIN, DEPTHRESOLVE_SAMPLE0 } from 'playca
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Depth Fog'>
-                <LabelGroup text='Split'>
+            <Panel headerText='깊이 안개'>
+                <LabelGroup text='분할'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.split' }}
@@ -31,19 +31,19 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Resolve Mode'>
+                <LabelGroup text='리졸브 모드'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.mode' }}
                         type='string'
                         options={[
-                            { v: DEPTHRESOLVE_MIN, t: 'Min' },
-                            { v: DEPTHRESOLVE_MAX, t: 'Max' },
-                            { v: DEPTHRESOLVE_SAMPLE0, t: 'Sample 0' }
+                            { v: DEPTHRESOLVE_MIN, t: '최솟값' },
+                            { v: DEPTHRESOLVE_MAX, t: '최댓값' },
+                            { v: DEPTHRESOLVE_SAMPLE0, t: '샘플 0' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Fog Density'>
+                <LabelGroup text='안개 밀도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.density' }}
@@ -52,7 +52,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Pixel Scale'>
+                <LabelGroup text='픽셀 배율'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.pixelScale' }}
@@ -62,7 +62,7 @@ export function Controls({ observer }) {
                         step={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Animate'>
+                <LabelGroup text='애니메이션 재생'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

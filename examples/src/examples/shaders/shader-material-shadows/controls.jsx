@@ -24,8 +24,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Shadow Settings'>
-                <LabelGroup text='Shadow Type'>
+            <Panel headerText='그림자 설정'>
+                <LabelGroup text='그림자 유형'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.shadowType' }}

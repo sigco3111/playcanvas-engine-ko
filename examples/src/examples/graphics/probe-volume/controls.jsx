@@ -17,9 +17,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
  */
 
 const presetOptions = [
-    { v: 0, t: 'Midday' },
-    { v: 1, t: 'Sunset' },
-    { v: 2, t: 'Night' }
+    { v: 0, t: '한낮' },
+    { v: 1, t: '일몰' },
+    { v: 2, t: '밤' }
 ];
 
 const formatOptions = [
@@ -36,8 +36,8 @@ const faceSizeOptions = [
 ];
 
 const sourceOptions = [
-    { v: 'gbuffer', t: 'G-buffer' },
-    { v: 'scene', t: 'Scene' }
+    { v: 'gbuffer', t: 'G 버퍼' },
+    { v: 'scene', t: '장면' }
 ];
 
 // the values of the observer the buttons follow
@@ -147,27 +147,27 @@ export function Controls({ observer }) {
     );
     return (
         <>
-            <Panel headerText='Lighting'>
-                <LabelGroup text='Preset'>
+            <Panel headerText='조명'>
+                <LabelGroup text='프리셋'>
                     {select('settings.preset', presetOptions, 'number')}
                 </LabelGroup>
-                <LabelGroup text='Probes lighting'>{toggle('settings.probes')}</LabelGroup>
-                <LabelGroup text='Probe intensity'>
+                <LabelGroup text='프로브 조명'>{toggle('settings.probes')}</LabelGroup>
+                <LabelGroup text='프로브 강도'>
                     {slider('settings.intensity', 0, 3, 2)}
                 </LabelGroup>
-                <LabelGroup text='Sharper SH'>{toggle('settings.shSharpening')}</LabelGroup>
-                <LabelGroup text='Leak reduction'>{toggle('settings.leakReduction')}</LabelGroup>
-                <LabelGroup text='Visibility'>{toggle('settings.visibility')}</LabelGroup>
-                <LabelGroup text='Reflection occlusion'>
+                <LabelGroup text='선명한 구면 조화 함수'>{toggle('settings.shSharpening')}</LabelGroup>
+                <LabelGroup text='빛샘 줄이기'>{toggle('settings.leakReduction')}</LabelGroup>
+                <LabelGroup text='가시성'>{toggle('settings.visibility')}</LabelGroup>
+                <LabelGroup text='반사 차폐'>
                     {toggle('settings.reflectionOcclusion')}
                 </LabelGroup>
-                <LabelGroup text='Normal bias'>{slider('settings.normalBias', 0, 1, 2)}</LabelGroup>
-                <LabelGroup text='Format'>{select('settings.format', formatOptions)}</LabelGroup>
-                <LabelGroup text='Show probes'>{toggle('settings.showProbes')}</LabelGroup>
-                <LabelGroup text='Characters'>{toggle('settings.characters')}</LabelGroup>
+                <LabelGroup text='법선 바이어스'>{slider('settings.normalBias', 0, 1, 2)}</LabelGroup>
+                <LabelGroup text='형식'>{select('settings.format', formatOptions)}</LabelGroup>
+                <LabelGroup text='프로브 표시'>{toggle('settings.showProbes')}</LabelGroup>
+                <LabelGroup text='캐릭터'>{toggle('settings.characters')}</LabelGroup>
             </Panel>
-            <Panel ref={bakingPanel} headerText='Baking' collapsible>
-                <LabelGroup text='Status'>{info('bake.status')}</LabelGroup>
+            <Panel ref={bakingPanel} headerText='베이킹' collapsible>
+                <LabelGroup text='상태'>{info('bake.status')}</LabelGroup>
                 <Observed
                     observer={observer}
                     paths={progressPaths}
@@ -180,17 +180,17 @@ export function Controls({ observer }) {
                         />
                     )}
                 />
-                <LabelGroup text='Probes'>{info('bake.probes')}</LabelGroup>
-                <LabelGroup text='Geometry'>{info('bake.geometry')}</LabelGroup>
-                <LabelGroup text='Lighting'>{info('bake.lighting')}</LabelGroup>
-                <Panel ref={volumePanel} headerText='Probe volume'>
+                <LabelGroup text='프로브'>{info('bake.probes')}</LabelGroup>
+                <LabelGroup text='지오메트리'>{info('bake.geometry')}</LabelGroup>
+                <LabelGroup text='조명'>{info('bake.lighting')}</LabelGroup>
+                <Panel ref={volumePanel} headerText='프로브 볼륨'>
                     <Observed
                         observer={observer}
                         paths={editVolumePaths}
                         render={([editVolume, capturing], props) => (
                             <Button
                                 {...props}
-                                text={editVolume ? 'Done editing' : 'Edit probes'}
+                                text={editVolume ? '편집 완료' : '프로브 편집'}
                                 enabled={!capturing}
                                 onClick={() =>
                                     observer.set(
@@ -201,42 +201,42 @@ export function Controls({ observer }) {
                             />
                         )}
                     />
-                    <LabelGroup text='Spacing'>{slider('settings.spacing', 0.2, 8, 1)}</LabelGroup>
-                    <LabelGroup text='Face size'>
+                    <LabelGroup text='간격'>{slider('settings.spacing', 0.2, 8, 1)}</LabelGroup>
+                    <LabelGroup text='면 크기'>
                         {select('settings.faceSize', faceSizeOptions, 'number')}
                     </LabelGroup>
-                    <LabelGroup text='Capture emissive'>{toggle('settings.emissive')}</LabelGroup>
-                    <LabelGroup text='Validity'>{toggle('settings.validity')}</LabelGroup>
-                    <LabelGroup text='Virtual offset'>
+                    <LabelGroup text='발광 캡처'>{toggle('settings.emissive')}</LabelGroup>
+                    <LabelGroup text='유효성'>{toggle('settings.validity')}</LabelGroup>
+                    <LabelGroup text='가상 오프셋'>
                         {toggle('settings.virtualOffset')}
                     </LabelGroup>
                 </Panel>
-                <Panel ref={lightingPanel} headerText='Lighting of the preset'>
-                    <LabelGroup text='Sun elevation'>
+                <Panel ref={lightingPanel} headerText='프리셋 조명'>
+                    <LabelGroup text='태양 고도각'>
                         {slider('settings.elevation', -30, 90, 0)}
                     </LabelGroup>
-                    <LabelGroup text='Sky rotation'>
+                    <LabelGroup text='하늘 회전'>
                         {slider('settings.rotation', 0, 360, 0)}
                     </LabelGroup>
-                    <LabelGroup text='Sun intensity'>
+                    <LabelGroup text='태양광 강도'>
                         {slider('settings.sunIntensity', 0, 8, 2)}
                     </LabelGroup>
-                    <LabelGroup text='Sky brightness'>
+                    <LabelGroup text='하늘 밝기'>
                         {slider('settings.luminance', 0, 4, 2)}
                     </LabelGroup>
-                    <LabelGroup text='Bounces'>{slider('settings.bounces', 0, 4, 0)}</LabelGroup>
-                    <LabelGroup text='Source'>
+                    <LabelGroup text='반사 횟수'>{slider('settings.bounces', 0, 4, 0)}</LabelGroup>
+                    <LabelGroup text='소스'>
                         {select('settings.source', sourceOptions)}
                     </LabelGroup>
-                    <LabelGroup text='Dilation'>{toggle('settings.dilation')}</LabelGroup>
-                    <LabelGroup text='Auto bake'>{toggle('settings.autoRelight')}</LabelGroup>
+                    <LabelGroup text='팽창'>{toggle('settings.dilation')}</LabelGroup>
+                    <LabelGroup text='자동 베이크'>{toggle('settings.autoRelight')}</LabelGroup>
                     <Observed
                         observer={observer}
                         paths={relightPaths}
                         render={([autoRelight, relight, baking], props) => (
                             <Button
                                 {...props}
-                                text='Bake preset'
+                                text='프리셋 베이크'
                                 hidden={autoRelight}
                                 enabled={relight && !baking}
                                 onClick={() => observer.emit('relight')}
@@ -250,7 +250,7 @@ export function Controls({ observer }) {
                     render={([baking], props) => (
                         <Button
                             {...props}
-                            text='Download probes'
+                            text='프로브 다운로드'
                             enabled={!baking}
                             onClick={() => observer.emit('download')}
                         />

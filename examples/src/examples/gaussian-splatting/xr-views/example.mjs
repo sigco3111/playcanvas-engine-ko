@@ -1,7 +1,6 @@
 // @config
 //
-// Simulates stereo XR rendering of Gaussian Splats with two side-by-side viewports for left and right
-// eyes.
+// 왼쪽 눈과 오른쪽 눈에 대응하는 뷰포트 두 개를 나란히 배치해 가우시안 스플랫의 XR 입체 렌더링을 모의 구현합니다.
 //
 // @flag HIDDEN
 

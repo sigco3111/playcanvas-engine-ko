@@ -1,8 +1,6 @@
 // @config
 //
-// Multi-draw instanced rendering of multiple primitives in a single call. WebGPU-only: this rendering
-// relies on per-draw baseInstance (or equivalent) which WebGL2 lacks (possible with shader workaround,
-// not implemented here).
+// 인스턴싱 멀티 드로우로 여러 프리미티브를 호출 한 번에 렌더링합니다. 드로우별 `baseInstance`(또는 이에 해당하는 기능)가 필요해 이 예제는 WebGPU 전용입니다. WebGL2에서도 셰이더를 이용한 우회 구현은 가능하지만 이 예제에는 포함되지 않습니다.
 //
 // @flag WEBGL_DISABLED
 

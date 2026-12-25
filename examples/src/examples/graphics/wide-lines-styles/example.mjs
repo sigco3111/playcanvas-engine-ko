@@ -1,7 +1,6 @@
 // @config
 //
-// Compare WideLine styling in one instanced draw call, including variable widths, color gradients,
-// caps, joins, dashes, round dots, tapered arrows and screen-space or world-space widths.
+// 인스턴싱 드로우 콜 한 번으로 여러 `WideLine` 스타일을 비교합니다. 가변 두께, 그라데이션, 양 끝과 연결 처리, 점선과 둥근 점, 가늘어지는 화살표, 화면 공간 또는 월드 공간 두께가 포함됩니다.
 
 import {
     AppBase,

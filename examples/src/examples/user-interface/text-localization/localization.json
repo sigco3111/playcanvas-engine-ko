@@ -50,6 +50,20 @@
                 "buy": "Kup",
                 "coins": ["Masz {number} monetę", "Masz {number} monety", "Masz {number} monet", "Masz {number} monety"]
             }
+        },
+        {
+            "info": {
+                "locale": "ko-KR"
+            },
+            "messages": {
+                "title": "보물찾기",
+                "item": "행운의 동전",
+                "description": "주머니에 동전 하나를 넣습니다.",
+                "buy": "구매",
+                "coins": [
+                    "동전 {number}개를 갖고 있습니다."
+                ]
+            }
         }
     ]
 }

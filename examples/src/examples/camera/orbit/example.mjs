@@ -1,6 +1,6 @@
 // @config
 //
-// `LMB` / `RMB` Orbit · Hold `Shift` / `MMB` Pan · `Wheel` / `Pinch` Zoom · `F` Focus · `R` Reset
+// `LMB` / `RMB`로 대상 주위 돌기 · `Shift`를 누르거나 `MMB`로 평행 이동 · `Wheel` / `Pinch` 확대·축소 · `F` 초점 맞추기 · `R` 초기화
 
 import {
     AppBase,

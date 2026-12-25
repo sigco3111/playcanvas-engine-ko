@@ -1,8 +1,6 @@
 // @config
 //
-// A leaderboard of 50 players in a **scroll view**: drag it, or turn the mouse wheel, and it
-// bounces at its ends. A layout group stacks the rows, and its reflow event sizes the content to
-// fit them. The bar at the bottom shows your rank while your row is out of view: tap it to jump.
+// 플레이어 50명의 순위표를 **스크롤 뷰**에 표시합니다. 드래그하거나 마우스 휠을 돌리면 움직이고 양 끝에서 반동합니다. 레이아웃 그룹이 행을 쌓고 `reflow` 이벤트로 콘텐츠 크기를 맞춥니다. 자신의 행이 화면 밖에 있으면 아래쪽 막대에 자신의 순위가 표시됩니다. 눌러서 그 위치로 이동하세요.
 
 import {
     AppBase,
@@ -45,8 +43,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -139,7 +137,7 @@ const createElement = (parent, name, properties) => {
 const title = createElement(screen, 'title', {
     type: ELEMENTTYPE_TEXT,
     fontAsset: assets.bold.id,
-    text: 'Leaderboard'
+    text: '순위표'
 });
 
 // The scroll view, on a panel, and its viewport: a mask that shows the content only inside it.
@@ -232,9 +230,9 @@ const createRow = (parent, rank, name, score, properties) => {
         width: 44,
         height: 44
     }).setLocalPosition(72, 0, 0);
-    createElement(row, 'name', { ...text, ...left, text: name, fontAsset: assets.font.id }).setLocalPosition(132, 0, 0);
+    createElement(row, 'name', { ...text, ...left, text: mine ? '내 순위' : name, fontAsset: assets.font.id }).setLocalPosition(132, 0, 0);
     const right = { anchor: [1, 0.5, 1, 0.5], pivot: [1, 0.5] };
-    createElement(row, 'score', { ...text, ...right, text: score.toLocaleString('en-US') }).setLocalPosition(-20, 0, 0);
+    createElement(row, 'score', { ...text, ...right, text: score.toLocaleString('ko-KR') }).setLocalPosition(-20, 0, 0);
     return row;
 };
 

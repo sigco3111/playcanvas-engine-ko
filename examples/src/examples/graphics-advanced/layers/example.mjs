@@ -1,9 +1,7 @@
 // @config
 //
-// Composes the frame from multiple layers: an x-ray layer draws a character silhouette through
-// walls using a greater depth test, a character layer renders the walking character on top of
-// it, and a front layer with depth clearing keeps a held item from clipping into the scene.
-// Use the controls to toggle individual layers.
+// 여러 레이어를 합성합니다. 엑스레이 레이어는 깊이 비교를 큰 값이 통과하도록 설정하여 벽 너머 캐릭터의 실루엣을 그립니다. 그 위에 캐릭터 레이어가 걸어가는 캐릭터를 그리고, 앞쪽 레이어는 깊이를 지워 든 물체가 배경에 가려지지 않게 합니다. 조작 패널에서 레이어별로 켜고 끌 수 있습니다.
+//
 //
 // @credit
 // title: Mirror's Edge Apartment - Interior Scene

@@ -255,17 +255,17 @@ export const patchState = (patch) => {
 export const buildShareUrl = () => {
     const { path } = hashParts();
     const encoded = encodeState();
-    const origin = window.location.origin;
+    const root = new URL('./', window.location.href).href.replace(/\/$/, '');
     const trimmed = path.replace(/^\/|\/$/g, '');
     if (!trimmed) {
-        return encoded ? `${origin}/#/?${STATE_PARAM}=${encoded}` : `${origin}/`;
+        return encoded ? `${root}/#/?${STATE_PARAM}=${encoded}` : `${root}/`;
     }
     if (!trimmed.includes('/')) {
-        const base = `${origin}/#/${trimmed}`;
+        const base = `${root}/#/${trimmed}`;
         return encoded ? `${base}?${STATE_PARAM}=${encoded}` : base;
     }
     const slug = trimmed.replace(/\//g, '_');
-    const base = `${origin}/share/${slug}/`;
+    const base = `${root}/share/${slug}/`;
     return encoded ? `${base}?${STATE_PARAM}=${encoded}` : base;
 };
 

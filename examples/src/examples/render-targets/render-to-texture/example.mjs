@@ -1,7 +1,6 @@
 // @config
 //
-// A drone circles a statue, its camera rendering into a texture, shown on the hanging screen and in
-// the corner of the view.
+// 드론이 동상 주위를 돕니다. 드론 카메라가 텍스처를 렌더링하면 매달린 화면과 화면 모서리에 그 결과를 표시합니다.
 
 import {
     ADDRESS_CLAMP_TO_EDGE,

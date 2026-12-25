@@ -12,8 +12,8 @@ import { BindingTwoWay, LabelGroup, Panel, SliderInput } from '@playcanvas/pcui/
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Depth Edge Detection'>
-                <LabelGroup text='Threshold'>
+            <Panel headerText='깊이 윤곽선 감지'>
+                <LabelGroup text='임계값'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.threshold' }}

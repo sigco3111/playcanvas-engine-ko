@@ -1,8 +1,6 @@
 // @config
 //
-// A backpack screen built from three **layout groups**, set up like the manual's example layouts:
-// the item's details are a vertical list, the bag is a grid whose last row is centered, and the
-// actions are a toolbar that shares its width. Tap an item, then loot, sort or drop, to try them.
+// 매뉴얼의 예제 배치를 따라서 **레이아웃 그룹** 세 개로 만든 배낭 화면입니다. 아이템 정보는 세로 목록, 가방은 마지막 행을 가운데에 놓는 격자, 동작은 같은 폭을 나눠 쓰는 도구 모음입니다. 아이템을 선택한 뒤 줍기, 정렬, 버리기를 시험해 보세요.
 
 import {
     AppBase,
@@ -44,8 +42,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -101,13 +99,13 @@ app.root.addChild(screen);
 
 // The items that can be in the bag, each with an icon in the UI kit and the lines of its details
 const ITEMS = {
-    sword: { name: 'Iron Sword', color: [0.8, 0.9, 1], stats: ['+12 attack', 'Weighs 3 kg', 'Sells for 40 gold'] },
-    potion: { name: 'Health Potion', color: [1, 0.35, 0.4], stats: ['Heals 50 health', 'Sells for 15 gold'] },
-    shield: { name: 'Oak Shield', color: [0.8, 0.6, 0.4], stats: ['+8 defense', 'Weighs 5 kg', 'Sells for 30 gold'] },
-    gem: { name: 'Ruby', color: [1, 0.3, 0.45], stats: ['Sells for 120 gold'] },
-    key: { name: 'Crypt Key', color: [1, 0.8, 0.3], stats: ['Opens the crypt'] },
-    flame: { name: 'Fire Scroll', color: [1, 0.55, 0.2], stats: ['Deals 30 damage', 'One use', 'Sells for 60 gold'] },
-    heart: { name: 'Heart Crystal', color: [1, 0.45, 0.6], stats: ['+20 health', 'Sells for 80 gold'] }
+    sword: { name: '철검', color: [0.8, 0.9, 1], stats: ['공격력 +12', '무게 3kg', '판매가 40골드'] },
+    potion: { name: '회복 물약', color: [1, 0.35, 0.4], stats: ['체력 50 회복', '판매가 15골드'] },
+    shield: { name: '참나무 방패', color: [0.8, 0.6, 0.4], stats: ['방어력 +8', '무게 5kg', '판매가 30골드'] },
+    gem: { name: '루비', color: [1, 0.3, 0.45], stats: ['판매가 120골드'] },
+    key: { name: '지하묘지 열쇠', color: [1, 0.8, 0.3], stats: ['지하묘지의 문을 엽니다.'] },
+    flame: { name: '불꽃 두루마리', color: [1, 0.55, 0.2], stats: ['피해 30', '1회 사용', '판매가 60골드'] },
+    heart: { name: '하트 수정', color: [1, 0.45, 0.6], stats: ['체력 +20', '판매가 80골드'] }
 };
 const kinds = Object.keys(ITEMS);
 
@@ -174,7 +172,7 @@ const rows = [0, 1, 2, 3].map((i) => {
 // The bag: a grid of 100 x 100 slots in a group 320 units wide, so three fit on each row, and an
 // alignment that centers each row, including a last row that is not full
 const bag = createElement(screen, 'bag', { sprite: panel, color: PANEL, width: 360, height: 400 });
-const title = createElement(bag, 'title', { type: ELEMENTTYPE_TEXT, fontAsset: assets.bold.id, text: 'Backpack' });
+const title = createElement(bag, 'title', { type: ELEMENTTYPE_TEXT, fontAsset: assets.bold.id, text: '배낭' });
 title.setLocalPosition(0, 164, 0);
 const grid = createElement(bag, 'grid', { type: ELEMENTTYPE_GROUP, width: 320, height: 320 });
 grid.setLocalPosition(0, -30, 0);
@@ -204,12 +202,13 @@ toolbar.addComponent('layoutgroup', {
 /**
  * Create a toolbar button. It starts 100 units wide, and the toolbar stretches it.
  *
+ * @param {string} name - The internal entity name.
  * @param {string} text - The label.
  * @param {Color} color - The color of the button.
  * @returns {Entity} The button entity.
  */
-const createButton = (text, color) => {
-    const button = createElement(toolbar, text, { sprite: panel, color, width: 100, height: 60, useInput: true });
+const createButton = (name, text, color) => {
+    const button = createElement(toolbar, name, { sprite: panel, color, width: 100, height: 60, useInput: true });
     button.addComponent('button', {
         imageEntity: button,
         hoverTint: new Color(color.r * 0.8 + 0.2, color.g * 0.8 + 0.2, color.b * 0.8 + 0.2),
@@ -219,9 +218,9 @@ const createButton = (text, color) => {
     createElement(button, 'label', { type: ELEMENTTYPE_TEXT, fontAsset: assets.bold.id, text, fontSize: 26 });
     return button;
 };
-const loot = createButton('Loot', ORANGE);
-const sort = createButton('Sort', new Color(0.26, 0.29, 0.36));
-const drop = createButton('Drop', new Color(0.75, 0.25, 0.22));
+const loot = createButton('Loot', '줍기', ORANGE);
+const sort = createButton('Sort', '정렬', new Color(0.26, 0.29, 0.36));
+const drop = createButton('Drop', '버리기', new Color(0.75, 0.25, 0.22));
 
 // A maximum width stops the drop button from growing as wide as the others
 drop.addComponent('layoutchild', {
@@ -237,7 +236,7 @@ const choose = (/** @type {Entity|null} */ slot) => {
     }
     chosen = slot;
     const item = slot ? ITEMS[slot.name] : null;
-    const lines = item ? [item.name, ...item.stats] : ['Tap an item'];
+    const lines = item ? [item.name, ...item.stats] : ['아이템을 선택하세요'];
     rows.forEach((row, i) => {
         row.enabled = i < lines.length;
         /** @type {Entity} */ (row.findByName('text')).element.text = lines[i] ?? '';

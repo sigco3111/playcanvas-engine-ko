@@ -1,8 +1,6 @@
 // @config
 //
-// The line drawing functions of WireRenderer. A dense animated wave field is submitted through
-// the packed form, the ring markers are tied together with a closed loop and gradient spokes, and
-// ten comets on separate paths each leave a fading trail.
+// `WireRenderer`의 선 그리기 기능입니다. 촘촘한 파동은 데이터를 묶어서 전달하고, 고리 표식은 닫힌 고리와 그라데이션이 있는 살로 연결합니다. 서로 다른 경로를 따라가는 혜성 열 개가 차츰 사라지는 꼬리를 남깁니다.
 
 import {
     AppBase,

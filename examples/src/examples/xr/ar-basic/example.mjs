@@ -151,7 +151,7 @@ if (app.xr.supported) {
     const update = () => {
         button.disabled = !available();
         message(
-            available() ? '' : 'Immersive AR is not available. Open this page in the browser of an AR headset or phone.'
+            available() ? '' : '몰입형 AR을 사용할 수 없습니다. AR 헤드셋이나 휴대전화의 브라우저로 이 페이지를 여세요.'
         );
     };
 
@@ -163,7 +163,7 @@ if (app.xr.supported) {
         if (!available()) return;
         camera.camera.startXr(XRTYPE_AR, XRSPACE_LOCALFLOOR, {
             callback: (err) => {
-                if (err) message(`Immersive AR failed to start: ${err.message}`);
+                if (err) message(`몰입형 AR을 시작하지 못했습니다: ${err.message}`);
             }
         });
     });
@@ -184,5 +184,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다.');
 }

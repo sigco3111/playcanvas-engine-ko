@@ -50,13 +50,13 @@ export function Controls({ observer }) {
 
     return (
         <>
-            <Panel headerText='Transform'>
-                <LabelGroup text='Type'>
+            <Panel headerText='변환'>
+                <LabelGroup text='유형'>
                     <SelectInput
                         options={[
-                            { v: 'translate', t: 'Translate' },
-                            { v: 'rotate', t: 'Rotate' },
-                            { v: 'scale', t: 'Scale' }
+                            { v: 'translate', t: '이동' },
+                            { v: 'rotate', t: '회전' },
+                            { v: 'scale', t: '배율' }
                         ]}
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.type' }}
@@ -64,18 +64,18 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
                 {(type === 'translate' || type === 'rotate') && (
-                    <LabelGroup text='Coord Space'>
+                    <LabelGroup text='좌표 공간'>
                         <SelectInput
                             options={[
-                                { v: 'world', t: 'World' },
-                                { v: 'local', t: 'Local' }
+                                { v: 'world', t: '월드' },
+                                { v: 'local', t: '로컬' }
                             ]}
                             binding={new BindingTwoWay()}
                             link={{ observer, path: 'gizmo.coordSpace' }}
                         />
                     </LabelGroup>
                 )}
-                <LabelGroup text='Size'>
+                <LabelGroup text='크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.size' }}
@@ -83,7 +83,7 @@ export function Controls({ observer }) {
                         max={10.0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Snap Increment'>
+                <LabelGroup text='스냅 간격'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.snapIncrement' }}
@@ -93,12 +93,12 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Camera'>
-                <LabelGroup text='Projection'>
+            <Panel headerText='카메라'>
+                <LabelGroup text='투영'>
                     <SelectInput
                         options={[
-                            { v: PROJECTION_PERSPECTIVE + 1, t: 'Perspective' },
-                            { v: PROJECTION_ORTHOGRAPHIC + 1, t: 'Orthographic' }
+                            { v: PROJECTION_PERSPECTIVE + 1, t: '원근 투영' },
+                            { v: PROJECTION_ORTHOGRAPHIC + 1, t: '직교 투영' }
                         ]}
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'camera.proj' }}
@@ -106,7 +106,7 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
                 {proj === PROJECTION_PERSPECTIVE && (
-                    <LabelGroup text='FOV'>
+                    <LabelGroup text='시야각'>
                         <SliderInput
                             binding={new BindingTwoWay()}
                             link={{ observer, path: 'camera.fov' }}
@@ -116,40 +116,40 @@ export function Controls({ observer }) {
                     </LabelGroup>
                 )}
             </Panel>
-            <Panel headerText='Grid'>
-                <LabelGroup text='Color X'>
+            <Panel headerText='격자'>
+                <LabelGroup text='X축 색상'>
                     <ColorPicker
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'grid.colorX' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Color Z'>
+                <LabelGroup text='Z축 색상'>
                     <ColorPicker
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'grid.colorZ' }}
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='View Cube'>
-                <LabelGroup text='Color X'>
+            <Panel headerText='뷰 큐브'>
+                <LabelGroup text='X축 색상'>
                     <ColorPicker
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'viewCube.colorX' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Color Y'>
+                <LabelGroup text='Y축 색상'>
                     <ColorPicker
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'viewCube.colorY' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Color Z'>
+                <LabelGroup text='Z축 색상'>
                     <ColorPicker
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'viewCube.colorZ' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Radius'>
+                <LabelGroup text='반지름'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'viewCube.radius' }}
@@ -157,7 +157,7 @@ export function Controls({ observer }) {
                         max={50}
                     />
                 </LabelGroup>
-                <LabelGroup text='Text Size'>
+                <LabelGroup text='텍스트 크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'viewCube.textSize' }}
@@ -165,7 +165,7 @@ export function Controls({ observer }) {
                         max={50}
                     />
                 </LabelGroup>
-                <LabelGroup text='Line Thickness'>
+                <LabelGroup text='선 두께'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'viewCube.lineThickness' }}
@@ -173,7 +173,7 @@ export function Controls({ observer }) {
                         max={20}
                     />
                 </LabelGroup>
-                <LabelGroup text='Line Length'>
+                <LabelGroup text='선 길이'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'viewCube.lineLength' }}

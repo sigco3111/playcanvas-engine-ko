@@ -1,6 +1,7 @@
 // @config
 //
-// `WASD` Move · `Space` Jump · `Mouse` Look
+// `WASD` 이동 · `Space` 점프 · `Mouse` 시점 이동
+//
 //
 // @credit
 // title: Sunnyvale Heritage Park Museum

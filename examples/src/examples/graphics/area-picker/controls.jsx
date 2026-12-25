@@ -12,7 +12,7 @@ import { BindingTwoWay, LabelGroup, BooleanInput } from '@playcanvas/pcui/react'
 export function Controls({ observer }) {
     return (
         <>
-            <LabelGroup text='Ortho Camera'>
+            <LabelGroup text='직교 카메라'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}

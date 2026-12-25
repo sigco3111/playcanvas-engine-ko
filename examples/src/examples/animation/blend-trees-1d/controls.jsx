@@ -16,7 +16,7 @@ export function Controls({ observer }) {
         path: 'blend'
     };
     return (
-        <LabelGroup text='blend'>
+        <LabelGroup text='혼합'>
             <SliderInput binding={binding} link={link} />
         </LabelGroup>
     );

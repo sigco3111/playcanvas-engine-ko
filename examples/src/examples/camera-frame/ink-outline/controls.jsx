@@ -18,15 +18,15 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Ink Outline'>
-                <LabelGroup text='Enabled'>
+            <Panel headerText='잉크 윤곽선'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.outline.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Width'>
+                <LabelGroup text='너비'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.outline.width' }}
@@ -35,7 +35,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Depth Threshold'>
+                <LabelGroup text='깊이 임계값'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.outline.depthThreshold' }}
@@ -44,7 +44,7 @@ export function Controls({ observer }) {
                         precision={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='Color Threshold'>
+                <LabelGroup text='색상 임계값'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.outline.colorThreshold' }}
@@ -53,7 +53,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Intensity'>
+                <LabelGroup text='강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.outline.intensity' }}
@@ -63,7 +63,7 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Rendering'>
+            <Panel headerText='렌더링'>
                 <LabelGroup text='MSAA'>
                     <BooleanInput
                         type='toggle'

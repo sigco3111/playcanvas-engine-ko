@@ -1,8 +1,6 @@
 // @config
 //
-// Demonstrates soft (PCSS) shadows cast by Gaussian Splats onto a white plane,
-// driven by a single directional light. All soft-shadow parameters are exposed
-// through the HUD.
+// 방향성 광원 하나가 가우시안 스플랫을 비추면서 흰 평면 위에 부드러운 PCSS 그림자를 만듭니다. 부드러운 그림자에 쓰는 매개변수는 모두 조작 패널에서 바꿀 수 있습니다.
 
 import {
     AppBase,

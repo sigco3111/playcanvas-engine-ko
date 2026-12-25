@@ -1,6 +1,6 @@
 // @config
 //
-// This example demonstrates reveal effects for gaussian splats.
+// 가우시안 스플랫을 서서히 드러내는 효과를 보여 줍니다.
 
 import {
     AppBase,

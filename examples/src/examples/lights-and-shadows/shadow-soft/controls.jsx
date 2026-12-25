@@ -18,15 +18,15 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Soft Shadow Settings'>
-                <LabelGroup text='Soft Shadows'>
+            <Panel headerText='부드러운 그림자 설정'>
+                <LabelGroup text='부드러운 그림자'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.light.soft' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Resolution'>
+                <LabelGroup text='해상도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.light.shadowResolution' }}
@@ -35,7 +35,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Penumbra'>
+                <LabelGroup text='반그림자'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.light.penumbraSize' }}
@@ -44,7 +44,7 @@ export function Controls({ observer }) {
                         precision={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='Falloff'>
+                <LabelGroup text='감쇠'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.light.penumbraFalloff' }}
@@ -53,7 +53,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Samples'>
+                <LabelGroup text='샘플'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.light.shadowSamples' }}
@@ -62,7 +62,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Blocker Samples'>
+                <LabelGroup text='차단체 샘플'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.light.shadowBlockerSamples' }}

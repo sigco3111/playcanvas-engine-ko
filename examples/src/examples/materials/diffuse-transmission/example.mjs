@@ -1,13 +1,7 @@
 // @config
 //
-// Diffuse transmission lets light pass through a thin surface, such as a leaf, a sheet of paper
-// or a lampshade, which then glows when lit from behind. This is the test model of the
-// [KHR_materials_diffuse_transmission](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_diffuse_transmission)
-// glTF extension. Its directional light shines towards the camera, so each square is seen from
-// the side facing away from the light. The columns increase `diffuseTransmission` from 0 to 1.
-// The first row transmits white light, the second tints it with `diffuseTransmissionColor`, the
-// third masks it with the stripes of `diffuseTransmissionMap`, and the fourth colors it with
-// `diffuseTransmissionColorMap`.
+// 확산 투과는 잎사귀, 종이, 전등갓 같은 얇은 표면을 빛이 통과해 뒤에서 비출 때 밝게 보이게 합니다. 이 예제는 glTF의 [KHR_materials_diffuse_transmission](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_diffuse_transmission) 확장 테스트 모델입니다. 방향성 광원이 카메라를 향하므로 사각형은 빛의 반대쪽에서 보입니다. 각 열에서 `diffuseTransmission`을 0부터 1까지 높입니다. 첫 행은 흰 빛을 통과시키고, 두 번째는 `diffuseTransmissionColor`로 물들입니다. 세 번째는 `diffuseTransmissionMap`의 줄무늬로 빛을 가리고, 네 번째는 `diffuseTransmissionColorMap`으로 색을 입힙니다.
+//
 //
 // @credit
 // title: Diffuse Transmission Test

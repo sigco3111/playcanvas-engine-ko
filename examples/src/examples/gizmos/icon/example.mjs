@@ -1,6 +1,6 @@
 // @config
 //
-// Icons mark entities that have nothing else to see or click, such as lights, cameras and sounds; click one to focus on it
+// 직접 보고 클릭할 수 있는 형상이 없는 광원, 카메라, 소리 등의 엔티티를 아이콘으로 표시합니다. 아이콘을 클릭하면 해당 엔티티에 초점을 맞춥니다.
 
 import {
     AnimComponentSystem,

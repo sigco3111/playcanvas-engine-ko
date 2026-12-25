@@ -1,7 +1,6 @@
 // @config
 //
-// Basic example showing a Gaussian Splat loaded from a glb file using the KHR_gaussian_splatting
-// extension, with orbit camera controls.
+// `KHR_gaussian_splatting` 확장을 사용하는 GLB 파일에서 가우시안 스플랫을 불러옵니다. 오빗 카메라로 관찰할 수 있습니다.
 
 import {
     AppBase,

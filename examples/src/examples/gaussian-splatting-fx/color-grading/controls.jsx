@@ -21,7 +21,7 @@ export function Controls({ observer }) {
     const lutOptions = observer.get('lutSelectOptions') ?? [];
     return (
         <>
-            <Panel headerText='Color LUT'>
+            <Panel headerText='색상 LUT'>
                 <LabelGroup text='LUT 1'>
                     <SelectInput
                         binding={new BindingTwoWay()}
@@ -30,7 +30,7 @@ export function Controls({ observer }) {
                         options={lutOptions}
                     />
                 </LabelGroup>
-                <LabelGroup text='Intensity 1'>
+                <LabelGroup text='강도 1'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'lutIntensity' }}
@@ -47,7 +47,7 @@ export function Controls({ observer }) {
                         options={lutOptions}
                     />
                 </LabelGroup>
-                <LabelGroup text='Intensity 2'>
+                <LabelGroup text='강도 2'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'lutIntensity2' }}
@@ -56,7 +56,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Blend'>
+                <LabelGroup text='혼합'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'lutBlend' }}
@@ -65,7 +65,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Animate'>
+                <LabelGroup text='애니메이션 재생'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -73,21 +73,21 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Settings'>
-                <LabelGroup text='Renderer'>
+            <Panel headerText='설정'>
+                <LabelGroup text='렌더러'>
                     <SelectInput
                         type='number'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'renderer' }}
                         value={observer.get('renderer') ?? 0}
                         options={[
-                            { v: 0, t: 'Auto' },
-                            { v: 1, t: 'Raster (CPU Sort)' },
-                            { v: 2, t: 'Raster (GPU Sort)' }
+                            { v: 0, t: '자동' },
+                            { v: 1, t: '래스터 (CPU 정렬)' },
+                            { v: 2, t: '래스터 (GPU 정렬)' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Splat Budget (M)'>
+                <LabelGroup text='스플랫 한도(백만 개)'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'splatBudget' }}
@@ -98,15 +98,15 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Stats'>
-                <LabelGroup text='Resolution'>
+            <Panel headerText='통계'>
+                <LabelGroup text='해상도'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.resolution' }}
                         value={observer.get('data.stats.resolution')}
                     />
                 </LabelGroup>
-                <LabelGroup text='GSplat Count'>
+                <LabelGroup text='가우시안 스플랫 수'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.gsplats' }}

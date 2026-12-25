@@ -1,8 +1,6 @@
 // @config
 //
-// Equipping gear by **drag and drop**. An ElementDragHelper makes each item follow the pointer,
-// and when it is dropped, the item snaps into the slot it overlaps, if the slot takes it, or goes
-// back to where it came from. The slots that take the item light up while it is dragged.
+// 장비를 **끌어다 놓아** 착용합니다. `ElementDragHelper` 덕분에 아이템이 포인터를 따라갑니다. 항목을 놓으면 겹치는 슬롯이 해당 아이템을 허용하는 경우 슬롯에 맞춰 들어가고 아니면 원래 자리로 돌아갑니다. 드래그하는 동안 장착 가능한 슬롯이 빛납니다.
 
 import {
     AppBase,
@@ -39,7 +37,7 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -133,7 +131,7 @@ const createElement = (parent, name, properties) => {
 
 // The bag, with six slots that take any item, and the gear, with a slot for each kind of item
 const bag = createElement(screen, 'bag', { sprite: panel, color: PANEL, width: 400, height: 310 });
-createElement(bag, 'title', { type: ELEMENTTYPE_TEXT, text: 'Bag', fontSize: 30 }).setLocalPosition(0, 120, 0);
+createElement(bag, 'title', { type: ELEMENTTYPE_TEXT, text: '가방', fontSize: 30 }).setLocalPosition(0, 120, 0);
 const bagSlots = ITEMS.map((item, i) => {
     const slot = createElement(bag, `slot ${i}`, { sprite: panel, color: SLOT, width: 104, height: 104 });
     slot.setLocalPosition(((i % 3) - 1) * 116, 40 - Math.floor(i / 3) * 116, 0);
@@ -141,11 +139,11 @@ const bagSlots = ITEMS.map((item, i) => {
 });
 
 const gear = createElement(screen, 'gear', { sprite: panel, color: PANEL, width: 400, height: 310 });
-createElement(gear, 'title', { type: ELEMENTTYPE_TEXT, text: 'Equipped', fontSize: 30 }).setLocalPosition(0, 120, 0);
-const gearSlots = ['Weapon', 'Shield', 'Charm'].map((type, i) => {
+createElement(gear, 'title', { type: ELEMENTTYPE_TEXT, text: '장착 장비', fontSize: 30 }).setLocalPosition(0, 120, 0);
+const gearSlots = [['Weapon', '무기'], ['Shield', '방패'], ['Charm', '부적']].map(([type, label], i) => {
     const slot = createElement(gear, type, { sprite: panel, color: SLOT, width: 104, height: 104 });
     slot.setLocalPosition((i - 1) * 116, 10, 0);
-    createElement(slot, 'label', { type: ELEMENTTYPE_TEXT, text: type, fontSize: 22, color: MUTED }).setLocalPosition(
+    createElement(slot, 'label', { type: ELEMENTTYPE_TEXT, text: label, fontSize: 22, color: MUTED }).setLocalPosition(
         0,
         -78,
         0

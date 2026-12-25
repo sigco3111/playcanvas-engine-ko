@@ -1,7 +1,7 @@
 // @config
 //
-// Terrain rendering using a single draw call built from a grid of displaced planes. Each patch is a
-// sub-draw and can be culled (hidden) dynamically.
+// 변위가 적용된 평면 격자를 하나의 드로우 콜로 그려 지형을 만듭니다. 각 패치는 하위 드로우이며 실행 중 컬링(숨김)할 수 있습니다.
+//
 //
 // @credit
 // title: Canyon and River Height Map

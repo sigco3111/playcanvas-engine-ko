@@ -12,10 +12,10 @@ import {
  */
 
 const fittings = [
-    { v: 'none', t: 'None' },
-    { v: 'stretch', t: 'Stretch' },
-    { v: 'shrink', t: 'Shrink' },
-    { v: 'both', t: 'Both' }
+    { v: 'none', t: '없음' },
+    { v: 'stretch', t: '늘리기' },
+    { v: 'shrink', t: '줄이기' },
+    { v: 'both', t: '둘 다' }
 ];
 
 /**
@@ -56,36 +56,36 @@ export function Controls({ observer }) {
 
     return (
         <>
-            <Panel headerText='Element states'>{toggle('animate', 'Animate')}</Panel>
-            <Panel headerText='01 / Sprite'>
-                {select('sprite', 'Render mode', [
-                    { v: 'simple', t: 'Simple' },
-                    { v: 'sliced', t: 'Sliced' },
-                    { v: 'tiled', t: 'Tiled' }
+            <Panel headerText='요소 상태'>{toggle('animate', '애니메이션')}</Panel>
+            <Panel headerText='01 / 스프라이트'>
+                {select('sprite', '렌더링 모드', [
+                    { v: 'simple', t: '기본' },
+                    { v: 'sliced', t: '슬라이스' },
+                    { v: 'tiled', t: '타일' }
                 ])}
             </Panel>
-            <Panel headerText='02 / Scroll view'>
-                {select('scrollMode', 'Scroll mode', [
-                    { v: 'clamp', t: 'Clamp' },
-                    { v: 'bounce', t: 'Bounce' },
-                    { v: 'infinite', t: 'Infinite' }
+            <Panel headerText='02 / 스크롤 뷰'>
+                {select('scrollMode', '스크롤 모드', [
+                    { v: 'clamp', t: '범위 제한' },
+                    { v: 'bounce', t: '튕기기' },
+                    { v: 'infinite', t: '무한' }
                 ])}
-                {select('scrollbars', 'Scrollbars', [
-                    { v: 'always', t: 'Always' },
-                    { v: 'required', t: 'When required' }
+                {select('scrollbars', '스크롤바', [
+                    { v: 'always', t: '항상' },
+                    { v: 'required', t: '필요할 때' }
                 ])}
-                {select('content', 'Content', [
-                    { v: 'large', t: 'Larger than view' },
-                    { v: 'narrow', t: 'Narrower than view' },
-                    { v: 'small', t: 'Smaller than view' }
+                {select('content', '콘텐츠', [
+                    { v: 'large', t: '뷰보다 크게' },
+                    { v: 'narrow', t: '뷰보다 좁게' },
+                    { v: 'small', t: '뷰보다 작게' }
                 ])}
             </Panel>
-            <Panel headerText='03 / Layout group'>
-                {select('widthFitting', 'Width fitting', fittings)}
-                {select('heightFitting', 'Height fitting', fittings)}
-                {toggle('wrap', 'Wrap')}
+            <Panel headerText='03 / 레이아웃 그룹'>
+                {select('widthFitting', '너비 맞춤', fittings)}
+                {select('heightFitting', '높이 맞춤', fittings)}
+                {toggle('wrap', '줄바꿈')}
             </Panel>
-            <Panel headerText='05 / Masks'>{toggle('masks', 'Masks')}</Panel>
+            <Panel headerText='05 / 마스크'>{toggle('masks', '마스크')}</Panel>
         </>
     );
 }

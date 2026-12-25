@@ -1,8 +1,6 @@
 // @config
 //
-// The Khronos PrimitiveModeNormalsTest sample - point, line and triangle modes, without normals on
-// the left and with them on the right. The glTF spec requires flat shading where normals are missing,
-// so those triangles are faceted. Points and lines there should be unlit, see engine issue #7639.
+// Khronos의 `PrimitiveModeNormalsTest` 샘플로 점, 선, 삼각형 모드를 검사합니다. 왼쪽은 법선이 없고 오른쪽에는 있습니다. glTF 사양에 따라 법선이 없으면 평면 셰이딩을 적용하므로 삼각형의 면이 각각 드러납니다. 이때 점과 선에는 조명이 없어야 합니다(엔진 이슈 #7639).
 //
 // @flag HIDDEN
 

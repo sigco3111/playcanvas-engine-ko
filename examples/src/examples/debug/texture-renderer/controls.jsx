@@ -27,21 +27,21 @@ export function Controls({ observer }) {
         </LabelGroup>
     );
     return (
-        <Panel headerText='Texture previews'>
-            {toggle('previews', 'Show Previews')}
-            {toggle('animate', 'Animate Scene')}
-            {toggle('swap', 'Swap Color Textures')}
-            <LabelGroup text='Channels'>
+        <Panel headerText='텍스처 미리보기'>
+            {toggle('previews', '미리 보기 표시')}
+            {toggle('animate', '씬 애니메이션')}
+            {toggle('swap', '색상 텍스처 교체')}
+            <LabelGroup text='채널'>
                 <SelectInput
                     type='string'
                     options={[
-                        { v: 'rgb', t: 'RGB (color)' },
-                        { v: 'rrr', t: 'Red' },
-                        { v: 'ggg', t: 'Green' },
-                        { v: 'bbb', t: 'Blue' },
-                        { v: 'aaa', t: 'Alpha' },
+                        { v: 'rgb', t: 'RGB(색상)' },
+                        { v: 'rrr', t: '빨강' },
+                        { v: 'ggg', t: '초록' },
+                        { v: 'bbb', t: '파랑' },
+                        { v: 'aaa', t: '알파' },
                         { v: 'bgr', t: 'BGR' },
-                        { v: 'rga', t: 'Red / Green / Alpha' }
+                        { v: 'rga', t: '빨강 / 초록 / 알파' }
                     ]}
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.channels' }}

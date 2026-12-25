@@ -1,8 +1,6 @@
 // @config
 //
-// A player profile card that uses **masks** three ways. The cover photo pans inside a rectangle
-// mask, a shaped mask clips the avatar to a circle, and the card's own rounded mask clips both,
-// so the masks nest.
+// **마스크**를 세 가지 방식으로 쓰는 플레이어 프로필 카드입니다. 커버 사진은 직사각형 마스크 안에서 움직이고 아바타는 원형 마스크로 자릅니다. 카드 자체의 모서리가 둥근 마스크가 둘 다 자르므로 마스크가 중첩됩니다.
 
 import {
     AppBase,
@@ -35,8 +33,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData),
     landscape: new Asset('landscape', 'texture', { url: './assets/ui/landscape.png' }, { srgb: true })
 };
@@ -155,29 +153,29 @@ createElement(card, 'online', {
 createElement(card, 'name', {
     type: ELEMENTTYPE_TEXT,
     fontAsset: assets.bold.id,
-    text: 'Aria Nightfall',
+    text: '아리아 나이트폴',
     fontSize: 34
 }).setLocalPosition(0, -70, 0);
 createElement(card, 'class', {
     type: ELEMENTTYPE_TEXT,
-    text: 'Level 42 · Ranger',
+    text: '레벨 42 · 순찰자',
     fontSize: 24,
     color: MUTED
 }).setLocalPosition(0, -108, 0);
 
 [
-    ['318', 'Wins'],
-    ['#12', 'Rank'],
-    ['96h', 'Played']
-].forEach(([value, label], i) => {
+    ['318', 'Wins', '승리'],
+    ['#12', 'Rank', '순위'],
+    ['96시간', 'Played', '플레이 시간']
+].forEach(([value, key, label], i) => {
     const x = (i - 1) * 110;
-    createElement(card, label, {
+    createElement(card, key, {
         type: ELEMENTTYPE_TEXT,
         fontAsset: assets.bold.id,
         text: value,
         fontSize: 30
     }).setLocalPosition(x, -168, 0);
-    createElement(card, `${label} label`, {
+    createElement(card, `${key} label`, {
         type: ELEMENTTYPE_TEXT,
         text: label,
         fontSize: 20,

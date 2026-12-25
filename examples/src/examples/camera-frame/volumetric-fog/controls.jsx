@@ -20,21 +20,21 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Volumetric Fog'>
-                <LabelGroup text='Enabled'>
+            <Panel headerText='볼류메트릭 안개'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Tint'>
+                <LabelGroup text='색조'>
                     <ColorPicker
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.tint' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Density'>
+                <LabelGroup text='밀도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.density' }}
@@ -43,7 +43,7 @@ export function Controls({ observer }) {
                         precision={4}
                     />
                 </LabelGroup>
-                <LabelGroup text='Height Base'>
+                <LabelGroup text='기준 높이'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.heightBase' }}
@@ -52,7 +52,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Height Falloff'>
+                <LabelGroup text='높이 감쇠'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.heightFalloff' }}
@@ -61,7 +61,7 @@ export function Controls({ observer }) {
                         precision={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='Anisotropy'>
+                <LabelGroup text='이방성'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.anisotropy' }}
@@ -70,7 +70,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Intensity'>
+                <LabelGroup text='강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.intensity' }}
@@ -79,13 +79,13 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Ambient Color'>
+                <LabelGroup text='환경광 색상'>
                     <ColorPicker
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.ambientColor' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Ambient'>
+                <LabelGroup text='환경광'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.ambientIntensity' }}
@@ -94,7 +94,7 @@ export function Controls({ observer }) {
                         precision={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='Max Distance'>
+                <LabelGroup text='최대 거리'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.maxDistance' }}
@@ -103,7 +103,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Steps'>
+                <LabelGroup text='단계 수'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.steps' }}
@@ -112,7 +112,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Resolution Scale'>
+                <LabelGroup text='해상도 배율'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.scale' }}
@@ -128,14 +128,14 @@ export function Controls({ observer }) {
                         link={{ observer, path: 'settings.fog.taa' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Soft Shadows'>
+                <LabelGroup text='부드러운 그림자'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.softShadows' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Light Rotation'>
+                <LabelGroup text='광원 회전'>
                     <VectorInput
                         dimensions={2}
                         binding={new BindingTwoWay()}

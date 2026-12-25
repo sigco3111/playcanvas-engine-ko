@@ -1,10 +1,6 @@
 // @config
 //
-// 3D product configurator with an HTML UI panel rendered as a GPU texture via
-// the {accent:HTML-in-Canvas} API, supported on both {accent:WebGL} and
-// {accent:WebGPU}. Uses {accent:updateElementGeometry} for interactive hit
-// testing — clicks and hovers on the 3D panel are handled by the browser's
-// native DOM event system. {accent:Click} to switch shoe material variants.
+// {accent:WebGL}과 {accent:WebGPU}의 {accent:HTML-in-Canvas} API로 HTML 조작 패널을 GPU 텍스처에 렌더링하는 3D 제품 설정기입니다. {accent:updateElementGeometry}로 3D 패널에서 클릭과 마우스 오버 위치를 찾아 브라우저의 기본 DOM 이벤트 시스템으로 처리합니다. {accent:클릭}해서 신발 머티리얼을 바꿉니다.
 
 //
 // This example demonstrates a 3D product configurator where an interactive HTML
@@ -234,6 +230,7 @@ let variants = ['Beach', 'Midnight', 'Street'];
 let activeVariant = '';
 
 // Color swatches for each shoe variant, displayed as conic gradients
+const variantLabels = new Map([['beach', '비치'], ['midnight', '미드나이트'], ['street', '스트리트']]);
 const variantColors = {
     beach: ['#e8a0b0', '#d4828f', '#f0c0c8'],
     midnight: ['#2196c8', '#1565a0', '#4fc3f7'],
@@ -243,14 +240,19 @@ const variantColors = {
 // Check if the device can use HTML elements as texture sources (HTML-in-Canvas API)
 const supportsHtmlInCanvas = device.supportsHtmlTextures;
 
+const koreanFont = new FontFace('PlayCanvas Texture Korean', "url('./assets/fonts/NotoSansKR.woff2')", { weight: '100 900' });
+document.fonts.add(koreanFont);
+await koreanFont.load().catch(() => null);
+app.on('destroy', () => document.fonts.delete(koreanFont));
+
 const htmlPanel = document.createElement('div');
 htmlPanel.setAttribute('drawable', '');
 htmlPanel.style.width = `${PANEL_WIDTH}px`;
 htmlPanel.style.height = `${PANEL_HEIGHT}px`;
 htmlPanel.style.padding = '20px';
-htmlPanel.style.background = 'rgba(15, 15, 25, 0.375)';
+htmlPanel.style.background = 'rgba(15, 15, 25, 0.78)';
 htmlPanel.style.borderRadius = '20px';
-htmlPanel.style.fontFamily = "'Segoe UI', Arial, sans-serif";
+htmlPanel.style.fontFamily = "'PlayCanvas Texture Korean', 'Segoe UI', Arial, sans-serif";
 htmlPanel.style.color = 'white';
 htmlPanel.style.display = 'flex';
 htmlPanel.style.flexDirection = 'column';
@@ -294,9 +296,9 @@ const updatePanel = () => {
                 box-shadow: 0 0 0 2px rgba(255,255,255,0.4) !important;
             }
         </style>
-        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 3px; color: rgba(255,255,255,0.5); margin-bottom: 2px;">Product Configurator</div>
-        <div style="font-size: 24px; font-weight: 700; letter-spacing: -0.5px;">Shoe Style</div>
-        <div style="font-size: 12px; color: rgba(255,255,255,0.45); margin-bottom: 8px;">Click to change variant</div>
+        <div style="font-size: 10px; text-transform: uppercase; letter-spacing: 3px; color: rgba(255,255,255,0.5); margin-bottom: 2px;">제품 설정기</div>
+        <div style="font-size: 24px; font-weight: 700; letter-spacing: -0.5px;">신발 스타일</div>
+        <div style="font-size: 12px; color: rgba(255,255,255,0.8); margin-bottom: 8px;">클릭하여 스타일을 바꾸세요.</div>
         ${variants
             .map(
                 (v) => `
@@ -308,7 +310,7 @@ const updatePanel = () => {
                 ${v === activeVariant ? 'box-shadow: 0 0 12px rgba(233,69,96,0.2), inset 0 0 12px rgba(233,69,96,0.05);' : ''}
                 font-size: 15px;
                 font-weight: ${v === activeVariant ? '600' : '400'};
-                color: ${v === activeVariant ? '#ff7b93' : 'rgba(255,255,255,0.7)'};
+                color: ${v === activeVariant ? '#ffa5b6' : 'rgba(255,255,255,0.94)'};
                 cursor: pointer;
                 display: flex;
                 align-items: center;
@@ -322,13 +324,13 @@ const updatePanel = () => {
                     pointer-events: none;
                     transition: border-color 0.15s, box-shadow 0.15s;
                 "></div>
-                ${v.charAt(0).toUpperCase() + v.slice(1)}
+                ${variantLabels.get(v.toLowerCase()) ?? v}
             </div>
         `
             )
             .join('')}
         <div style="margin-top: auto; font-size: 10px; color: rgba(255,255,255,0.3); text-align: center; letter-spacing: 1px;">
-            Powered by HTML-in-Canvas
+            HTML-in-Canvas로 구현
         </div>
     `;
 };

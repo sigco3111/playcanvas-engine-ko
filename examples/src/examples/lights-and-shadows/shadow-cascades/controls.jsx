@@ -31,8 +31,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Shadow Cascade Settings'>
-                <LabelGroup text='Filtering'>
+            <Panel headerText='캐스케이드 그림자 설정'>
+                <LabelGroup text='필터링'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.light.shadowType' }}
@@ -50,7 +50,7 @@ export function Controls({ observer }) {
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Count'>
+                <LabelGroup text='개수'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.light.numCascades' }}
@@ -59,7 +59,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Every Frame'>
+                <LabelGroup text='매 프레임'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -67,7 +67,7 @@ export function Controls({ observer }) {
                         value={observer.get('settings.light.everyFrame')}
                     />
                 </LabelGroup>
-                <LabelGroup text='Resolution'>
+                <LabelGroup text='해상도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.light.shadowResolution' }}
@@ -76,7 +76,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Distribution'>
+                <LabelGroup text='분포'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.light.cascadeDistribution' }}
@@ -85,7 +85,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Blend'>
+                <LabelGroup text='혼합'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.light.cascadeBlend' }}
@@ -94,7 +94,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='VSM Blur'>
+                <LabelGroup text='VSM 흐림'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.light.vsmBlurSize' }}
@@ -103,7 +103,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='PCSS Penumbra'>
+                <LabelGroup text='PCSS 반그림자'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.light.penumbraSize' }}
@@ -112,7 +112,7 @@ export function Controls({ observer }) {
                         precision={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='PCSS Falloff'>
+                <LabelGroup text='PCSS 감쇠'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.light.penumbraFalloff' }}

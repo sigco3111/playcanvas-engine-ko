@@ -1,8 +1,6 @@
 // @config
 //
-// Renders a huge Gaussian Splat world by instancing a single multi-LOD streamed scene many times,
-// each at a different position / rotation. The LOD streaming system keeps performance stable while
-// the combined splat count reaches into the billions.
+// 여러 LOD를 가진 스트리밍 장면 하나를 서로 다른 위치와 방향으로 여러 번 인스턴싱해 거대한 가우시안 스플랫 월드를 그립니다. LOD 스트리밍으로 전체 스플랫 수가 수십억 개에 달해도 성능을 안정적으로 유지합니다.
 //
 // @flag PREFERRED_DEVICE=webgpu
 //

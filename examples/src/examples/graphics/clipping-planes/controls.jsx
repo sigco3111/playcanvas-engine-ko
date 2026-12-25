@@ -50,16 +50,16 @@ export function Controls({ observer }) {
 
     return (
         <>
-            <Panel headerText='Cutaway'>
-                {toggle('Enabled', 'data.cut.enabled')}
-                {slider('Opening', 'data.cut.opening', 0, 180, 0)}
-                {slider('Rotation', 'data.cut.rotation', -180, 180, 0)}
-                {slider('Length', 'data.cut.length', 0, 1, 2)}
-                {toggle('Section caps', 'data.cut.caps')}
-                {toggle('Spin', 'data.spin')}
+            <Panel headerText='절개'>
+                {toggle('활성화', 'data.cut.enabled')}
+                {slider('벌어진 각도', 'data.cut.opening', 0, 180, 0)}
+                {slider('회전', 'data.cut.rotation', -180, 180, 0)}
+                {slider('길이', 'data.cut.length', 0, 1, 2)}
+                {toggle('단면 채우기', 'data.cut.caps')}
+                {toggle('회전', 'data.spin')}
             </Panel>
-            <Panel headerText='Post Effects'>
-                <LabelGroup text='Anti-aliasing'>
+            <Panel headerText='후처리 효과'>
+                <LabelGroup text='안티앨리어싱'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.effects.aa' }}
@@ -68,13 +68,13 @@ export function Controls({ observer }) {
                             { v: 'msaa', t: 'MSAA' },
                             { v: 'smaa', t: 'SMAA' },
                             { v: 'taa', t: 'TAA' },
-                            { v: 'none', t: 'None' }
+                            { v: 'none', t: '없음' }
                         ]}
                     />
                 </LabelGroup>
-                {toggle('Bloom', 'data.effects.bloom')}
-                {toggle('Ambient occlusion', 'data.effects.ssao')}
-                {toggle('Vignette', 'data.effects.vignette')}
+                {toggle('블룸', 'data.effects.bloom')}
+                {toggle('앰비언트 오클루전', 'data.effects.ssao')}
+                {toggle('비네트', 'data.effects.vignette')}
             </Panel>
         </>
     );

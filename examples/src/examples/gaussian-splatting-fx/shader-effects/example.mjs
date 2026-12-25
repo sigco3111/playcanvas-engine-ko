@@ -1,6 +1,6 @@
 // @config
 //
-// This example demonstrates shader effects for gaussian splats.
+// 가우시안 스플랫에 셰이더 효과를 적용합니다.
 
 import {
     AppBase,

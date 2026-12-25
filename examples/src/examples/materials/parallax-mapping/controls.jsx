@@ -21,21 +21,21 @@ import { PARALLAX_OCCLUSION, PARALLAX_OFFSET } from 'playcanvas';
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Settings'>
-                <LabelGroup text='Mode'>
+            <Panel headerText='설정'>
+                <LabelGroup text='모드'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.mode' }}
                         type='string'
                         options={[
                             // 'none' is not an engine mode - the example unassigns the height map
-                            { v: 'none', t: 'None' },
-                            { v: PARALLAX_OFFSET, t: 'Offset' },
-                            { v: PARALLAX_OCCLUSION, t: 'Occlusion' }
+                            { v: 'none', t: '없음' },
+                            { v: PARALLAX_OFFSET, t: '오프셋' },
+                            { v: PARALLAX_OCCLUSION, t: '차폐' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Samples'>
+                <LabelGroup text='샘플'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.samples' }}
@@ -44,7 +44,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Height'>
+                <LabelGroup text='높이'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.height' }}
@@ -53,7 +53,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Base'>
+                <LabelGroup text='기본'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.base' }}
@@ -63,8 +63,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Lighting'>
-                <LabelGroup text='Spot'>
+            <Panel headerText='조명'>
+                <LabelGroup text='스폿'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -72,7 +72,7 @@ export function Controls({ observer }) {
                         value={observer.get('data.spot')}
                     />
                 </LabelGroup>
-                <LabelGroup text='Omni'>
+                <LabelGroup text='전방향'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -80,7 +80,7 @@ export function Controls({ observer }) {
                         value={observer.get('data.omni')}
                     />
                 </LabelGroup>
-                <LabelGroup text='Environment'>
+                <LabelGroup text='환경'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.env' }}

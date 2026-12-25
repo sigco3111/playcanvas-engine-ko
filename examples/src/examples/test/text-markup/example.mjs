@@ -1,9 +1,6 @@
 // @config
 //
-// Hidden test for the colors of text markup (#9033). Each row draws the same text with markup off,
-// on the left, and on, on the right: element color, a color tag, an outline and a shadow. The two
-// columns must match by eye. Markup stores its colors per vertex, so a lighter right column means
-// that path has lost its gamma handling.
+// 텍스트 마크업의 색상에 대한 숨김 테스트입니다(#9033). 각 행에서 요소 색, 색상 태그, 윤곽선, 그림자에 대해 마크업을 끈 텍스트(왼쪽)와 켠 텍스트(오른쪽)를 같은 내용으로 표시합니다. 두 열은 눈으로 보아 색이 같아야 합니다. 마크업은 정점별로 색을 저장하므로 오른쪽이 더 밝으면 해당 경로에서 감마 처리가 빠진 것입니다.
 //
 // @flag HIDDEN
 

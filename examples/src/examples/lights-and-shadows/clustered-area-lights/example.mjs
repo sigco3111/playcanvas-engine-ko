@@ -1,9 +1,6 @@
 // @config
 //
-// 81 clustered area lights - spheres, disks and rectangles - floating in a sunflower spiral above a
-// metallic floor, which reflects them. Each light has a small range, so it only lights its part of
-// the floor, which keeps the number of lights in each cell of the clustered lighting low. Turn off
-// the area lights to compare them with punctual lights.
+// 구·원판·직사각형 모양의 클러스터 면광원 81개를 해바라기 나선으로 배치하고 금속 바닥에 반사시킵니다. 광원마다 도달 거리가 짧아 바닥 일부만 비추므로 클러스터 조명의 각 셀에 들어가는 광원 수를 작게 유지합니다. 면광원을 꺼서 크기가 없는 광원과 비교할 수 있습니다.
 
 import {
     AppBase,

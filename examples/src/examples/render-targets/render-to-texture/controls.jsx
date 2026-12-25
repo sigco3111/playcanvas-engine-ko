@@ -18,20 +18,20 @@ import {
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Drone Camera'>
-            <LabelGroup text='Projection'>
+        <Panel headerText='드론 카메라'>
+            <LabelGroup text='투영'>
                 <SelectInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.projection' }}
                     type='string'
                     options={[
-                        { v: 'alternate', t: 'Alternate' },
-                        { v: 'perspective', t: 'Perspective' },
-                        { v: 'orthographic', t: 'Orthographic' }
+                        { v: 'alternate', t: '교대로 전환' },
+                        { v: 'perspective', t: '원근 투영' },
+                        { v: 'orthographic', t: '직교 투영' }
                     ]}
                 />
             </LabelGroup>
-            <LabelGroup text='Speed'>
+            <LabelGroup text='속도'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.speed' }}
@@ -40,7 +40,7 @@ export function Controls({ observer }) {
                     precision={2}
                 />
             </LabelGroup>
-            <LabelGroup text='Overlay'>
+            <LabelGroup text='오버레이'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}

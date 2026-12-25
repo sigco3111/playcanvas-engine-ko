@@ -50,27 +50,27 @@ export function Controls({ observer }) {
 
     return (
         <>
-            <Panel headerText='Simulation'>
-                {toggle('Play', 'data.play')}
-                {slider('Speed', 'data.speed', 0, 60, 1)}
-                {slider('Inflow', 'data.inflow', 0.002, 0.1, 3)}
-                {toggle('Lensing', 'data.lensing')}
-                {slider('Photon ring', 'data.ring', 0, 3, 2)}
-                {slider('Doppler', 'data.doppler', 0, 1, 2)}
+            <Panel headerText='시뮬레이션'>
+                {toggle('재생', 'data.play')}
+                {slider('속도', 'data.speed', 0, 60, 1)}
+                {slider('유입', 'data.inflow', 0.002, 0.1, 3)}
+                {toggle('중력 렌즈 효과', 'data.lensing')}
+                {slider('광자 고리', 'data.ring', 0, 3, 2)}
+                {slider('도플러 효과', 'data.doppler', 0, 1, 2)}
             </Panel>
-            <Panel headerText='View'>
-                <Button text='Side' onClick={() => observer.emit('view:side')} />
-                <Button text='Edge on' onClick={() => observer.emit('view:edge')} />
-                <Button text='Top' onClick={() => observer.emit('view:top')} />
+            <Panel headerText='보기'>
+                <Button text='측면' onClick={() => observer.emit('view:side')} />
+                <Button text='모서리 방향' onClick={() => observer.emit('view:edge')} />
+                <Button text='위쪽' onClick={() => observer.emit('view:top')} />
             </Panel>
-            <Panel headerText='Look' collapsible collapsed>
-                {slider('Temperature (K)', 'data.temperature', 3000, 30000, 0)}
-                {slider('Brightness', 'data.brightness', 0.1, 5, 2)}
-                {slider('Disk opacity', 'data.diskOpacity', 0.05, 1, 2)}
-                {slider('Brightness falloff', 'data.falloff', 0, 4, 2)}
-                {slider('Background', 'data.background', 0, 3, 2)}
-                {slider('Exposure', 'data.exposure', 0.1, 5, 2)}
-                {slider('Bloom', 'data.bloom', 0, 0.2, 3)}
+            <Panel headerText='외관' collapsible collapsed>
+                {slider('온도(K)', 'data.temperature', 3000, 30000, 0)}
+                {slider('밝기', 'data.brightness', 0.1, 5, 2)}
+                {slider('원반 불투명도', 'data.diskOpacity', 0.05, 1, 2)}
+                {slider('밝기 감쇠', 'data.falloff', 0, 4, 2)}
+                {slider('배경', 'data.background', 0, 3, 2)}
+                {slider('노출', 'data.exposure', 0.1, 5, 2)}
+                {slider('블룸', 'data.bloom', 0, 0.2, 3)}
             </Panel>
         </>
     );

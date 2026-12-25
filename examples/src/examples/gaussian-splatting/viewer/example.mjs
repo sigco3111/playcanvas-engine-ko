@@ -89,16 +89,20 @@ dropBox.style.cssText = `
     background: rgba(0, 0, 0, 0.45);
     border: 2px dashed rgba(255, 255, 255, 0.6);
     border-radius: 16px;
-    padding: 32px 48px;
-    font-family: Arial, sans-serif;
-    font-size: 24px;
+    box-sizing: border-box;
+    width: min(560px, calc(100vw - 24px));
+    padding: clamp(16px, 5vw, 32px) clamp(12px, 6vw, 48px);
+    font-family: "PlayCanvas Korean", Arial, sans-serif;
+    font-size: clamp(15px, 3vw, 24px);
+    word-break: keep-all;
     color: white;
     text-align: center;
     line-height: 1.4;
 `;
 const dropText = document.createElement('div');
 dropText.innerHTML =
-    'Drop .ply, .sog, .spz, or .glb file to view<br>or unpacked SOG (meta.json + .webp files)<br>or open a scene from its URL';
+    '.ply, .sog, .spz, .glb 파일을 여기로 끌어오세요.<br>압축을 푼 SOG(meta.json과 .webp 파일)도 열 수 있습니다.<br>아래에 장면 URL을 입력해 열 수도 있습니다.';
+dropText.setAttribute('aria-live', 'polite');
 dropBox.appendChild(dropText);
 
 // the url field takes clicks and typing, the rest of the overlay lets drops through to the canvas
@@ -111,13 +115,14 @@ urlForm.style.cssText = `
 `;
 const urlInput = document.createElement('input');
 urlInput.type = 'text';
-urlInput.placeholder = 'https://.../lod-meta.json, .lcc2, .sog, .ply';
+urlInput.setAttribute('aria-label', '장면 URL');
+urlInput.placeholder = 'https://…/lod-meta.json';
 urlInput.value = paramUrl || '';
 urlInput.style.cssText = `
     flex: 1;
-    min-width: 360px;
+    min-width: 0;
     padding: 8px 12px;
-    font-size: 16px;
+    font: 16px "PlayCanvas Korean", sans-serif;
     color: white;
     background: rgba(0, 0, 0, 0.4);
     border: 1px solid rgba(255, 255, 255, 0.6);
@@ -125,10 +130,10 @@ urlInput.style.cssText = `
 `;
 const urlButton = document.createElement('button');
 urlButton.type = 'submit';
-urlButton.textContent = 'Open';
+urlButton.textContent = '열기';
 urlButton.style.cssText = `
     padding: 8px 20px;
-    font-size: 16px;
+    font: 16px "PlayCanvas Korean", sans-serif;
     border: none;
     border-radius: 8px;
     cursor: pointer;
@@ -465,7 +470,7 @@ canvas.addEventListener('drop', async (e) => {
     const isGlb = !isUnpackedSog && fileName.endsWith('.glb');
 
     if (!isUnpackedSog && !isGSplat && !isGlb) {
-        console.warn('Please drop a .ply, .sog, .spz, .glb, or an unpacked SOG (meta.json + .webp files)');
+        showError('지원하지 않는 형식입니다. .ply, .sog, .spz, .glb 또는 압축을 푼 SOG 파일을 끌어오세요.');
         return;
     }
 
@@ -587,7 +592,7 @@ canvas.addEventListener('drop', async (e) => {
         } catch (err) {
             console.error('Failed to load GLB:', err);
             // Draco/Basis compressed files are not supported
-            showError('Failed to load GLB (compressed formats not supported)');
+            showError('GLB를 열 수 없습니다. 압축 GLB는 지원하지 않습니다.');
             return;
         }
 
@@ -607,9 +612,14 @@ canvas.addEventListener('drop', async (e) => {
 let urlScene = null;
 const loadUrl = async (/** @type {string} */ url) => {
     if (!url) return;
+    let filename;
+    try {
+        filename = new URL(url, window.location.href).pathname.split('/').pop() || url;
+    } catch {
+        showError('장면 URL을 확인해 주세요.');
+        return;
+    }
     dropOverlay.style.display = 'none';
-
-    const filename = new URL(url, window.location.href).pathname.split('/').pop() || url;
     const asset = new Asset(filename, 'gsplat', { url });
     app.assets.add(asset);
     try {
@@ -621,7 +631,7 @@ const loadUrl = async (/** @type {string} */ url) => {
     } catch (err) {
         console.error(`Failed to load ${url}:`, err);
         app.assets.remove(asset);
-        showError(`Failed to load ${filename}`);
+        showError(`파일을 열 수 없습니다: ${filename}`);
         return;
     }
 

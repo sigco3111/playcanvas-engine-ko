@@ -1,8 +1,6 @@
 // @config
 //
-// This example loads the Khronos SpecularTest grid to visually verify the glTF KHR_materials_specular
-// extension. Rows 1/2, 3/4 and 5/6 should each look identical (factor-only vs. texture-only with
-// matching factor), and the last sphere on row 7 should look like a mirror ball.
+// Khronos의 `SpecularTest` 격자로 glTF `KHR_materials_specular` 확장을 눈으로 확인합니다. 1·2행, 3·4행, 5·6행은 두 행씩 서로 같아야 합니다(계수만 쓰는 경우와 같은 계수의 텍스처만 쓰는 경우). 7행의 마지막 구체는 거울처럼 보여야 합니다.
 //
 // @flag HIDDEN
 //

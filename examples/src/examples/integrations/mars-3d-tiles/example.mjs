@@ -1,9 +1,7 @@
 // @config
 //
-// The Dingo Gap on Mars, streamed as {accent:3D Tiles} by the
-// [3DTilesRendererJS](https://github.com/NASA-AMMOS/3DTilesRendererJS) library. The terrain was
-// reconstructed from images taken by the Curiosity rover, which drove over this dune in 2014,
-// and the rover model plays its deployment and drive animation.
+// 화성의 딩고 갭을 [3DTilesRendererJS](https://github.com/NASA-AMMOS/3DTilesRendererJS)로 {accent:3D Tiles} 스트리밍합니다. 2014년 이 모래 언덕을 지난 큐리오시티 탐사차의 사진에서 지형을 재구성했으며, 탐사차 모델은 전개와 주행 애니메이션을 재생합니다.
+//
 //
 // @credit
 // title: Dingo Gap 3D Tiles

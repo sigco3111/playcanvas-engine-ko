@@ -196,7 +196,10 @@ readout.setLocalEulerAngles(80, 0, 0);
 readout.setLocalScale(0.8, 1, 0.5);
 app.root.addChild(readout);
 
-const FONT = "'Helvetica Neue', Roboto, Arial, sans-serif";
+const FONT = "'PlayCanvas XR Korean', 'Helvetica Neue', Roboto, Arial, sans-serif";
+// Load the registered family before the first canvas measurement or draw.
+await document.fonts.load(`400 32px ${FONT}`, '가나다');
+await document.fonts.load(`600 44px ${FONT}`, '가나다');
 const MONO = "ui-monospace, Menlo, 'Roboto Mono', monospace";
 const WHITE = '#f5f4f1';
 const DIM = 'rgba(245, 244, 241, 0.5)';
@@ -243,7 +246,8 @@ const sources = new Map();
  */
 const labelOf = (id) => {
     const name = id.replace('xr-standard-', '').replace('-button', '').replace(/-/g, ' ');
-    return name.charAt(0).toUpperCase() + name.slice(1);
+    const labels = new Map([['trigger', '트리거'], ['squeeze', '그립'], ['thumbstick', '스틱'], ['touchpad', '터치패드'], ['menu', '메뉴']]);
+    return labels.get(name) ?? (name.charAt(0).toUpperCase() + name.slice(1));
 };
 
 /**
@@ -282,9 +286,9 @@ const loadRows = async (inputSource, index = 0) => {
  */
 const rowsOfGamepad = (gamepad) => {
     /** @type {Row[]} */
-    const rows = gamepad.buttons.map((b, i) => ({ name: `Button ${i}`, button: i }));
+    const rows = gamepad.buttons.map((b, i) => ({ name: `버튼 ${i}`, button: i }));
     for (let i = 0; i + 1 < gamepad.axes.length; i += 2) {
-        rows.push({ name: `Axes ${i} and ${i + 1}`, xAxis: i, yAxis: i + 1 });
+        rows.push({ name: `축 ${i}, ${i + 1}`, xAxis: i, yAxis: i + 1 });
     }
     return rows;
 };
@@ -399,11 +403,11 @@ const drawColumn = (side, inputSource, x) => {
         ctx.fillText(side, x, 84);
         ctx.fillStyle = DIM;
         ctx.font = `24px ${FONT}`;
-        ctx.fillText(`Pick up your ${side.toLowerCase()} controller`, x, 140);
+        ctx.fillText(`${side} 컨트롤러를 드세요`, x, 140);
         return;
     }
 
-    ctx.fillText(`${side} ${inputSource.hand ? 'hand' : 'controller'}`, x, 84);
+    ctx.fillText(`${side} ${inputSource.hand ? '손' : '컨트롤러'}`, x, 84);
     const source = sources.get(inputSource);
     ctx.fillStyle = DIM;
     ctx.font = `20px ${MONO}`;
@@ -412,7 +416,7 @@ const drawColumn = (side, inputSource, x) => {
     const gamepad = inputSource.gamepad;
     if (!gamepad) {
         ctx.font = `24px ${FONT}`;
-        ctx.fillText('No buttons. A pinch is its select.', x, 180);
+        ctx.fillText('버튼이 없습니다. 손가락을 모아 선택하세요.', x, 180);
         return;
     }
 
@@ -427,10 +431,10 @@ const drawColumn = (side, inputSource, x) => {
     ctx.font = `20px ${FONT}`;
     // a hand reports a gamepad too, whose trigger a pinch presses
     const footer = inputSource.hand
-        ? 'A pinch presses the trigger of a hand'
+        ? '손가락을 모으면 손의 트리거가 눌립니다.'
         : gamepad.hapticActuators?.length
-          ? 'Pull the trigger or press a button to feel it'
-          : 'No haptics';
+          ? '트리거를 당기거나 버튼을 누르면 진동이 느껴집니다.'
+          : '진동 지원 안 함';
     ctx.fillText(footer, x, READOUT_HEIGHT - 32);
 };
 
@@ -458,8 +462,8 @@ const drawReadout = () => {
     ctx.fillRect(READOUT_WIDTH / 2 - 1, 48, 2, READOUT_HEIGHT - 96);
 
     const active = app.xr.active;
-    drawColumn('Left', active ? sourceIn('left') : undefined, COLUMN_X[0]);
-    drawColumn('Right', active ? sourceIn('right') : undefined, COLUMN_X[1]);
+    drawColumn('왼쪽', active ? sourceIn('left') : undefined, COLUMN_X[0]);
+    drawColumn('오른쪽', active ? sourceIn('right') : undefined, COLUMN_X[1]);
 
     readoutTexture.upload();
 };
@@ -572,7 +576,7 @@ if (app.xr.supported) {
     const available = () => app.xr.isAvailable(XRTYPE_VR);
     const update = () => {
         button.disabled = !available();
-        message(available() ? '' : 'Immersive VR is not available. Open this page in the browser of a VR headset.');
+        message(available() ? '' : '몰입형 VR을 사용할 수 없습니다. VR 헤드셋 브라우저로 이 페이지를 여세요.');
     };
 
     // a browser can find out that VR is available after the page loads, or later stop offering it
@@ -583,7 +587,7 @@ if (app.xr.supported) {
         if (!available()) return;
         camera.camera.startXr(XRTYPE_VR, XRSPACE_LOCALFLOOR, {
             callback: (err) => {
-                if (err) message(`Immersive VR failed to start: ${err.message}`);
+                if (err) message(`몰입형 VR을 시작하지 못했습니다: ${err.message}`);
             }
         });
     });
@@ -605,5 +609,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다.');
 }

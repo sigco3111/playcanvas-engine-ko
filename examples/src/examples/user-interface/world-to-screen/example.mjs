@@ -1,8 +1,6 @@
 // @config
 //
-// An arena whose fighters have name tags and health bars. Each tag is a screen-space element, placed
-// over its fighter every frame with the camera's **worldToScreen**, so it stays the same size at any
-// distance. Tags fade with distance, and hide when their fighter is off screen. Tap one to hit it.
+// 전투원의 이름표와 체력 막대가 있는 경기장입니다. 매 프레임 카메라의 **worldToScreen**을 써서 화면 공간 이름표를 전투원 위에 놓으므로 거리에 상관없이 크기가 같습니다. 멀어질수록 이름표가 흐려지고 전투원이 화면 밖으로 나가면 숨깁니다. 전투원을 눌러 공격할 수 있습니다.
 
 import {
     AppBase,
@@ -44,7 +42,7 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -156,12 +154,12 @@ const createElement = (parent, name, properties) => {
 };
 
 // The fighters walk around the arena, each on a circle of its own
-const fighters = /** @type {[string, number[], number, number][]} */ ([
-    ['Aria', [1, 0.55, 0.2], 2.5, 0.5],
-    ['Brom', [0.3, 0.6, 1], 4.5, -0.3],
-    ['Cai', [0.45, 0.8, 0.4], 6.5, 0.2],
-    ['Dara', [0.7, 0.45, 0.95], 4, 0.4]
-]).map(([name, color, radius, speed], i) => {
+const fighters = /** @type {[string, string, number[], number, number][]} */ ([
+    ['Aria', '아리아', [1, 0.55, 0.2], 2.5, 0.5],
+    ['Brom', '브롬', [0.3, 0.6, 1], 4.5, -0.3],
+    ['Cai', '카이', [0.45, 0.8, 0.4], 6.5, 0.2],
+    ['Dara', '다라', [0.7, 0.45, 0.95], 4, 0.4]
+]).map(([name, displayName, color, radius, speed], i) => {
     const body = new Entity(name);
     body.addComponent('render', { type: 'capsule', material: createMaterial(color) });
     body.setLocalScale(0.8, 1, 0.8);
@@ -180,7 +178,7 @@ const fighters = /** @type {[string, number[], number, number][]} */ ([
     const label = createElement(tag, 'name', {
         type: ELEMENTTYPE_TEXT,
         fontAsset: assets.font.id,
-        text: name,
+        text: displayName,
         fontSize: 24,
         outlineColor: DARK,
         outlineThickness: 0.5

@@ -1,6 +1,6 @@
 // @config
 //
-// Demonstrates shadow catching with Gaussian Splats.
+// 가우시안 스플랫으로 그림자를 받는 방법을 보여 줍니다.
 //
 // @flag HIDDEN
 //

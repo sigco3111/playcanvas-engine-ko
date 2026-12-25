@@ -1,15 +1,10 @@
 // @config
 //
-// Parallax mapping uses a height map to offset the uv of the material's other maps, so a flat
-// surface reads as though it had depth. The Mode control switches between the two the engine
-// offers - a single tap of the map, and marching the view ray through it, which holds up at much
-// deeper relief - and the height map switched off entirely for comparison.
+// 시차 매핑은 높이 맵으로 같은 머티리얼의 다른 맵 UV를 이동시켜 평평한 표면에 깊이가 있는 것처럼 보이게 합니다. 모드 설정에서 엔진이 제공하는 두 방식(한 번만 샘플링하거나 시선 광선을 따라 여러 번 샘플링해 더 깊은 요철에 대응)과, 높이 맵을 완전히 끈 상태를 비교할 수 있습니다.
 //
-// The same brick material covers the inside of the room and the sphere, lit by a spot light and an
-// omni light. Samples caps the number of height map taps taken along the ray, and Height scales the
-// depth of the height field.
+// 구체와 방의 안쪽은 같은 벽돌 머티리얼을 사용하며 스포트라이트와 전방향 광원이 비춥니다. 샘플 수는 광선을 따라 읽는 높이 맵 값의 최대 수를, 높이는 요철의 깊이 배율을 지정합니다.
 //
-// `LMB` Orbit · Hold `Shift` / `MMB` Pan · `Wheel` Zoom
+// `LMB` 오빗 · `Shift`를 누르거나 `MMB`로 평행 이동 · `Wheel` 확대·축소
 
 import {
     AppBase,

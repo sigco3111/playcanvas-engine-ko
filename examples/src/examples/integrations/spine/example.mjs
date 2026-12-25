@@ -1,8 +1,7 @@
 // @config
 //
-// A skeletal animation made with the {accent:Spine} 4.3 editor, played by the
-// [playcanvas-spine](https://github.com/playcanvas/playcanvas-spine) plugin. Spineboy aims at the
-// pointer using an IK constraint, and smoothly mixes between animations. Click to shoot.
+// {accent:Spine} 4.3 에디터에서 만든 스켈레톤 애니메이션을 [playcanvas-spine](https://github.com/playcanvas/playcanvas-spine) 플러그인으로 재생합니다. Spineboy는 역운동학(IK) 제약으로 포인터를 겨냥하며 애니메이션 사이를 부드럽게 전환합니다. 클릭하면 발사합니다.
+//
 //
 // @credit
 // title: Spineboy

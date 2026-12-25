@@ -22,22 +22,22 @@ const motions = ['none', 'sway', 'rock', 'shake'].map((name) => ({
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Physics'>
-            <LabelGroup text='Animate'>
+        <Panel headerText='물리'>
+            <LabelGroup text='애니메이션 재생'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'spine.animate' }}
                 />
             </LabelGroup>
-            <LabelGroup text='Inheritance'>
+            <LabelGroup text='상속'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'spine.inheritance' }}
                 />
             </LabelGroup>
-            <LabelGroup text='Motion'>
+            <LabelGroup text='동작'>
                 <SelectInput
                     type='string'
                     options={motions}

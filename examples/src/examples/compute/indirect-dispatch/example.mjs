@@ -1,8 +1,6 @@
 // @config
 //
-// This example demonstrates indirect compute dispatch. A scan shader classifies tiles by detecting
-// depth discontinuities (edges/silhouettes), then indirectly dispatches effect shaders to colorize
-// edge (red) and smooth (blue) regions.
+// 간접 컴퓨트 디스패치 예제입니다. 스캔 셰이더가 깊이 불연속으로 윤곽과 실루엣을 찾아 타일을 분류하고, 효과 셰이더를 간접적으로 디스패치하여 윤곽 영역은 빨갛게, 깊이가 완만한 영역은 파랗게 표시합니다.
 //
 // @flag WEBGL_DISABLED
 //

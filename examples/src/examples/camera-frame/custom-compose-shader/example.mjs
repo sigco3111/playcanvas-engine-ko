@@ -1,10 +1,7 @@
 // @config
 //
-// This example shows how to add a custom post-effect to a CameraFrame with CameraFrameEffect. A
-// pixelation effect is written as a shader chunk whose entry function the single compose pass calls,
-// so no additional full-screen pass is needed. The effect is an instance registered with one
-// CameraFrame, and its parameters are applied by cameraFrame.update(), like those of the built-in
-// effects.
+// `CameraFrameEffect`로 `CameraFrame`에 사용자 정의 후처리 효과를 추가합니다. 픽셀화 효과를 셰이더 청크로 작성하면 합성 패스 하나가 진입 함수를 호출하므로 별도의 전체 화면 패스는 필요하지 않습니다. 효과 인스턴스는 `CameraFrame` 하나에 등록되며, 기본 효과처럼 `cameraFrame.update()`가 매개변수를 반영합니다.
+//
 //
 // @credit
 // title: Mirror's Edge Apartment - Interior Scene

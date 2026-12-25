@@ -1,10 +1,8 @@
 // @config
-// @flag HIDDEN
 //
-// Internal test for `Material#alphaToCoverage`. One opacity ramp, three rows - **top:** alpha to
-// coverage, **middle:** alpha blending, **bottom:** opaque. It needs a multi-sampled target whose
-// first color attachment has an alpha channel, so the top row falls back to opaque with **MSAA**
-// off - and, on WebGPU only, with the `RG11B10F` **Format**, which has no alpha channel.
+// `Material#alphaToCoverage` 내부 테스트입니다. 불투명도를 점차 바꾼 패턴을 세 행에 표시합니다. **위:** 알파 투 커버리지. **가운데:** 알파 블렌딩. **아래:** 불투명. 멀티샘플 타깃의 첫 번째 색상 첨부에 알파 채널이 있어야 합니다. **MSAA**를 끄거나, WebGPU에서 알파 채널이 없는 `RG11B10F` **형식**을 선택하면 위쪽 행도 불투명으로 표시합니다.
+//
+// @flag HIDDEN
 
 import {
     AppBase,

@@ -23,24 +23,24 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <LabelGroup text='Tonemap'>
+            <LabelGroup text='톤 매핑'>
                 <SelectInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'data.sceneTonemapping' }}
                     type='number'
                     options={[
-                        { v: TONEMAP_LINEAR, t: 'LINEAR' },
+                        { v: TONEMAP_LINEAR, t: '선형' },
                         { v: TONEMAP_FILMIC, t: 'FILMIC' },
                         { v: TONEMAP_HEJL, t: 'HEJL' },
                         { v: TONEMAP_ACES, t: 'ACES' },
                         { v: TONEMAP_ACES2, t: 'ACES2' },
-                        { v: TONEMAP_NEUTRAL, t: 'NEUTRAL' },
+                        { v: TONEMAP_NEUTRAL, t: '중립' },
                         { v: TONEMAP_AGX, t: 'AGX' },
-                        { v: TONEMAP_AGX_PUNCHY, t: 'AGX_PUNCHY' }
+                        { v: TONEMAP_AGX_PUNCHY, t: 'AgX 고대비' }
                     ]}
                 />
             </LabelGroup>
-            <LabelGroup text='Pixel Size'>
+            <LabelGroup text='픽셀 크기'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'data.pixelSize' }}
@@ -49,7 +49,7 @@ export function Controls({ observer }) {
                     precision={0}
                 />
             </LabelGroup>
-            <LabelGroup text='Intensity'>
+            <LabelGroup text='강도'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'data.pixelationIntensity' }}

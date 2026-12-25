@@ -19,50 +19,50 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Settings'>
-                <LabelGroup text='Renderer'>
+            <Panel headerText='설정'>
+                <LabelGroup text='렌더러'>
                     <SelectInput
                         type='number'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'renderer' }}
                         value={observer.get('renderer') ?? 0}
                         options={[
-                            { v: 0, t: 'Auto' },
-                            { v: 1, t: 'Raster (CPU Sort)' },
-                            { v: 2, t: 'Raster (GPU Sort)' }
+                            { v: 0, t: '자동' },
+                            { v: 1, t: '래스터 (CPU 정렬)' },
+                            { v: 2, t: '래스터 (GPU 정렬)' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Debug'>
+                <LabelGroup text='디버그'>
                     <SelectInput
                         type='number'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'debug' }}
                         value={observer.get('debug') ?? 0}
                         options={[
-                            { v: 0, t: 'None' },
+                            { v: 0, t: '없음' },
                             { v: 1, t: 'LOD' },
-                            { v: 2, t: 'SH Update' },
-                            { v: 4, t: 'AABBs' },
-                            { v: 5, t: 'Node AABBs' }
+                            { v: 2, t: '구면 조화 함수 갱신' },
+                            { v: 4, t: '축 정렬 경계 상자' },
+                            { v: 5, t: '노드 경계 상자' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='LOD Preset'>
+                <LabelGroup text='LOD 프리셋'>
                     <SelectInput
                         type='string'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'lodPreset' }}
                         value={observer.get('lodPreset') || 'desktop'}
                         options={[
-                            { v: 'desktop-max', t: 'Desktop Max (0-5)' },
-                            { v: 'desktop', t: 'Desktop (0-2)' },
-                            { v: 'mobile-max', t: 'Mobile Max (1-2)' },
-                            { v: 'mobile', t: 'Mobile (2-5)' }
+                            { v: 'desktop-max', t: '데스크톱 최고(0~5)' },
+                            { v: 'desktop', t: '데스크톱(0~2)' },
+                            { v: 'mobile-max', t: '모바일 최고(1~2)' },
+                            { v: 'mobile', t: '모바일(2~5)' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Splat Budget'>
+                <LabelGroup text='스플랫 한도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'splatBudget' }}
@@ -73,8 +73,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Stats'>
-                <LabelGroup text='GSplat Count'>
+            <Panel headerText='통계'>
+                <LabelGroup text='가우시안 스플랫 수'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.gsplats' }}

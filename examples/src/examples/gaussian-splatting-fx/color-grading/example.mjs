@@ -1,8 +1,9 @@
 // @config
 //
-// Pick two LUTs and use Blend to crossfade between them, or enable Animate.
+// LUT 두 개를 고르고 혼합 값을 움직여 두 보정 결과 사이를 전환하거나, 애니메이션을 켜서 자동으로 변화시킵니다.
 //
-// `WASD` Move · `Space` Jump · `Mouse` Look
+// `WASD` 이동 · `Space` 점프 · `Mouse` 시점 이동
+//
 //
 // @credit
 // title: Sunnyvale Heritage Park Museum

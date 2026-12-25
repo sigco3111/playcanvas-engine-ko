@@ -18,15 +18,15 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Depth of Field'>
-                <LabelGroup text='Enabled'>
+            <Panel headerText='피사계 심도'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.dof.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Blur Radius'>
+                <LabelGroup text='흐림 반지름'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.dof.blurRadius' }}
@@ -35,7 +35,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Blur Rings'>
+                <LabelGroup text='흐림 링 수'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.dof.blurRings' }}
@@ -44,7 +44,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Blur Ring Points'>
+                <LabelGroup text='흐림 링의 점 수'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.dof.blurRingPoints' }}

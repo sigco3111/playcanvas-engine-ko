@@ -1,8 +1,7 @@
 // @config
 //
-// A directional light renders its shadow into a single shadow map fitted to the shadow bounds (the
-// box), which follow the bouncing sphere, keeping its shadow sharp. Compare with the shadow map of
-// the same resolution fitted to the camera frustum, spread over the whole shadow distance.
+// 방향성 광원 하나가 상자로 표시한 그림자 경계에 맞는 그림자 맵 하나를 렌더링합니다. 경계가 튀어 오르는 구를 따라가 그림자가 또렷하게 유지됩니다. 같은 해상도로 카메라 절두체와 전체 그림자 거리 범위를 덮는 경우와 비교할 수 있습니다.
+//
 //
 // @credit
 // title: CARBON 60 SPHERE

@@ -19,15 +19,15 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Animation'>
-                <LabelGroup text='Animate'>
+            <Panel headerText='애니메이션'>
+                <LabelGroup text='애니메이션 재생'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.animate' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Speed'>
+                <LabelGroup text='속도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.speed' }}
@@ -37,20 +37,20 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Pattern'>
-                <LabelGroup text='Palette'>
+            <Panel headerText='패턴'>
+                <LabelGroup text='팔레트'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.palette' }}
                         type='string'
                         options={[
-                            { v: 'agate', t: 'Agate' },
-                            { v: 'malachite', t: 'Malachite' },
-                            { v: 'marble', t: 'Marble' }
+                            { v: 'agate', t: '마노' },
+                            { v: 'malachite', t: '공작석' },
+                            { v: 'marble', t: '대리석' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Scale'>
+                <LabelGroup text='배율'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.scale' }}
@@ -59,7 +59,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Bumpiness'>
+                <LabelGroup text='요철 강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.bumpiness' }}
@@ -69,8 +69,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Textures'>
-                <LabelGroup text='Resolution'>
+            <Panel headerText='텍스처'>
+                <LabelGroup text='해상도'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.resolution' }}
@@ -84,7 +84,7 @@ export function Controls({ observer }) {
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Show'>
+                <LabelGroup text='표시'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

@@ -12,8 +12,8 @@ import { BindingTwoWay, LabelGroup, Panel, SelectInput, SliderInput } from '@pla
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Scene'>
-                <LabelGroup text='Shadow Clip'>
+            <Panel headerText='장면'>
+                <LabelGroup text='그림자 잘라내기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'alphaClip' }}
@@ -22,7 +22,7 @@ export function Controls({ observer }) {
                         precision={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='Alpha Clip'>
+                <LabelGroup text='알파 자르기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'alphaClipForward' }}
@@ -31,16 +31,16 @@ export function Controls({ observer }) {
                         precision={4}
                     />
                 </LabelGroup>
-                <LabelGroup text='Renderer'>
+                <LabelGroup text='렌더러'>
                     <SelectInput
                         type='number'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'renderer' }}
                         value={observer.get('renderer') ?? 0}
                         options={[
-                            { v: 0, t: 'Auto' },
-                            { v: 1, t: 'Raster (CPU Sort)' },
-                            { v: 2, t: 'Raster (GPU Sort)' }
+                            { v: 0, t: '자동' },
+                            { v: 1, t: '래스터 (CPU 정렬)' },
+                            { v: 2, t: '래스터 (GPU 정렬)' }
                         ]}
                     />
                 </LabelGroup>

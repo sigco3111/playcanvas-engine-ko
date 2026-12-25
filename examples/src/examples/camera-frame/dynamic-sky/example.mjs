@@ -1,8 +1,7 @@
 // @config
 //
-// A dynamic sky - an analytic atmosphere over a day and night cycle, with stars, the moon and
-// volumetric clouds drifting with the wind - rendered by the DynamicSkyEffect of the camera
-// frame, which also lights the scene and keeps the sun light in sync with the sky.
+// 카메라 프레임의 `DynamicSkyEffect`가 하루 동안 변하는 대기, 별과 달, 바람을 타고 흐르는 볼류메트릭 구름을 렌더링합니다. 같은 효과가 장면을 비추고 하늘 변화에 맞춰 태양광을 갱신합니다.
+//
 //
 // @credit
 // title: Tropical Island

@@ -154,7 +154,7 @@ const assets = {
         { url: './assets/cubemaps/xr-studio-env-atlas.png' },
         { type: TEXTURETYPE_RGBP, mipmaps: false }
     ),
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
     click: new Asset('click', 'audio', { url: './assets/sounds/click.mp3' }),
     buttonTexture: new Asset('button', 'texture', { url: './assets/ui/menu-button.png' }, { srgb: true })
 };
@@ -1086,11 +1086,11 @@ app.on('update', () => {
 // In AR, a hint floats in front of you until you drop a pin, or says why there is no depth
 const hint = createLabel(26);
 const HINTS = {
-    headset: 'Point at anything to see how far away it is,\nand pull the trigger or pinch to drop a pin',
-    phone: 'Aim the middle of the screen at anything to see\nhow far away it is, and tap to drop a pin',
-    none: "This browser gives no depth: it doesn't support\ndepth sensing, or you didn't allow it",
-    webgpu: 'This browser gives depth to WebGL alone:\nchoose WebGL 2 for this example',
-    waiting: 'Waiting for depth from the browser'
+    headset: '물체를 가리켜 거리를 확인하세요.\n트리거를 당기거나 손가락을 모으면 핀을 놓습니다.',
+    phone: '화면 중앙을 물체에 맞추면 거리가 표시됩니다.\n화면을 탭하면 핀을 놓습니다.',
+    none: "브라우저가 깊이 정보를 제공하지 않습니다.\n깊이 감지를 지원하지 않거나 권한이 없습니다.",
+    webgpu: '이 브라우저는 WebGL에만 깊이 정보를 제공합니다.\n이 예제에서는 WebGL 2를 선택하세요.',
+    waiting: '브라우저의 깊이 정보를 기다리는 중'
 };
 
 // when no depth has come for this long, the hint says so
@@ -1141,9 +1141,9 @@ menu.addComponent('script');
 const xrMenu = menu.script.create(XrMenu, {
     properties: {
         menuItems: [
-            { label: 'HIDE BANDS', eventName: 'menu:bands' },
-            { label: 'CLEAR PINS', eventName: 'menu:clear' },
-            { label: 'EXIT AR', eventName: 'menu:exit' }
+            { label: '거리 띠 숨기기', eventName: 'menu:bands' },
+            { label: '핀 지우기', eventName: 'menu:clear' },
+            { label: 'AR 종료', eventName: 'menu:exit' }
         ],
         clickSound: assets.click,
         fontAsset: assets.font,
@@ -1154,7 +1154,7 @@ app.root.addChild(menu);
 
 app.on('menu:bands', () => {
     bandsShown = !bandsShown;
-    xrMenu?.setItemLabel(0, bandsShown ? 'HIDE BANDS' : 'SHOW BANDS');
+    xrMenu?.setItemLabel(0, bandsShown ? '거리 띠 숨기기' : '거리 띠 표시');
 });
 app.on('menu:clear', clearPins);
 app.on('menu:exit', () => app.xr.end());
@@ -1182,8 +1182,8 @@ if (app.xr.supported) {
         button.disabled = !available();
         message(
             available()
-                ? 'In AR, see how far away everything in your room is, and pull the trigger, pinch or tap to drop a pin. Here, click in the Studio to drop one.'
-                : 'Immersive AR is not available. Open this page in the browser of an AR headset or phone. Here, click in the Studio to drop a pin.'
+                ? 'AR에서 방 안 물체까지의 거리를 확인할 수 있습니다. 트리거를 당기거나 손가락을 모으거나 화면을 탭해 핀을 놓으세요. 여기서는 스튜디오를 클릭하면 핀을 놓을 수 있습니다.'
+                : '몰입형 AR을 사용할 수 없습니다. AR 헤드셋이나 휴대전화의 브라우저로 이 페이지를 여세요. 여기서는 스튜디오를 클릭해 핀을 놓을 수 있습니다.'
         );
     };
 
@@ -1200,7 +1200,7 @@ if (app.xr.supported) {
                 usagePreference: XRDEPTHSENSINGUSAGE_CPU
             },
             callback: (err) => {
-                if (err) message(`Immersive AR failed to start: ${err.message}`);
+                if (err) message(`몰입형 AR을 시작하지 못했습니다: ${err.message}`);
             }
         });
     });
@@ -1240,5 +1240,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR. Here, click in the Studio to drop a pin.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다. 여기서는 스튜디오를 클릭해 핀을 놓을 수 있습니다.');
 }

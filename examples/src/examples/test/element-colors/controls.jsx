@@ -17,15 +17,15 @@ import {
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Element colors'>
+        <Panel headerText='요소 색상'>
             {[
-                ['animate', 'Animate'],
-                ['colors', 'Cycle colors'],
-                ['opacity', 'Pulse opacity'],
-                ['world', 'World space'],
-                ['masks', 'Masks'],
-                ['custom', 'Custom material'],
-                ['letterSpacing', 'Even letter spacing']
+                ['animate', '애니메이션'],
+                ['colors', '색상 순환'],
+                ['opacity', '불투명도 진동'],
+                ['world', '월드 공간'],
+                ['masks', '마스크'],
+                ['custom', '커스텀 머티리얼'],
+                ['letterSpacing', '균일한 자간']
             ].map(([name, title]) => (
                 <LabelGroup key={name} text={title}>
                     <BooleanInput
@@ -35,7 +35,7 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             ))}
-            <LabelGroup text='Hue offset'>
+            <LabelGroup text='색조 오프셋'>
                 <SliderInput
                     min={0}
                     max={1}
@@ -44,7 +44,7 @@ export function Controls({ observer }) {
                     link={{ observer, path: 'settings.hue' }}
                 />
             </LabelGroup>
-            <LabelGroup text='Opacity'>
+            <LabelGroup text='불투명도'>
                 <SliderInput
                     min={0}
                     max={1}

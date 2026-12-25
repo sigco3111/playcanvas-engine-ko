@@ -19,8 +19,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Lightmap Filter Settings'>
-                <LabelGroup text='enable'>
+            <Panel headerText='라이트맵 필터 설정'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -28,7 +28,7 @@ export function Controls({ observer }) {
                         value={observer.get('data.settings.lightmapFilterEnabled')}
                     />
                 </LabelGroup>
-                <LabelGroup text='range'>
+                <LabelGroup text='범위'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.settings.lightmapFilterRange' }}
@@ -38,7 +38,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='smoothness'>
+                <LabelGroup text='부드러움'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.settings.lightmapFilterSmoothness' }}
@@ -49,8 +49,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Ambient light'>
-                <LabelGroup text='bake'>
+            <Panel headerText='환경광'>
+                <LabelGroup text='베이크'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -58,7 +58,7 @@ export function Controls({ observer }) {
                         value={observer.get('data.ambient.ambientBake')}
                     />
                 </LabelGroup>
-                <LabelGroup text='cubemap'>
+                <LabelGroup text='큐브맵'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -66,7 +66,7 @@ export function Controls({ observer }) {
                         value={observer.get('data.ambient.cubemap')}
                     />
                 </LabelGroup>
-                <LabelGroup text='hemisphere'>
+                <LabelGroup text='반구'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -74,7 +74,7 @@ export function Controls({ observer }) {
                         value={observer.get('data.ambient.hemisphere')}
                     />
                 </LabelGroup>
-                <LabelGroup text='samples'>
+                <LabelGroup text='샘플'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.ambient.ambientBakeNumSamples' }}
@@ -83,7 +83,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='contrast'>
+                <LabelGroup text='대비'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.ambient.ambientBakeOcclusionContrast' }}
@@ -93,7 +93,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='brightness'>
+                <LabelGroup text='밝기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.ambient.ambientBakeOcclusionBrightness' }}
@@ -104,8 +104,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Directional light'>
-                <LabelGroup text='enable'>
+            <Panel headerText='방향성 광원'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -113,7 +113,7 @@ export function Controls({ observer }) {
                         value={observer.get('data.directional.enabled')}
                     />
                 </LabelGroup>
-                <LabelGroup text='bake'>
+                <LabelGroup text='베이크'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -121,7 +121,7 @@ export function Controls({ observer }) {
                         value={observer.get('data.directional.bake')}
                     />
                 </LabelGroup>
-                <LabelGroup text='samples'>
+                <LabelGroup text='샘플'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.directional.bakeNumSamples' }}
@@ -130,7 +130,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='area'>
+                <LabelGroup text='면광원'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.directional.bakeArea' }}
@@ -140,8 +140,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Other lights'>
-                <LabelGroup text='enable'>
+            <Panel headerText='다른 광원'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -150,8 +150,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Bake stats'>
-                <LabelGroup text='duration'>
+            <Panel headerText='베이크 통계'>
+                <LabelGroup text='지속 시간'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.duration' }}

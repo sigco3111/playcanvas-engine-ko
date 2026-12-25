@@ -1,10 +1,6 @@
 // @config
 //
-// Visual cross-API test for the orientation of gaussian splat footprints in shadow maps. A row of
-// long, thin splats floats above a ground plane, each rotated by a different angle around the
-// vertical axis. A horizontal needle casts a shadow parallel to itself for any light direction, so
-// every shadow must be parallel to the needle above it, identically on WebGL2 and WebGPU, and with
-// both the CPU-sort and GPU-sort renderers.
+// 섀도 맵에 투영된 가우시안 스플랫의 방향을 그래픽 API별로 눈으로 비교합니다. 길고 가는 스플랫이 지면 위에 떠 있고 수직축을 중심으로 각각 다른 각도를 이룹니다. 수평인 바늘의 그림자는 조명 방향과 상관없이 바늘에 평행합니다. 따라서 WebGL2와 WebGPU, CPU 정렬과 GPU 정렬에서 모두 그림자가 위쪽 바늘과 평행해야 합니다.
 //
 // @flag HIDDEN
 

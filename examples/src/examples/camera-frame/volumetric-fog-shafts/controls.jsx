@@ -18,22 +18,22 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Lights'>
-                <LabelGroup text='Spot Lights'>
+            <Panel headerText='광원'>
+                <LabelGroup text='스포트라이트'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.lights.spot' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Omni Light'>
+                <LabelGroup text='전방향 광원'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.lights.omni' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Scattering'>
+                <LabelGroup text='산란'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.lights.intensity' }}
@@ -42,21 +42,21 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Shadows'>
+                <LabelGroup text='그림자'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.lights.shadows' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Video Cookie'>
+                <LabelGroup text='동영상 쿠키'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.lights.cookie' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Animate'>
+                <LabelGroup text='애니메이션 재생'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -64,15 +64,15 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Volumetric Fog'>
-                <LabelGroup text='Enabled'>
+            <Panel headerText='볼류메트릭 안개'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Density'>
+                <LabelGroup text='밀도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.density' }}
@@ -81,7 +81,7 @@ export function Controls({ observer }) {
                         precision={4}
                     />
                 </LabelGroup>
-                <LabelGroup text='Extinction'>
+                <LabelGroup text='소광'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.extinction' }}
@@ -90,7 +90,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Max Distance'>
+                <LabelGroup text='최대 거리'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.maxDistance' }}
@@ -99,7 +99,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Anisotropy'>
+                <LabelGroup text='이방성'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.anisotropy' }}
@@ -108,7 +108,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Steps'>
+                <LabelGroup text='단계 수'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.steps' }}
@@ -117,7 +117,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Resolution Scale'>
+                <LabelGroup text='해상도 배율'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.scale' }}

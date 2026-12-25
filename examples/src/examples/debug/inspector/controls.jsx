@@ -11,8 +11,8 @@ import { BindingTwoWay, BooleanInput, Label, LabelGroup, Panel } from '@playcanv
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Profiling'>
-            <LabelGroup text='Profile from start'>
+        <Panel headerText='프로파일링'>
+            <LabelGroup text='시작부터 프로파일링'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}
@@ -20,7 +20,7 @@ export function Controls({ observer }) {
                     value={observer.get('settings.profileFromStart')}
                 />
             </LabelGroup>
-            <Label text='Takes effect on reload' />
+            <Label text='새로 고침 후 적용' />
         </Panel>
     );
 }

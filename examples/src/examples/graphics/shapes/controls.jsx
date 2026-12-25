@@ -18,8 +18,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Settings'>
-                <LabelGroup text='Texture'>
+            <Panel headerText='설정'>
+                <LabelGroup text='텍스처'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -27,7 +27,7 @@ export function Controls({ observer }) {
                         value={observer.get('settings.texture')}
                     />
                 </LabelGroup>
-                <LabelGroup text='Wireframe'>
+                <LabelGroup text='와이어프레임'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -35,7 +35,7 @@ export function Controls({ observer }) {
                         value={observer.get('settings.wireframe')}
                     />
                 </LabelGroup>
-                <LabelGroup text='Metalness'>
+                <LabelGroup text='금속성'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.metalness' }}
@@ -44,7 +44,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Gloss'>
+                <LabelGroup text='광택'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.gloss' }}
@@ -54,8 +54,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Rounded Box'>
-                <LabelGroup text='Radius'>
+            <Panel headerText='둥근 상자'>
+                <LabelGroup text='반지름'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.radius' }}
@@ -64,7 +64,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Segments'>
+                <LabelGroup text='분할 수'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.radiusSegments' }}

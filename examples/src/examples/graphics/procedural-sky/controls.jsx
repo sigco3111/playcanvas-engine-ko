@@ -20,8 +20,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Time of Day'>
-                <LabelGroup text='Hour'>
+            <Panel headerText='시각'>
+                <LabelGroup text='시간'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.time.hour' }}
@@ -30,7 +30,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Animate'>
+                <LabelGroup text='애니메이션 재생'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -38,8 +38,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Sky'>
-                <LabelGroup text='Rotation'>
+            <Panel headerText='하늘'>
+                <LabelGroup text='회전'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.sky.rotation' }}
@@ -48,7 +48,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Turbidity'>
+                <LabelGroup text='탁도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.sky.turbidity' }}
@@ -57,7 +57,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Rayleigh'>
+                <LabelGroup text='레일리 산란'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.sky.rayleigh' }}
@@ -66,7 +66,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Exposure'>
+                <LabelGroup text='노출'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.sky.exposure' }}
@@ -76,15 +76,15 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Haze'>
-                <LabelGroup text='Enabled'>
+            <Panel headerText='연무'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.haze.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Density'>
+                <LabelGroup text='밀도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.haze.density' }}
@@ -93,7 +93,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Height'>
+                <LabelGroup text='높이'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.haze.height' }}
@@ -103,7 +103,7 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Effects'>
+            <Panel headerText='효과'>
                 <LabelGroup text='SSAO'>
                     <BooleanInput
                         type='toggle'
@@ -111,7 +111,7 @@ export function Controls({ observer }) {
                         link={{ observer, path: 'data.effects.ssao' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Bloom'>
+                <LabelGroup text='블룸'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -119,8 +119,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Moon (night key light)'>
-                <LabelGroup text='Intensity'>
+            <Panel headerText='달(밤의 주 광원)'>
+                <LabelGroup text='강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.moon.intensity' }}
@@ -129,13 +129,13 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Color'>
+                <LabelGroup text='색상'>
                     <ColorPicker
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.moon.color' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Direction'>
+                <LabelGroup text='방향'>
                     <VectorInput
                         dimensions={3}
                         binding={new BindingTwoWay()}
@@ -143,14 +143,14 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Night sky'>
-                <LabelGroup text='Color'>
+            <Panel headerText='밤하늘'>
+                <LabelGroup text='색상'>
                     <ColorPicker
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.night.color' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Brightness'>
+                <LabelGroup text='밝기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.night.brightness' }}
@@ -159,7 +159,7 @@ export function Controls({ observer }) {
                         precision={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='Star brightness'>
+                <LabelGroup text='별 밝기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.night.starBrightness' }}
@@ -168,7 +168,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Star density'>
+                <LabelGroup text='별 밀도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.night.density' }}
@@ -177,7 +177,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Star size'>
+                <LabelGroup text='별 크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.night.starSize' }}
@@ -186,7 +186,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Twilight glow'>
+                <LabelGroup text='박명의 빛'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.night.twilight' }}
@@ -195,7 +195,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Moon size'>
+                <LabelGroup text='달 크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.night.moonSize' }}
@@ -204,7 +204,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Moon glow'>
+                <LabelGroup text='달의 발광'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.night.moonGlow' }}

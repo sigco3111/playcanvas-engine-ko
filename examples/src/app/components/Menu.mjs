@@ -1,9 +1,9 @@
-import { Button, Container } from '@playcanvas/pcui/react';
 import { Component } from 'react';
 
 import { ShareDialog } from './ShareDialog.mjs';
 import { iframe } from '../iframe.mjs';
 import { jsx } from '../jsx.mjs';
+import { categoryLabel, exampleLabel } from '../ko-labels.mjs';
 import { logo } from '../paths.mjs';
 import { buildShareUrl, getHashPath, patchState, readState } from '../url-state.mjs';
 import { getLayout } from '../utils.mjs';
@@ -162,8 +162,8 @@ class Menu extends TypedComponent {
     openShareDialog() {
         const path = getHashPath().replace(/^\//, '');
         const parts = path.split('/').filter(Boolean);
-        const exampleName = (parts[1] ?? parts[0] ?? '').replace(/-/g, ' ');
-        const title = exampleName ? `${exampleName} - PlayCanvas Examples` : 'PlayCanvas Examples';
+        const exampleName = parts[1] ? exampleLabel(parts[0], parts[1]) : parts[0] ? categoryLabel(parts[0]) : '';
+        const title = exampleName ? `${exampleName} | PlayCanvas 예제` : 'PlayCanvas 예제';
         this.setState({
             shareDialogOpen: true,
             shareUrl: buildShareUrl(),
@@ -249,14 +249,16 @@ class Menu extends TypedComponent {
         const { showMiniStats, hasMiniStats, showInspector, hasInspector, hasCredits, shareDialogOpen, shareUrl, shareTitle } = this.state;
         const { layout, showCredits } = this.props;
         return jsx(
-            Container,
+            'div',
             {
-                id: 'menu'
+                id: 'menu',
+                className: 'pcui-container'
             },
             jsx(
-                Container,
+                'div',
                 {
-                    id: 'menu-buttons'
+                    id: 'menu-buttons',
+                    className: 'pcui-container'
                 },
                 jsx('img', {
                     id: 'playcanvas-icon',
@@ -270,7 +272,7 @@ class Menu extends TypedComponent {
                     id: 'shareButton',
                     className: 'pcui-button',
                     onClick: this.openShareDialog,
-                    'aria-label': 'Share this page',
+                    'aria-label': '이 페이지 공유',
                     style: { display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }
                 }, jsx('svg', {
                     viewBox: '0 0 24 24',
@@ -288,27 +290,34 @@ class Menu extends TypedComponent {
                 jsx('line', { x1: 8.59, y1: 13.51, x2: 15.42, y2: 17.49 }),
                 jsx('line', { x1: 15.41, y1: 6.51, x2: 8.59, y2: 10.49 })
                 )),
-                hasMiniStats && jsx(Button, {
+                hasMiniStats && jsx('button', {
+                    type: 'button',
                     id: 'showMiniStatsButton',
-                    class: showMiniStats ? 'selected' : undefined,
-                    text: '',
+                    'aria-label': '간단한 통계 켜기·끄기',
+                    className: showMiniStats ? 'pcui-button selected' : 'pcui-button',
                     onClick: this.toggleMiniStats
                 }),
-                hasInspector && jsx(Button, {
+                hasInspector && jsx('button', {
+                    type: 'button',
                     id: 'showInspectorButton',
-                    class: showInspector ? 'selected' : undefined,
-                    text: '',
+                    'aria-label': '인스펙터 열기·닫기',
+                    className: showInspector ? 'pcui-button selected' : 'pcui-button',
                     onClick: this.toggleInspector
                 }),
-                hasCredits && layout === 'desktop' && jsx(Button, {
+                hasCredits && layout === 'desktop' && jsx('button', {
+                    type: 'button',
                     id: 'showCreditsButton',
-                    class: showCredits ? 'selected' : undefined,
-                    text: '',
+                    'aria-label': '출처와 라이선스',
+                    'aria-pressed': showCredits,
+                    title: showCredits ? '출처와 라이선스 숨기기' : '출처와 라이선스 보기',
+                    className: showCredits ? 'pcui-button selected' : 'pcui-button',
                     onClick: this.toggleCredits
                 }),
-                jsx(Button, {
-                    text: '',
+                jsx('button', {
+                    type: 'button',
+                    className: 'pcui-button',
                     id: 'fullscreen-button',
+                    'aria-label': '전체 화면 전환',
                     onClick: this.toggleFullscreen.bind(this)
                 })
             ),

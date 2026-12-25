@@ -1,7 +1,6 @@
 // @config
 //
-// Explore a single curved WideLine and adjust its geometry, variable width, color gradient, caps,
-// joins and dash pattern in real time.
+// 곡선 `WideLine` 하나를 살펴보며 지오메트리, 가변 두께, 색상 그라데이션, 양 끝 처리, 연결 방식, 점선 패턴을 실시간으로 조정합니다.
 
 import {
     AppBase,

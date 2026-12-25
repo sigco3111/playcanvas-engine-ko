@@ -1,6 +1,6 @@
 // @config
 //
-// Test example for texture.read() - verifies read/write roundtrip for 8-bit texture formats
+// `texture.read()` 테스트입니다. 8비트 텍스처 형식에 값을 쓰고 다시 읽어 맞는지 확인합니다.
 //
 // @flag HIDDEN
 

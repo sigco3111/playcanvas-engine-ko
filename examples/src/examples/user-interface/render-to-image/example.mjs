@@ -1,8 +1,6 @@
 // @config
 //
-// A character card with a live 3D portrait. A second camera renders the character, on a layer of
-// its own, into a **render target**, and an image element shows its texture, behind the card's
-// text and buttons like any other image. Press Attack to see the portrait move.
+// 실시간 3D 초상화가 있는 캐릭터 카드입니다. 두 번째 카메라가 별도 레이어에 있는 캐릭터를 **렌더 타깃**에 그리고 이미지 요소가 해당 텍스처를 카드 텍스트와 버튼 뒤에 표시합니다. 공격 버튼을 눌러 초상화가 움직이는 모습을 확인하세요.
 
 import {
     AnimComponentSystem,
@@ -47,8 +45,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData),
     knight: new Asset('knight', 'container', { url: './assets/models/knight.glb' })
 };
@@ -201,15 +199,15 @@ const mask = createElement(frame, 'mask', { sprite: panel, anchor: [0, 0, 1, 1],
 createElement(mask, 'portrait', { texture: previewTexture, width: 400, height: 400 });
 
 const details = createElement(card, 'details', { type: ELEMENTTYPE_GROUP, pivot: [0, 1] });
-createElement(details, 'name', { ...text, fontAsset: assets.bold.id, text: 'Rowan', fontSize: 48 });
-createElement(details, 'role', { ...text, text: 'Level 12 · Knight', fontSize: 26, color: ORANGE }).setLocalPosition(
+createElement(details, 'name', { ...text, fontAsset: assets.bold.id, text: '로언', fontSize: 48 });
+createElement(details, 'role', { ...text, text: '레벨 12 · 기사', fontSize: 26, color: ORANGE }).setLocalPosition(
     0,
     -64,
     0
 );
 createElement(details, 'about', {
     ...text,
-    text: 'First through every crypt door, and last out of every fight. Never lowers his guard.',
+    text: '지하묘지에는 가장 먼저 들어가고 전투가 끝나면 가장 늦게 나옵니다. 언제나 경계를 늦추지 않습니다.',
     fontSize: 22,
     lineHeight: 30,
     color: MUTED,
@@ -229,7 +227,7 @@ attack.addComponent('button', {
 createElement(attack, 'label', {
     type: ELEMENTTYPE_TEXT,
     fontAsset: assets.bold.id,
-    text: 'Attack',
+    text: '공격',
     fontSize: 28,
     color: new Color(0.1, 0.1, 0.1)
 });

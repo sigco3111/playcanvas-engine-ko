@@ -1,6 +1,6 @@
 // @config
 //
-// Benchmarks GSplat rendering across WebGL2 and WebGPU with different renderer modes and splat counts.
+// 렌더러 모드와 스플랫 개수를 바꾸며 WebGL2와 WebGPU의 `GSplat` 렌더링 성능을 비교합니다.
 //
 // @flag NO_MINISTATS
 // @flag NO_DEVICE_SELECTOR
@@ -146,7 +146,7 @@ Object.assign(containerEl.style, {
     zIndex: '100',
     color: '#fff',
     background: '#111',
-    fontFamily: 'monospace',
+    fontFamily: '"PlayCanvas Korean", monospace',
     fontSize: '13px',
     padding: '20px',
     paddingTop: '10vh',
@@ -161,7 +161,7 @@ styleEl.textContent =
 document.head.appendChild(styleEl);
 
 const titleEl = document.createElement('h2');
-titleEl.textContent = 'PlayCanvas GSplat Benchmark';
+titleEl.textContent = 'PlayCanvas 가우시안 스플랫 벤치마크';
 Object.assign(titleEl.style, { margin: '0 0 4px 0', fontSize: '20px', fontWeight: 'normal' });
 containerEl.appendChild(titleEl);
 
@@ -188,9 +188,7 @@ function syncBenchBanner() {
         return;
     }
     benchWarnEl.style.display = 'block';
-    benchWarnEl.textContent =
-        'GPU timings unavailable: WebGL on this device does not support EXT_disjoint_timer_query. ' +
-        'WebGL GPU table shows N/A for GPU milliseconds; Effective FPS is still measured.';
+    benchWarnEl.textContent = '이 장치의 WebGL은 EXT_disjoint_timer_query를 지원하지 않아 GPU 프레임 시간을 N/A로 표시합니다. 실측 FPS는 계속 측정합니다.';
 }
 
 const gpuInfoEl = document.createElement('div');
@@ -198,17 +196,18 @@ Object.assign(gpuInfoEl.style, { marginBottom: '8px', color: '#888', fontSize: '
 containerEl.appendChild(gpuInfoEl);
 
 const benchmarkLegendEl = document.createElement('div');
-benchmarkLegendEl.textContent = [
-    'Controls:',
-    'Run All — all renderer columns and all budget rows.',
-    'Column headers (GL2 CPU, …) — that renderer only, all budgets.',
-    `Left column (e.g. ${BUDGETS[0]}M \u2191) — every budget from ${BUDGETS[0]}M up through that row, all renderers.`,
-    'Right column (e.g. \u2190 10M) — only that budget, all renderers (no smaller budgets).',
-    'Grid cells — that renderer only, cumulative budgets up through that row.',
-    '',
-    'Layout: GPU ms grid + chart (top row), Effective FPS grid + chart (bottom row). Bottom grid mirrors the top; use controls on the GPU table.',
-    `GPU ms — mean GPU profiler time over ${MEASURE_FRAMES} measured frames (N/A if unsupported or any frame lacked a GPU sample).`,
-    `Effective FPS — ${MEASURE_FRAMES} divided by wall-clock seconds across those same frames (scheduling + GPU + stalls).`
+const controlHelp = [
+    '조작 방법:',
+    '전체 실행: 모든 렌더러와 모든 스플랫 한도를 측정합니다.',
+    '열 머리글(예: GL2 CPU): 해당 렌더러만 모든 한도에서 측정합니다.',
+    `왼쪽 열(예: ${BUDGETS[0]}M ↑): 가장 작은 한도부터 선택한 행의 한도까지 모든 렌더러를 측정합니다.`,
+    '오른쪽 열(예: ← 10M): 선택한 한도에서만 모든 렌더러를 측정합니다.',
+    '표의 셀: 해당 렌더러만, 가장 작은 한도부터 선택한 행까지 측정합니다.'
+];
+benchmarkLegendEl.textContent = [...controlHelp, '',
+    '위에는 GPU 프레임 시간, 아래에는 실측 FPS 표와 차트가 나옵니다. 조작 버튼은 위 표에 있습니다.',
+    `GPU 시간(ms): ${MEASURE_FRAMES}프레임의 GPU 프로파일러 시간 평균입니다. 지원하지 않거나 측정값이 빠진 프레임이 있으면 N/A입니다.`,
+    `실측 FPS: 같은 ${MEASURE_FRAMES}프레임을 실제 경과 시간(초)으로 나눈 값입니다. 스케줄링, GPU 처리, 대기 시간이 모두 포함됩니다.`
 ].join('\n');
 Object.assign(benchmarkLegendEl.style, {
     marginBottom: '12px',
@@ -239,7 +238,7 @@ highResCheckbox.onchange = () => {
     updateGpuInfo();
 };
 highResLabel.appendChild(highResCheckbox);
-highResLabel.appendChild(document.createTextNode('High Resolution'));
+highResLabel.appendChild(document.createTextNode('고해상도'));
 containerEl.appendChild(highResLabel);
 containerEl.appendChild(document.createElement('br'));
 
@@ -250,7 +249,7 @@ const headerBtnCss = [
     'border: none',
     'border-radius: 3px',
     'cursor: pointer',
-    'font-family: monospace',
+    'font-family: "PlayCanvas Korean", monospace',
     'font-size: 14px',
     'padding: 6px 14px',
     'width: 100%',
@@ -317,7 +316,7 @@ function createBenchTable(interactive) {
     cornerTh.style.cssText = narrowEdgeColCss;
     if (interactive) {
         const runAllBtn = document.createElement('button');
-        runAllBtn.textContent = 'Run All';
+        runAllBtn.textContent = '전체 실행';
         runAllBtn.style.cssText = compactRunAllBtnCss;
         cornerTh.appendChild(runAllBtn);
         allBtns.push(runAllBtn);
@@ -344,7 +343,7 @@ function createBenchTable(interactive) {
 
     const onlyHeaderTh = document.createElement('th');
     onlyHeaderTh.style.cssText = narrowEdgeColCss;
-    onlyHeaderTh.textContent = interactive ? 'Only' : '';
+    onlyHeaderTh.textContent = interactive ? '이 한도만' : '';
     headTr.appendChild(onlyHeaderTh);
 
     thead.appendChild(headTr);
@@ -437,20 +436,21 @@ Object.assign(benchMainGrid.style, {
 });
 
 const gpuTableSection = document.createElement('div');
-gpuTableSection.appendChild(benchSectionLabel('GPU frame time (ms)'));
+gpuTableSection.appendChild(benchSectionLabel('GPU 프레임 시간 (ms)'));
 gpuTableSection.appendChild(tableGpu);
 
 const gpuChartWrap = document.createElement('div');
 Object.assign(gpuChartWrap.style, { minWidth: '0' });
 
 const fpsTableSection = document.createElement('div');
-fpsTableSection.appendChild(benchSectionLabel(`Effective FPS (${MEASURE_FRAMES} frames / wall clock)`));
+fpsTableSection.appendChild(benchSectionLabel(`실측 FPS (${MEASURE_FRAMES}프레임 / 경과 시간)`));
 fpsTableSection.appendChild(tableFps);
 
 const fpsChartWrap = document.createElement('div');
 Object.assign(fpsChartWrap.style, { minWidth: '0' });
 
 const chartActionsRow = document.createElement('div');
+chartActionsRow.dataset.benchmarkExportActions = 'true';
 Object.assign(chartActionsRow.style, {
     gridColumn: '1 / -1',
     marginTop: '2px'
@@ -492,7 +492,7 @@ Object.assign(floatingStatus.style, {
     zIndex: '300',
     color: '#fff',
     background: 'rgba(0, 0, 0, 0.7)',
-    fontFamily: 'monospace',
+    fontFamily: '"PlayCanvas Korean", monospace',
     fontSize: '14px',
     padding: '8px 14px',
     borderRadius: '4px',
@@ -627,14 +627,14 @@ function measureFrames(app, device, label, budgetLabel, gpuTimingSupported) {
         const onFrame = () => {
             frame++;
             if (frame <= WARMUP_FRAMES) {
-                setStatus(`${label} [${budgetLabel}]  Warming up ${frame}/${WARMUP_FRAMES}`);
+                setStatus(`${label} [${budgetLabel}]  준비 중 ${frame}/${WARMUP_FRAMES}`);
                 return;
             }
             const idx = frame - WARMUP_FRAMES;
             if (idx === 1) {
                 wallStart = performance.now();
             }
-            setStatus(`${label} [${budgetLabel}]  Measuring ${idx}/${MEASURE_FRAMES}`);
+            setStatus(`${label} [${budgetLabel}]  측정 중 ${idx}/${MEASURE_FRAMES}`);
 
             splatCounts.push(app.stats.frame.gsplats);
 
@@ -693,7 +693,7 @@ function waitForReady(gsplatSystem, app, statusPrefix, timeoutMs = 10000) {
             /** @type {number} */ loadingCount
         ) => {
             const splats = (app.stats.frame.gsplats / 1000000).toFixed(1);
-            setStatus(`${statusPrefix}  Waiting... (${splats}M splats)`);
+            setStatus(`${statusPrefix}  대기 중 (스플랫 ${splats}M개)`);
 
             if (!ready || loadingCount > 0) {
                 sawNotReady = true;
@@ -725,7 +725,7 @@ function waitForReady(gsplatSystem, app, statusPrefix, timeoutMs = 10000) {
  * @returns {Promise<void>}
  */
 async function runBenchmark(config, colIndex, budgetIndices) {
-    setStatus(`${config.label}  Creating device...`);
+    setStatus(`${config.label}  장치 초기화 중…`);
 
     for (const bi of budgetIndices) {
         setBenchCells(`${BUDGETS[bi]}M:${colIndex}`, '...', '...', '#666');
@@ -793,7 +793,7 @@ async function runBenchmark(config, colIndex, budgetIndices) {
         url: 'https://code.playcanvas.com/examples_data/example_roman_parish_03/lod-meta.json'
     });
 
-    setStatus(`${config.label}  Loading assets...`);
+    setStatus(`${config.label}  에셋을 불러오는 중…`);
     await new Promise((resolve) => {
         new AssetListLoader([bicycleAsset, logoAsset, churchAsset], app.assets).load(resolve);
     });
@@ -1013,12 +1013,12 @@ function refreshChartAndDownload() {
         border: 'none',
         borderRadius: '4px',
         cursor: 'pointer',
-        fontFamily: 'monospace',
+        fontFamily: '"PlayCanvas Korean", monospace',
         fontSize: '13px'
     };
 
     const saveResultsBtn = document.createElement('button');
-    saveResultsBtn.textContent = 'Save Results (.txt)';
+    saveResultsBtn.textContent = '결과 저장 (.txt)';
     Object.assign(saveResultsBtn.style, btnStyle);
     saveResultsBtn.onclick = () => {
         const blob = new Blob([dlText], { type: 'text/plain' });
@@ -1032,10 +1032,14 @@ function refreshChartAndDownload() {
     chartActionsRow.appendChild(saveResultsBtn);
 
     const saveChartBtn = document.createElement('button');
-    saveChartBtn.textContent = 'Save Page (.png)';
+    saveChartBtn.textContent = '페이지 저장 (.png)';
     Object.assign(saveChartBtn.style, { ...btnStyle, marginLeft: '8px' });
     saveChartBtn.onclick = async () => {
-        const blob = await pageToPngBlob();
+        const blob = await pageToPngBlob().catch((error) => {
+            console.error(error);
+            setStatus('PNG를 저장할 수 없습니다.');
+            return null;
+        });
         if (!blob) return;
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1057,29 +1061,22 @@ function buildDownloadText() {
     const budgetHeader = BUDGETS.map((b) => `${b}M`.padStart(COL_W)).join('');
     const lineW = 24 + BUDGETS.length * COL_W;
 
-    let text = 'GSplat Benchmark Results\n';
+    let text = '가우시안 스플랫 벤치마크 결과\n';
     text += `${'\u2550'.repeat(lineW)}\n`;
     if (webglGpuProfilingUnavailable) {
         text +=
-            'Note: WebGL GPU timings unavailable (no EXT_disjoint_timer_query). WebGL GPU ms are N/A; Effective FPS is still reported.\n\n';
+            '참고: WebGL GPU 시간을 지원하지 않아 N/A로 표시합니다. 실측 FPS는 측정합니다.\n\n';
     }
     if (storedGpuInfos.webgl2) text += `WebGL2:  ${storedGpuInfos.webgl2}\n`;
     if (storedGpuInfos.webgpu) text += `WebGPU:  ${storedGpuInfos.webgpu}\n`;
-    if (storedResolution) text += `Resolution: ${storedResolution}${highRes ? ' (High Res)' : ''}\n`;
-    if (idleRefFps !== null) text += `Idle ref: ~${idleRefFps.toFixed(1)} FPS (rAF)\n`;
+    if (storedResolution) text += `해상도: ${storedResolution}${highRes ? ' (고해상도)' : ''}\n`;
+    if (idleRefFps !== null) text += `유휴 기준: ~${idleRefFps.toFixed(1)} FPS (rAF)\n`;
     const ex = getExpectedBenchmarkCanvasPixels();
-    text += `Next benchmark canvas (est. at export): ${ex.w} x ${ex.h} px`;
+    text += `다음 측정 캔버스 (내보낼 때 예상): ${ex.w} x ${ex.h} px`;
     text += ` (viewport ${window.innerWidth}x${window.innerHeight}, dpr ${ex.dpr.toFixed(2)}, maxPR ${ex.maxPR.toFixed(2)})\n`;
     text += `${'\u2550'.repeat(lineW)}\n`;
-    text += [
-        'Controls:',
-        'Run All — all renderer columns and all budget rows.',
-        'Column headers — that renderer only, all budgets.',
-        `Left column (e.g. ${BUDGETS[0]}M \u2191) — every budget from ${BUDGETS[0]}M through that row, all renderers.`,
-        'Right column (e.g. \u2190 10M) — only that budget, all renderers.',
-        'Grid cells — that renderer only, cumulative budgets through that row.',
-        '',
-        `Table format (on-page): top row — GPU ms grid + chart; bottom row — Effective FPS grid + chart (${MEASURE_FRAMES} measured frames; GPU N/A if unsupported or incomplete samples).`,
+    text += [...controlHelp, '',
+        `페이지 위: GPU 시간 표와 차트. 페이지 아래: 실측 FPS 표와 차트. 측정 프레임: ${MEASURE_FRAMES}개. GPU 측정을 지원하지 않거나 표본이 누락되면 N/A입니다.`,
         ''
     ].join('\n');
 
@@ -1095,7 +1092,7 @@ function buildDownloadText() {
     }
     if (firstValid) {
         const br = /** @type {any} */ (firstValid).budgetResults;
-        let splatLine = 'GSplat Count (M)'.padEnd(22);
+        let splatLine = '스플랫 수(M)'.padEnd(18);
         for (let i = 0; i < BUDGETS.length; i++) {
             splatLine += br[i] ? (br[i].avgSplats / 1000000).toFixed(1).padStart(COL_W) : '\u2014'.padStart(COL_W);
         }
@@ -1105,8 +1102,8 @@ function buildDownloadText() {
     const fmtGpu = (g) => (g >= 0 ? g.toFixed(2) : 'N/A');
     const fmtEff = (f) => (f > 0 ? f.toFixed(1) : '\u2014');
 
-    text += '\nGPU Frame Time (ms)\n';
-    text += `${'Renderer'.padEnd(22)} ${budgetHeader}\n`;
+    text += '\nGPU 프레임 시간 (ms)\n';
+    text += `${'렌더러'.padEnd(19)} ${budgetHeader}\n`;
     text += `${'\u2500'.repeat(lineW)}\n`;
     for (let c = 0; c < RENDERERS.length; c++) {
         const r = storedResults[c];
@@ -1125,8 +1122,8 @@ function buildDownloadText() {
     }
     text += `${'\u2500'.repeat(lineW)}\n`;
 
-    text += `\nEffective FPS (${MEASURE_FRAMES} frames / wall seconds)\n`;
-    text += `${'Renderer'.padEnd(22)} ${budgetHeader}\n`;
+    text += `\n실측 FPS (${MEASURE_FRAMES}프레임 / 경과 시간)\n`;
+    text += `${'렌더러'.padEnd(19)} ${budgetHeader}\n`;
     text += `${'\u2500'.repeat(lineW)}\n`;
     for (let c = 0; c < RENDERERS.length; c++) {
         const r = storedResults[c];
@@ -1147,7 +1144,7 @@ function buildDownloadText() {
     text += `${'\u2500'.repeat(lineW)}\n`;
 
     text += `\n\n${'='.repeat(60)}\n`;
-    text += 'Per-Pass GPU Timings (supported WebGPU / WebGL GPU timer runs only)\n';
+    text += 'GPU 패스별 시간 (타이머를 지원하는 WebGPU 및 WebGL 측정만)\n';
     text += `${'='.repeat(60)}\n`;
     for (let c = 0; c < RENDERERS.length; c++) {
         const r = storedResults[c];
@@ -1166,10 +1163,10 @@ function buildDownloadText() {
         }
     }
 
-    text += `\nConfig: ${WARMUP_FRAMES} warmup + ${MEASURE_FRAMES} measured frames per budget level\n`;
-    text += `Budgets: ${BUDGETS.map((b) => `${b}M`).join(', ')}\n`;
+    text += `\n설정: 한도마다 준비 ${WARMUP_FRAMES}프레임, 측정 ${MEASURE_FRAMES}프레임\n`;
+    text += `스플랫 한도: ${BUDGETS.map((b) => `${b}M`).join(', ')}\n`;
     text += `UserAgent: ${navigator.userAgent}\n`;
-    text += `Date: ${new Date().toISOString()}\n`;
+    text += `날짜: ${new Date().toISOString()}\n`;
     return text;
 }
 
@@ -1226,6 +1223,9 @@ async function pageToPngBlob() {
         t.style.maxWidth = 'none';
     });
 
+    // Save buttons work on the page only and add no information to the image.
+    clone.querySelector('[data-benchmark-export-actions]')?.remove();
+
     const lives = containerEl.querySelectorAll('canvas');
     clone.querySelectorAll('canvas').forEach((c, i) => {
         const live = lives[i];
@@ -1247,6 +1247,19 @@ async function pageToPngBlob() {
         ].join(';');
         c.replaceWith(img);
     });
+
+    const fontResponse = await fetch('./assets/fonts/NotoSansKR.woff2');
+    if (!fontResponse.ok) throw new Error('PNG 내보내기에 필요한 글꼴을 가져올 수 없습니다.');
+    const fontBytes = await fontResponse.blob();
+    const fontDataUrl = await new Promise((/** @type {(value: string) => void} */ resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(new Blob([fontBytes], { type: 'font/woff2' }));
+    });
+    const exportFont = document.createElement('style');
+    exportFont.textContent = `@font-face { font-family: "PlayCanvas Korean"; src: url("${fontDataUrl}") format("woff2"); font-weight: 100 900; }`;
+    clone.prepend(exportFont);
 
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(clone)}</foreignObject></svg>`;
     const pageImg = new Image();
@@ -1327,9 +1340,11 @@ function drawBudgetChart(chartCanvas, mode) {
     const W = chartCanvas.width;
     const H = chartCanvas.height;
     const scale = W / CHART_REF_W;
+    const dpr = window.devicePixelRatio || 1;
+    const titleSize = Math.max(12 * dpr, 12 * scale);
 
     const PAD = {
-        top: 30 * scale,
+        top: Math.max(30 * scale, titleSize * 1.8),
         right: 20 * scale,
         bottom: 40 * scale,
         left: 50 * scale
@@ -1419,8 +1434,9 @@ function drawBudgetChart(chartCanvas, mode) {
     ctx.fillStyle = '#ccc';
     ctx.font = `${12 * scale}px monospace`;
     ctx.textAlign = 'center';
-    const yLabel = mode === 'gpu' ? 'GPU frame time (ms)' : 'Effective FPS';
-    ctx.fillText(`${yLabel} vs Splat Budget (M, linear x: ${chartMinM}M–${chartMaxM}M)`, W / 2, 18 * scale);
+    const yLabel = mode === 'gpu' ? 'GPU 프레임 시간 (ms)' : '실측 FPS';
+    ctx.font = `${titleSize}px "PlayCanvas Korean", monospace`;
+    ctx.fillText(`${yLabel} / 스플랫 한도 (${chartMinM}~${chartMaxM}M)`, W / 2, titleSize * 1.3);
 
     for (let c = 0; c < RENDERERS.length; c++) {
         const r = storedResults[c];
@@ -1477,18 +1493,18 @@ function drawBudgetChart(chartCanvas, mode) {
 function updateGpuInfo() {
     let text = '';
     if (idleRefFps !== null) {
-        text += `Idle ref: ~${idleRefFps.toFixed(1)} FPS (rAF)\n`;
+        text += `유휴 기준: ~${idleRefFps.toFixed(1)} FPS (rAF)\n`;
     } else {
-        text += 'Idle ref: measuring\u2026\n';
+        text += '유휴 기준: 측정 중…\n';
     }
     const exp = getExpectedBenchmarkCanvasPixels();
-    text += `Next benchmark canvas (est.): ${exp.w} x ${exp.h} px`;
-    text += `  (CSS viewport ${window.innerWidth} x ${window.innerHeight}`;
+    text += `다음 측정 캔버스 (예상): ${exp.w} x ${exp.h} px`;
+    text += `  (CSS 뷰포트 ${window.innerWidth} x ${window.innerHeight}`;
     text += `, devicePixelRatio ${exp.dpr.toFixed(2)}, maxPixelRatio ${exp.maxPR.toFixed(2)}`;
-    text += highRes ? ', High Res on)\n' : ')\n';
+    text += highRes ? ', 고해상도 켬)\n' : ')\n';
     if (storedGpuInfos.webgl2) text += `WebGL2: ${storedGpuInfos.webgl2}\n`;
     if (storedGpuInfos.webgpu) text += `WebGPU: ${storedGpuInfos.webgpu}\n`;
-    if (storedResolution) text += `Resolution (last completed run): ${storedResolution}`;
+    if (storedResolution) text += `해상도 (마지막 완료 측정): ${storedResolution}`;
     gpuInfoEl.textContent = text.trimEnd();
     syncBenchBanner();
 }
@@ -1532,7 +1548,7 @@ async function runTests(colIndex, budgetIndices) {
     } catch (e) {
         console.error(`Benchmark failed for ${RENDERERS[colIndex].label}:`, e);
         for (const bi of budgetIndices) {
-            setBenchCells(`${BUDGETS[bi]}M:${colIndex}`, 'FAIL', '\u2014', '#ff6b6b');
+            setBenchCells(`${BUDGETS[bi]}M:${colIndex}`, '실패', '\u2014', '#ff6b6b');
         }
     }
     updateGpuInfo();

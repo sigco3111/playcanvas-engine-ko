@@ -1,8 +1,6 @@
 // @config
 //
-// An NPC's dialog box that reveals each line letter by letter. Changing a text element's
-// **rangeEnd** draws part of its text without laying it out again. Tap the box to finish a line,
-// and again to read the next one.
+// 한 줄씩 글자를 하나씩 드러내는 NPC 대화상자입니다. 텍스트 요소의 **rangeEnd**를 바꾸면 레이아웃을 다시 계산하지 않고 텍스트 일부를 그립니다. 대화상자를 누르면 현재 줄을 모두 표시하고 한 번 더 누르면 다음 줄로 넘어갑니다.
 
 import {
     AppBase,
@@ -37,8 +35,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData),
     landscape: new Asset('landscape', 'texture', { url: './assets/ui/landscape.png' }, { srgb: true })
 };
@@ -142,7 +140,7 @@ face.setLocalPosition(32, 0, 0);
 const speaker = createElement('speaker', {
     type: ELEMENTTYPE_TEXT,
     fontAsset: assets.bold.id,
-    text: 'Old Man',
+    text: '노인',
     fontSize: 28,
     color: new Color(1, 0.55, 0.2),
     anchor: [0, 1, 0, 1],
@@ -174,9 +172,9 @@ const more = createElement('more', {
 });
 
 const lines = [
-    'It is dangerous to go alone.',
-    'Take this sword. It served me well for many years, and I have no more need of it.',
-    'The cave to the north is full of bats. Keep your torch lit, and do not run.'
+    '혼자 가면 위험하단다.',
+    '이 검을 가져가거라. 오랫동안 잘 썼지만 이제 나한테는 필요 없단다.',
+    '북쪽 동굴에는 박쥐가 가득하다. 횃불을 끄지 말고, 뛰지도 말거라.'
 ];
 let line = -1;
 let length = 0;

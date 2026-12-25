@@ -12,15 +12,15 @@ import { BindingTwoWay, BooleanInput, LabelGroup, Panel } from '@playcanvas/pcui
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Settings'>
-                <LabelGroup text='Dynamic'>
+            <Panel headerText='설정'>
+                <LabelGroup text='동적'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.dynamic' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Metalness'>
+                <LabelGroup text='금속성'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

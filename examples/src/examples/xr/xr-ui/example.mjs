@@ -139,8 +139,8 @@ const assets = {
         { url: './assets/cubemaps/xr-studio-env-atlas.png' },
         { type: TEXTURETYPE_RGBP, mipmaps: false }
     ),
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -462,8 +462,8 @@ const createText = (text, x, y, properties) => {
     return entity;
 };
 
-createText('Turntable', LEFT, TOP, { fontAsset: assets.bold.id, fontSize: 48 });
-['Shape', 'Color', 'Spin', 'Speed', 'Size'].forEach((label, i) => {
+createText('회전판', LEFT, TOP, { fontAsset: assets.bold.id, fontSize: 48 });
+['도형', '색상', '회전', '속도', '크기'].forEach((label, i) => {
     createText(label, LEFT, ROWS[i], { color: MUTED });
 });
 
@@ -487,7 +487,7 @@ const SEGMENT_WIDTH = 136;
 SHAPES.forEach(({ name }, i) => {
     const button = createButton(panel, name, { sprite: sprites.button, width: SEGMENT_WIDTH, height: 64 });
     button.setLocalPosition(WIDGET_X + SEGMENT_WIDTH / 2 + i * (SEGMENT_WIDTH + 8), ROWS[0], 0);
-    createElement(button, 'Label', { type: ELEMENTTYPE_TEXT, text: name, fontSize: 28 });
+    createElement(button, 'Label', { type: ELEMENTTYPE_TEXT, text: ['정육면체', '원뿔', '원기둥', '고리'][i], fontSize: 28 });
     button.button.on('click', () => setShape(i));
     shapeButtons.push(button);
 });
@@ -598,7 +598,7 @@ const size = createSlider('Size slider', ROWS[4], (value) => {
 // scrollbar. Its viewport is a mask, which shows the text only inside it. The mask is a plain
 // rectangle: masks are drawn with an alpha test, so the rounded corners of a sprite would cut the
 // text with jagged edges, which shimmer in a headset.
-createText('About', NOTES_X, TOP, { fontAsset: assets.bold.id, fontSize: 36 });
+createText('예제 설명', NOTES_X, TOP, { fontAsset: assets.bold.id, fontSize: 36 });
 const notesView = createElement(panel, 'Notes', {
     type: ELEMENTTYPE_GROUP,
     pivot: [0, 1],
@@ -838,7 +838,7 @@ if (app.xr.supported) {
             button.disabled = !app.xr.isAvailable(button.dataset.xr ?? '');
             any ||= !button.disabled;
         });
-        message(any ? '' : 'Immersive VR and AR are not available. Open this page in the browser of an XR headset.');
+        message(any ? '' : '몰입형 VR 또는 AR을 사용할 수 없습니다. XR 헤드셋의 브라우저로 이 페이지를 여세요.');
     };
 
     // a browser can find out that VR or AR is available after the page loads, or later stop offering it
@@ -851,7 +851,7 @@ if (app.xr.supported) {
             if (!app.xr.isAvailable(type)) return;
             camera.camera.startXr(type, XRSPACE_LOCALFLOOR, {
                 callback: (err) => {
-                    if (err) message(`${button.textContent} failed: ${err.message}`);
+                    if (err) message(`${button.textContent} 실패: ${err.message}`);
                 }
             });
         });
@@ -878,5 +878,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다.');
 }

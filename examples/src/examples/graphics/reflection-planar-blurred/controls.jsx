@@ -12,8 +12,8 @@ import { BindingTwoWay, LabelGroup, Panel, SliderInput } from '@playcanvas/pcui/
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Blurred Planar Reflection'>
-                <LabelGroup text='Resolution'>
+            <Panel headerText='흐린 평면 반사'>
+                <LabelGroup text='해상도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.resolution' }}
@@ -22,7 +22,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Blur Amount'>
+                <LabelGroup text='흐림 강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.blurAmount' }}
@@ -31,7 +31,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Intensity'>
+                <LabelGroup text='강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.intensity' }}
@@ -40,7 +40,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Fade Strength'>
+                <LabelGroup text='페이드 강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.fadeStrength' }}
@@ -49,7 +49,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Angle Fade'>
+                <LabelGroup text='각도에 따른 페이드'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.angleFade' }}
@@ -58,7 +58,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Height Range'>
+                <LabelGroup text='높이 범위'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.heightRange' }}

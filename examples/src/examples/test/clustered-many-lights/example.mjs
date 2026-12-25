@@ -1,14 +1,8 @@
 // @config
 //
-// Tests LightingParams#maxLights, which configures how many lights the clustered lighting can use
-// in a single frame. Values above 255 no longer fit in the 8 bit light index the light grid stores
-// by default, and the grid switches to a 16 bit index.
+// `LightingParams#maxLights`를 테스트합니다. 이 값은 클러스터 조명이 한 프레임에서 쓸 수 있는 광원 수를 설정합니다. 255를 넘으면 광원 격자의 기본 8비트 인덱스에 들어가지 않아 16비트로 바뀝니다.
 //
-// A 64x64 grid of 4096 omni lights is placed over a ground plane, one light per cell of the grid,
-// and maxLights is set to 4096 to allow all of them. Each light is colored by its creation index,
-// sweeping the hue across the grid row by row, so every light contributes a uniquely colored pool
-// of light. All 4096 pools should be lit and the hue sweep should be continuous - if the light
-// index was truncated, only the first 255 lights would light up.
+// 지면 위 64×64 격자의 각 칸에 전방향 광원 하나씩, 총 4,096개를 놓습니다. 모두 쓸 수 있도록 `maxLights`를 4096으로 설정합니다. 생성 순서대로 색조를 바꿔 행마다 다른 색조가 이어지며, 각 광원이 고유한 색으로 빛납니다. 광원 4,096개가 모두 켜져야 하고 색조가 끊김 없이 이어져야 합니다. 인덱스가 잘리면 처음 255개만 빛납니다.
 //
 // @flag HIDDEN
 

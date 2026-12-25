@@ -1,7 +1,6 @@
 // @config
 //
-// A static GSplatContainer with custom data format, rendered as multiple instances. Per-instance color
-// tints are animated via shader uniforms using setParameter.
+// 사용자 정의 데이터 형식의 정적 `GSplatContainer` 하나를 여러 인스턴스로 렌더링합니다. 인스턴스별 색조는 `setParameter`로 셰이더 유니폼을 바꿔 애니메이션합니다.
 
 import {
     AppBase,

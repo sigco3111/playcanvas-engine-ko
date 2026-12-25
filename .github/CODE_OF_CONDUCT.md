@@ -1,46 +1,46 @@
-# Contributor Covenant Code of Conduct
+# Contributor Covenant 행동 강령
 
-## Our Pledge
+## 우리의 약속
 
-In the interest of fostering an open and welcoming environment, we as contributors and maintainers pledge to making participation in our project and our community a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, gender identity and expression, level of experience, nationality, personal appearance, race, religion, or sexual identity and orientation.
+개방적이고 환영하는 환경을 만들기 위해 기여자와 유지관리자는 나이, 체격, 장애, 민족, 성 정체성과 표현, 경험 수준, 국적, 외모, 인종, 종교, 성적 정체성과 지향에 관계없이 누구나 괴롭힘 없이 프로젝트와 커뮤니티에 참여할 수 있도록 하겠다고 약속합니다.
 
-## Our Standards
+## 행동 기준
 
-Examples of behavior that contributes to creating a positive environment include:
+긍정적인 환경을 만드는 행동의 예는 다음과 같습니다.
 
-* Using welcoming and inclusive language
-* Being respectful of differing viewpoints and experiences
-* Gracefully accepting constructive criticism
-* Focusing on what is best for the community
-* Showing empathy towards other community members
+- 누구나 환영받고 소속감을 느낄 수 있는 말을 사용합니다.
+- 다른 관점과 경험을 존중합니다.
+- 건설적인 비판을 기꺼이 받아들입니다.
+- 커뮤니티 전체에 도움이 되는 일을 우선합니다.
+- 커뮤니티의 다른 구성원에게 공감합니다.
 
-Examples of unacceptable behavior by participants include:
+다음은 참여자에게 허용되지 않는 행동의 예입니다.
 
-* The use of sexualized language or imagery and unwelcome sexual attention or advances
-* Trolling, insulting/derogatory comments, and personal or political attacks
-* Public or private harassment
-* Publishing others' private information, such as a physical or electronic address, without explicit permission
-* Other conduct which could reasonably be considered inappropriate in a professional setting
+- 성적인 말이나 이미지의 사용, 원하지 않은 성적 관심 표현이나 접근
+- 분쟁을 부추기는 행동, 모욕적이거나 비하하는 발언, 개인적 또는 정치적 공격
+- 공개적이거나 사적인 괴롭힘
+- 명시적인 허락 없이 다른 사람의 실제 주소나 이메일 주소 등 개인정보를 공개하는 행동
+- 그 밖에 전문적인 환경에서 부적절하다고 합리적으로 판단할 수 있는 행동
 
-## Our Responsibilities
+## 우리의 책임
 
-Project maintainers are responsible for clarifying the standards of acceptable behavior and are expected to take appropriate and fair corrective action in response to any instances of unacceptable behavior.
+프로젝트 유지관리자는 어떤 행동이 허용되는지 분명히 할 책임이 있습니다. 허용되지 않는 행동이 발생하면 적절하고 공정한 시정 조치를 취해야 합니다.
 
-Project maintainers have the right and responsibility to remove, edit, or reject comments, commits, code, wiki edits, issues, and other contributions that are not aligned to this Code of Conduct, or to ban temporarily or permanently any contributor for other behaviors that they deem inappropriate, threatening, offensive, or harmful.
+유지관리자는 이 행동 강령을 따르지 않는 댓글, 커밋, 코드, 위키 편집, 이슈 및 그 밖의 기여를 삭제하거나 수정하거나 거절할 권리와 책임이 있습니다. 부적절하거나 위협적이거나 모욕적이거나 해롭다고 판단한 다른 행동에 대해서도 기여자의 참여를 일시적 또는 영구적으로 제한할 수 있습니다.
 
-## Scope
+## 적용 범위
 
-This Code of Conduct applies both within project spaces and in public spaces when an individual is representing the project or its community. Examples of representing a project or community include using an official project e-mail address, posting via an official social media account, or acting as an appointed representative at an online or offline event. Representation of a project may be further defined and clarified by project maintainers.
+이 행동 강령은 프로젝트 공간에 적용됩니다. 개인이 프로젝트나 커뮤니티를 대표하는 경우에는 공개 공간에도 적용됩니다. 예를 들어 공식 프로젝트 이메일 주소를 사용하거나, 공식 소셜 미디어 계정으로 게시하거나, 온라인 또는 오프라인 행사에서 지명된 대표로 활동하는 경우입니다. 프로젝트를 대표하는 범위는 프로젝트 유지관리자가 추가로 정의하거나 명확히 할 수 있습니다.
 
-## Enforcement
+## 집행
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the project team at support@playcanvas.com. The project team will review and investigate all complaints, and will respond in a way that it deems appropriate to the circumstances. The project team is obligated to maintain confidentiality with regard to the reporter of an incident. Further details of specific enforcement policies may be posted separately.
+모욕, 괴롭힘 등 허용되지 않는 행동은 `support@playcanvas.com`으로 프로젝트 팀에 신고할 수 있습니다. 프로젝트 팀은 모든 신고를 검토하고 조사하며 상황에 적절하다고 판단되는 방식으로 대응합니다. 팀은 신고자의 신원을 비밀로 유지할 의무가 있습니다. 세부 집행 정책은 별도로 게시될 수 있습니다.
 
-Project maintainers who do not follow or enforce the Code of Conduct in good faith may face temporary or permanent repercussions as determined by other members of the project's leadership.
+이 행동 강령을 성실하게 준수하거나 집행하지 않는 유지관리자에 대해서는 프로젝트 지도부의 다른 구성원이 일시적 또는 영구적 조치를 결정할 수 있습니다.
 
-## Attribution
+## 출처
 
-This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 1.4, available at [http://contributor-covenant.org/version/1/4][version]
+이 행동 강령은 [Contributor Covenant][homepage] [버전 1.4][version]를 바탕으로 작성됐습니다.
 
 [homepage]: http://contributor-covenant.org
 [version]: http://contributor-covenant.org/version/1/4/

@@ -26,50 +26,50 @@ export function Controls({ observer }) {
 
     return (
         <>
-            <Panel headerText='Theme'>
-                <LabelGroup text='Base'>
+            <Panel headerText='테마'>
+                <LabelGroup text='기본'>
                     <ColorPicker
                         channels={4}
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.theme.base' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Occluded'>
+                <LabelGroup text='가려진 영역'>
                     <ColorPicker
                         channels={4}
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.theme.occluded' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Fill'>
+                <LabelGroup text='채우기'>
                     <ColorPicker
                         channels={4}
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.theme.fill' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Primary'>
+                <LabelGroup text='첫 번째'>
                     <ColorPicker
                         channels={4}
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.theme.primary' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Secondary'>
+                <LabelGroup text='두 번째'>
                     <ColorPicker
                         channels={4}
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.theme.secondary' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Tertiary'>
+                <LabelGroup text='세 번째'>
                     <ColorPicker
                         channels={4}
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.theme.tertiary' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Backdrop'>
+                <LabelGroup text='배경'>
                     <ColorPicker
                         channels={4}
                         binding={new BindingTwoWay()}
@@ -77,22 +77,22 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Layers'>
-                <LabelGroup text='Handles'>
+            <Panel headerText='레이어'>
+                <LabelGroup text='핸들'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.handles' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Readout'>
+                <LabelGroup text='수치 표시'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.readout' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Icon'>
+                <LabelGroup text='아이콘'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -100,8 +100,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Render'>
-                <LabelGroup text='Line Thickness'>
+            <Panel headerText='렌더링'>
+                <LabelGroup text='선 두께'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.lineThickness' }}
@@ -110,7 +110,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Handle Size'>
+                <LabelGroup text='핸들 크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.handleSize' }}
@@ -119,7 +119,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Icon Size'>
+                <LabelGroup text='아이콘 크기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.iconSize' }}
@@ -129,15 +129,15 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Snap'>
-                <LabelGroup text='Snap'>
+            <Panel headerText='스냅'>
+                <LabelGroup text='스냅'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.snap' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Increment'>
+                <LabelGroup text='증분'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.snapIncrement' }}
@@ -146,7 +146,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Angle Increment'>
+                <LabelGroup text='각도 증분'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gizmo.snapAngleIncrement' }}
@@ -156,12 +156,12 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Subject'>
-                <LabelGroup text='Projection'>
+            <Panel headerText='피사체'>
+                <LabelGroup text='투영'>
                     <SelectInput
                         options={[
-                            { v: PROJECTION_PERSPECTIVE + 1, t: 'Perspective' },
-                            { v: PROJECTION_ORTHOGRAPHIC + 1, t: 'Orthographic' }
+                            { v: PROJECTION_PERSPECTIVE + 1, t: '원근 투영' },
+                            { v: PROJECTION_ORTHOGRAPHIC + 1, t: '직교 투영' }
                         ]}
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'subject.proj' }}
@@ -169,7 +169,7 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
                 {subjectProj === PROJECTION_PERSPECTIVE ? (
-                    <LabelGroup text='FOV'>
+                    <LabelGroup text='시야각'>
                         <SliderInput
                             binding={new BindingTwoWay()}
                             link={{ observer, path: 'subject.fov' }}
@@ -178,7 +178,7 @@ export function Controls({ observer }) {
                         />
                     </LabelGroup>
                 ) : (
-                    <LabelGroup text='Ortho Height'>
+                    <LabelGroup text='직교 높이'>
                         <SliderInput
                             binding={new BindingTwoWay()}
                             link={{ observer, path: 'subject.orthoHeight' }}
@@ -188,7 +188,7 @@ export function Controls({ observer }) {
                         />
                     </LabelGroup>
                 )}
-                <LabelGroup text='Near Clip'>
+                <LabelGroup text='근거리 클리핑'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'subject.nearClip' }}
@@ -197,7 +197,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Far Clip'>
+                <LabelGroup text='원거리 클리핑'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'subject.farClip' }}
@@ -207,12 +207,12 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Camera'>
-                <LabelGroup text='Projection'>
+            <Panel headerText='카메라'>
+                <LabelGroup text='투영'>
                     <SelectInput
                         options={[
-                            { v: PROJECTION_PERSPECTIVE + 1, t: 'Perspective' },
-                            { v: PROJECTION_ORTHOGRAPHIC + 1, t: 'Orthographic' }
+                            { v: PROJECTION_PERSPECTIVE + 1, t: '원근 투영' },
+                            { v: PROJECTION_ORTHOGRAPHIC + 1, t: '직교 투영' }
                         ]}
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'camera.proj' }}
@@ -220,7 +220,7 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
                 {proj === PROJECTION_PERSPECTIVE && (
-                    <LabelGroup text='FOV'>
+                    <LabelGroup text='시야각'>
                         <SliderInput
                             binding={new BindingTwoWay()}
                             link={{ observer, path: 'camera.fov' }}

@@ -1,12 +1,6 @@
 // @config
 //
-// GPU regression test for TextureRenderer. Compares rendered pixels against CPU reference values
-// for every reachable shader variant, output gamma, channel selection, raw depth and scene-depth encoding.
-// Cubemaps are checked for their cross layout, face orientation, mip selection along cell edges, raw
-// channels, unfilterable float and depth sampling.
-// Also creates and removes textures every three frames, checking slot reuse and resource counts.
-// Live output and a gallery show the actual framebuffer pixels alongside the test report.
-// Select WebGL2, WebGPU or WebGPU (Bare) to run the tests on that backend.
+// `TextureRenderer` GPU 회귀 테스트입니다. 가능한 모든 셰이더 변형, 출력 감마, 채널 선택, 원시 깊이, 장면 깊이 인코딩에서 GPU가 그린 픽셀을 CPU 기준값과 비교합니다. 큐브맵은 십자 배치, 면 방향, 각 칸 가장자리에서의 밉 선택, 원시 채널, 필터링 불가능한 부동소수점과 깊이 샘플링을 확인합니다. 세 프레임마다 텍스처를 만들고 제거해 슬롯 재사용과 리소스 수도 확인합니다. 실시간 결과와 갤러리는 테스트 보고서 옆에 실제 프레임 버퍼의 픽셀을 표시합니다. WebGL2, WebGPU 또는 WebGPU (Bare)를 선택해 해당 백엔드에서 테스트를 실행할 수 있습니다.
 //
 // @flag HIDDEN
 // @flag NO_MINISTATS

@@ -1,28 +1,19 @@
-This directory contains a set of precompiled WebAssembly modules which can optionally be used with the Playcanvas engine.
+이 디렉터리에는 PlayCanvas 엔진에서 선택적으로 사용할 수 있는 사전 컴파일된 WebAssembly 모듈이 들어 있습니다.
 
-The modules are as follows:
+모듈 목록:
 
-ammo.js
--------
-Direct port of the Bullet physics engine to JavaScript using Emscripten.
+## ammo.js
+
+Emscripten으로 Bullet 물리 엔진을 JavaScript에 직접 이식한 모듈입니다.
 https://github.com/kripken/ammo.js
 
-The shipped build is kripken/ammo.js commit c8779e6 (PR #449, merged 2026-09-22), built with
-emsdk 3.1.35 and CLOSURE=1. It starts with a 16MB heap that grows on demand instead of a fixed 64MB heap, so it
-instantiates on low-end devices and no longer aborts when a large scene needs more memory. It
-includes the btScaledBvhTriangleMeshShape binding (PR #448) that mesh colliders need to follow
-entity scale.
+포함된 빌드는 kripken/ammo.js의 커밋 `c8779e6`입니다(PR #449, 2026-09-22 병합). `emsdk 3.1.35`와 `CLOSURE=1`로 빌드했습니다. 고정된 64MB 힙 대신 16MB 힙으로 시작해 필요한 만큼 늘립니다. 그래서 저사양 기기에서도 인스턴스를 만들 수 있고, 큰 장면에 메모리가 더 필요할 때도 중단되지 않습니다. 메시 충돌체를 엔티티 크기에 맞춰 조정하는 데 필요한 `btScaledBvhTriangleMeshShape` 바인딩(PR #448)을 포함합니다.
 
+## basis.js
 
-basis.js
---------
-Basis Universal GPU Texture Codec.
+Basis Universal GPU 텍스처 코덱입니다.
 https://github.com/BinomialLLC/basis_universal
 
+## zstd
 
-zstd
-----
-ZSTD (Zstandard) decompressor, used by the SPZ gaussian splat parser. The wasm binary is the
-single-file zstd decoder (zstddeclib) from https://github.com/facebook/zstd (BSD-3-Clause),
-compiled to WebAssembly by https://github.com/donmccurdy/zstddec (MIT). The glue script
-(zstd.wasm.js) is a hand-written wrapper conforming to the WasmModule contract.
+SPZ 가우시안 스플랫 파서가 사용하는 ZSTD(Zstandard) 압축 해제기입니다. WASM 바이너리는 https://github.com/facebook/zstd 의 단일 파일 zstd 디코더(`zstddeclib`, BSD-3-Clause)를 https://github.com/donmccurdy/zstddec (MIT)에서 WebAssembly로 컴파일한 것입니다. 연결 스크립트(`zstd.wasm.js`)는 `WasmModule` 규약에 맞춘 래퍼입니다.

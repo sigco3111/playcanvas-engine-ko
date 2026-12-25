@@ -1,10 +1,8 @@
 // @config
 //
-// A turbofan on a display stand, cut away with clipping planes. Two planes through the engine axis
-// remove a wedge from every part, and a third limits how far back the cut runs. The back faces of
-// the parts, drawn in red, cap the cut.
+// 클리핑 평면으로 전시용 터보팬의 단면을 표시합니다. 엔진의 축을 가로지르는 평면 두 개가 부품마다 쐐기 모양을 잘라 내고, 세 번째 평면은 깊이를 제한합니다. 잘린 곳은 빨갛게 그린 뒷면으로 막습니다.
 //
-// `LMB` Orbit · `Wheel` / `Pinch` Zoom
+// `LMB` 오빗 · `Wheel` / `Pinch` 확대·축소
 
 import {
     AppBase,

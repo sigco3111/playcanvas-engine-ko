@@ -1,8 +1,9 @@
 // @config
 //
-// 3D painting on gaussian splats using GSplatProcessor.
+// `GSplatProcessor`로 가우시안 스플랫 위에 3D로 색을 칠합니다.
 //
-// `RMB` Paint · `LMB` Orbit
+// `RMB` 칠하기 · `LMB` 오빗
+//
 //
 // @credit
 // title: SA3D_R&D_XP47

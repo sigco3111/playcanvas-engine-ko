@@ -1,6 +1,6 @@
 // @config
 //
-// Test example for ComputeRadixSort.sortIndirect - validates indirect GPU radix sort
+// `ComputeRadixSort.sortIndirect`의 간접 GPU 기수 정렬을 검사합니다.
 //
 // @flag WEBGL_DISABLED
 // @flag HIDDEN

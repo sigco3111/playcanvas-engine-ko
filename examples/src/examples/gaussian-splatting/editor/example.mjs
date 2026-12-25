@@ -1,8 +1,9 @@
 // @config
 //
-// GSplat editor with AABB selection, deletion, and cloning using GSplatProcessor.
+// `GSplatProcessor`를 사용한 스플랫 편집기입니다. 축에 정렬된 경계 상자(AABB)로 선택하고 삭제하거나 복제할 수 있습니다.
 //
-// `Select button` Show selection box · `Gizmo` Move selection box · `LMB` Orbit
+// `Select button` 선택 상자 표시 · `Gizmo` 선택 상자 이동 · `LMB` 오빗
+//
 //
 // @credit
 // title: SA3D_R&D_XP47
@@ -149,7 +150,7 @@ style.textContent = `
         .gsplat-panel {
             position: absolute; top: 50%; left: 10px; transform: translateY(-50%);
             background: rgba(30, 30, 30, 0.9); border: 1px solid #444; border-radius: 5px;
-            padding: 10px; color: white; font-family: Arial, sans-serif; font-size: 12px;
+            padding: 10px; color: white; font-family: "PlayCanvas Korean", Arial, sans-serif; font-size: 12px;
             min-width: 180px; z-index: 1000;
         }
         .gsplat-title { font-weight: bold; margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px solid #555; }
@@ -172,7 +173,7 @@ const uiPanel = document.createElement('div');
 uiPanel.className = 'gsplat-panel';
 
 const uiTitle = document.createElement('div');
-uiTitle.textContent = 'GSplat Entities';
+uiTitle.textContent = '가우시안 스플랫 엔티티';
 uiTitle.className = 'gsplat-title';
 uiPanel.appendChild(uiTitle);
 
@@ -214,6 +215,8 @@ const removeEntity = (editable) => {
     updateEntityList();
 };
 
+const entityLabels = new Map([['biker1', '라이더 1'], ['biker2', '라이더 2'], ['apartment', '아파트']]);
+
 function updateEntityList() {
     listContainer.innerHTML = '';
 
@@ -222,12 +225,13 @@ function updateEntityList() {
         item.className = activeGizmoEntity === editable.entity ? 'gsplat-item active' : 'gsplat-item';
 
         const nameSpan = document.createElement('span');
-        nameSpan.textContent = editable.entity.name;
+        nameSpan.textContent = entityLabels.get(editable.entity.name) ?? editable.entity.name.replace(/^clone(?=\d+$)/, '복제본 ');
         nameSpan.onclick = () => showGizmoFor(editable.entity);
         item.appendChild(nameSpan);
 
         const deleteBtn = document.createElement('button');
-        deleteBtn.textContent = 'X';
+        deleteBtn.textContent = '×';
+        deleteBtn.setAttribute('aria-label', `${nameSpan.textContent} 삭제`);
         deleteBtn.className = 'gsplat-delete';
         deleteBtn.onclick = (e) => {
             e.stopPropagation();

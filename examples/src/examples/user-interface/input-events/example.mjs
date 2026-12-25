@@ -1,8 +1,6 @@
 // @config
 //
-// A map that drops a marker wherever the ground is tapped, under a HUD toolbar. The game reads the
-// mouse and touch devices, so without help a tap on the HUD drops a marker behind it too. Tick
-// **Keep HUD taps from the game** to stop those presses propagating, and try the tools again.
+// HUD 도구 모음 아래에 있는 지도를 누르면 해당 위치에 마커를 놓습니다. 게임이 마우스와 터치를 직접 읽으므로 별도로 처리하지 않으면 HUD를 눌러도 뒤쪽 지도에 마커가 생깁니다. **HUD 입력 차단**을 선택해 입력이 게임으로 전달되지 않게 한 뒤 도구를 다시 써 보세요.
 
 import {
     AppBase,
@@ -43,7 +41,7 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -88,9 +86,9 @@ const MUTED = new Color(0.6, 0.64, 0.72);
 
 // The tools, each with an icon in the UI kit and the color of its markers
 const TOOLS = [
-    { name: 'Pin', icon: 'icon-pin', color: new Color(1, 0.55, 0.2) },
-    { name: 'Treasure', icon: 'icon-star', color: new Color(1, 0.8, 0.3) },
-    { name: 'Danger', icon: 'icon-flame', color: new Color(0.95, 0.3, 0.25) }
+    { name: 'Pin', label: '장소', icon: 'icon-pin', color: new Color(1, 0.55, 0.2) },
+    { name: 'Treasure', label: '보물', icon: 'icon-star', color: new Color(1, 0.8, 0.3) },
+    { name: 'Danger', label: '위험', icon: 'icon-flame', color: new Color(0.95, 0.3, 0.25) }
 ];
 
 // A material of one color, for the ground and the markers
@@ -193,7 +191,7 @@ const label = createElement(hud, 'label', {
 });
 label.setLocalPosition(0, 140, 0);
 const show = (/** @type {number} */ i) => {
-    label.element.text = `${TOOLS[i].name} marker`;
+    label.element.text = `${TOOLS[i].label} 마커`;
 };
 buttons.forEach((button, i) => {
     button.element.on('mouseenter', () => show(i));
@@ -243,7 +241,7 @@ box.setLocalPosition(-166, 0, 0);
 const tick = createElement(box, 'tick', { sprite: icons, spriteFrame: 4, width: 36, height: 36 });
 createElement(option, 'text', {
     type: ELEMENTTYPE_TEXT,
-    text: 'Keep HUD taps from the game',
+    text: 'HUD 입력 차단',
     fontSize: 24
 }).setLocalPosition(20, 0, 0);
 option.element.on('click', () => {
@@ -255,7 +253,7 @@ tick.enabled = blocking;
 // The number of markers the game has dropped, which a leaking tap on the HUD adds to
 const count = createElement(hud, 'count', {
     type: ELEMENTTYPE_TEXT,
-    text: 'Markers dropped: 0',
+    text: '놓은 마커: 0',
     fontSize: 26,
     anchor: [1, 1, 1, 1],
     pivot: [1, 1]
@@ -277,7 +275,7 @@ const addMarker = (/** @type {number} */ x, /** @type {number} */ z, /** @type {
     if (markers.length > 12) {
         markers.shift().destroy();
     }
-    count.element.text = `Markers dropped: ${++dropped}`;
+    count.element.text = `놓은 마커: ${++dropped}`;
 };
 
 // Find where a press meets the ground, from points on the camera's near and far planes

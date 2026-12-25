@@ -9,6 +9,7 @@ import { VERSION } from '../constants.mjs';
 import { iframe } from '../iframe.mjs';
 import { jsx } from '../jsx.mjs';
 import { thumbnailPath } from '../paths.mjs';
+import { categoryLabel, exampleLabel } from '../ko-labels.mjs';
 import { toDisplayName } from '../strings.mjs';
 import { patchState, readState } from '../url-state.mjs';
 import { getLayout } from '../utils.mjs';
@@ -89,17 +90,17 @@ function parseFilter(filter) {
     /** @type {string[]} */
     const terms = [];
     filter.trim().split(/\s+/).forEach((tok) => {
-        const tag = /^(category|example):(.+)$/i.exec(tok);
+        const tag = /^(category|example|분류|예제):(.+)$/i.exec(tok);
         if (!tag) {
             if (tok) {
                 terms.push(tok);
             }
             return;
         }
-        (tag[1].toLowerCase() === 'category' ? cats : exs).push(tag[2].toLowerCase());
+        (['category', '분류'].includes(tag[1].toLowerCase()) ? cats : exs).push(tag[2].toLowerCase());
     });
     // whitespace between free-text terms stays fuzzy, preserving the old behavior
-    return { cats, exs, text: terms.join('.*') };
+    return { cats, exs, text: terms.map(term => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*') };
 }
 
 /**
@@ -118,17 +119,18 @@ function filterCategories(defaultCategories, filter) {
     const updatedCategories = {};
     Object.keys(defaultCategories).forEach((category) => {
         // category: tags require an exact (case-insensitive) category name
-        if (cats.length && !cats.includes(category.toLowerCase())) {
+        if (cats.length && !cats.includes(category.toLowerCase()) && !cats.includes(categoryLabel(category))) {
             return;
         }
         Object.keys(defaultCategories[category].examples).forEach((example) => {
             const title = defaultCategories[category].examples[example];
             // example: tags require an exact (case-insensitive) example name
-            if (exs.length && !exs.includes(example.toLowerCase())) {
+            if (exs.length && !exs.includes(example.toLowerCase()) && !exs.includes(exampleLabel(category, example))) {
                 return;
             }
             // any remaining free text fuzzy-matches the category or example name
-            if (reg && category.search(reg) === -1 && title.search(reg) === -1) {
+            const displayNames = [category, title, toDisplayName(example), categoryLabel(category), exampleLabel(category, example)];
+            if (reg && displayNames.every(name => name.search(reg) === -1)) {
                 return;
             }
             if (!updatedCategories[category]) {
@@ -442,22 +444,22 @@ class SideBar extends TypedComponent {
         return jsx(
             'div',
             { className: 'sideBar-toolbar' },
-            jsx('span', { className: 'sideBar-count' }, `${count} ${count === 1 ? 'example' : 'examples'}`),
+            jsx('span', { className: 'sideBar-count' }, `예제 ${count}개`),
             jsx(
                 'div',
                 { className: 'thumb-mode' },
                 jsx('button', {
                     type: 'button',
                     className: 'thumb-mode-list',
-                    title: 'List view',
-                    'aria-label': 'List view',
+                    title: '목록 보기',
+                    'aria-label': '목록 보기',
                     onClick: () => this.setLargeThumbnails(false)
                 }, icon('M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01')),
                 jsx('button', {
                     type: 'button',
                     className: 'thumb-mode-large',
-                    title: 'Large thumbnails',
-                    'aria-label': 'Large thumbnails',
+                    title: '큰 미리보기',
+                    'aria-label': '큰 미리보기',
                     onClick: () => this.setLargeThumbnails(true)
                 }, icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'))
             )
@@ -479,7 +481,7 @@ class SideBar extends TypedComponent {
     renderContents() {
         const categories = this.state.filteredCategories || this.state.defaultCategories;
         if (Object.keys(categories).length === 0) {
-            return jsx(Label, { text: 'No results' });
+            return jsx(Label, { text: '검색 결과 없음' });
         }
         const { examplePath } = this.props;
         const { collapsedCategories, defaultCategories, filterText } = this.state;
@@ -532,7 +534,7 @@ class SideBar extends TypedComponent {
                                     {
                                         className: 'nav-item-text'
                                     },
-                                    toDisplayName(example)
+                                    exampleLabel(category, example)
                                 )
                             )
                         );
@@ -547,7 +549,7 @@ class SideBar extends TypedComponent {
         const layout = this.props.layout ?? this.state.layout;
         const smallThumbnails = observer.get('largeThumbnails') !== true;
         const panelOptions = {
-            headerText: 'Examples',
+            headerText: '예제',
             headerSize: 44,
             collapsible: true,
             collapsed: false,
@@ -572,7 +574,7 @@ class SideBar extends TypedComponent {
                 jsx(/** @type {any} */ (TextInput), {
                     class: 'filter-input',
                     keyChange: true,
-                    placeholder: 'Search, category:, example:',
+                    placeholder: '검색어 또는 분류:, 예제:',
                     value: this.state.filterText,
                     onChange: this.onChangeFilter.bind(this)
                 }),

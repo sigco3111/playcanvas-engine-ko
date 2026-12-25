@@ -1,6 +1,6 @@
 // @config
 //
-// The PlayCanvas cube says hello. Drag to orbit the camera, scroll to zoom.
+// PlayCanvas 큐브가 인사합니다. 드래그하면 카메라가 대상 주위를 돌고, 스크롤하면 확대하거나 축소합니다.
 
 import {
     AppBase,

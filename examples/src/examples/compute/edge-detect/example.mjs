@@ -1,7 +1,6 @@
 // @config
 //
-// A compute shader reads from a render target texture, applies edge detection and highlights edges in
-// red.
+// 컴퓨트 셰이더가 렌더 타깃 텍스처를 읽어 윤곽을 검출하고 빨간색으로 표시합니다.
 //
 // @flag WEBGL_DISABLED
 //

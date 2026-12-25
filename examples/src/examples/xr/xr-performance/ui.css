@@ -1,3 +1,11 @@
+@font-face {
+    font-family: 'PlayCanvas XR Korean';
+    src: url('./assets/fonts/NotoSansKR.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
 .xr-actions {
     position: fixed;
     left: 50%;
@@ -14,7 +22,7 @@
     padding: 14px 32px;
     border: none;
     border-radius: 24px;
-    font-family: 'Helvetica Neue', Arial, Helvetica, sans-serif;
+    font-family: 'PlayCanvas XR Korean', 'Helvetica Neue', Arial, Helvetica, sans-serif;
     font-size: 17px;
     font-weight: 600;
     letter-spacing: 0.5px;
@@ -48,12 +56,14 @@
 .xr-message {
     position: fixed;
     left: 50%;
-    top: 24px;
+    bottom: 132px;
     transform: translateX(-50%);
-    max-width: calc(100% - 48px);
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(420px, calc(100% - 40px));
     padding: 10px 18px;
     border-radius: 6px;
-    font-family: 'Helvetica Neue', Arial, Helvetica, sans-serif;
+    font-family: 'PlayCanvas XR Korean', 'Helvetica Neue', Arial, Helvetica, sans-serif;
     font-size: 14px;
     text-align: center;
     color: rgba(255, 255, 255, 0.92);

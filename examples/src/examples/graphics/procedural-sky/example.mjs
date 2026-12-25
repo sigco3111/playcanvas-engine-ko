@@ -1,8 +1,7 @@
 // @config
 //
-// A day and night cycle over a desert. The DynamicSkyEffect of the camera frame renders the sky,
-// lights the scene with it, keeps the sun in sync with the time of day, and hazes the distant dunes
-// with the color of the sky behind them.
+// 사막의 낮과 밤이 바뀝니다. 카메라 프레임의 `DynamicSkyEffect`가 하늘을 그려 장면에 빛을 더하고, 시각에 맞춰 태양의 위치와 조명을 맞춥니다. 멀리 있는 모래 언덕에는 뒤쪽 하늘색에 맞는 연무를 더합니다.
+//
 //
 // @credit
 // title: Laboratory

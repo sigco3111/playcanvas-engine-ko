@@ -18,14 +18,14 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Lights'>
-                <LabelGroup text='Rect'>
+            <Panel headerText='광원'>
+                <LabelGroup text='직사각형'>
                     <BooleanInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'script.rect.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Rect (lm)'>
+                <LabelGroup text='직사각형 광원(lm)'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'script.rect.luminance' }}
@@ -33,13 +33,13 @@ export function Controls({ observer }) {
                         max={800000.0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Point'>
+                <LabelGroup text='점'>
                     <BooleanInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'script.point.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Point (lm)'>
+                <LabelGroup text='점 광원(lm)'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'script.point.luminance' }}
@@ -47,13 +47,13 @@ export function Controls({ observer }) {
                         max={2000000.0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Spot'>
+                <LabelGroup text='스폿'>
                     <BooleanInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'script.spot.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Spot (lm)'>
+                <LabelGroup text='스포트라이트(lm)'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'script.spot.luminance' }}
@@ -61,7 +61,7 @@ export function Controls({ observer }) {
                         max={1000000.0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Spot angle'>
+                <LabelGroup text='스포트라이트 각도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'script.spot.aperture' }}
@@ -70,8 +70,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Camera'>
-                <LabelGroup text='Aperture (F/x)'>
+            <Panel headerText='카메라'>
+                <LabelGroup text='조리개(F/x)'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'script.camera.aperture' }}
@@ -79,7 +79,7 @@ export function Controls({ observer }) {
                         max={16.0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Shutter (1/x) s'>
+                <LabelGroup text='셔터(1/x초)'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'script.camera.shutter' }}
@@ -96,26 +96,26 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Scene'>
-                <LabelGroup text='Animate'>
+            <Panel headerText='장면'>
+                <LabelGroup text='애니메이션 재생'>
                     <BooleanInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'script.camera.animate' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Physical'>
+                <LabelGroup text='물리 단위 사용'>
                     <BooleanInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'script.scene.physicalUnits' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Skylight'>
+                <LabelGroup text='하늘빛'>
                     <BooleanInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'script.scene.sky' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Sky (lm/m2)'>
+                <LabelGroup text='하늘(lm/m²)'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'script.sky.luminance' }}
@@ -123,7 +123,7 @@ export function Controls({ observer }) {
                         max={100000.0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Sun (lm/m2)'>
+                <LabelGroup text='태양(lm/m²)'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'script.sun.luminance' }}

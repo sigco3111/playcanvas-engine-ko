@@ -22,12 +22,12 @@ export function Controls({ observer }) {
     );
 
     return (
-        <Panel headerText='Settings'>
-            {toggle('applyCulling', 'Apply Culling')}
-            {toggle('showFrustum', 'Frustum')}
-            {toggle('showBounds', 'Bounds')}
-            {toggle('showVelocity', 'Velocity')}
-            {toggle('throughObserver', 'Observer View')}
+        <Panel headerText='설정'>
+            {toggle('applyCulling', '컬링 적용')}
+            {toggle('showFrustum', '절두체')}
+            {toggle('showBounds', '경계')}
+            {toggle('showVelocity', '속도')}
+            {toggle('throughObserver', '관찰자 시점')}
         </Panel>
     );
 }

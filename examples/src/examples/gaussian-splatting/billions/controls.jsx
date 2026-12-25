@@ -39,8 +39,8 @@ export function Controls({ observer }) {
 
     return (
         <>
-            <Panel headerText='Settings'>
-                <LabelGroup text='Instances'>
+            <Panel headerText='설정'>
+                <LabelGroup text='인스턴스'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'instances' }}
@@ -50,7 +50,7 @@ export function Controls({ observer }) {
                         step={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Colorize LODs'>
+                <LabelGroup text='LOD별로 색칠'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -84,7 +84,7 @@ export function Controls({ observer }) {
                         </div>
                     ))}
                 </div>
-                <LabelGroup text='LOD Multiplier'>
+                <LabelGroup text='LOD 배율'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'lodMultiplier' }}
@@ -94,7 +94,7 @@ export function Controls({ observer }) {
                         step={0.05}
                     />
                 </LabelGroup>
-                <LabelGroup text='Sky Rotation'>
+                <LabelGroup text='하늘 회전'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'skyRotation' }}
@@ -105,15 +105,15 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Stats'>
-                <LabelGroup text='Total Splats'>
+            <Panel headerText='통계'>
+                <LabelGroup text='총 스플랫 수'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.splatsTotal' }}
                         value={observer.get('data.stats.splatsTotal')}
                     />
                 </LabelGroup>
-                <LabelGroup text='Active Splats'>
+                <LabelGroup text='활성 스플랫 수'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.gsplats' }}

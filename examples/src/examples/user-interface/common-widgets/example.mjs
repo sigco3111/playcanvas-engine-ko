@@ -1,8 +1,6 @@
 // @config
 //
-// A game's settings, built from the common widgets: a **slider** made from a scrollbar, a
-// **toggle** and a **radio group** made from buttons, a **progress bar** whose fill follows its
-// anchor, and a **modal dialog** that asks before the settings are reset.
+// 일반 위젯으로 만든 게임 설정 화면입니다. 스크롤바로 만든 **슬라이더**, 버튼으로 만든 **토글**과 **라디오 버튼 그룹**, 앵커로 채움 영역을 바꾸는 **진행 막대**, 초기화 전 확인하는 **모달 대화상자**가 있습니다.
 
 import {
     AppBase,
@@ -42,8 +40,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -137,18 +135,18 @@ const bold = { type: ELEMENTTYPE_TEXT, fontAsset: assets.bold.id };
 // The settings panel, and its rows. Each row has its label anchored to its left edge and its
 // widget to its right edge, so both follow the row's width, which follows the panel's
 const settings = createElement(screen, 'settings', { sprite: panel, color: PANEL, width: 640, height: 580 });
-createElement(settings, 'title', { ...bold, text: 'Settings', fontSize: 40 }).setLocalPosition(0, 236, 0);
+createElement(settings, 'title', { ...bold, text: '설정', fontSize: 40 }).setLocalPosition(0, 236, 0);
 const rows = [];
-const row = (/** @type {string} */ name, /** @type {number} */ y) => {
+const row = (/** @type {string} */ name, /** @type {string} */ label, /** @type {number} */ y) => {
     const entity = createElement(settings, name, { type: ELEMENTTYPE_GROUP, height: 60 });
     entity.setLocalPosition(0, y, 0);
-    createElement(entity, 'label', { ...left, type: ELEMENTTYPE_TEXT, text: name, fontSize: 28 });
+    createElement(entity, 'label', { ...left, type: ELEMENTTYPE_TEXT, text: label, fontSize: 28 });
     rows.push(entity);
     return entity;
 };
 
 // A slider: a scrollbar whose handle is smaller than its track. Its value goes from 0 to 1
-const volumeRow = row('Volume', 150);
+const volumeRow = row('Volume', '음량', 150);
 const volume = createElement(volumeRow, 'volume', { ...right, sprite: track, color: DARK, height: 20 });
 volume.setLocalPosition(-80, 0, 0);
 const handle = createElement(volume, 'handle', { ...left, sprite: parts, spriteFrame: 0, height: 36, useInput: true });
@@ -177,7 +175,7 @@ const createCheck = (parent, name, frame, placement) => {
 
 // A toggle: a button whose check shows while music is on
 let musicOn = true;
-const musicToggle = createCheck(row('Music', 70), 'music toggle', 1, right);
+const musicToggle = createCheck(row('Music', '음악', 70), 'music toggle', 1, right);
 musicToggle.button.on('click', () => {
     musicOn = !musicOn;
     musicToggle.findByName('check').enabled = musicOn;
@@ -185,12 +183,12 @@ musicToggle.button.on('click', () => {
 
 // A radio group: a group element of such buttons, of which only one is on at a time. It is under
 // its label, so that it fits narrow panels too
-const difficulty = createElement(row('Difficulty', 10), 'difficulty', { ...left, type: ELEMENTTYPE_GROUP, width: 0 });
+const difficulty = createElement(row('Difficulty', '난이도', 10), 'difficulty', { ...left, type: ELEMENTTYPE_GROUP, width: 0 });
 difficulty.setLocalPosition(0, -56, 0);
-['Easy', 'Normal', 'Hard'].forEach((name, i) => {
+[['Easy', '쉬움'], ['Normal', '보통'], ['Hard', '어려움']].forEach(([name, label], i) => {
     const option = createCheck(difficulty, name, 3);
     option.setLocalPosition(20 + i * 150, 0, 0);
-    createElement(option, 'name', { ...left, type: ELEMENTTYPE_TEXT, text: name, fontSize: 24 }).setLocalPosition(
+    createElement(option, 'name', { ...left, type: ELEMENTTYPE_TEXT, text: label, fontSize: 24 }).setLocalPosition(
         48,
         0,
         0
@@ -207,7 +205,7 @@ for (const option of options) {
 
 // A progress bar: the fill's right anchor follows the value, so it takes that share of the track,
 // and the track keeps a border inside the bar
-const bar = createElement(row('Update 1.2', -126), 'bar', { ...right, sprite: track, color: DARK, height: 30 });
+const bar = createElement(row('Update 1.2', '업데이트 1.2', -126), 'bar', { ...right, sprite: track, color: DARK, height: 30 });
 const fillTrack = createElement(bar, 'track', { ...stretch, type: ELEMENTTYPE_GROUP, margin: [4, 4, 4, 4] });
 const fill = createElement(fillTrack, 'fill', { ...stretch, sprite: track, color: ORANGE });
 const setProgress = (/** @type {number} */ value) => {
@@ -224,20 +222,21 @@ const backdrop = createElement(dialog, 'backdrop', {
     useInput: true
 });
 const box = createElement(dialog, 'panel', { sprite: panel, color: PANEL, width: 440, height: 240, useInput: true });
-createElement(box, 'question', { ...bold, text: 'Reset all settings?', fontSize: 32 }).setLocalPosition(0, 50, 0);
+createElement(box, 'question', { ...bold, text: '모든 설정을 초기화할까요?', fontSize: 32 }).setLocalPosition(0, 50, 0);
 
 /**
  * Create a button with a label.
  *
  * @param {Entity} parent - The parent entity.
+ * @param {string} name - The internal entity name.
  * @param {string} text - The label.
  * @param {Color} color - The color of the button.
  * @param {number} x - The horizontal position.
  * @param {number} y - The vertical position.
  * @returns {Entity} The button entity.
  */
-const createButton = (parent, text, color, x, y) => {
-    const button = createElement(parent, text, { sprite: panel, color, width: 180, height: 64, useInput: true });
+const createButton = (parent, name, text, color, x, y) => {
+    const button = createElement(parent, name, { sprite: panel, color, width: 180, height: 64, useInput: true });
     button.setLocalPosition(x, y, 0);
     button.addComponent('button', {
         imageEntity: button,
@@ -248,9 +247,9 @@ const createButton = (parent, text, color, x, y) => {
     return button;
 };
 const SLATE = new Color(0.26, 0.29, 0.36);
-const reset = createButton(settings, 'Reset', SLATE, 0, -220);
-const cancel = createButton(box, 'Cancel', SLATE, -100, -50);
-const confirm = createButton(box, 'Reset all', ORANGE, 100, -50);
+const reset = createButton(settings, 'Reset', '초기화', SLATE, 0, -220);
+const cancel = createButton(box, 'Cancel', '취소', SLATE, -100, -50);
+const confirm = createButton(box, 'Reset all', '모두 초기화', ORANGE, 100, -50);
 
 // Put everything back as it was at the start: volume 80%, music on, and Normal difficulty
 const applyDefaults = () => {

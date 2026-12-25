@@ -1,13 +1,6 @@
 // @config
 //
-// Environment lighting sources test. Engine rules: the scene atlas and cubemap combine (atlas = rough
-// reflections + ambient, cubemap = sharp mirror term); a material environment texture replaces the scene
-// environment for every role, priority atlas + cubemap > atlas > cubemap > sphere map, and roles it does
-// not cover fall back to constant ambient; useSkybox allows the scene environment when the material has
-// none; ambient follows the atlas unless SH is set; refraction reuses reflections.
-// Reference sphere: scene env (wide street, an HDR). Test spheres: material env from the controls (empty room; its
-// atlas, cubemap, sphere map and SH come from one HDR and should match). The green neighbor probe draws
-// before the test spheres: green on them means a leaked texture. The overlay attributes each role.
+// 환경 조명 소스를 검사합니다. 엔진은 장면 아틀라스(거친 반사와 환경광)와 큐브맵(선명한 거울 반사)을 조합합니다. 머티리얼 환경 텍스처는 모든 역할에서 장면 환경을 대체합니다. 우선순위는 아틀라스와 큐브맵 조합, 아틀라스, 큐브맵, 스피어 맵 순입니다. 제공하지 않는 역할은 일정한 환경광으로 대체됩니다. `useSkybox`는 머티리얼 자체 환경이 없을 때 장면 환경을 허용합니다. 구면 조화 함수(SH)를 설정하지 않으면 환경광은 아틀라스를 따르며, 굴절은 반사 데이터를 재사용합니다. 기준 구체는 HDR로 저장한 넓은 거리를 쓰고, 테스트 구체는 조작 패널에서 고르는 빈 방의 머티리얼 환경을 씁니다. 방의 아틀라스, 큐브맵, 스피어 맵, SH는 같은 HDR을 쓰므로 일치해야 합니다. 테스트 구체를 그리기 전에 녹색 이웃 프로브를 그립니다. 테스트 구체가 녹색이면 텍스처 상태가 잘못 전달된 것입니다. 오버레이는 각 역할의 출처를 표시합니다.
 //
 // @flag HIDDEN
 // @flag ENGINE=debug

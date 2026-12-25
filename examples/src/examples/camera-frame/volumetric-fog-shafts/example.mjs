@@ -1,9 +1,7 @@
 // @config
 //
-// Shafts of light cast through the holes of a carbon 60 sphere by the volumetric fog. Two spot
-// lights orbit the sphere from the outside and shine through it, and an omni light sits at its
-// center, its light radiating out through the holes. Either can be enabled on its own or both
-// together.
+// 볼류메트릭 안개 속에서 탄소 60(C60) 구체의 구멍을 통과하는 빛줄기를 보여 줍니다. 스포트라이트 두 개가 구체 바깥을 돌며 안쪽을 비추고, 중앙의 전방향 광원은 구멍을 통해 빛을 밖으로 퍼뜨립니다. 두 종류의 광원을 각각 또는 함께 켤 수 있습니다.
+//
 //
 // @credit
 // title: CARBON 60 SPHERE

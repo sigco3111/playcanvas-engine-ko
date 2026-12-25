@@ -18,8 +18,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='MSAA Resolve'>
-                <LabelGroup text='Split'>
+            <Panel headerText='MSAA 리졸브'>
+                <LabelGroup text='분할'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.split' }}
@@ -28,7 +28,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Pixel Scale'>
+                <LabelGroup text='픽셀 배율'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.pixelScale' }}
@@ -38,7 +38,7 @@ export function Controls({ observer }) {
                         step={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Animate'>
+                <LabelGroup text='애니메이션 재생'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

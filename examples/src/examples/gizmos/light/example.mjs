@@ -1,6 +1,6 @@
 // @config
 //
-// The shape of a light, faint where the scene hides it
+// 광원의 모양을 표시합니다. 장면에 가려진 부분은 희미하게 보입니다.
 
 import {
     AppBase,

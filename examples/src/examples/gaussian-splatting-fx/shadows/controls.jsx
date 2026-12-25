@@ -30,20 +30,20 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <LabelGroup text='Renderer'>
+            <LabelGroup text='렌더러'>
                 <SelectInput
                     type='number'
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'renderer' }}
                     value={observer.get('renderer') ?? 0}
                     options={[
-                        { v: 0, t: 'Auto' },
-                        { v: 1, t: 'Raster (CPU Sort)' },
-                        { v: 2, t: 'Raster (GPU Sort)' }
+                        { v: 0, t: '자동' },
+                        { v: 1, t: '래스터 (CPU 정렬)' },
+                        { v: 2, t: '래스터 (GPU 정렬)' }
                     ]}
                 />
             </LabelGroup>
-            <LabelGroup text='Shadow Type'>
+            <LabelGroup text='그림자 유형'>
                 <SelectInput
                     type='number'
                     binding={new BindingTwoWay()}
@@ -61,7 +61,7 @@ export function Controls({ observer }) {
                     ]}
                 />
             </LabelGroup>
-            <LabelGroup text='Shadow Clip'>
+            <LabelGroup text='그림자 잘라내기'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'alphaClip' }}
@@ -70,7 +70,7 @@ export function Controls({ observer }) {
                     precision={2}
                 />
             </LabelGroup>
-            <LabelGroup text='Lights'>
+            <LabelGroup text='광원'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'numLights' }}
@@ -80,7 +80,7 @@ export function Controls({ observer }) {
                     precision={0}
                 />
             </LabelGroup>
-            <LabelGroup text='Animate'>
+            <LabelGroup text='애니메이션 재생'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}

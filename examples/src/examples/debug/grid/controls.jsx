@@ -80,20 +80,20 @@ export function Controls({ observer }) {
 
     return (
         <>
-            <LabelGroup text='Preset'>
+            <LabelGroup text='프리셋'>
                 <SelectInput
                     options={[
-                        { v: 'default', t: 'Default' },
-                        { v: 'editor', t: 'Editor' },
+                        { v: 'default', t: '기본' },
+                        { v: 'editor', t: '에디터' },
                         { v: 'supersplat', t: 'SuperSplat' }
                     ]}
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'preset' }}
                 />
             </LabelGroup>
-            <Panel headerText='Grid'>
-                {toggle('Enabled', 'grid.enabled')}
-                <LabelGroup text='Plane'>
+            <Panel headerText='격자'>
+                {toggle('활성화', 'grid.enabled')}
+                <LabelGroup text='평면'>
                     <SelectInput
                         options={[
                             { v: 'xz', t: 'XZ' },
@@ -104,13 +104,13 @@ export function Controls({ observer }) {
                         link={{ observer, path: 'grid.plane' }}
                     />
                 </LabelGroup>
-                {slider('Spacing', 'grid.spacing', 0.1, 50, 1)}
-                {slider('Subdivisions', 'grid.subdivisions', 1, 10, 0)}
+                {slider('간격', 'grid.spacing', 0.1, 50, 1)}
+                {slider('세분할 수', 'grid.subdivisions', 1, 10, 0)}
             </Panel>
-            <Panel headerText='Extent'>
-                {toggle('Infinite', 'grid.infinite')}
+            <Panel headerText='범위'>
+                {toggle('무한', 'grid.infinite')}
                 {!infinite && (
-                    <LabelGroup text='Size'>
+                    <LabelGroup text='크기'>
                         <VectorInput
                             binding={new BindingTwoWay()}
                             link={{ observer, path: 'grid.size' }}
@@ -119,44 +119,44 @@ export function Controls({ observer }) {
                         />
                     </LabelGroup>
                 )}
-                {slider('Fade Start', 'grid.fadeStart', 0, 1000, 0)}
-                {slider('Fade End', 'grid.fadeEnd', 0, 1000, 0)}
+                {slider('페이드 시작', 'grid.fadeStart', 0, 1000, 0)}
+                {slider('페이드 끝', 'grid.fadeEnd', 0, 1000, 0)}
             </Panel>
-            <Panel headerText='Theme'>
-                {color('Color X', 'grid.colorX')}
-                {color('Color Y', 'grid.colorY')}
-                {color('Color Z', 'grid.colorZ')}
-                {color('Major Line Color', 'grid.majorLineColor')}
-                {color('Minor Line Color', 'grid.minorLineColor')}
+            <Panel headerText='테마'>
+                {color('X축 색상', 'grid.colorX')}
+                {color('Y축 색상', 'grid.colorY')}
+                {color('Z축 색상', 'grid.colorZ')}
+                {color('주 눈금선 색상', 'grid.majorLineColor')}
+                {color('보조 눈금선 색상', 'grid.minorLineColor')}
             </Panel>
-            <Panel headerText='Axes'>
-                {toggle('Show Axes', 'grid.showAxes')}
-                {showAxes && slider('Axis Line Thickness', 'grid.axisLineThickness', 0.5, 5, 1)}
+            <Panel headerText='축'>
+                {toggle('축 표시', 'grid.showAxes')}
+                {showAxes && slider('축 선 두께', 'grid.axisLineThickness', 0.5, 5, 1)}
             </Panel>
-            <Panel headerText='Lines'>
-                {slider('Major Line Thickness', 'grid.majorLineThickness', 0.5, 5, 1)}
-                {slider('Minor Line Thickness', 'grid.minorLineThickness', 0.5, 5, 1)}
-                {toggle('Contrast', 'grid.contrast')}
+            <Panel headerText='선'>
+                {slider('주 눈금선 두께', 'grid.majorLineThickness', 0.5, 5, 1)}
+                {slider('보조 눈금선 두께', 'grid.minorLineThickness', 0.5, 5, 1)}
+                {toggle('대비', 'grid.contrast')}
             </Panel>
-            <Panel headerText='Depth'>
-                {slider('Depth Offset', 'grid.depthOffset', 0, 0.01, 4)}
-                {toggle('Depth Test', 'grid.depthTest')}
-                {toggle('Depth Write', 'grid.depthWrite')}
-                {toggle('Depth Dither', 'grid.depthDither')}
+            <Panel headerText='깊이'>
+                {slider('깊이 오프셋', 'grid.depthOffset', 0, 0.01, 4)}
+                {toggle('깊이 테스트', 'grid.depthTest')}
+                {toggle('깊이 쓰기', 'grid.depthWrite')}
+                {toggle('깊이 디더링', 'grid.depthDither')}
             </Panel>
-            <Panel headerText='Camera'>
-                <LabelGroup text='Projection'>
+            <Panel headerText='카메라'>
+                <LabelGroup text='투영'>
                     <SelectInput
                         type='number'
                         options={[
-                            { v: PROJECTION_PERSPECTIVE + 1, t: 'Perspective' },
-                            { v: PROJECTION_ORTHOGRAPHIC + 1, t: 'Orthographic' }
+                            { v: PROJECTION_PERSPECTIVE + 1, t: '원근 투영' },
+                            { v: PROJECTION_ORTHOGRAPHIC + 1, t: '직교 투영' }
                         ]}
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'camera.proj' }}
                     />
                 </LabelGroup>
-                {slider('Far Clip', 'camera.farClip', 10, 2000, 0)}
+                {slider('원거리 클리핑', 'camera.farClip', 10, 2000, 0)}
             </Panel>
         </>
     );

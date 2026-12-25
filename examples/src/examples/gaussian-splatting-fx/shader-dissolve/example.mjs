@@ -1,8 +1,6 @@
 // @config
 //
-// This example demonstrates a noise-based dissolve effect for gaussian splats, where each splat
-// acts as a particle of the dissolve - glowing at the burning edge and flying off before
-// disappearing.
+// 노이즈 기반 디졸브 효과입니다. 스플랫 하나가 디졸브 파티클 하나처럼 동작합니다. 타오르는 가장자리에서 빛나다가 튕겨 나가 사라집니다.
 
 import {
     AppBase,

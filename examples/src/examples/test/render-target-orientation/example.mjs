@@ -1,8 +1,6 @@
 // @config
 //
-// Visual cross-API test for render-target Y-orientation (RenderTarget.flipY and related systems).
-// The left half of the grid must render identically on WebGL2 and WebGPU, the right half is
-// expected to differ per API. Each tile label states the expectation for the active device.
+// 렌더 타깃의 Y 방향(`RenderTarget.flipY` 및 관련 시스템)을 그래픽 API별로 눈으로 비교합니다. 격자의 왼쪽 절반은 WebGL2와 WebGPU에서 같아야 하고 오른쪽은 API에 따라 달라야 합니다. 각 타일의 레이블은 현재 기기의 예상 결과를 표시합니다.
 //
 // @flag HIDDEN
 

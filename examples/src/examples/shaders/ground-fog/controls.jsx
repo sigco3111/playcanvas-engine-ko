@@ -11,7 +11,7 @@ import { BindingTwoWay, BooleanInput, LabelGroup } from '@playcanvas/pcui/react'
  */
 export function Controls({ observer }) {
     return (
-        <LabelGroup text='softness'>
+        <LabelGroup text='부드러움'>
             <BooleanInput
                 type='toggle'
                 binding={new BindingTwoWay()}

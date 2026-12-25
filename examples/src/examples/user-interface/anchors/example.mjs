@@ -1,8 +1,6 @@
 // @config
 //
-// An in-game chat window laid out with **anchors**. Its title bar, message log and input row are
-// anchored to its edges, so they follow the window as it changes size, and the score keeps to the
-// corner of the screen. Drag the grip in the window's corner to resize it, and send a message.
+// **앵커**로 배치한 게임 내 채팅창입니다. 제목 표시줄, 메시지 기록, 입력 행을 가장자리에 고정해 창 크기가 달라져도 위치를 맞추며, 점수는 화면 구석에 고정합니다. 모서리 손잡이를 끌어 크기를 바꾸고 메시지를 보내 보세요.
 
 import {
     AppBase,
@@ -39,8 +37,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData),
     landscape: new Asset('landscape', 'texture', { url: './assets/ui/landscape.png' }, { srgb: true })
 };
@@ -156,14 +154,14 @@ bar.element.height = 56;
 createElement(bar, 'title', {
     type: ELEMENTTYPE_TEXT,
     fontAsset: assets.bold.id,
-    text: 'Party chat',
+    text: '파티 채팅',
     fontSize: 26,
     anchor: [0, 0.5, 0, 0.5],
     pivot: [0, 0.5]
 }).setLocalPosition(20, 0, 0);
 createElement(bar, 'online', {
     type: ELEMENTTYPE_TEXT,
-    text: '3 online',
+    text: '3명 접속 중',
     fontSize: 22,
     color: MUTED,
     anchor: [1, 0.5, 1, 0.5],
@@ -189,9 +187,9 @@ const log = createElement(area, 'log', {
     wrapLines: true,
     enableMarkup: true,
     text: [
-        '[color="#7fc8ff"]Aria:[/color] Anyone up for the crypt run tonight?',
-        '[color="#ffb37a"]Brom:[/color] Only if someone else carries the torches this time.',
-        '[color="#9ae08a"]Cai:[/color] Meet at the gate in five. Bring potions!'
+        '[color="#7fc8ff"]아리아:[/color] 오늘 밤 지하묘지에 갈 사람 있어?',
+        '[color="#ffb37a"]브롬:[/color] 이번엔 다른 사람이 횃불을 챙기면 갈게.',
+        '[color="#9ae08a"]카이:[/color] 5분 뒤 성문에서 봐. 물약 챙겨!'
     ].join('\n')
 });
 
@@ -203,7 +201,7 @@ input.element.right = 0;
 input.element.height = 56;
 const placeholder = createElement(input, 'placeholder', {
     type: ELEMENTTYPE_TEXT,
-    text: 'Say something…',
+    text: '메시지 보내기…',
     fontSize: 22,
     color: MUTED,
     anchor: [0, 0.5, 0, 0.5],
@@ -223,9 +221,9 @@ const send = createElement(input, 'send', {
 send.setLocalPosition(-52, 0, 0);
 send.addComponent('button', { imageEntity: send, hitPadding: [12, 12, 12, 12], hoverTint: new Color(1, 0.7, 0.45) });
 
-const replies = ['On my way!', 'Wait for me at the bridge.', 'I have the torches, promise.'];
+const replies = ['가는 중이야!', '다리에서 기다려 줘.', '이번엔 내가 횃불 챙겼어.'];
 send.button.on('click', () => {
-    log.element.text += `\n[color="#ffcc00"]You:[/color] ${replies[0]}`;
+    log.element.text += `\n[color="#ffcc00"]나:[/color] ${replies[0]}`;
     replies.push(replies.shift());
 });
 

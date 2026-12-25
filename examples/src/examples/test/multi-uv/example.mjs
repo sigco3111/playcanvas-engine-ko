@@ -1,14 +1,8 @@
 // @config
-// @flag HIDDEN
 //
-// Internal test for `StandardMaterial` sampling texture maps from all eight UV sets. Every box has
-// a procedural mesh carrying TEXCOORD0 to TEXCOORD7, where set N maps each face onto cell N of an
-// atlas showing the digit N. **Top row:** box N samples its diffuse map from UV set N, so the row
-// reads 0 to 7. **Bottom row, left to right:** a diffuse map on UV3 offset by half the atlas
-// height (the transformed uv path), which therefore reads 7; a dim diffuse map on UV1 under an
-// emissive map on UV6; a lightmap on UV5; and a mesh with only four UV sets whose material asks
-// for UV6, where the map must be dropped and the box drawn in its plain gray diffuse color
-// without a shader error.
+// `StandardMaterial`이 UV 세트 8개에서 텍스처 맵을 샘플링하는지 확인하는 내부 테스트입니다. 각 상자의 절차적 메시에는 `TEXCOORD0`부터 `TEXCOORD7`이 있습니다. 세트 N은 각 면을 아틀라스에서 숫자 N을 표시하는 칸에 매핑합니다. **위쪽:** 상자 N이 UV 세트 N에서 디퓨즈 맵을 샘플링해 0~7이 보입니다. **아래쪽, 왼쪽부터:** UV3의 디퓨즈 맵에 아틀라스 높이의 절반만큼 오프셋을 적용해 7을 표시합니다(변환된 UV 경로). UV1의 어두운 디퓨즈 맵 위에 UV6의 발광 맵을 그립니다. UV5의 라이트맵을 표시합니다. 마지막 상자에서는 UV 세트가 네 개뿐인 메시의 머티리얼이 UV6을 요청합니다. 이때 맵을 무시하고 셰이더 오류 없이 기본 회색 디퓨즈로 그려야 합니다.
+//
+// @flag HIDDEN
 
 import {
     ADDRESS_REPEAT,

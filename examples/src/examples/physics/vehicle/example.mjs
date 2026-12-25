@@ -336,17 +336,18 @@ app.keyboard.on('keydown', (e) => {
 });
 
 const overlay = document.createElement('div');
-overlay.style.cssText = 'position: absolute; inset: 0; pointer-events: none; font: 15px system-ui; color: #fff;';
+overlay.style.cssText = 'position: absolute; inset: 0; pointer-events: none; font: 15px "PlayCanvas Korean", system-ui; color: #fff;';
 document.body.appendChild(overlay);
 app.on('destroy', () => overlay.remove());
 
 if (window.matchMedia('(pointer: coarse)').matches) {
-    const addButton = (label, position, onDown, onUp) => {
+    const addButton = (label, accessibleName, position, onDown, onUp) => {
         const button = document.createElement('button');
         button.textContent = label;
+        button.setAttribute('aria-label', accessibleName);
         button.style.cssText = `position: absolute; width: 72px; height: 72px; pointer-events: auto;
             border: 2px solid #ffffff80; border-radius: 50%; background: #1b273399; color: #fff;
-            font: 28px system-ui; touch-action: none; user-select: none; -webkit-user-select: none; ${position};`;
+            font: 28px "PlayCanvas Korean", system-ui; touch-action: none; user-select: none; -webkit-user-select: none; ${position};`;
         button.addEventListener('pointerdown', (event) => {
             button.setPointerCapture(event.pointerId);
             button.style.background = '#e8452ccc';
@@ -362,15 +363,15 @@ if (window.matchMedia('(pointer: coarse)').matches) {
     };
 
     const hold = (action) => [() => (touch[action] = true), () => (touch[action] = false)];
-    addButton('◀', 'left: 20px; bottom: 20px', ...hold('left'));
-    addButton('▶', 'left: 104px; bottom: 20px', ...hold('right'));
-    addButton('▲', 'right: 20px; bottom: 104px', ...hold('forward'));
-    addButton('▼', 'right: 20px; bottom: 20px', ...hold('reverse'));
-    addButton('↺', 'right: 20px; top: 20px; width: 48px; height: 48px; font-size: 22px', () => app.fire('reset'));
+    addButton('◀', '왼쪽으로 조향', 'left: 20px; bottom: 20px', ...hold('left'));
+    addButton('▶', '오른쪽으로 조향', 'left: 104px; bottom: 20px', ...hold('right'));
+    addButton('▲', '전진', 'right: 20px; bottom: 104px', ...hold('forward'));
+    addButton('▼', '후진', 'right: 20px; bottom: 20px', ...hold('reverse'));
+    addButton('↺', '차량 초기화', 'right: 20px; top: 20px; width: 48px; height: 48px; font-size: 22px', () => app.fire('reset'));
 } else {
     const hint = document.createElement('div');
-    hint.textContent = 'W A S D or arrow keys to drive · R to reset';
+    hint.textContent = 'W A S D 또는 방향키로 주행 · R로 초기화';
     hint.style.cssText = `position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); padding: 8px 16px;
-        border-radius: 20px; background: #1b273399; text-shadow: 0 1px 2px #0008;`;
+        border-radius: 20px; background: #1b2733ed; text-shadow: 0 1px 2px #0008; white-space: nowrap;`;
     overlay.appendChild(hint);
 }

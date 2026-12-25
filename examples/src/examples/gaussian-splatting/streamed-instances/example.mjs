@@ -1,7 +1,7 @@
 // @config
 //
-// Demonstrates a grid of Gaussian Splat instances using the LOD system for stable performance, with a
-// custom data stream storing IDs to colorize splats via a color lookup texture.
+// 가우시안 스플랫 인스턴스를 격자로 배치합니다. 일정한 렌더링 성능을 유지하기 위해 LOD를 쓰고, 사용자 정의 데이터 스트림에 ID를 저장해 색 조회 텍스처로 스플랫에 색을 입힙니다.
+//
 //
 // @credit
 // title: PLAYBOT

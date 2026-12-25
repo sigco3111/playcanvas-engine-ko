@@ -69,6 +69,7 @@ function getShowMinimap() {
  * @property {Record<string, string>} files - The example files.
  * @property {string} selectedFile - The selected file.
  * @property {boolean} showMinimap - The state of showing the Minimap
+ * @property {boolean} [canDownload] - True when the current example has a complete snapshot.
  * @property {boolean} [downloading] - True while a standalone Vite project is being built.
  * @property {string[]} [scripts] - Specifiers of the scripts the example imports, shown as
  * read-only tabs (e.g. `playcanvas/scripts/esm/grid.mjs`).
@@ -209,7 +210,7 @@ class CodeEditorBase extends TypedComponent {
      * @returns {ReactElement} - The rendered component.
      */
     render() {
-        return jsx('pre', null, 'Not implemented');
+        return jsx('pre', null, '아직 구현되지 않았습니다');
     }
 }
 

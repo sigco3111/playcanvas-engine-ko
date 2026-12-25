@@ -12,8 +12,8 @@ import { BindingTwoWay, LabelGroup, Panel, SliderInput } from '@playcanvas/pcui/
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Cloud Shadows'>
-                <LabelGroup text='Speed'>
+            <Panel headerText='구름 그림자'>
+                <LabelGroup text='속도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.speed' }}
@@ -22,7 +22,7 @@ export function Controls({ observer }) {
                         precision={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='Direction'>
+                <LabelGroup text='방향'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.direction' }}
@@ -31,7 +31,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Intensity'>
+                <LabelGroup text='강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.intensity' }}
@@ -40,7 +40,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Scale'>
+                <LabelGroup text='배율'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.scale' }}

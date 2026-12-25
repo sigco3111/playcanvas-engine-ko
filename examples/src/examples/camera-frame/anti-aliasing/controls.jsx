@@ -29,42 +29,42 @@ export function Controls({ observer }) {
 
     return (
         <>
-            <Panel headerText='Anti-Aliasing'>
-                <LabelGroup text='method'>
+            <Panel headerText='안티앨리어싱'>
+                <LabelGroup text='방식'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.aa.method' }}
                         type='string'
                         options={[
-                            { v: 'none', t: 'None' },
-                            { v: 'smaaLow', t: 'SMAA - Low' },
-                            { v: 'smaaMedium', t: 'SMAA - Medium' },
-                            { v: 'smaaHigh', t: 'SMAA - High' },
-                            { v: 'smaaUltra', t: 'SMAA - Ultra' },
+                            { v: 'none', t: '없음' },
+                            { v: 'smaaLow', t: 'SMAA (낮음)' },
+                            { v: 'smaaMedium', t: 'SMAA (중간)' },
+                            { v: 'smaaHigh', t: 'SMAA (높음)' },
+                            { v: 'smaaUltra', t: 'SMAA (최고)' },
                             { v: 'taa', t: 'TAA' },
-                            { v: 'taaUpscale', t: 'TAA - Upscale' },
-                            { v: 'msaa', t: 'MSAA 4x' },
-                            { v: 'msaaSmaa', t: 'MSAA 4x + SMAA - High' }
+                            { v: 'taaUpscale', t: 'TAA (업스케일)' },
+                            { v: 'msaa', t: 'MSAA 4배' },
+                            { v: 'msaaSmaa', t: 'MSAA 4배 + SMAA (높음)' }
                         ]}
                     />
                 </LabelGroup>
                 {smaa && (
-                    <LabelGroup text='SMAA debug'>
+                    <LabelGroup text='SMAA 디버그'>
                         <SelectInput
                             binding={new BindingTwoWay()}
                             link={{ observer, path: 'data.aa.debug' }}
                             type='string'
                             options={[
-                                { v: 'none', t: 'None' },
-                                { v: 'edges', t: 'Edges' },
-                                { v: 'weights', t: 'Weights' }
+                                { v: 'none', t: '없음' },
+                                { v: 'edges', t: '윤곽' },
+                                { v: 'weights', t: '가중치' }
                             ]}
                         />
                     </LabelGroup>
                 )}
             </Panel>
-            <Panel headerText='Scene Rendering'>
-                <LabelGroup text='resolution'>
+            <Panel headerText='장면 렌더링'>
+                <LabelGroup text='해상도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.scene.scale' }}
@@ -73,7 +73,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='sharpness'>
+                <LabelGroup text='선명도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.scene.sharpness' }}
@@ -82,7 +82,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='bloom'>
+                <LabelGroup text='블룸'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

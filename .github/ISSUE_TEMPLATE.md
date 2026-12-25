@@ -1,18 +1,18 @@
-This issue tracker is **only** for bug reports and feature requests. For general support/help, visit https://forum.playcanvas.com
+이 이슈 트래커는 **버그 제보와 기능 요청 전용**입니다. 일반적인 질문이나 도움 요청은 https://forum.playcanvas.com 을 이용해 주세요.
 
-For bug reports, include:
+버그를 제보할 때는 아래 내용을 포함해 주세요.
 
-### Description
+### 설명
 
-Provide as much information as possible. Include (where applicable):
+문제를 이해하는 데 도움이 되는 정보를 적어 주세요. 해당되는 경우 다음도 포함합니다.
 
-* URL to a simple, reproducible test case that illustrates the problem clearly
-* Screenshots
-* The platform(s)/browser(s) where the issue is seen
-* A screenshot of http://webglreport.com/ (for graphics related issues)
+- 문제가 분명히 드러나는 간단한 재현 예제의 URL
+- 화면 캡처
+- 문제가 발생하는 플랫폼과 브라우저
+- 그래픽 문제라면 http://webglreport.com/ 결과 화면 캡처
 
-### Steps to Reproduce
+### 재현 단계
 
-1. 
+1.
 2.
 3.

@@ -15,6 +15,43 @@ import { Render2d } from './render2d.js';
  * @import { GraphicsDevice } from '../../platform/graphics/graphics-device.js'
  */
 
+// Localize the display only in the Korean gallery, which loads this family before first paint.
+const koreanLabels = new Map([
+    ['Metric', '지표'],
+    ['Peak', '최댓값'],
+    ['Count', '개수'],
+    ['Draw calls', '드로우 콜'],
+    ['Frame', '프레임'],
+    ['Resources', '리소스'],
+    ['Engine', '엔진'],
+    ['User', '사용자'],
+    ['GSplats', '스플랫'],
+    ['GsplatsCopy', '스플랫 복사'],
+    ['Dispatches', '디스패치'],
+    ['Compute passes', '컴퓨트 패스'],
+    ['Script update', '스크립트 갱신'],
+    ['Script post-update', '스크립트 후처리'],
+    ['Animation', '애니메이션'],
+    ['Physics', '물리'],
+    ['Render', '렌더링'],
+    ['Splat sort', '스플랫 정렬'],
+    ['Textures', '텍스처'],
+    ['Geometry', '지오메트리'],
+    ['Buffers', '버퍼'],
+    ['Vertex buffers', '정점 버퍼'],
+    ['Index buffers', '인덱스 버퍼'],
+    ['Uniform buffers', '유니폼 버퍼'],
+    ['Render targets', '렌더 타깃'],
+    ['Shaders', '셰이더'],
+    ['Storage buffers', '스토리지 버퍼'],
+    ['Computes', '컴퓨트'],
+    ['Bind groups', '바인드 그룹'],
+    ['Bind group formats', '바인드 그룹 형식'],
+    ['Draw commands', '그리기 명령'],
+    ['Render pipelines', '렌더 파이프라인'],
+    ['Compute pipelines', '컴퓨트 파이프라인'],
+]);
+
 const cpuStatDisplayNames = {
     scriptUpdate: 'Script update',
     scriptPostUpdate: 'Script post-update',
@@ -152,7 +189,9 @@ class MiniStats {
         this.cpuTimingMinSize = options.cpuTimingMinSize ?? 1;
         this.vramTimingMinSize = options.vramTimingMinSize ?? 1;
         this.textRefreshRate = options.textRefreshRate;
-        this._averageLabel = `Avg (${this.textRefreshRate / 1000}s)`;
+        this._korean = document.documentElement.lang.toLowerCase().split('-')[0] === 'ko' &&
+            Array.from(document.fonts).some(face => face.family === 'PlayCanvas Korean' && face.status === 'loaded');
+        this._averageLabel = this._korean ? `평균 (${this.textRefreshRate / 1000}초)` : `Avg (${this.textRefreshRate / 1000}s)`;
         this.frameIndex = 0;
         this._enabled = true;
         this._showGraphs = false;
@@ -167,12 +206,13 @@ class MiniStats {
         this.clr = [1, 1, 1, 0.95];
         this.initGraphs(app, this.device, options);
 
-        const words = ['Metric', this._averageLabel, 'Peak', 'Count', 'ms', 'MB'];
+        const words = [this._label('Metric'), this._averageLabel, this._label('Peak'), this._label('Count'), 'ms', 'MB'];
         for (const graph of this.graphs) {
+            graph.label = this._label(graph.label);
             words.push(graph.label, graph.timer.unitsName || '');
         }
-        words.push(...Object.values(cpuStatDisplayNames), ...Object.values(vramStatDisplayNames));
-        this.wordAtlas = new WordAtlas(this.device, words);
+        words.push(...[...Object.values(cpuStatDisplayNames), ...Object.values(vramStatDisplayNames)].map(name => this._label(name)));
+        this.wordAtlas = new WordAtlas(this.device, words, this._korean);
         this.render2d = new Render2d(this.device);
         this.drawLayer = app.scene.layers.getLayerById(LAYERID_UI);
 
@@ -350,7 +390,8 @@ class MiniStats {
         if (!this._detailed || value < this.cpuTimingMinSize) this.clearSubGraphs(this.cpuGraphs);
         if (!this._detailed || value < this.vramTimingMinSize) this.clearSubGraphs(this.vramGraphs);
         this.resize(size.width, size.height, size.graphs);
-        this.div.setAttribute('aria-label', !this._detailed ? 'MiniStats: compact counters. Change size.' :
+        this.div.setAttribute('aria-label', this._korean ? (!this._detailed ? 'MiniStats: 간단한 통계. 크기 바꾸기.' :
+            size.graphs ? 'MiniStats: 평균, 최댓값 및 기록. 크기 바꾸기.' : 'MiniStats: 그룹별 평균. 크기 바꾸기.') : !this._detailed ? 'MiniStats: compact counters. Change size.' :
             size.graphs ? 'MiniStats: averages, peaks and history. Change size.' : 'MiniStats: grouped averages. Change size.');
     }
 
@@ -564,6 +605,15 @@ class MiniStats {
             }
         }
         this.activeSizeIndex = (this.activeSizeIndex + 1) % this.sizes.length;
+    }
+
+    /**
+     * @private
+     * @param {string} name - The display name.
+     * @returns {string} The localized label, or the unchanged name.
+     */
+    _label(name) {
+        return this._korean ? (koreanLabels.get(name) ?? name) : name;
     }
 
     /**
@@ -803,9 +853,9 @@ class MiniStats {
         let rowTop = top - 4;
         if (this._detailed) {
             const baseline = top - 16;
-            atlas.render(renderer, 'Metric', x + 10, baseline, 0, MUTED);
+            atlas.render(renderer, this._label('Metric'), x + 10, baseline, 0, MUTED);
             atlas.render(renderer, this._averageLabel, avgRight - atlas.measure(this._averageLabel), baseline, 0, MUTED);
-            if (this._showPeak) atlas.render(renderer, 'Peak', right - atlas.measure('Peak'), baseline, 0, MUTED);
+            if (this._showPeak) atlas.render(renderer, this._label('Peak'), right - atlas.measure(this._label('Peak')), baseline, 0, MUTED);
             renderer.rect(x, top - 23, width, 1, BORDER);
             rowTop = top - 27;
             renderer.setClip(x, bottom, width, this._panelHeight - 23);
@@ -839,7 +889,7 @@ class MiniStats {
                 const valueWidth = hasValue ? atlas.measure(graph.timingText, 1) : 0;
                 let valueRight = graph.countOnly ? right : avgRight;
                 if (heading && graph.countOnly && !this.resourcesCollapsed) {
-                    atlas.render(renderer, 'Count', right - atlas.measure('Count'), baseline, 0, MUTED);
+                    atlas.render(renderer, this._label('Count'), right - atlas.measure(this._label('Count')), baseline, 0, MUTED);
                 }
                 if (!this._detailed && units) {
                     const unitsWidth = atlas.measure(units);
@@ -950,7 +1000,7 @@ class MiniStats {
             // GPU pass names are literal Map keys and may themselves contain dots.
             timer.paths[0] = [prefix, name];
             graph = new Graph(name, this.app, parent.watermark, this.textRefreshRate, timer);
-            graph.label = prefix === 'frame' ? cpuStatDisplayNames[name] : prefix === 'vram' ? vramStatDisplayNames[name] : name;
+            graph.label = this._label(prefix === 'frame' ? cpuStatDisplayNames[name] : prefix === 'vram' ? vramStatDisplayNames[name] : name);
             graph.parent = parent;
             graph.group = parent.group;
             graph.statName = name;

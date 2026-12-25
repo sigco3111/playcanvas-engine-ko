@@ -1,8 +1,6 @@
 // @config
 //
-// Visualize frustum culling. A second camera sweeps the scene while its view volume is drawn with
-// WireRenderer, and every object's bounding box is colored by whether the frustum contains it.
-// Arrows show each object's direction of travel.
+// 절두체 컬링을 시각화합니다. 두 번째 카메라가 장면을 훑는 동안 `WireRenderer`가 카메라의 시야 볼륨을 그립니다. 각 물체의 경계 상자 색은 절두체에 포함되는지에 따라 달라집니다. 화살표는 물체의 진행 방향을 나타냅니다.
 
 import {
     ASPECT_MANUAL,

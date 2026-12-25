@@ -1,7 +1,6 @@
 // @config
 //
-// This example demonstrates anisotropy strength. Visually, the model showcases the effect of
-// anisotropic highlights based on material properties.
+// 이방성 강도를 바꿉니다. 머티리얼 속성에 따라 이방성 하이라이트의 표현이 달라집니다.
 
 import {
     AppBase,

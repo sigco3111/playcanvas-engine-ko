@@ -1,8 +1,6 @@
 // @config
 //
-// A game over screen built from **text** elements: a title with an outline and a shadow, a
-// stats table whose columns are aligned left and right, a tip that wraps to its width, and a
-// countdown whose text is set only when its number changes.
+// **텍스트** 요소로 만든 게임 종료 화면입니다. 윤곽선과 그림자가 있는 제목, 좌우로 정렬한 통계 표, 너비에 맞춰 줄이 바뀌는 도움말, 숫자가 바뀔 때만 문구를 갱신하는 카운트다운이 있습니다.
 
 import {
     AppBase,
@@ -35,8 +33,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -85,7 +83,7 @@ const title = new Entity('title');
 title.addComponent('element', {
     type: ELEMENTTYPE_TEXT,
     fontAsset: assets.bold.id,
-    text: 'Game Over',
+    text: '게임 종료',
     fontSize: 64,
     color: new Color(1, 0.55, 0.2),
     outlineColor: new Color(0.45, 0.14, 0),
@@ -122,7 +120,7 @@ const createText = (parent, name, properties) => {
 
 // Spacing widens the gaps between the letters
 createText(screen, 'subtitle', {
-    text: 'YOUR QUEST ENDS HERE',
+    text: '모험은 여기서 끝납니다',
     fontSize: 22,
     spacing: 1.4,
     color: MUTED
@@ -152,7 +150,7 @@ app.on('destroy', () => panel.element.sprite.destroy());
 const column = { fontSize: 26, lineHeight: 44, width: 360, height: 176, autoWidth: false, autoHeight: false };
 createText(panel, 'labels', {
     ...column,
-    text: 'Score\nEnemies defeated\nTime survived\nBest score',
+    text: '점수\n물리친 적\n생존 시간\n최고 점수',
     color: MUTED,
     alignment: [0, 0.5]
 });
@@ -165,7 +163,7 @@ createText(panel, 'values', {
 
 // A tip that wraps at the width of its element, centered line by line
 const tip = createText(screen, 'tip', {
-    text: 'Tip: shields stop arrows but not fireballs. Step to the side as soon as a mage raises its staff.',
+    text: '도움말: 방패는 화살을 막지만 불덩이는 막지 못합니다. 마법사가 지팡이를 들면 옆으로 피하세요.',
     fontSize: 24,
     lineHeight: 32,
     color: MUTED,
@@ -188,7 +186,7 @@ app.on('update', (dt) => {
     const seconds = 5 - Math.floor(time % 5);
     if (seconds !== shown) {
         shown = seconds;
-        countdown.element.text = `Restarting in ${seconds}`;
+        countdown.element.text = `${seconds}초 후 다시 시작`;
     }
     countdown.element.opacity = 0.55 + 0.45 * Math.cos(time * Math.PI * 2);
 });

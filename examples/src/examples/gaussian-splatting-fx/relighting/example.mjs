@@ -1,9 +1,7 @@
 // @config
 //
-// Demonstrates relighting of a Gaussian Splat scene using a matching simplified mesh
-// with positions and normals, loaded from a draco compressed glb file. The proxy mesh is lit by
-// lights and rendered into an offscreen texture (lit color in RGB, mesh coverage mask in A),
-// which is then used to relight the splats.
+// 가우시안 스플랫 장면과 일치하는 단순화 메시를 이용해 조명을 다시 계산합니다. 정점 위치와 법선이 담긴 Draco 압축 GLB를 불러와 대체 메시로 씁니다. 광원이 이 메시를 비추면 화면 밖 텍스처에 그립니다. RGB에는 조명이 적용된 색, A에는 메시 영역 마스크를 저장합니다. 스플랫을 다시 비출 때 이 텍스처를 사용합니다.
+//
 //
 // @credit
 // title: Roman Parish

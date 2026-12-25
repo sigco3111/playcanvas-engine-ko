@@ -1,7 +1,7 @@
 // @config
 //
-// Procedural mesh converted to gaussian splats. Demonstrates converting a terrain scene with animated
-// clouds to splat representation.
+// 절차적으로 생성한 메시를 가우시안 스플랫으로 변환합니다. 움직이는 구름이 있는 지형 장면을 스플랫으로 표현합니다.
+//
 //
 // @credit
 // title: Terrain Low Poly

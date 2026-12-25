@@ -12,10 +12,10 @@ import { BindingTwoWay, BooleanInput, LabelGroup, Panel } from '@playcanvas/pcui
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Settings'>
+            <Panel headerText='설정'>
                 {[
-                    ['enabled', 'Enable MiniStats'],
-                    ['resourcesEnabled', 'Show resources']
+                    ['enabled', 'MiniStats 켜기'],
+                    ['resourcesEnabled', '리소스 표시']
                 ].map(([property, label]) => (
                     <LabelGroup key={property} text={label}>
                         <BooleanInput
@@ -27,14 +27,14 @@ export function Controls({ observer }) {
                     </LabelGroup>
                 ))}
             </Panel>
-            <Panel headerText='Collapsed sections'>
+            <Panel headerText='접힌 섹션'>
                 {[
-                    ['engineCollapsed', 'Engine'],
-                    ['userCollapsed', 'User'],
+                    ['engineCollapsed', '엔진'],
+                    ['userCollapsed', '사용자'],
                     ['cpuCollapsed', 'CPU'],
                     ['gpuCollapsed', 'GPU'],
                     ['vramCollapsed', 'VRAM'],
-                    ['resourcesCollapsed', 'Resources']
+                    ['resourcesCollapsed', '리소스']
                 ].map(([property, label]) => (
                     <LabelGroup key={property} text={label}>
                         <BooleanInput

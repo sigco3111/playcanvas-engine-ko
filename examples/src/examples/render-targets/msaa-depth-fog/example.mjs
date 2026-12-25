@@ -1,11 +1,8 @@
 // @config
-// @flag WEBGL_DISABLED
 //
-// Compares depth-based fog computed from a resolved depth value (left) against fog evaluated
-// per-sample from a multisampled depth buffer (right). No single resolved depth - whichever
-// resolve mode is used - can produce fog matching the antialiased color at geometry silhouettes,
-// while the per-sample fog on the right does. The render targets are rendered at a reduced
-// resolution (Pixel Scale) to make the per-pixel differences visible.
+// 리졸브한 깊이 값으로 계산한 안개(왼쪽)와 멀티샘플 깊이 버퍼의 샘플마다 계산한 안개(오른쪽)를 비교합니다. 리졸브 모드와 관계없이 하나의 깊이 값만으로는 지오메트리 윤곽에서 안티앨리어싱된 색과 맞는 안개를 그릴 수 없지만, 오른쪽처럼 샘플별로 계산하면 맞출 수 있습니다. 렌더 타깃의 해상도(픽셀 배율)를 낮춰 픽셀별 차이를 볼 수 있게 합니다.
+//
+// @flag WEBGL_DISABLED
 
 import {
     AppBase,

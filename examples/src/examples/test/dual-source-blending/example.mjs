@@ -1,9 +1,6 @@
 // @config
 //
-// Demonstrates dual-source blending, where the fragment shader provides a secondary color used as
-// a blend factor. The overlay computes `source0 + destination * source1`, tinting the checkerboard
-// differently based on its destination color. Black cells receive only the red `source0`, while
-// white cells also add the green `source1` contribution and appear green.
+// 프래그먼트 셰이더가 블렌드 계수로 사용할 두 번째 색을 내보내는 이중 소스 블렌딩 예제입니다. 오버레이는 `source0 + destination * source1`을 계산해 대상 색에 따라 체커보드에 다른 색을 입힙니다. 검은 칸은 빨간 `source0`만 받고, 흰 칸에는 초록색 `source1`의 기여도 더해져 초록빛을 띱니다.
 //
 // @flag HIDDEN
 

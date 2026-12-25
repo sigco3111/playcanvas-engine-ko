@@ -21,10 +21,10 @@ import {
  */
 
 const SHAPES = [
-    { v: LIGHTSHAPE_RECT, t: 'Rectangle' },
-    { v: LIGHTSHAPE_DISK, t: 'Disk' },
-    { v: LIGHTSHAPE_SPHERE, t: 'Sphere' },
-    { v: LIGHTSHAPE_PUNCTUAL, t: 'Punctual' }
+    { v: LIGHTSHAPE_RECT, t: '직사각형' },
+    { v: LIGHTSHAPE_DISK, t: '원판' },
+    { v: LIGHTSHAPE_SPHERE, t: '구' },
+    { v: LIGHTSHAPE_PUNCTUAL, t: '크기 없는 광원' }
 ];
 
 /**
@@ -74,7 +74,7 @@ export function Controls({ observer }) {
      * @returns {ReactElement} The light shape select.
      */
     const shape = (light) => (
-        <LabelGroup text='Shape'>
+        <LabelGroup text='모양'>
             <SelectInput
                 binding={new BindingTwoWay()}
                 link={{ observer, path: `settings.${light}.shape` }}
@@ -91,49 +91,49 @@ export function Controls({ observer }) {
      */
     const lightControls = (light, hasShape = true) => (
         <>
-            <LabelGroup text='Enabled'>{toggle(`${light}.enabled`)}</LabelGroup>
+            <LabelGroup text='활성화'>{toggle(`${light}.enabled`)}</LabelGroup>
             {hasShape && shape(light)}
-            <LabelGroup text='Intensity'>{slider(`${light}.intensity`, 0, 10, 1)}</LabelGroup>
-            <LabelGroup text='Shadows'>{toggle(`${light}.shadows`)}</LabelGroup>
+            <LabelGroup text='강도'>{slider(`${light}.intensity`, 0, 10, 1)}</LabelGroup>
+            <LabelGroup text='그림자'>{toggle(`${light}.shadows`)}</LabelGroup>
         </>
     );
 
     return (
         <>
-            <Panel headerText='Doors (Spot)'>
+            <Panel headerText='문(스포트라이트)'>
                 {lightControls('doors')}
-                <LabelGroup text='Width'>{slider('doors.width', 0.1, 1.8)}</LabelGroup>
-                <LabelGroup text='Height'>{slider('doors.height', 0.1, 3.4)}</LabelGroup>
-                <LabelGroup text='Left Color'>{color('doors.colorLeft')}</LabelGroup>
-                <LabelGroup text='Middle Color'>{color('doors.colorMiddle')}</LabelGroup>
-                <LabelGroup text='Right Color'>{color('doors.colorRight')}</LabelGroup>
+                <LabelGroup text='너비'>{slider('doors.width', 0.1, 1.8)}</LabelGroup>
+                <LabelGroup text='높이'>{slider('doors.height', 0.1, 3.4)}</LabelGroup>
+                <LabelGroup text='왼쪽 색상'>{color('doors.colorLeft')}</LabelGroup>
+                <LabelGroup text='가운데 색상'>{color('doors.colorMiddle')}</LabelGroup>
+                <LabelGroup text='오른쪽 색상'>{color('doors.colorRight')}</LabelGroup>
             </Panel>
-            <Panel headerText='Orb (Omni)'>
+            <Panel headerText='구체(전방향)'>
                 {lightControls('orb')}
-                <LabelGroup text='Size'>{slider('orb.size', 0.05, 1.5)}</LabelGroup>
-                <LabelGroup text='Color'>{color('orb.color')}</LabelGroup>
+                <LabelGroup text='크기'>{slider('orb.size', 0.05, 1.5)}</LabelGroup>
+                <LabelGroup text='색상'>{color('orb.color')}</LabelGroup>
             </Panel>
-            <Panel headerText='Sun (Directional)'>
+            <Panel headerText='태양(방향성)'>
                 {/* the shape and size of the sun barely show, so they are not offered */}
                 {lightControls('sun', false)}
-                <LabelGroup text='Elevation'>{slider('sun.elevation', 10, 90, 0)}</LabelGroup>
-                <LabelGroup text='Azimuth'>{slider('sun.azimuth', 0, 360, 0)}</LabelGroup>
-                <LabelGroup text='Color'>{color('sun.color')}</LabelGroup>
+                <LabelGroup text='고도각'>{slider('sun.elevation', 10, 90, 0)}</LabelGroup>
+                <LabelGroup text='방위각'>{slider('sun.azimuth', 0, 360, 0)}</LabelGroup>
+                <LabelGroup text='색상'>{color('sun.color')}</LabelGroup>
             </Panel>
-            <Panel headerText='Material'>
-                <LabelGroup text='Floor Roughness'>
+            <Panel headerText='머티리얼'>
+                <LabelGroup text='바닥 거칠기'>
                     {slider('material.floorRoughness', 0, 1)}
                 </LabelGroup>
-                <LabelGroup text='Sphere Roughness'>
+                <LabelGroup text='구 거칠기'>
                     {slider('material.sphereRoughness', 0, 1)}
                 </LabelGroup>
-                <LabelGroup text='Sphere Metalness'>
+                <LabelGroup text='구 금속성'>
                     {slider('material.sphereMetalness', 0, 1)}
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Scene'>
-                <LabelGroup text='Animate'>{toggle('scene.animate')}</LabelGroup>
-                <LabelGroup text='Bloom'>{toggle('scene.bloom')}</LabelGroup>
+            <Panel headerText='장면'>
+                <LabelGroup text='애니메이션 재생'>{toggle('scene.animate')}</LabelGroup>
+                <LabelGroup text='블룸'>{toggle('scene.bloom')}</LabelGroup>
             </Panel>
         </>
     );

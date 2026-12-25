@@ -1,8 +1,6 @@
 // @config
 //
-// A hangar door with an exit sign above it and a control panel beside it. Both are
-// **world-space screens**: interfaces placed in the scene by their entity's transform, and sized
-// in meters by its scale. Press the panel's buttons to open and close the door, and drag to look.
+// 출구 표지판과 조작 패널이 달린 격납고 문입니다. 둘 다 **월드 공간 화면**으로, 엔티티의 변환으로 장면 안에 배치하고 배율로 미터 단위의 크기를 정합니다. 패널 버튼으로 문을 열고 닫고 드래그해서 둘러보세요.
 
 import {
     AppBase,
@@ -43,7 +41,7 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -196,7 +194,7 @@ createElement(sign, 'background', {
     anchor: [0, 0, 1, 1],
     margin: [0, 0, 0, 0]
 });
-createElement(sign, 'title', { type: ELEMENTTYPE_TEXT, text: 'Exit', fontSize: 96 });
+createElement(sign, 'title', { type: ELEMENTTYPE_TEXT, text: '출구', fontSize: 96 });
 
 // The control panel beside the door: a screen of its own, at the same scale, whose buttons take
 // input like the buttons of a 2D interface
@@ -209,7 +207,7 @@ controls.setLocalScale(0.004, 0.004, 0.004);
 controls.setPosition(2.4, 1.6, 0.01);
 app.root.addChild(controls);
 createElement(controls, 'background', { sprite: panel, color: PANEL, anchor: [0, 0, 1, 1], margin: [0, 0, 0, 0] });
-createElement(controls, 'title', { type: ELEMENTTYPE_TEXT, text: 'Hangar Door', fontSize: 36 }).setLocalPosition(
+createElement(controls, 'title', { type: ELEMENTTYPE_TEXT, text: '격납고 문', fontSize: 36 }).setLocalPosition(
     0,
     130,
     0
@@ -220,12 +218,13 @@ status.setLocalPosition(0, 78, 0);
 /**
  * Create a button of the control panel.
  *
+ * @param {string} name - The internal entity name.
  * @param {string} text - The label.
  * @param {number} y - The vertical position.
  * @returns {Entity} The button entity.
  */
-const createButton = (text, y) => {
-    const button = createElement(controls, text, {
+const createButton = (name, text, y) => {
+    const button = createElement(controls, name, {
         sprite: panel,
         color: ORANGE,
         width: 220,
@@ -242,8 +241,8 @@ const createButton = (text, y) => {
     createElement(button, 'label', { type: ELEMENTTYPE_TEXT, text, fontSize: 32, color: new Color(0.1, 0.1, 0.1) });
     return button;
 };
-const open = createButton('Open', -10);
-const close = createButton('Close', -100);
+const open = createButton('Open', '열기', -10);
+const close = createButton('Close', '닫기', -100);
 
 // The door slides up into the wall, or down to close. Only the button that can act is active
 let target = 0;
@@ -260,7 +259,7 @@ setTarget(0);
 app.on('update', (dt) => {
     raised = target > raised ? Math.min(raised + dt * 0.8, target) : Math.max(raised - dt * 0.8, target);
     door.setPosition(0, 1.5 + raised * 2.9, -0.2);
-    const text = raised === target ? (target ? 'Open' : 'Closed') : target ? 'Opening…' : 'Closing…';
+    const text = raised === target ? (target ? '열림' : '닫힘') : target ? '열리는 중…' : '닫히는 중…';
     if (status.element.text !== text) {
         status.element.text = text;
     }

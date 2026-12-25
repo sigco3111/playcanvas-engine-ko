@@ -1,8 +1,6 @@
 // @config
 //
-// A level select screen whose art comes in four shapes. The cards **Cover** their squares, cropped by
-// a mask, and each card's pivot picks the part that stays in view. The preview shows the whole
-// picture with **Contain**, and the map shows part of a texture with **rect**. Tap a card.
+// 네 가지 비율의 그림을 쓰는 레벨 선택 화면입니다. 카드는 **Cover**로 사각 영역을 채우고 마스크로 잘라 냅니다. 카드의 피벗에 따라 잘리지 않는 부분이 달라집니다. 미리보기는 **Contain**으로 전체 이미지를 표시하고 지도는 **rect**로 텍스처 일부를 표시합니다. 카드를 눌러 보세요.
 
 import {
     AppBase,
@@ -42,14 +40,14 @@ window.focus();
 // The levels: the name, the art, the pivot the art is placed at when it covers a card, and where
 // the level is on the world map, in fractions of the map from its bottom-left corner
 const LEVELS = [
-    { name: 'Sunken Crypt', url: './assets/ui/level-crypt.png', pivot: [0.5, 0], map: [0.71, 0.31] },
-    { name: 'Emerald Forest', url: './assets/ui/level-forest.png', pivot: [0.8, 0.5], map: [0.27, 0.37] },
-    { name: 'Dune Sea', url: './assets/ui/level-desert.png', pivot: [0.7, 0.5], map: [0.7, 0.68] },
-    { name: 'Frost Peak', url: './assets/ui/level-peak.png', pivot: [0.5, 0.5], map: [0.34, 0.68] }
+    { name: 'Sunken Crypt', label: '가라앉은 지하묘지', url: './assets/ui/level-crypt.png', pivot: [0.5, 0], map: [0.71, 0.31] },
+    { name: 'Emerald Forest', label: '에메랄드 숲', url: './assets/ui/level-forest.png', pivot: [0.8, 0.5], map: [0.27, 0.37] },
+    { name: 'Dune Sea', label: '모래언덕 바다', url: './assets/ui/level-desert.png', pivot: [0.7, 0.5], map: [0.7, 0.68] },
+    { name: 'Frost Peak', label: '서리 봉우리', url: './assets/ui/level-peak.png', pivot: [0.5, 0.5], map: [0.34, 0.68] }
 ];
 
 const assets = {
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData),
     map: new Asset('map', 'texture', { url: './assets/ui/world-map.png' }, { srgb: true })
 };
@@ -141,7 +139,7 @@ const createElement = (parent, name, properties) => {
 };
 const fill = { anchor: [0, 0, 1, 1], margin: [0, 0, 0, 0] };
 
-const title = createElement(screen, 'title', { type: ELEMENTTYPE_TEXT, text: 'Choose a level', fontSize: 40 });
+const title = createElement(screen, 'title', { type: ELEMENTTYPE_TEXT, text: '레벨 선택', fontSize: 40 });
 
 // The preview: the whole of the level's art, contained in a 16:9 frame, whatever its shape
 const preview = createElement(screen, 'preview', { sprite: panel, color: PANEL, width: 560, height: 315 });
@@ -201,7 +199,7 @@ const choose = (/** @type {number} */ i) => {
     chosen = i;
     const level = LEVELS[i];
     picture.element.texture = art[i].resource;
-    caption.element.text = level.name;
+    caption.element.text = level.label;
     map.element.rect = new Vec4(level.map[0] - 0.15, level.map[1] - 0.2, 0.3, 0.4);
     ring.setLocalPosition(cards[i].getLocalPosition());
 };

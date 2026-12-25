@@ -1,8 +1,8 @@
 {
     "id": "./",
-    "name": "PlayCanvas Examples",
-    "short_name": "PlayCanvas Examples",
-    "description": "PlayCanvas Engine examples browser",
+    "name": "PlayCanvas 예제",
+    "short_name": "PlayCanvas 예제",
+    "description": "PlayCanvas 엔진 예제 브라우저",
     "start_url": "./",
     "scope": "./",
     "display": "standalone",

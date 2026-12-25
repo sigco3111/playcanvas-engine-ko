@@ -1,11 +1,6 @@
 // @config
 //
-// Paints glowing light trails into a texture using two `RenderPassShaderQuad` passes, which are
-// not attached to any camera. Each frame, a fade pass darkens what the texture already contains,
-// using a reverse subtract blend state, and a brush pass then adds a soft dot along the path of
-// each brush, setting the viewport of each dot to a small rectangle around it, and optionally a
-// scissor rectangle keeping a border clear. The texture is only cleared when **Clear** is pressed,
-// and is used as the emissive map of the cube.
+// 카메라에 연결되지 않은 `RenderPassShaderQuad` 패스 두 개로 텍스처에 빛의 궤적을 남깁니다. 매 프레임 페이드 패스가 역감산 블렌드 상태로 이미 그린 내용을 어둡게 합니다. 브러시 패스는 경로에 부드러운 점을 추가하고 뷰포트를 각 점 주위의 작은 사각형으로 지정합니다. 필요하면 스키서 사각형으로 경계를 비워 둡니다. **지우기**를 눌렀을 때만 텍스처를 초기화하며, 이 텍스처는 큐브의 발광 맵에 쓰입니다.
 
 import {
     ADDRESS_CLAMP_TO_EDGE,

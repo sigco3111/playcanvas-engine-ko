@@ -1,11 +1,7 @@
 // @config
 //
-// Skeletal animations made with the {accent:Spine} 4.3 editor, whose physics constraints react to
-// the movement and rotation of their entities, using the physics inheritance of the
-// [playcanvas-spine](https://github.com/playcanvas/playcanvas-spine) plugin. Drag the skeletons
-// around, or pick a motion, and toggle the inheritance to compare. The animations are paused by
-// default, so that only the movement drives physics. Celestial Circus loads from a JSON export, and
-// Snowglobe from a binary .skel export.
+// {accent:Spine} 4.3 에디터에서 만든 스켈레톤의 물리 제약이 엔티티의 이동과 회전에 반응합니다. [playcanvas-spine](https://github.com/playcanvas/playcanvas-spine)의 물리 상속 기능을 씁니다. 스켈레톤을 끌어 보거나 동작을 선택하고, 물리 상속을 껐다 켜서 비교하세요. 기본적으로 애니메이션을 정지해 두어 물리 반응에 이동만 영향을 줍니다. Celestial Circus는 JSON 내보내기 파일에서, Snowglobe는 바이너리 `.skel` 내보내기 파일에서 불러옵니다.
+//
 //
 // @credit
 // title: Celestial Circus

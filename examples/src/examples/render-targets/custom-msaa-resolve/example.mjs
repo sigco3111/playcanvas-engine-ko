@@ -1,11 +1,8 @@
 // @config
-// @flag WEBGL_DISABLED
 //
-// Compares the hardware MSAA box resolve (left) with a custom resolve (right), which reads the
-// individual samples of a multisampled texture using textureLoad and tonemaps each sample before
-// averaging - smoothing edges of very bright geometry the hardware resolve cannot handle. The
-// render targets are rendered at a reduced resolution (Pixel Scale) to make the per-pixel
-// differences visible.
+// 하드웨어 MSAA 박스 리졸브(왼쪽)와 사용자 정의 리졸브(오른쪽)를 비교합니다. 사용자 정의 리졸브는 `textureLoad`로 멀티샘플 텍스처의 각 샘플을 읽어 개별적으로 톤 매핑한 다음 평균을 냅니다. 그 결과 하드웨어 리졸브로는 매끄럽게 처리하기 어려운 아주 밝은 지오메트리의 윤곽을 부드럽게 만듭니다. 렌더 타깃 해상도(픽셀 배율)를 낮춰 픽셀별 차이를 볼 수 있게 합니다.
+//
+// @flag WEBGL_DISABLED
 
 import {
     AppBase,

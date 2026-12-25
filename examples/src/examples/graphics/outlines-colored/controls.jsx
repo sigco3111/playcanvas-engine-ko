@@ -11,7 +11,7 @@ import { BindingTwoWay, BooleanInput, LabelGroup, Panel } from '@playcanvas/pcui
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Settings'>
+        <Panel headerText='설정'>
             <LabelGroup text='SSAO'>
                 <BooleanInput
                     type='toggle'
@@ -19,7 +19,7 @@ export function Controls({ observer }) {
                     link={{ observer, path: 'data.ssao' }}
                 />
             </LabelGroup>
-            <LabelGroup text='Volumetric Fog'>
+            <LabelGroup text='볼류메트릭 안개'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}

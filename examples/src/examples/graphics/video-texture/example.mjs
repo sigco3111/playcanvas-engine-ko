@@ -1,10 +1,7 @@
 // @config
 //
-// One video texture shown on two surfaces. The video wall is a grid of glowing tiles, each mapping
-// its own part of the video, which flip in waves. The rounded cube in front of it shows the whole
-// video on each of its faces. A rectangular area light in front of the wall takes the average color
-// of each frame, read from the smallest mip level of the texture, and lights the floor with it. A
-// new frame is uploaded only when the video has one.
+// 하나의 동영상 텍스처를 두 표면에 표시합니다. 비디오 벽의 발광 타일들은 각자 다른 영역을 보여 주고 파도처럼 뒤집힙니다. 앞에 놓인 모서리가 둥근 큐브는 각 면에 영상 전체를 표시합니다. 벽 앞의 직사각형 면광원은 가장 작은 밉 레벨에서 프레임의 평균색을 읽어 바닥을 비춥니다. 동영상에 새 프레임이 있을 때만 업로드합니다.
+//
 //
 // @credit
 // title: Big Buck Bunny

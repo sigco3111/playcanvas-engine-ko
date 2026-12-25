@@ -19,8 +19,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Lens Flare'>
-                <LabelGroup text='Intensity'>
+            <Panel headerText='렌즈 플레어'>
+                <LabelGroup text='강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.flare.intensity' }}
@@ -29,7 +29,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Scale'>
+                <LabelGroup text='배율'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.flare.scale' }}
@@ -38,7 +38,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Occlusion Radius'>
+                <LabelGroup text='가림 반지름'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.flare.occlusionRadius' }}
@@ -47,7 +47,7 @@ export function Controls({ observer }) {
                         precision={3}
                     />
                 </LabelGroup>
-                <LabelGroup text='Occlusion Fade'>
+                <LabelGroup text='가림 페이드'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.flare.occlusionFade' }}
@@ -56,7 +56,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Edge Fade'>
+                <LabelGroup text='가장자리 페이드'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.flare.edgeFade' }}
@@ -65,7 +65,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Allow Off Screen'>
+                <LabelGroup text='화면 밖 허용'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -73,22 +73,22 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Lights'>
-                <LabelGroup text='Sun'>
+            <Panel headerText='광원'>
+                <LabelGroup text='태양'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.lights.sun' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Lamps'>
+                <LabelGroup text='램프'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.lights.lamps' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Spots'>
+                <LabelGroup text='스포트라이트'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -96,17 +96,17 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Debug'>
-                <LabelGroup text='View'>
+            <Panel headerText='디버그'>
+                <LabelGroup text='보기'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.scene.debug' }}
                         type='string'
                         options={[
-                            { v: 'none', t: 'NONE' },
-                            { v: 'lensflare', t: 'LENS FLARE' },
-                            { v: 'bloom', t: 'BLOOM' },
-                            { v: 'scene', t: 'SCENE' }
+                            { v: 'none', t: '없음' },
+                            { v: 'lensflare', t: '렌즈 플레어' },
+                            { v: 'bloom', t: '블룸' },
+                            { v: 'scene', t: '장면' }
                         ]}
                     />
                 </LabelGroup>

@@ -1,11 +1,6 @@
 // @config
 //
-// This example shows the lens flare effect of a CameraFrame. A LensFlare follows a light: the sun
-// of the dynamic sky gets a large flare with a diffraction burst and a train of ghosts, the
-// lamps a small glow, and the spot lights flare only while the camera is inside their cone. The
-// flares fade as their light is occluded by the scene, which is measured against the scene depth.
-// The shapes of all flares are textures of one shape library, which the effect copies into a
-// texture array.
+// `CameraFrame`의 렌즈 플레어 효과입니다. `LensFlare`는 광원을 따라갑니다. 동적 하늘의 태양에는 회절로 뻗는 빛과 연속적인 고스트가 포함된 큰 플레어가, 램프에는 약한 빛 번짐이 생깁니다. 스포트라이트는 카메라가 원뿔 안에 있을 때만 플레어가 나타납니다. 광원이 지오메트리에 가린 정도는 장면 깊이로 확인하며, 가려지면 플레어가 희미해집니다. 효과는 하나의 모양 라이브러리에서 가져온 모든 플레어 텍스처를 텍스처 배열에 복사합니다.
 
 import {
     AppBase,

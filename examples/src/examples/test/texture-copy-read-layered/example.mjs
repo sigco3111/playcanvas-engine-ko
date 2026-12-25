@@ -1,11 +1,6 @@
 // @config
 //
-// Hidden test for Texture.read() and Texture.copy() on layered textures - cubemap faces, texture
-// array layers and the depth slices of volume textures, including whole volume reads and copies,
-// sub-regions and mip levels. Each texel holds a unique value, and every result is verified by
-// reading it back. Also renders to the depth slices of volume textures using render targets, and
-// verifies the rendered slices and the generated mipmaps of volume textures, and the mipmaps
-// generated after rendering to cubemap faces and array layers. Runs on both WebGL2 and WebGPU.
+// 레이어가 있는 텍스처에서의 `Texture.read()`와 `Texture.copy()` 숨김 테스트입니다. 큐브맵 면, 텍스처 배열 레이어, 볼륨 텍스처의 깊이 슬라이스를 테스트합니다. 전체 볼륨, 부분 영역, 밉 레벨을 읽고 복사합니다. 텍셀마다 고유한 값을 넣고 다시 읽어 검증합니다. 렌더 타깃으로 깊이 슬라이스에 그리고 그 결과와 생성된 볼륨 밉맵을 확인합니다. 큐브맵 면이나 배열 레이어에 그린 뒤 생성된 밉맵도 확인합니다. WebGL2와 WebGPU 모두에서 실행합니다.
 //
 // @flag HIDDEN
 

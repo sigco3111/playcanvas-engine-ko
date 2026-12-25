@@ -1,9 +1,8 @@
 // @config
-// @flag WEBGL_DISABLED
 //
-// Indirect drawing: the draw call takes its parameters from a GPU buffer, which a compute shader
-// writes every frame. Here the compute shader sets the number of instances to draw, so the golden
-// spiral of beads opens and closes like a flower, without the CPU knowing how many are drawn.
+// 간접 드로우 콜은 매 프레임 컴퓨트 셰이더가 기록한 GPU 버퍼에서 인수를 가져옵니다. 이 예제에서 셰이더가 그릴 인스턴스 수를 지정하므로 CPU가 그 수를 알지 않아도 금색 구슬 나선이 꽃처럼 펼쳐졌다 오므라듭니다.
+//
+// @flag WEBGL_DISABLED
 
 import {
     AppBase,

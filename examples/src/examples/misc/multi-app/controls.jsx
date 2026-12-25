@@ -13,8 +13,8 @@ export function Controls({ observer }) {
     return (
         <>
             <Panel headerText='WebGPU'>
-                <Button text='Add' onClick={() => observer.emit('add:webgpu')} />
-                <Button text='Remove' onClick={() => observer.emit('remove:webgpu')} />
+                <Button text='추가' onClick={() => observer.emit('add:webgpu')} />
+                <Button text='제거' onClick={() => observer.emit('remove:webgpu')} />
                 <Label
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'webgpu' }}
@@ -22,8 +22,8 @@ export function Controls({ observer }) {
                 />
             </Panel>
             <Panel headerText='WebGL 2'>
-                <Button text='Add' onClick={() => observer.emit('add:webgl2')} />
-                <Button text='Remove' onClick={() => observer.emit('remove:webgl2')} />
+                <Button text='추가' onClick={() => observer.emit('add:webgl2')} />
+                <Button text='제거' onClick={() => observer.emit('remove:webgl2')} />
                 <Label
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'webgl2' }}
@@ -31,8 +31,8 @@ export function Controls({ observer }) {
                 />
             </Panel>
             <Panel headerText='Null'>
-                <Button text='Add' onClick={() => observer.emit('add:null')} />
-                <Button text='Remove' onClick={() => observer.emit('remove:null')} />
+                <Button text='추가' onClick={() => observer.emit('add:null')} />
+                <Button text='제거' onClick={() => observer.emit('remove:null')} />
                 <Label
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'null' }}

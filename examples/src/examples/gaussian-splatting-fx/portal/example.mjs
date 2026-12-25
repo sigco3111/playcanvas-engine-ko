@@ -1,7 +1,6 @@
 // @config
 //
-// Two LOD-streamed Gaussian Splat scenes joined by a stencil-masked portal that swaps as you walk
-// through it.
+// LOD 스트리밍을 쓰는 가우시안 스플랫 장면 두 개를 스텐실 마스크 포털로 연결합니다. 포털을 지나가면 두 장면의 역할이 바뀝니다.
 //
 // @flag NO_MINISTATS
 //

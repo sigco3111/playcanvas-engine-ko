@@ -1,6 +1,6 @@
 // @config
 //
-// Basic example showing a simple Gaussian Splat with orbit camera controls.
+// 카메라를 돌려 보면서 기본 가우시안 스플랫을 살펴볼 수 있는 예제입니다.
 
 import {
     AppBase,

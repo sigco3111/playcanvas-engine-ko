@@ -975,6 +975,10 @@ body {
        narrows, keeping clear of the controls panel (288px + 8px gap each
        side = 592px total reserved). */
     max-width: max(300px, min(475px, calc(100cqi - 592px)));
+    max-height: min(180px, 22vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    word-break: keep-all;
     padding: 8px 16px;
     background-color: var(--pc-overlay);
     border: 1px solid var(--pc-border-strong);
@@ -986,8 +990,7 @@ body {
     text-align: center;
     white-space: pre-line;
     overflow-wrap: anywhere;
-    pointer-events: none;
-    user-select: none;
+    pointer-events: auto;
 }
 
 /* Once even the 300px minimum can't fit centered between menu and controls
@@ -1000,6 +1003,7 @@ body {
         transform: none;
         text-align: left;
         max-width: min(475px, calc(100cqi - 304px));
+        max-height: min(118px, 16vh);
     }
 }
 
@@ -2456,4 +2460,31 @@ body.mobile-panel-resizing #appInner.mobile-landscape #sideBar.mobile-sheet::aft
 /* Prevent that number slider bar inputs are cropped */
 .pcui-slider > .pcui-numeric-input {
     flex: 1.5 !important;
+}
+
+/* Korean glyphs are bundled with the examples browser, with no font CDN dependency. */
+@font-face {
+    font-family: "PlayCanvas Korean UI";
+    src: url("fonts/NotoSansKR.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+html[lang="ko"] {
+    --pc-font: "PlayCanvas Korean UI", "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+
+:lang(ko) .monaco-editor .view-lines {
+    font-family: monospace, "PlayCanvas Korean UI";
+}
+
+html[lang="ko"] body,
+html[lang="ko"] .pcui-element,
+html[lang="ko"] label,
+html[lang="ko"] button,
+html[lang="ko"] input,
+html[lang="ko"] .sideBar-count,
+html[lang="ko"] .nav-item-text {
+    font-family: var(--pc-font);
 }

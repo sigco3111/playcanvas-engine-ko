@@ -1,8 +1,7 @@
 // @config
 //
-// A ground plane and an instanced GLB forest rendered directly through a layer. Toggle the trees
-// or change their count while reusing the same mesh instance and buffer. Only the camera and
-// light use entities; named GraphNodes provide the geometry transforms and debug labels.
+// 지면과 인스턴싱으로 만든 GLB 숲을 레이어에서 직접 렌더링합니다. 같은 메시 인스턴스와 버퍼를 재사용하면서 나무를 켜거나 끄고 수를 바꿀 수 있습니다. 카메라와 조명만 엔티티를 사용합니다. 이름이 붙은 `GraphNode`는 지오메트리의 변환과 디버그 레이블을 제공합니다.
+//
 //
 // @credit
 // title: Low-poly Tree with Twisting Branches

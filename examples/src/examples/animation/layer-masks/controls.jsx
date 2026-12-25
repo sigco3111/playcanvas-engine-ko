@@ -21,8 +21,8 @@ import { ANIM_LAYER_ADDITIVE, ANIM_LAYER_OVERWRITE } from 'playcanvas';
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Full Body Layer'>
-                <LabelGroup text='active state'>
+            <Panel headerText='전신 레이어'>
+                <LabelGroup text='활성 상태'>
                     <SelectInput
                         options={['Idle', 'Walk'].map((_) => ({ v: _, t: _ }))}
                         binding={new BindingTwoWay()}
@@ -33,8 +33,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Upper Body Layer'>
-                <LabelGroup text='active state'>
+            <Panel headerText='상체 레이어'>
+                <LabelGroup text='활성 상태'>
                     <SelectInput
                         options={['Eager', 'Idle', 'Dance'].map((_) => ({ v: _, t: _ }))}
                         binding={new BindingTwoWay()}
@@ -44,11 +44,11 @@ export function Controls({ observer }) {
                         }}
                     />
                 </LabelGroup>
-                <LabelGroup text='blend type'>
+                <LabelGroup text='혼합 유형'>
                     <SelectInput
                         options={[
-                            { v: ANIM_LAYER_OVERWRITE, t: 'Overwrite' },
-                            { v: ANIM_LAYER_ADDITIVE, t: 'Additive' }
+                            { v: ANIM_LAYER_OVERWRITE, t: '덮어쓰기' },
+                            { v: ANIM_LAYER_ADDITIVE, t: '가산' }
                         ]}
                         value={ANIM_LAYER_ADDITIVE}
                         binding={new BindingTwoWay()}
@@ -58,7 +58,7 @@ export function Controls({ observer }) {
                         }}
                     />
                 </LabelGroup>
-                <LabelGroup text='use mask'>
+                <LabelGroup text='마스크 사용'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -69,8 +69,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Options'>
-                <LabelGroup text='blend'>
+            <Panel headerText='옵션'>
+                <LabelGroup text='혼합'>
                     <SliderInput
                         min={0.01}
                         max={0.99}
@@ -82,7 +82,7 @@ export function Controls({ observer }) {
                         value={0.5}
                     />
                 </LabelGroup>
-                <LabelGroup text='skeleton'>
+                <LabelGroup text='스켈레톤'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

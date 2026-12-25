@@ -1,6 +1,7 @@
 // @config
 //
-// This example shows how to override shader chunks of {accent:StandardMaterial}.
+// {accent:StandardMaterial}에서 셰이더 청크를 바꾸는 방법을 보여 줍니다.
+//
 //
 // @credit
 // title: Low-poly Tree with Twisting Branches

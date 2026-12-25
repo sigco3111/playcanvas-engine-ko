@@ -1,7 +1,6 @@
 // @config
 //
-// This example demonstrates how to use the Anim Component to animate the properties of other
-// Components.
+// Anim 컴포넌트로 다른 컴포넌트의 속성을 애니메이션하는 방법을 보여 줍니다.
 
 import {
     AnimClipHandler,

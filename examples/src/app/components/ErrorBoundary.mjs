@@ -91,7 +91,7 @@ class ErrorBoundary extends TypedComponent {
         if (this.state.hasError) {
             return jsx(Label, {
                 id: 'errorLabel',
-                text: 'RENDER FAILED'
+                text: '렌더링 실패'
             });
         }
         return this.props.children;

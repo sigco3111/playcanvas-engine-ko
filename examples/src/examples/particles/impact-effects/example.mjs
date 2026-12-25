@@ -1,10 +1,6 @@
 // @config
 //
-// Bullet impacts, explosions and magic bursts, each built from several one-shot particle emitters.
-// Click the room to hit it, or let auto fire do it. The shots are raycast against mesh colliders of
-// the room, and bullets play a different effect on metal and stone. The effects are reusable:
-// particle-effects.mjs plays and pools them, and impact-effects.mjs defines them as data. The
-// polished floor reflects them with a planar reflection.
+// 한 번만 방출하는 파티클 이미터 여러 개를 묶어 탄환 충돌, 폭발, 마법 효과를 만듭니다. 클릭하거나 자동 발사를 켜세요. 레이캐스트로 방의 메시 충돌체와 맞닿은 곳을 찾고, 표면이 금속인지 돌인지에 따라 서로 다른 효과를 재생합니다. 효과는 재사용할 수 있으며, `particle-effects.mjs`에서 풀을 관리하고 효과를 재생하며, `impact-effects.mjs`에서 효과를 데이터로 정의합니다. 광택이 있는 바닥에 평면 반사로 효과가 비칩니다.
 
 import {
     AppBase,

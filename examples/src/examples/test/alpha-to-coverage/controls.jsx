@@ -33,8 +33,8 @@ export function Controls({ observer }) {
 
     return (
         <>
-            <Panel headerText='Material'>
-                <LabelGroup text='Alpha To Coverage'>
+            <Panel headerText='머티리얼'>
+                <LabelGroup text='알파 투 커버리지'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -42,7 +42,7 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Render Destination'>
+            <Panel headerText='렌더링 대상'>
                 <LabelGroup text='MSAA'>
                     <BooleanInput
                         type='toggle'
@@ -50,14 +50,14 @@ export function Controls({ observer }) {
                         link={{ observer, path: 'data.msaa' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Camera Frame'>
+                <LabelGroup text='카메라 프레임'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.cameraFrame' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Rendering To'>
+                <LabelGroup text='렌더링 대상'>
                     {/* read-only readout, written by the example itself */}
                     <Label
                         binding={new BindingObserversToElement()}
@@ -65,15 +65,15 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
                 {cameraFrame && (
-                    <LabelGroup text='Format'>
+                    <LabelGroup text='형식'>
                         <SelectInput
                             binding={new BindingTwoWay()}
                             link={{ observer, path: 'data.format' }}
                             type='number'
                             options={[
-                                { v: PIXELFORMAT_RGBA8, t: 'RGBA8 (alpha)' },
-                                { v: PIXELFORMAT_RGBA16F, t: 'RGBA16F (alpha)' },
-                                { v: PIXELFORMAT_RG11B10F, t: 'RG11B10F (no alpha)' }
+                                { v: PIXELFORMAT_RGBA8, t: 'RGBA8(알파 있음)' },
+                                { v: PIXELFORMAT_RGBA16F, t: 'RGBA16F(알파 있음)' },
+                                { v: PIXELFORMAT_RG11B10F, t: 'RG11B10F(알파 없음)' }
                             ]}
                         />
                     </LabelGroup>

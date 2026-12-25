@@ -1,15 +1,8 @@
 // @config
-// @flag NO_INSPECTOR
 //
-// An inspector for the running app, from the @playcanvas/inspector package. Browse the entity
-// hierarchy, the frame graph of the last frame, the render targets on the device and the physics
-// bodies, with the Ammo world drawn over the scene. Toggle entities on and off, watch the properties
-// of the selected item update live, pause and single-step the app, and pop the panel out into its
-// own window. Record frames on the Performance tab: with Script timing on, the swarm script and
-// twenty more script types, there to demonstrate profiling, show updates and post-updates whose
-// costs differ, some rising and falling over time. Turn on Profile from start to record from the
-// start of the next load of the example, the assets loading included. Toggle the panel with the
-// backquote key, pause with F9 and step with F10.
+// `@playcanvas/inspector` 패키지로 실행 중인 앱을 살펴봅니다. 엔티티 계층, 마지막 프레임의 프레임 그래프, 장치의 렌더 타깃, 장면 위에 겹쳐 그린 Ammo 물리 바디를 볼 수 있습니다. 엔티티를 켜고 끄고, 선택한 항목의 속성이 실시간으로 변하는 모습도 확인할 수 있습니다. 앱을 일시 정지하거나 한 프레임씩 실행하고, 패널을 별도 창으로 분리할 수도 있습니다. 성능 탭에서 프레임을 기록하고 스크립트 시간 측정을 켜면 군집 스크립트와 프로파일링용 스크립트 20종의 업데이트·후속 업데이트 비용을 비교할 수 있습니다. 처음부터 프로파일링을 켜면 예제를 다음에 불러오는 시점부터 에셋 로딩까지 기록합니다. 백틱 키로 패널을 열고 닫으며, `F9`로 일시 정지하고 `F10`으로 한 단계 실행합니다.
+//
+// @flag NO_INSPECTOR
 
 import { Inspector } from '@playcanvas/inspector';
 

@@ -1,8 +1,6 @@
 // @config
 //
-// Shows per-gaussian blind data stored in a SOG v3 file, used to add a shine to the logo and
-// recolor the rest of the splat with hue waves running out from the logo. The View option shows the
-// blind fields themselves.
+// SOG v3 파일에 저장한 스플랫별 사용자 정의 데이터를 사용합니다. 로고에는 광택을 주고, 로고에서 바깥으로 퍼지는 색상 파동으로 나머지 스플랫을 다시 칠합니다. 보기 옵션에서는 사용자 정의 필드 자체를 확인할 수 있습니다.
 
 import {
     AppBase,

@@ -19,28 +19,28 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Scene'>
-                <LabelGroup text='Renderer'>
+            <Panel headerText='장면'>
+                <LabelGroup text='렌더러'>
                     <SelectInput
                         type='number'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'renderer' }}
                         value={observer.get('renderer') ?? 0}
                         options={[
-                            { v: 0, t: 'Auto' },
-                            { v: 1, t: 'Raster (CPU Sort)' },
-                            { v: 2, t: 'Raster (GPU Sort)' }
+                            { v: 0, t: '자동' },
+                            { v: 1, t: '래스터 (CPU 정렬)' },
+                            { v: 2, t: '래스터 (GPU 정렬)' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Edit mode'>
+                <LabelGroup text='편집 모드'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'edit' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Splat budget (M)'>
+                <LabelGroup text='스플랫 한도(백만 개)'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'splatBudget' }}
@@ -50,8 +50,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Wind'>
-                <LabelGroup text='Strength'>
+            <Panel headerText='바람'>
+                <LabelGroup text='세기'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'strength' }}
@@ -60,7 +60,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Speed'>
+                <LabelGroup text='속도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'speed' }}
@@ -69,7 +69,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Direction'>
+                <LabelGroup text='방향'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'direction' }}
@@ -78,7 +78,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Gustiness'>
+                <LabelGroup text='돌풍 강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'gustiness' }}
@@ -87,7 +87,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Flutter'>
+                <LabelGroup text='너울거림'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'flutter' }}

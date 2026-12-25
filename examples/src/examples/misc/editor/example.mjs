@@ -1,6 +1,6 @@
 // @config
 //
-// `1` Translate · `2` Rotate · `3` Scale · `X` Toggle world/local · `P` Perspective · `O` Orthographic · Hold `Shift` Snap · Hold `Ctrl` Non-uniform scale
+// `1` 이동 · `2` 회전 · `3` 크기 조정 · `X` 월드·로컬 좌표 전환 · `P` 원근 투영 · `O` 직교 투영 · `Shift`를 눌러 스냅 · `Ctrl`을 눌러 축별 크기 조정
 
 import {
     AppBase,
@@ -223,8 +223,8 @@ frame.hidden = true;
 const label = document.createElement('div');
 label.style.cssText = `
     position: absolute; bottom: 6px; left: 6px; padding: 2px 6px; border-radius: 3px;
-    font-family: Arial, sans-serif; font-size: 12px; color: white; background: rgba(0, 0, 0, 0.5);`;
-label.textContent = 'Shot camera';
+    font-family: "PlayCanvas Korean", Arial, sans-serif; font-size: 12px; color: white; background: rgba(0, 0, 0, 0.5);`;
+label.textContent = '촬영 카메라';
 frame.appendChild(label);
 document.body.appendChild(frame);
 const preview = (/** @type {boolean} */ show) => {

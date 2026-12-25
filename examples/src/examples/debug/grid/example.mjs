@@ -1,9 +1,8 @@
 // @config
 //
-// A reference grid with every setting of the Grid script. Lower Depth Offset to see the dark plane
-// hide it, and pick the SuperSplat preset to see it hide gaussian splats with Depth Write.
+// `Grid` 스크립트의 모든 설정을 포함하는 기준 격자입니다. 깊이 오프셋을 낮추면 어두운 평면이 격자를 가립니다. `SuperSplat` 프리셋을 선택하고 깊이 쓰기를 켜면 격자가 가우시안 스플랫을 가리는 모습을 확인할 수 있습니다.
 //
-// `LMB` Orbit · `RMB` Pan · `Wheel` / `Pinch` Zoom
+// `LMB` 오빗 · `RMB` 평행 이동 · `Wheel` / `Pinch` 확대·축소
 
 import {
     AppBase,

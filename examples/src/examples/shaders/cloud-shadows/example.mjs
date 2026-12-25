@@ -1,7 +1,7 @@
 // @config
 //
-// This example demonstrates scrolling cloud shadows using a shader chunk
-// override on {accent:StandardMaterial}.
+// {accent:StandardMaterial}의 셰이더 청크를 바꿔 움직이는 구름 그림자를 만듭니다.
+//
 //
 // @credit
 // title: Low-poly Tree with Twisting Branches

@@ -1,8 +1,6 @@
 // @config
 //
-// A game's main menu built from **button** components. *Play* and *Continue* tint as they are
-// hovered and pressed, and *Continue* stays inactive until there is a game to continue.
-// *Options* and *Credits* show sprite frames instead, and the close button has a larger hit area.
+// **버튼** 컴포넌트로 만든 게임의 메인 메뉴입니다. *플레이*와 *계속하기*는 마우스를 올리거나 누르면 색조가 바뀌고, 이어 할 게임이 있을 때만 *계속하기*가 활성화됩니다. *설정*과 *제작진*은 대신 스프라이트 프레임을 바꾸며, 닫기 버튼의 클릭 영역은 더 넓습니다.
 
 import {
     AppBase,
@@ -38,8 +36,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -124,7 +122,7 @@ const title = new Entity('title');
 title.addComponent('element', {
     type: ELEMENTTYPE_TEXT,
     fontAsset: assets.bold.id,
-    text: 'STARFALL',
+    text: '스타폴',
     fontSize: 80,
     spacing: 1.15,
     color: LIGHT,
@@ -139,14 +137,15 @@ screen.addChild(title);
  * the image as the button is hovered and pressed, and a label without input, so that clicks on
  * the label go to the button.
  *
+ * @param {string} name - The internal entity name.
  * @param {string} text - The label.
  * @param {number} y - The height of the button on the screen.
  * @param {object} image - Properties of the image element.
  * @param {object} data - Properties of the button component.
  * @returns {Entity} The button entity.
  */
-const createButton = (text, y, image, data) => {
-    const button = new Entity(text);
+const createButton = (name, text, y, image, data) => {
+    const button = new Entity(name);
     button.addComponent('element', {
         type: ELEMENTTYPE_IMAGE,
         anchor: [0.5, 0.5, 0.5, 0.5],
@@ -192,8 +191,8 @@ const tints = {
     inactiveTint: new Color(0.3, 0.32, 0.37),
     fadeDuration: 100
 };
-const play = createButton('Play', 100, { sprite: rounded, color: ORANGE }, tints);
-const resume = createButton('Continue', 12, { sprite: rounded, color: ORANGE }, { ...tints, active: false });
+const play = createButton('Play', '새 게임', 100, { sprite: rounded, color: ORANGE }, tints);
+const resume = createButton('Continue', '계속하기', 12, { sprite: rounded, color: ORANGE }, { ...tints, active: false });
 
 // Sprite change buttons: each state shows another frame of the image's sprite
 const frames = {
@@ -202,8 +201,8 @@ const frames = {
     pressedSpriteFrame: 2,
     inactiveSpriteFrame: 3
 };
-const options = createButton('Options', -76, { sprite: states }, frames);
-const credits = createButton('Credits', -164, { sprite: states }, frames);
+const options = createButton('Options', '설정', -76, { sprite: states }, frames);
+const credits = createButton('Credits', '제작진', -164, { sprite: states }, frames);
 
 // A small close button in the corner, whose hit area reaches 16 units beyond its image
 const close = new Entity('close');
@@ -230,7 +229,7 @@ const status = new Entity('status');
 status.addComponent('element', {
     type: ELEMENTTYPE_TEXT,
     fontAsset: assets.font.id,
-    text: 'Start a new game to unlock Continue',
+    text: '새 게임을 시작하면 이어서 플레이할 수 있습니다.',
     fontSize: 24,
     color: MUTED,
     anchor: [0.5, 0.5, 0.5, 0.5],
@@ -246,9 +245,9 @@ const say = (/** @type {string} */ text) => {
 play.button.on('click', () => {
     // there is a saved game now, so Continue becomes active
     resume.button.active = true;
-    say('A new game begins');
+    say('새 게임을 시작합니다.');
 });
-resume.button.on('click', () => say('Continuing where you left off'));
-options.button.on('click', () => say('Options'));
-credits.button.on('click', () => say('Credits'));
-close.button.on('click', () => say('Thanks for playing!'));
+resume.button.on('click', () => say('마지막에 멈춘 곳에서 이어서 시작합니다.'));
+options.button.on('click', () => say('설정'));
+credits.button.on('click', () => say('제작진'));
+close.button.on('click', () => say('플레이해 주셔서 감사합니다!'));

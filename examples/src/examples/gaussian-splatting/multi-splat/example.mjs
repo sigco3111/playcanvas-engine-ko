@@ -1,6 +1,7 @@
 // @config
 //
-// Shows multiple Gaussian Splat objects in a gallery scene with custom vertex shaders.
+// 사용자 정의 정점 셰이더를 쓴 전시장 장면에서 여러 가우시안 스플랫 객체를 보여 줍니다.
+//
 //
 // @credit
 // title: VR Gallery

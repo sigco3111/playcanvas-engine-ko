@@ -1,6 +1,6 @@
 // @config
 //
-// Animated 2D sprite using SpriteComponent. Arrow keys walk, Space jumps, Z rolls, X attacks.
+// `SpriteComponent`를 사용한 2D 애니메이션 스프라이트입니다. 방향키로 걷고 `Space`로 점프하며 `Z`로 구르고 `X`로 공격합니다.
 
 import {
     ADDRESS_CLAMP_TO_EDGE,

@@ -1,9 +1,8 @@
 // @config
 //
-// `WASD` Move · `Space` Jump · `Mouse` Look
+// `WASD` 이동 · `Space` 점프 · `Mouse` 시점 이동
 //
-// A Gaussian Splatting scene using Depth of Field post-processing, where the depth is based on a
-// proxy mesh.
+// 피사계 심도 후처리를 사용하는 가우시안 스플랫 장면입니다. 이 예제는 대체 메시에서 깊이 값을 얻습니다.
 //
 // @flag PREFERRED_DEVICE=webgpu
 //

@@ -1,6 +1,6 @@
 // @config
 //
-// Demonstrates Gaussian Splat rendering in VR (WebXR).
+// WebXR을 이용해 VR에서 가우시안 스플랫을 렌더링하는 예제입니다.
 //
 // @flag NO_MINISTATS
 //
@@ -165,7 +165,7 @@ const lodPresetKey = platform.mobile ? 'mobile' : 'desktop';
 const assets = {
     church: new Asset('gsplat', 'gsplat', { url: config.url }),
     // Monospace font for the in-XR debug HUD (XrMenu) text rendering.
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' })
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' })
 };
 
 /**
@@ -177,6 +177,8 @@ const setMessage = (msg) => {
     if (!el) {
         el = document.createElement('div');
         el.classList.add('message');
+        el.setAttribute('role', 'status');
+        el.style.cssText = 'position:fixed;left:12px;bottom:12px;max-width:calc(100% - 24px);box-sizing:border-box;padding:8px 12px;border-radius:6px;color:#fff;background:#000c;font:14px "PlayCanvas Korean",sans-serif;';
         document.body.append(el);
     }
     el.textContent = msg;
@@ -192,7 +194,7 @@ const setMessage = (msg) => {
  */
 const createEnterVrButton = (onClick) => {
     const btn = document.createElement('button');
-    btn.textContent = 'Enter VR';
+    btn.textContent = 'VR 시작';
     Object.assign(btn.style, {
         position: 'fixed',
         bottom: '12px',
@@ -200,7 +202,7 @@ const createEnterVrButton = (onClick) => {
         transform: 'translateX(-50%)',
         zIndex: '10',
         padding: '10px 20px',
-        font: '600 14px/1 sans-serif',
+        font: '600 14px/1 "PlayCanvas Korean", sans-serif',
         color: '#fff',
         background: 'rgba(0, 0, 0, 0.7)',
         border: '1px solid rgba(255, 255, 255, 0.4)',
@@ -317,25 +319,25 @@ menuEntity.script.create(XrMenu, {
         menuItems: [
             { label: 'FPS: --' }, // [0] label-only readout (updated each frame)
             { label: 'GPU: --' }, // [1] total GPU time per frame (updated each frame)
-            { label: 'RES: --' }, // [2] label-only readout (updated each frame)
-            { label: 'FOVEATION: OFF', eventName: 'xrhud:foveation' }, // [3] toggle (off by default)
+            { label: '해상도: --' }, // [2] label-only readout (updated each frame)
+            { label: '중심와: 끔', eventName: 'xrhud:foveation' }, // [3] toggle (off by default)
             // [4] number row: splat budget, +/- 0.5M (0.5..4M)
-            { type: 'number', label: 'BUDGET', value: '2.0M', decEvent: 'budget:dec', incEvent: 'budget:inc' },
+            { type: 'number', label: '스플랫 한도', value: '2.0M', decEvent: 'budget:dec', incEvent: 'budget:inc' },
             // [5] number row: scene index (0 = cave, 1 = original, 2 = skatepark)
-            { type: 'number', label: 'SCENE', value: '0', decEvent: 'scene:dec', incEvent: 'scene:inc' },
+            { type: 'number', label: '장면', value: '0', decEvent: 'scene:dec', incEvent: 'scene:inc' },
             // [6] number row: minContribution, +/- 2 (1..20)
             {
                 type: 'number',
-                label: 'Contribution',
+                label: '최소 기여',
                 value: '5',
                 decEvent: 'contribution:dec',
                 incEvent: 'contribution:inc'
             },
             // [7] number row: alphaClipForward, stepped 1/255 .. 1/2
-            { type: 'number', label: 'AlphaClip', value: '1/16', decEvent: 'alphaclip:dec', incEvent: 'alphaclip:inc' },
+            { type: 'number', label: '알파 컷', value: '1/16', decEvent: 'alphaclip:dec', incEvent: 'alphaclip:inc' },
             // [8] number row: foveated contribution culling strength (GPU-sort renderer only)
-            { type: 'number', label: 'FovCull', value: '0.0', decEvent: 'fovcull:dec', incEvent: 'fovcull:inc' },
-            { label: 'EXIT XR', eventName: 'xr:end' } // [9] interactive: ends the XR session
+            { type: 'number', label: '시야 컬링', value: '0.0', decEvent: 'fovcull:dec', incEvent: 'fovcull:inc' },
+            { label: 'XR 종료', eventName: 'xr:end' } // [9] interactive: ends the XR session
         ],
         fontAsset: assets.font,
         alwaysVisible: true,
@@ -372,7 +374,7 @@ let foveationEnabled = false;
 const FOVEATION_LEVEL = 1; // highest foveation when enabled
 const applyFoveation = () => {
     app.xr.fixedFoveation = foveationEnabled ? FOVEATION_LEVEL : 0;
-    xrHud?.setItemLabel(3, `FOVEATION: ${foveationEnabled ? 'ON' : 'OFF'}`);
+    xrHud?.setItemLabel(3, `중심와: ${foveationEnabled ? '켬' : '끔'}`);
 };
 app.on('xrhud:foveation', () => {
     foveationEnabled = !foveationEnabled;
@@ -608,7 +610,7 @@ const setCameraControlsForXr = () => {
 
 const tryStartVr = () => {
     if (!app.xr.supported) {
-        setMessage('WebXR is not supported');
+        setMessage('WebXR을 지원하지 않습니다.');
         return;
     }
     if (app.xr.isAvailable(XRTYPE_VR)) {
@@ -622,11 +624,11 @@ const tryStartVr = () => {
         app.xr.start(camera.camera, XRTYPE_VR, XRSPACE_LOCALFLOOR, {
             framebufferScaleFactor: data.get('framebufferScaleFactor'),
             callback: (err) => {
-                if (err) setMessage(`Failed to start VR: ${err.message}`);
+                if (err) setMessage(`VR을 시작할 수 없습니다: ${err.message}`);
             }
         });
     } else {
-        setMessage('Immersive VR is not available');
+        setMessage('몰입형 VR을 사용할 수 없습니다.');
     }
 };
 
@@ -664,10 +666,10 @@ if (app.xr.supported) {
         // handler runs first (registered earlier) and derives the rig from the desktop camera —
         // re-place here so the XR viewpoint is ground-level and correctly oriented.
         placeForSceneXr(SCENES[sceneIndex]);
-        setMessage('VR active — left thumbstick: move, right: turn; tap to exit');
+        setMessage('VR 실행 중: 왼쪽 스틱으로 이동, 오른쪽 스틱으로 회전. 탭하여 종료할 수 있습니다.');
     });
     app.xr.on('end', () => {
-        setMessage('VR ended — click Enter VR to re-enter');
+        setMessage('VR이 종료되었습니다. 다시 들어가려면 VR 시작을 누르세요.');
         // XrManager fires 'end' *before* clearing its internal session reference, so
         // `app.xr.active` still reads true at this point. Defer state-dependent updates to
         // the next microtask so they observe the cleared session.
@@ -678,17 +680,17 @@ if (app.xr.supported) {
     });
     app.xr.on(`available:${XRTYPE_VR}`, (available) => {
         updateEnterVrButton();
-        setMessage(available ? 'Click Enter VR to start' : 'Immersive VR is unavailable');
+        setMessage(available ? 'VR 시작을 누르세요.' : '몰입형 VR을 사용할 수 없습니다.');
     });
 
     updateEnterVrButton();
     if (!app.xr.isAvailable(XRTYPE_VR)) {
-        setMessage('Immersive VR is not available');
+        setMessage('몰입형 VR을 사용할 수 없습니다.');
     } else {
-        setMessage('Click Enter VR to start');
+        setMessage('VR 시작을 누르세요.');
     }
 } else {
-    setMessage('WebXR is not supported');
+    setMessage('WebXR을 지원하지 않습니다.');
 }
 
 // Refresh the readouts at ~2 Hz so the numbers are readable rather than flickering every frame.
@@ -705,5 +707,5 @@ app.on('update', (dt) => {
     // GPU time is the sum of all compute + render pass timings (device.gpuProfiler).
     xrHud?.setItemLabel(0, `FPS: ${app.stats.frame.fps}`);
     xrHud?.setItemLabel(1, `GPU: ${(device.gpuProfiler?.frameTime ?? 0).toFixed(1)}ms`);
-    xrHud?.setItemLabel(2, `RES: ${bb.x} x ${bb.y}`);
+    xrHud?.setItemLabel(2, `해상도: ${bb.x} x ${bb.y}`);
 });

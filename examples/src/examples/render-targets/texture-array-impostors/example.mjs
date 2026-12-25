@@ -1,7 +1,6 @@
 // @config
 //
-// Bakes a statue from 64 directions into the layers of a texture array, using a render target per
-// layer, and draws thousands of instanced impostors showing the view closest to the camera direction.
+// 렌더 타깃을 레이어마다 하나씩 사용하여 동상을 64개 방향에서 텍스처 배열에 베이크합니다. 인스턴싱한 임포스터 수천 개를 그리면서 카메라 방향과 가장 가까운 뷰를 표시합니다.
 
 import {
     ADDRESS_CLAMP_TO_EDGE,

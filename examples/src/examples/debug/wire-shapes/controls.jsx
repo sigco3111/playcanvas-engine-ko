@@ -17,8 +17,8 @@ import {
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Settings'>
-            <LabelGroup text='Segments'>
+        <Panel headerText='설정'>
+            <LabelGroup text='분할 수'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.segments' }}
@@ -27,7 +27,7 @@ export function Controls({ observer }) {
                     precision={0}
                 />
             </LabelGroup>
-            <LabelGroup text='Depth Test'>
+            <LabelGroup text='깊이 테스트'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}
@@ -35,7 +35,7 @@ export function Controls({ observer }) {
                     value={observer.get('settings.depthTest')}
                 />
             </LabelGroup>
-            <LabelGroup text='Animate'>
+            <LabelGroup text='애니메이션 재생'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}

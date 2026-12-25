@@ -1,7 +1,7 @@
 // @config
 //
-// A configurable water surface rendered by the Water script - reflection, refraction, waves,
-// foam, caustics and an underwater view.
+// `Water` 스크립트로 그리는 물 표면입니다. 반사, 굴절, 파도, 거품, 집광 무늬와 수중 시점을 설정할 수 있습니다.
+//
 //
 // @credit
 // title: Tropical Island

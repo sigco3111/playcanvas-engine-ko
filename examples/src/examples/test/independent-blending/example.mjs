@@ -1,26 +1,14 @@
 // @config
 //
-// Demonstrates independent blending, where each color attachment of a render target uses its own
-// blend state and color write mask, specified using BlendState#setAttachment.
+// 렌더 타깃의 색상 첨부마다 `BlendState#setAttachment`를 사용해 별도의 블렌드 상태와 색상 쓰기 마스크를 지정합니다.
 //
-// A dark gray base quad is rendered into both attachments of an MRT, and a semi-transparent light
-// gray overlay quad is then blended on top of it. Attachment 0 uses alpha blending and writes all
-// channels, so its overlay stays gray. Attachment 1 uses additive blending and writes the red channel
-// only, so its overlay turns red. Both attachments are then displayed side by side - left is
-// attachment 0, right is attachment 1.
+// 멀티 렌더 타깃(MRT)의 두 첨부에 어두운 회색 사각형을 그린 뒤 반투명한 밝은 회색 사각형을 블렌딩합니다. 첨부 0은 알파 블렌딩으로 모든 채널에 써서 회색으로 남고, 첨부 1은 가산 블렌딩으로 빨간 채널에만 써서 빨간색이 됩니다. 왼쪽은 첨부 0, 오른쪽은 첨부 1입니다.
 //
-// The example also demonstrates per-attachment clear colors, specified using
-// RenderPass#setClearColor with an attachment index - a standalone clear-only render pass clears
-// attachment 0 to dark blue and attachment 1 to dark green, visible as the border around each
-// panel, and the camera renders on top without clearing.
+// `RenderPass#setClearColor`에 첨부 인덱스를 지정해 첨부별 클리어 색도 지정합니다. 전용 패스가 첨부 0을 어두운 파란색, 첨부 1을 어두운 초록색으로 지운 뒤 카메라가 다시 지우지 않고 위에 그려서 가장자리에 그 색이 보입니다.
 //
-// Additionally, an unsigned integer format render target is cleared to a marker value, verifying
-// the clear support of integer formats. The small indicator panel below the two attachments
-// samples it and shows green when it contains the expected value, and red otherwise.
+// 또한 부호 없는 정수 형식의 렌더 타깃을 마커 값으로 지워 정수 형식의 클리어를 확인합니다. 아래 표시창이 이 값을 읽고 맞으면 초록색, 틀리면 빨간색을 표시합니다.
 //
-// When the device does not support independent blending (the OES_draw_buffers_indexed extension is
-// unavailable on WebGL2), the blend state of attachment 0 is used for all attachments and the two
-// halves render identically.
+// 기기가 독립 블렌딩을 지원하지 않으면(WebGL2에서 `OES_draw_buffers_indexed` 확장을 사용할 수 없으면), 첨부 0의 블렌드 상태를 모든 첨부에 사용하므로 양쪽이 똑같이 보입니다.
 //
 // @flag HIDDEN
 

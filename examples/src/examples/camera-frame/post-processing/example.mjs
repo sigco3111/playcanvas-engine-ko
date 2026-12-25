@@ -1,10 +1,6 @@
 // @config
 //
-// The post-processing of a CameraFrame, with each effect in its own panel: anti-aliasing, bloom,
-// ambient occlusion, depth of field, volumetric fog, lens flares, auto exposure, color grading
-// with its channel mixer, color enhancement, a color lookup table, vignette and fringing. Enable
-// an effect to show its settings. Of the two lines of text, the upper one is on the World layer
-// and is post-processed, the lower one is on the UI layer, rendered after the post-processing.
+// `CameraFrame`의 후처리를 효과별 패널에서 조절합니다. 안티앨리어싱, 블룸, 앰비언트 오클루전, 피사계 심도, 볼류메트릭 안개, 렌즈 플레어, 자동 노출, 채널 믹서가 있는 색 보정, 색상 강화, 색상 조회 테이블, 비네팅과 색 번짐을 비교할 수 있습니다. 효과를 켜면 설정이 표시됩니다. 두 줄의 문구 중 위쪽은 `World` 레이어의 후처리 대상이며, 아래쪽은 후처리 뒤에 그리는 `UI` 레이어에 있습니다.
 
 import {
     AppBase,

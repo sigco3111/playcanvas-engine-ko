@@ -27,8 +27,8 @@ import {
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Settings'>
-            <LabelGroup text='Filter'>
+        <Panel headerText='설정'>
+            <LabelGroup text='필터'>
                 <SelectInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.shadowType' }}
@@ -43,7 +43,7 @@ export function Controls({ observer }) {
                     ]}
                 />
             </LabelGroup>
-            <LabelGroup text='Shadow Res'>
+            <LabelGroup text='그림자 해상도'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.shadowAtlasResolution' }}
@@ -52,7 +52,7 @@ export function Controls({ observer }) {
                     precision={0}
                 />
             </LabelGroup>
-            <LabelGroup text='Shadows On'>
+            <LabelGroup text='그림자 켜기'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}
@@ -60,7 +60,7 @@ export function Controls({ observer }) {
                     value={observer.get('settings.shadowsEnabled')}
                 />
             </LabelGroup>
-            <LabelGroup text='Cookies On'>
+            <LabelGroup text='쿠키 켜기'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}

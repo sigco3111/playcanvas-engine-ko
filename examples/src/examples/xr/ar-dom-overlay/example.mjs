@@ -144,11 +144,11 @@ standInFront();
 // fabric is a diffuse color, with the color of its sheen: the soft shine at the edges of the fibers.
 // The daylight of the Studio is warm, so the charcoal is a little blue, to look grey in it.
 const FABRICS = [
-    { name: 'Olive', color: '#717b5a', sheen: '#cdd3bd' },
-    { name: 'Oat', color: '#dcd6cb', sheen: '#f6f4ef' },
-    { name: 'Rust', color: '#a4553a', sheen: '#e8c3ae' },
-    { name: 'Ink', color: '#2f3c57', sheen: '#a9b4c9' },
-    { name: 'Charcoal', color: '#5a6067', sheen: '#bcc2c9' }
+    { name: '올리브색', color: '#717b5a', sheen: '#cdd3bd' },
+    { name: '오트밀색', color: '#dcd6cb', sheen: '#f6f4ef' },
+    { name: '적갈색', color: '#a4553a', sheen: '#e8c3ae' },
+    { name: '잉크색', color: '#2f3c57', sheen: '#a9b4c9' },
+    { name: '숯색', color: '#5a6067', sheen: '#bcc2c9' }
 ];
 
 const wool = assets.chair.resource.materials
@@ -313,7 +313,7 @@ app.on('update', (/** @type {number} */ dt) => {
     }
 
     if (!placed) {
-        message(found ? 'Tap to put the chair on the ring' : 'Move your phone slowly to find the floor');
+        message(found ? '탭하여 고리 위에 의자 놓기' : '바닥을 찾으려면 휴대전화를 천천히 움직이세요.');
     }
 });
 
@@ -331,9 +331,9 @@ if (app.xr.supported) {
     const update = () => {
         button.disabled = !available();
         if (!available()) {
-            message('Immersive AR is not available. Open this page in the browser of an AR phone or headset.');
+            message('몰입형 AR을 사용할 수 없습니다. AR을 지원하는 휴대전화나 헤드셋의 브라우저로 이 페이지를 여세요.');
         } else if (!app.xr.domOverlay.supported || !overlaid) {
-            message("This browser doesn't show the page in AR, so the panel stays here. Chrome on Android does.");
+            message("이 브라우저는 AR 화면에 페이지를 표시하지 않아 패널이 여기 남습니다. Android용 Chrome은 이 기능을 지원합니다.");
         } else {
             message('');
         }
@@ -352,13 +352,13 @@ if (app.xr.supported) {
         if (!available()) return;
         camera.camera.startXr(XRTYPE_AR, XRSPACE_LOCALFLOOR, {
             callback: (err) => {
-                if (err) message(`Immersive AR failed to start: ${err.message}`);
+                if (err) message(`몰입형 AR을 시작하지 못했습니다: ${err.message}`);
             }
         });
     });
 
     app.xr.on('start', () => {
-        button.textContent = 'Exit AR';
+        button.textContent = 'AR 종료';
         camera.camera.clearColor = transparent;
         overlaid = app.xr.domOverlay.available;
 
@@ -374,7 +374,7 @@ if (app.xr.supported) {
     });
 
     app.xr.on('end', () => {
-        button.textContent = 'Enter AR';
+        button.textContent = 'AR 시작';
         camera.camera.clearColor = backdrop;
         app.xr.hitTest.off('available', startAim);
         phone = false;
@@ -390,5 +390,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다.');
 }

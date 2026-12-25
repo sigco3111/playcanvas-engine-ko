@@ -20,8 +20,8 @@ export function Controls({ observer }) {
     const binding = () => new BindingTwoWay();
 
     return (
-        <Panel headerText='Rendering'>
-            <LabelGroup text='Reload'>
+        <Panel headerText='렌더링'>
+            <LabelGroup text='새로 고침'>
                 <SliderInput
                     binding={binding()}
                     link={link('reloadTime')}
@@ -30,13 +30,13 @@ export function Controls({ observer }) {
                     precision={2}
                 />
             </LabelGroup>
-            <LabelGroup text='Shadows'>
+            <LabelGroup text='그림자'>
                 <BooleanInput type='toggle' binding={binding()} link={link('shadows')} />
             </LabelGroup>
-            <LabelGroup text='Volumetric Fog'>
+            <LabelGroup text='볼류메트릭 안개'>
                 <BooleanInput type='toggle' binding={binding()} link={link('volumetricFog')} />
             </LabelGroup>
-            <LabelGroup text='Fog Samples'>
+            <LabelGroup text='안개 샘플'>
                 <SliderInput
                     binding={binding()}
                     link={link('fogSteps')}
@@ -45,7 +45,7 @@ export function Controls({ observer }) {
                     precision={0}
                 />
             </LabelGroup>
-            <LabelGroup text='Boulder Lights'>
+            <LabelGroup text='바위 광원'>
                 <BooleanInput type='toggle' binding={binding()} link={link('boulderLights')} />
             </LabelGroup>
         </Panel>

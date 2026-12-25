@@ -1,11 +1,8 @@
 // @config
-// @flag WEBGL_DISABLED
 //
-// A compute shader generates an animated texture every frame, writing it to a storage texture. It
-// reads the PlayCanvas logo from an input texture, and lays it over the pattern. Two instances of the
-// shader generate two variants of the texture, dispatched together in a single compute pass. Each
-// knot is painted with one of them, and the corner shows the textures as generated. The pattern
-// tiles without seams, so it flows along the knots without a visible edge.
+// 컴퓨트 셰이더가 매 프레임 애니메이션 텍스처를 만들어 스토리지 텍스처에 씁니다. 입력 텍스처에서 PlayCanvas 로고를 읽어 무늬 위에 합성합니다. 하나의 컴퓨트 패스에서 셰이더 인스턴스 두 개를 디스패치해 서로 다른 텍스처를 만듭니다. 두 매듭은 각각 한 가지 텍스처를 사용하고, 화면 모서리에 생성 결과를 그대로 표시합니다. 무늬는 경계 없이 타일을 이으므로 매듭을 따라 끊김 없이 이어집니다.
+//
+// @flag WEBGL_DISABLED
 
 import {
     ADDRESS_REPEAT,
@@ -275,10 +272,10 @@ cameraFrame.update();
 
 // A caption above the previews of the textures, drawn in the bottom right corner
 const caption = document.createElement('div');
-caption.textContent = 'Generated textures';
+caption.textContent = '생성된 텍스처';
 caption.style.cssText = `
     position: absolute; right: 2.5%; bottom: calc(2.5% + 20vh + 8px); pointer-events: none;
-    font: 600 11px system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #a7afbd;`;
+    font: 600 11px "PlayCanvas Korean", system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #a7afbd;`;
 document.body.appendChild(caption);
 app.on('destroy', () => caption.remove());
 

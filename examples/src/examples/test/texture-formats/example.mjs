@@ -1,6 +1,6 @@
 // @config
 //
-// Test example for texture asset loading — png, dds, ktx2, basis, and hdr parsers.
+// 텍스처 에셋 로딩 테스트입니다. PNG, DDS, KTX2, Basis, HDR 파서를 검사합니다.
 //
 // @flag HIDDEN
 

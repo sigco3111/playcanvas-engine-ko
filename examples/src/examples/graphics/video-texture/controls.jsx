@@ -22,11 +22,11 @@ export function Controls({ observer }) {
     );
 
     return (
-        <Panel headerText='Video'>
-            {toggle('Playing', 'settings.playing')}
-            {toggle('Sound', 'settings.sound')}
-            {toggle('Tile Wave', 'settings.wave')}
-            {toggle('Wall Light', 'settings.wallLight')}
+        <Panel headerText='동영상'>
+            {toggle('재생', 'settings.playing')}
+            {toggle('사운드', 'settings.sound')}
+            {toggle('타일 물결', 'settings.wave')}
+            {toggle('벽 조명', 'settings.wallLight')}
         </Panel>
     );
 }

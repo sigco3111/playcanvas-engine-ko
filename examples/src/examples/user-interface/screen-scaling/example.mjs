@@ -1,8 +1,6 @@
 // @config
 //
-// A mobile game's HUD, designed at a 1280 x 720 **reference resolution**. The buttons change how its
-// screen scales: **Blend** fits the reference to the canvas, where None keeps its units in pixels,
-// and **Scale Blend** picks the axis to follow. The outline shows the reference area.
+// 1280 × 720 **기준 해상도**로 만든 모바일 게임 HUD입니다. 버튼으로 화면의 배율 조정 방식을 바꿉니다. **Blend**는 기준 해상도를 캔버스에 맞추고 **None**은 픽셀 단위를 그대로 사용합니다. **Scale Blend**는 어느 축을 따를지 지정합니다. 윤곽선은 기준 영역을 표시합니다.
 
 import {
     AppBase,
@@ -38,7 +36,7 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -122,7 +120,7 @@ const reference = createElement(hud, 'reference', {
     width: 1280,
     height: 720
 });
-const note = { type: ELEMENTTYPE_TEXT, text: 'Reference area, 1280 × 720', fontSize: 22, color: MUTED };
+const note = { type: ELEMENTTYPE_TEXT, text: '기준 영역: 1280 × 720', fontSize: 22, color: MUTED };
 createElement(reference, 'note', { ...note, anchor: [0.5, 1, 0.5, 1], pivot: [0.5, 1] }).setLocalPosition(0, -96, 0);
 
 /**
@@ -144,7 +142,7 @@ const corner = (name, x, y, properties) => {
 const health = corner('health', 0, 1, { sprite: panel, color: PANEL, width: 320, height: 56 });
 createElement(health, 'bar', { ...center, sprite: panel, color: new Color(1, 0.35, 0.4), width: 288, height: 24 });
 const coins = corner('coins', 1, 1, { sprite: panel, color: PANEL, width: 200, height: 56 });
-createElement(coins, 'amount', { ...center, type: ELEMENTTYPE_TEXT, text: '1,250 coins', fontSize: 28 });
+createElement(coins, 'amount', { ...center, type: ELEMENTTYPE_TEXT, text: '동전 1,250개', fontSize: 28 });
 const stick = corner('joystick', 0, 0, { sprite: icons, spriteFrame: 0, color: PANEL, width: 200, height: 200 });
 createElement(stick, 'knob', { ...center, sprite: icons, spriteFrame: 1, width: 80, height: 80 });
 const map = corner('minimap', 1, 0, { sprite: panel, color: new Color(0.3, 0.45, 0.35), width: 200, height: 200 });
@@ -162,18 +160,20 @@ controls.addComponent('screen', {
 app.root.addChild(controls);
 const readout = createElement(controls, 'readout', { ...center, type: ELEMENTTYPE_TEXT, fontSize: 24 });
 const showReadout = () => {
-    readout.element.text = `Canvas ${device.width} × ${device.height} pixels, HUD scale ${hud.screen.scale.toFixed(2)}`;
+    readout.element.text = `캔버스 ${device.width} × ${device.height}px · HUD 배율 ${hud.screen.scale.toFixed(2)}`;
 };
 
 /**
  * Create a button that shows a setting, and moves it on to its next value when pressed.
  *
- * @param {string} name - The name of the setting.
+ * @param {string} name - The internal name of the setting.
+ * @param {string} title - The localized label for the setting.
  * @param {object} values - The value for each label.
+ * @param {Record<string, string>} displayNames - Localized choice labels.
  * @param {(value: *) => void} apply - Applies a value.
  * @returns {Entity} The button entity.
  */
-const createToggle = (name, values, apply) => {
+const createToggle = (name, title, values, displayNames, apply) => {
     const button = createElement(controls, name, {
         ...center,
         sprite: panel,
@@ -196,7 +196,7 @@ const createToggle = (name, values, apply) => {
     const labels = Object.keys(values);
     let index = 0;
     const show = () => {
-        label.element.text = `${name}: ${labels[index]}`;
+        label.element.text = `${title}: ${displayNames[labels[index]]}`;
         apply(values[labels[index]]);
         showReadout();
     };
@@ -217,14 +217,14 @@ const fitReference = () => {
     hud.screen.scaleBlend = blend === 'fit' ? (wider ? 1 : 0) : blend;
 };
 const toggles = [
-    createToggle('Scale mode', { Blend: SCALEMODE_BLEND, None: SCALEMODE_NONE }, (mode) => {
+    createToggle('Scale mode', '배율 모드', { Blend: SCALEMODE_BLEND, None: SCALEMODE_NONE }, { Blend: '혼합', None: '없음' }, (mode) => {
         hud.screen.scaleMode = mode;
     }),
-    createToggle('Scale blend', { Fit: 'fit', '0 (width)': 0, 0.5: 0.5, '1 (height)': 1 }, (value) => {
+    createToggle('Scale blend', '배율 혼합', { Fit: 'fit', '0 (width)': 0, 0.5: 0.5, '1 (height)': 1 }, { Fit: '자동', '0 (width)': '0 (너비)', 0.5: '0.5', '1 (height)': '1 (높이)' }, (value) => {
         blend = value;
         fitReference();
     }),
-    createToggle('Pixel ratio', { Device: Math.min(window.devicePixelRatio, 2), '1x': 1 }, (ratio) => {
+    createToggle('Pixel ratio', '픽셀 비율', { Device: Math.min(window.devicePixelRatio, 2), '1x': 1 }, { Device: '기기 기본값', '1x': '1배' }, (ratio) => {
         device.maxPixelRatio = ratio;
         app.resizeCanvas();
     })

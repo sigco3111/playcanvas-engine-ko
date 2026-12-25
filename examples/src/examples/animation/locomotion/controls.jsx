@@ -17,8 +17,8 @@ export function Controls({ observer }) {
     };
     return (
         <>
-            <Button text='Jump' onClick={() => observer.emit('jump')} />
-            <LabelGroup text='Run: '>
+            <Button text='점프' onClick={() => observer.emit('jump')} />
+            <LabelGroup text='달리기:'>
                 <BooleanInput type='toggle' binding={binding} link={link} />
             </LabelGroup>
         </>

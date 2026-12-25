@@ -18,19 +18,19 @@ import {
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Floor Reflection'>
-            <LabelGroup text='Reflection'>
+        <Panel headerText='바닥 반사'>
+            <LabelGroup text='반사'>
                 <SelectInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.reflection' }}
                     type='string'
                     options={[
-                        { v: 'planar', t: 'Planar' },
-                        { v: 'cubemap', t: 'Cubemap' }
+                        { v: 'planar', t: '평면' },
+                        { v: 'cubemap', t: '큐브맵' }
                     ]}
                 />
             </LabelGroup>
-            <LabelGroup text='Resolution'>
+            <LabelGroup text='해상도'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.resolution' }}
@@ -39,7 +39,7 @@ export function Controls({ observer }) {
                     precision={2}
                 />
             </LabelGroup>
-            <LabelGroup text='Roughness'>
+            <LabelGroup text='거칠기'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.roughness' }}
@@ -48,14 +48,14 @@ export function Controls({ observer }) {
                     precision={2}
                 />
             </LabelGroup>
-            <LabelGroup text='Show Texture'>
+            <LabelGroup text='텍스처 표시'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.showTexture' }}
                 />
             </LabelGroup>
-            <LabelGroup text='Speed'>
+            <LabelGroup text='속도'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.speed' }}

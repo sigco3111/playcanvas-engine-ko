@@ -1,8 +1,6 @@
 // @config
 //
-// A page of a codex with reader settings. **Justify** stretches every wrapped line to both edges
-// of the text element by widening the gaps between its words, and **alignment** places the lines
-// that aren't stretched, including the last one. Try the buttons above the page.
+// 읽기 설정이 있는 책의 한 페이지입니다. **양쪽 맞춤**은 단어 사이 간격을 넓혀 자동으로 줄바꿈된 줄을 텍스트 요소 양 끝에 맞춥니다. **정렬**은 마지막 줄처럼 양쪽을 맞추지 않는 줄의 위치를 지정합니다. 페이지 위의 버튼을 써 보세요.
 
 import {
     AppBase,
@@ -37,8 +35,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -123,7 +121,7 @@ const page = createElement(screen, 'page', { sprite: panel, color: new Color(0.9
 createElement(page, 'heading', {
     type: ELEMENTTYPE_TEXT,
     fontAsset: assets.bold.id,
-    text: 'The Fall of Eldermere',
+    text: '엘더미어의 몰락',
     fontSize: 34,
     color: INK,
     anchor: [0.5, 1, 0.5, 1],
@@ -135,10 +133,10 @@ createElement(page, 'heading', {
 const chapter = createElement(page, 'chapter', {
     type: ELEMENTTYPE_TEXT,
     text:
-        'For three hundred years the towers of Eldermere watched over the valley, and no army ' +
-        'reached its walls. Then came the winter the river froze, when the mountain clans ' +
-        'crossed the ice by night. By morning the gates had fallen, and the great library burned ' +
-        'for nine days. Of its scholars, only one escaped, carrying the last of the star charts.',
+        '엘더미어의 탑은 삼백 년 동안 계곡을 내려다보았습니다. 어떤 군대도 성벽에 닿지 못했습니다. ' +
+        '그러던 어느 겨울, 강이 얼자 산악 부족이 밤에 얼음 위를 건너왔습니다. ' +
+        '아침이 왔을 땐 성문이 무너져 있었습니다. 대도서관은 아홉 날 동안 불탔고, ' +
+        '학자 가운데 단 한 명만 마지막 별자리지도를 지니고 빠져나왔습니다.',
     fontSize: 24,
     lineHeight: 34,
     color: INK,
@@ -155,11 +153,12 @@ chapter.setLocalPosition(0, -96, 0);
 /**
  * Create a button of the settings bar, whose outline shows when its setting is chosen.
  *
+ * @param {string} name - The internal entity name.
  * @param {string} text - The label.
  * @returns {Entity} The button entity.
  */
-const createButton = (text) => {
-    const button = createElement(screen, text, {
+const createButton = (name, text) => {
+    const button = createElement(screen, name, {
         sprite: panel,
         color: new Color(0.2, 0.23, 0.29),
         height: 60,
@@ -175,12 +174,12 @@ const createButton = (text) => {
     return button;
 };
 
-const justify = createButton('Justify');
+const justify = createButton('Justify', '양쪽 맞춤');
 const alignments = [
-    ['Left', 0],
-    ['Center', 0.5],
-    ['Right', 1]
-].map(([text, x]) => ({ button: createButton(String(text)), x: Number(x) }));
+    ['Left', '왼쪽', 0],
+    ['Center', '가운데', 0.5],
+    ['Right', '오른쪽', 1]
+].map(([name, text, x]) => ({ button: createButton(String(name), String(text)), x: Number(x) }));
 const bar = [justify, ...alignments.map(({ button }) => button)];
 
 // Apply the settings to the chapter, and show which are chosen
@@ -224,7 +223,7 @@ const layout = () => {
     chapter.element.height = portrait ? 320 : 260;
     bar.forEach((button, i) => {
         button.element.width = portrait ? 112 : 150;
-        button.setLocalPosition((i - 1.5) * (portrait ? 120 : 170), portrait ? 330 : 260, 0);
+        button.setLocalPosition((i - 1.5) * (portrait ? 120 : 170), portrait ? 275 : 205, 0);
     });
 };
 device.on('resizecanvas', layout);

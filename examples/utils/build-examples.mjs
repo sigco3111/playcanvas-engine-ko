@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { isModuleWithExternalDependencies, parseConfig, stripConfig } from './example-source.mjs';
+import { categoryLabel, exampleLabel } from '../src/app/ko-labels.mjs';
 import { exampleRedirects } from '../src/app/redirects.mjs';
 
 /**
@@ -246,7 +247,7 @@ export const createExampleHtml = async (item, files, {
     const type = enginePath ? 'development' : nodeEnv === 'development' ? 'debug' : undefined;
     const config = await readExampleConfig(item);
     const html = template
-    .replace(/'@TITLE'/g, `${item.categoryKebab}: ${item.exampleNameKebab}`)
+    .replace(/'@TITLE'/g, `${categoryLabel(item.categoryKebab)}: ${exampleLabel(item.categoryKebab, item.exampleNameKebab)}`)
     .replace(/'@FILES'/g, JSON.stringify(files))
     .replace(/'@CONFIG'/g, JSON.stringify(config))
     .replace(/'@ENGINE'/g, JSON.stringify(stampedUrl(engineUrl(type ?? config.ENGINE), engineStamp)));
@@ -278,14 +279,14 @@ export const writeExampleHtml = async (item, files, options) => {
  * @param {string} [origin] - origin url for meta tags; defaults to VERCEL_URL.
  * @returns {Promise<string>} generated share html.
  */
-export const createShareHtml = async (item, origin = `https://${process.env.VERCEL_URL ?? 'playcanvas.vercel.app'}`) => {
+export const createShareHtml = async (item, origin = process.env.EXAMPLES_PUBLIC_URL?.replace(/\/$/, '') ?? `https://${process.env.VERCEL_URL ?? 'playcanvas.vercel.app'}`) => {
     const name = targetName(item);
     const template = await fs.promises.readFile(SHARE_TEMPLATE, 'utf8');
     const html = template
     .replace(/@ORIGIN/g, origin)
     .replace(/@PATH/g, `${item.categoryKebab}/${item.exampleNameKebab}`)
     .replace(/@SLUG/g, name)
-    .replace(/@TITLE/g, `${item.exampleNameKebab.split('-').join(' ')}`)
+    .replace(/@TITLE/g, exampleLabel(item.categoryKebab, item.exampleNameKebab))
     .replace(/@THUMB/g, `${name}_large`);
     if (/'@[A-Z0-9_]+'/.test(html)) {
         throw new Error('HTML file still has unreplaced values');

@@ -1,8 +1,6 @@
 // @config
 //
-// The easing functions of tween.js, animated by the tween script. Each card plots its easing curve,
-// a dot traces the curve over time, and a puck slides to the eased value. Move the pointer to tilt
-// the view.
+// tween 스크립트로 tween.js의 이징 함수를 시각화합니다. 카드마다 이징 곡선이 있고, 점은 시간에 따라 그 곡선을 따라가며 작은 원반은 이징이 적용된 위치로 이동합니다. 포인터를 움직이면 화면이 기울어집니다.
 
 import {
     AppBase,

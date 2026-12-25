@@ -1,7 +1,6 @@
 // @config
 //
-// A particle system emits large, slowly falling snowflakes. Depth softening fades each flake where it
-// meets the ground and other geometry, which is what makes their depth readable.
+// 파티클 시스템에서 천천히 떨어지는 큰 눈송이를 내보냅니다. 눈송이가 지면이나 다른 지오메트리와 만날 때 깊이를 기준으로 살짝 사라지게 해 공간에서 얼마나 가까운지 알아보기 쉽게 합니다.
 
 import {
     AppBase,

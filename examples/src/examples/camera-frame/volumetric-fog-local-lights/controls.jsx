@@ -18,15 +18,15 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Volumetric Fog'>
-                <LabelGroup text='Enabled'>
+            <Panel headerText='볼류메트릭 안개'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Density'>
+                <LabelGroup text='밀도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.density' }}
@@ -35,7 +35,7 @@ export function Controls({ observer }) {
                         precision={4}
                     />
                 </LabelGroup>
-                <LabelGroup text='Anisotropy'>
+                <LabelGroup text='이방성'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.anisotropy' }}
@@ -44,7 +44,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Sun Intensity'>
+                <LabelGroup text='태양광 강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.intensity' }}
@@ -53,7 +53,7 @@ export function Controls({ observer }) {
                         precision={2}
                     />
                 </LabelGroup>
-                <LabelGroup text='Steps'>
+                <LabelGroup text='단계 수'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.steps' }}
@@ -62,7 +62,7 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Resolution Scale'>
+                <LabelGroup text='해상도 배율'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.fog.scale' }}
@@ -79,22 +79,22 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Local Lights'>
-                <LabelGroup text='Omni Lights'>
+            <Panel headerText='국소 광원'>
+                <LabelGroup text='전방향 광원'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.local.omni' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Spot Lights'>
+                <LabelGroup text='스포트라이트'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.local.spot' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Intensity'>
+                <LabelGroup text='강도'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.local.intensity' }}
@@ -103,7 +103,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Steps'>
+                <LabelGroup text='단계 수'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.local.steps' }}
@@ -112,14 +112,14 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Shadows'>
+                <LabelGroup text='그림자'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.local.shadows' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Animate'>
+                <LabelGroup text='애니메이션 재생'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

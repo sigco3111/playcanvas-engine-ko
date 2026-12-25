@@ -1,8 +1,6 @@
 // @config
 //
-// A party chat with emoji. A font asset holds one color per glyph, so the messages use a
-// **CanvasFont**, which draws characters with the browser's fonts into textures, emoji included.
-// Characters it hasn't drawn yet are added with `updateTextures`: try the reactions.
+// 이모지를 쓸 수 있는 파티 채팅입니다. 폰트 에셋은 글리프당 색상 하나만 지원하므로 메시지는 **CanvasFont**를 사용합니다. 브라우저 폰트로 이모지를 포함한 문자를 텍스처에 그립니다. 아직 그리지 않은 문자는 `updateTextures`로 추가합니다. 반응 버튼을 눌러 확인해 보세요.
 
 import {
     AppBase,
@@ -38,7 +36,7 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -85,19 +83,26 @@ screen.addComponent('screen', {
 });
 app.root.addChild(screen);
 
+const canvasFonts = await Promise.all([
+    new FontFace('Demo Noto Sans KR', 'url(./assets/fonts/NotoSansKR.woff2)').load(),
+    new FontFace('Demo Color Emoji', 'url(./assets/fonts/DemoColorEmoji.woff2)').load()
+]);
+canvasFonts.forEach(font => document.fonts.add(font));
+app.on('destroy', () => canvasFonts.forEach(font => document.fonts.delete(font)));
+
 // The font of the messages. It is a bitmap font, so it is created at least as large as the text
 // drawn with it, and the characters it needs are drawn into its textures before they are used
 const emojiFont = new CanvasFont(app, {
-    fontName: 'Arial',
+    fontName: '"Demo Color Emoji", "Demo Noto Sans KR", Arial, sans-serif',
     fontSize: 64,
     color: new Color(1, 1, 1),
     width: 256,
     height: 256
 });
 const messages = [
-    ['Aria', 'Well done! 🎉'],
-    ['Brom', 'That troll was huge 😱'],
-    ['Cai', 'GG everyone 👏🔥']
+    ['Aria', '잘했어! 🎉'],
+    ['Brom', '트롤이 정말 컸어 😱'],
+    ['Cai', '다들 수고했어 👏🔥']
 ];
 emojiFont.createTextures(messages.map(([, text]) => text).join(''));
 app.on('destroy', () => emojiFont.destroy());
@@ -142,7 +147,7 @@ chat.setLocalPosition(0, 40, 0);
 createElement(chat, 'heading', {
     type: ELEMENTTYPE_TEXT,
     fontAsset: assets.bold.id,
-    text: 'Party chat',
+    text: '파티 채팅',
     fontSize: 26,
     color: new Color(0.6, 0.64, 0.72),
     anchor: [0, 1, 0, 1],
@@ -170,7 +175,7 @@ const post = (name, text) => {
     const sender = createElement(line, 'name', {
         type: ELEMENTTYPE_TEXT,
         fontAsset: assets.bold.id,
-        text: name,
+        text: name === 'You' ? '나' : name,
         fontSize: 22,
         color: new Color(...colors[name]),
         anchor: [0, 1, 0, 1],

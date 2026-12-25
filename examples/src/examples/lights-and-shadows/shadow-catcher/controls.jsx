@@ -12,22 +12,22 @@ import { BindingTwoWay, BooleanInput, LabelGroup, Panel } from '@playcanvas/pcui
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Settings'>
-                <LabelGroup text='Enable'>
+            <Panel headerText='설정'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.catcher' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Affect Scene'>
+                <LabelGroup text='장면에 영향 주기'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.affectScene' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Rotate'>
+                <LabelGroup text='회전'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

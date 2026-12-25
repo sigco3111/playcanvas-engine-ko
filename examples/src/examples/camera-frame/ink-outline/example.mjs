@@ -1,10 +1,7 @@
 // @config
 //
-// This example shows how to write a CameraFrameEffect with its own render pass. An ink outline
-// effect draws lines where the depth or the brightness of the opaque scene changes abruptly. Its pass
-// runs after the opaque geometry and before the transparent geometry, reading a copy of the opaque
-// scene the camera frame takes for it, and drawing the lines into the scene. The bubbles and the
-// fireflies are transparent, so they render after it, and are not outlined.
+// 독립된 렌더 패스를 가진 `CameraFrameEffect`를 만드는 예제입니다. 잉크 윤곽선 효과는 불투명 장면의 깊이나 밝기가 급변하는 곳에 선을 긋습니다. 불투명 지오메트리 뒤, 투명 지오메트리 앞에서 패스를 실행합니다. 카메라 프레임이 만든 불투명 장면 사본을 읽어 장면에 선을 그립니다. 거품과 반딧불이는 투명하므로 이 패스 다음에 렌더링되며 윤곽선이 생기지 않습니다.
+//
 //
 // @credit
 // title: House Scene

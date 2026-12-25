@@ -1,10 +1,6 @@
 // @config
 //
-// Fills a 3D (volume) texture with colorful fog data, and raymarches it over the scene with a
-// fullscreen quad, stopping at the scene geometry using the scene depth map. The fog is either
-// static, filled on the CPU, or dynamic, rendered on the GPU every frame into each depth slice of
-// the volume using a render target per slice. The volume texture can have mipmaps, generated from
-// the uploaded data, or after the slices are rendered.
+// 색이 있는 안개 데이터로 3D(볼륨) 텍스처를 채웁니다. 전체 화면 사각형을 이용해 광선을 따라 샘플링하고, 장면의 깊이 맵을 써서 지오메트리까지 그립니다. 안개를 CPU에서 정적으로 채우거나, GPU에서 깊이 슬라이스마다 렌더 타깃을 써서 매 프레임 동적으로 그릴 수 있습니다. 볼륨 텍스처의 밉맵은 업로드한 데이터에서 만들거나 슬라이스 렌더링 후 생성할 수 있습니다.
 
 import {
     ADDRESS_CLAMP_TO_EDGE,

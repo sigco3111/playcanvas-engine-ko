@@ -1,8 +1,6 @@
 // @config
 //
-// Multi-draw instanced rendering of multiple primitives in one call. WebGL2 lacks support for
-// firstInstance for sub-draws, so instance data lives in a data texture and is fetched in the vertex
-// shader via base[gl_DrawID] + gl_InstanceID — portable and fast workaround.
+// 여러 프리미티브를 인스턴싱 멀티 드로우로 한꺼번에 그립니다. WebGL2 하위 드로우에 `firstInstance`가 없으므로 인스턴스 데이터를 데이터 텍스처에 두고 정점 셰이더에서 `base[gl_DrawID] + gl_InstanceID`로 읽습니다. 여러 플랫폼에서 쓸 수 있는 빠른 대안입니다.
 
 import {
     ADDRESS_CLAMP_TO_EDGE,

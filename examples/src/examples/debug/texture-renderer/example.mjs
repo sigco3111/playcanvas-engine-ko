@@ -1,6 +1,6 @@
 // @config
 //
-// Single-frame color and depth texture previews with normalized coordinates.
+// 정규화한 좌표로 한 프레임의 색상 텍스처와 깊이 텍스처를 미리 봅니다.
 
 import {
     ADDRESS_CLAMP_TO_EDGE,
@@ -133,6 +133,10 @@ const source = document.createElement('canvas');
 source.width = 512;
 source.height = 320;
 const context = source.getContext('2d');
+const textureKoreanFont = new FontFace('PlayCanvas Texture Korean', "url('./assets/fonts/NotoSansKR.woff2')", { weight: '100 900' });
+document.fonts.add(textureKoreanFont);
+await textureKoreanFont.load().catch(() => null);
+app.on('destroy', () => document.fonts.delete(textureKoreanFont));
 const gradient = context.createLinearGradient(0, 0, 512, 320);
 gradient.addColorStop(0, '#164b66');
 gradient.addColorStop(1, '#b15359');
@@ -145,11 +149,11 @@ for (let x = 0; x < 512; x += 32) {
 context.fillStyle = '#73e4d1';
 context.fillRect(24, 24, 8, 65);
 context.fillStyle = '#ffffff';
-context.font = 'bold 30px sans-serif';
-context.fillText('TEXTURE / 01', 48, 58);
-context.font = '16px monospace';
-context.fillText('TOP LEFT  (0, 0)', 48, 84);
-context.fillText('(1, 1)  BOTTOM RIGHT', 292, 288);
+context.font = '700 30px "PlayCanvas Texture Korean", sans-serif';
+context.fillText('텍스처 / 01', 48, 58);
+context.font = '16px "PlayCanvas Texture Korean", monospace';
+context.fillText('왼쪽 위  (0, 0)', 48, 84);
+context.fillText('(1, 1)  오른쪽 아래', 292, 288);
 context.beginPath();
 context.arc(256, 178, 55, 0, Math.PI * 2);
 context.lineWidth = 3;
@@ -180,8 +184,8 @@ data.set('settings', { previews: true, animate: true, swap: false, channels: 'rg
 // Captions sit outside the sampled images, keeping texture contents unmodified.
 const captions = document.createElement('div');
 captions.style.cssText =
-    'position:absolute;inset:0;pointer-events:none;color:#c6d4df;font:11px monospace;letter-spacing:1px;';
-const titles = ['01 / SOURCE IMAGE', '02 / LIVE CAMERA', '03 / SCENE DEPTH'];
+    'position:absolute;inset:0;pointer-events:none;color:#c6d4df;font:12px "PlayCanvas Texture Korean", sans-serif;';
+const titles = ['01 / 원본 이미지', '02 / 실시간 카메라', '03 / 장면 깊이'];
 for (let i = 0; i < titles.length; i++) {
     const caption = document.createElement('div');
     caption.textContent = titles[i];

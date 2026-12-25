@@ -12,15 +12,15 @@ import { BindingTwoWay, LabelGroup, Panel, Label } from '@playcanvas/pcui/react'
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Stats'>
-                <LabelGroup text='Current World'>
+            <Panel headerText='통계'>
+                <LabelGroup text='현재 월드'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.world' }}
                         value={observer.get('data.stats.world')}
                     />
                 </LabelGroup>
-                <LabelGroup text='GSplat Count'>
+                <LabelGroup text='가우시안 스플랫 수'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.stats.gsplats' }}

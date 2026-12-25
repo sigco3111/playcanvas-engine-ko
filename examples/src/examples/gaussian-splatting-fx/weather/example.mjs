@@ -1,7 +1,7 @@
 // @config
 //
-// Procedural infinite weather particles rendered as Gaussian splats over a LOD-streamed scene.
-// Particles follow the camera using a deterministic 3D grid with hash-based positioning and animation.
+// LOD 스트리밍 장면 위에 절차적으로 끝없이 생성하는 기상 파티클을 가우시안 스플랫으로 그립니다. 파티클은 결정적 3D 격자를 따라 카메라 주변에 배치되고, 해시를 바탕으로 위치와 애니메이션이 정해집니다.
+//
 //
 // @credit
 // title: Roman Parish

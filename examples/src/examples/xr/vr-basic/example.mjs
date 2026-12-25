@@ -122,7 +122,7 @@ if (app.xr.supported) {
     const available = () => app.xr.isAvailable(XRTYPE_VR);
     const update = () => {
         button.disabled = !available();
-        message(available() ? '' : 'Immersive VR is not available. Open this page in the browser of a VR headset.');
+        message(available() ? '' : '몰입형 VR을 사용할 수 없습니다. VR 헤드셋 브라우저로 이 페이지를 여세요.');
     };
 
     // a browser can find out that VR is available after the page loads, or later stop offering it
@@ -133,7 +133,7 @@ if (app.xr.supported) {
         if (!available()) return;
         camera.camera.startXr(XRTYPE_VR, XRSPACE_LOCALFLOOR, {
             callback: (err) => {
-                if (err) message(`Immersive VR failed to start: ${err.message}`);
+                if (err) message(`몰입형 VR을 시작하지 못했습니다: ${err.message}`);
             }
         });
     });
@@ -152,5 +152,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다.');
 }

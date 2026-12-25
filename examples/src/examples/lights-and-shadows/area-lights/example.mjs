@@ -1,10 +1,6 @@
 // @config
 //
-// Area lights give a light source a shape and a size: a rectangle, a disk or a sphere. The glowing
-// doors are rectangular spot lights, the drifting orb a spherical omni light, and the sun shining
-// through the skylight a disk shaped directional light. Their reflections on the glossy floor and
-// spheres take the shape of the light source, and blur with roughness. Switch a light to Punctual to
-// compare it with a light of no size.
+// 면광원에는 직사각형·원판·구처럼 모양과 크기가 있습니다. 빛나는 문은 직사각형 스포트라이트, 떠다니는 구체는 구형 전방향 광원, 천창의 햇빛은 원판 모양 방향성 광원입니다. 광택 있는 바닥과 구체에 광원의 모양대로 반사되고, 표면이 거칠수록 반사가 흐려집니다. `Punctual`로 바꿔 크기가 없는 광원과 비교할 수 있습니다.
 
 import {
     AppBase,

@@ -1,8 +1,7 @@
 // @config
 //
-// Replaces the rendering of a camera with its own render passes, assigned to the `framePasses`
-// of the camera. A `RenderPassForward` renders the scene layers into a texture, and a
-// `RenderPassShaderQuad` then renders it to the screen, tinting it.
+// 카메라의 `framePasses`에 렌더 패스를 지정해 기본 렌더링을 대체합니다. `RenderPassForward`는 장면의 레이어를 텍스처에 렌더링합니다. `RenderPassShaderQuad`는 텍스처에 색을 입히며 화면에 그립니다.
+//
 //
 // @credit
 // title: Chess Board

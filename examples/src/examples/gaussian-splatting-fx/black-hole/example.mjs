@@ -1,10 +1,8 @@
 // @config
 //
-// A black hole with a turbulent accretion disk of gaussian splats. The lensing is done by splatting
-// too: each splat is drawn at the two or three places a curved ray of light shows it, from a table
-// of Schwarzschild light bending, so the far side of the disk wraps over the shadow.
+// 가우시안 스플랫으로 난류를 표현한 강착 원반과 블랙홀입니다. 중력 렌즈 효과 또한 스플랫으로 구현합니다. 슈바르츠실트 시공간에서의 빛 굴절 각을 담은 표에 따라, 굽은 광선으로 스플랫이 보이는 위치 두세 곳에 이를 그립니다. 그래서 원반 뒤쪽이 그림자 주위를 감싸 보입니다.
 //
-// `LMB` Orbit · `RMB` Pan · `Wheel` Zoom
+// `LMB` 오빗 · `RMB` 평행 이동 · `Wheel` 확대·축소
 //
 // @flag WEBGL_DISABLED
 

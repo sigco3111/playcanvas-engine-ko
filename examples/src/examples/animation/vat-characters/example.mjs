@@ -1,13 +1,9 @@
 // @config
 //
-// This example renders a crowd of animated characters using a {accent:VAT} (Vertex Animation
-// Texture). Instead of animating a skeleton per character, the skinned position and normal of every
-// vertex is baked into a texture, and the vertex shader interpolates between two frames of it. The
-// whole crowd becomes a single instanced draw call, with only a world matrix and a fractional frame
-// index per character, which is what makes ten thousand of them affordable.
+// {accent:VAT}(정점 애니메이션 텍스처)로 애니메이션이 적용된 군중을 렌더링합니다. 캐릭터마다 스켈레톤을 계산하는 대신 스키닝을 적용한 정점 위치와 법선을 텍스처에 미리 저장합니다. 정점 셰이더가 두 프레임 사이를 보간합니다. 캐릭터마다 월드 행렬과 소수 프레임 인덱스만 전달해 군중 전체를 인스턴싱 드로우 콜 한 번으로 그리므로 1만 명도 표시할 수 있습니다.
 //
-// Use the {accent:Convert GLB} button to turn any glb with a single skinned mesh and animations into
-// the format used here.
+// {accent:GLB 변환} 버튼을 누르면 스킨드 메시 하나와 애니메이션이 포함된 GLB를 이 예제에서 쓰는 형식으로 변환할 수 있습니다.
+//
 //
 // @credit
 // title: Low Poly Lumberjack

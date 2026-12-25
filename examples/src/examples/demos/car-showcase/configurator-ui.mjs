@@ -23,13 +23,51 @@
  * of different groups.
  */
 
+const optionLabels = new Map([
+    ['Carmine Candy', '캔디 카민'],
+    ['Pearly Swirly', '펄 스월'],
+    ['Aurora Swirly', '오로라 스월'],
+    ['Torched Graphite', '토치드 그래파이트'],
+    ['Midnight Blue', '미드나이트 블루'],
+    ['Racing Green', '레이싱 그린'],
+    ['Sunset Orange', '선셋 오렌지'],
+    ['Solar Yellow', '솔라 옐로'],
+    ['Liquid Silver', '리퀴드 실버'],
+    ['Gloss Black', '유광 블랙'],
+    ['Satin Silver', '새틴 실버'],
+    ['Bronze', '브론즈'],
+    ['Gunmetal', '건메탈'],
+    ['Racing Red', '레이싱 레드'],
+    ['Signal Yellow', '시그널 옐로'],
+    ['Electric Blue', '일렉트릭 블루'],
+    ['Carbon Black', '카본 블랙'],
+    ['Carmine Red', '카민 레드'],
+    ['Onyx Black', '오닉스 블랙'],
+    ['Cognac', '코냑'],
+    ['Ivory', '아이보리'],
+    ['Ocean Blue', '오션 블루']
+]);
+
+/**
+ * @param {{ name: string }} option - The unchanged option data.
+ * @returns {string} The text to display.
+ */
+const displayOption = option => optionLabels.get(option.name) ?? option.name;
+
 const STYLE = `
+@font-face {
+    font-family: 'PlayCanvas Demo Korean';
+    src: url('./assets/fonts/NotoSansKR.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
 .cs-root {
     position: absolute;
     inset: 0;
     pointer-events: none;
     color: #fff;
-    font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: 'PlayCanvas Demo Korean', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
     -webkit-font-smoothing: antialiased;
     user-select: none;
 }
@@ -322,7 +360,7 @@ class ConfiguratorUI {
      * @param {string} text - The text.
      */
     set subtitle(text) {
-        this._subtitle.textContent = text;
+        this._subtitle.textContent = optionLabels.get(text) ?? text;
     }
 
     /**
@@ -380,23 +418,23 @@ class ConfiguratorUI {
             const swatch = /** @type {HTMLButtonElement} */ (this._element('button', 'cs-swatch', this._swatches));
             swatch.style.setProperty('--cs-color', option.color);
             swatch.style.animationDelay = `${index * 25}ms`;
-            swatch.title = option.name;
+            swatch.title = displayOption(option);
             swatch.addEventListener('mouseenter', () => {
-                this._name.textContent = option.name;
+                this._name.textContent = displayOption(option);
             });
             swatch.addEventListener('mouseleave', () => {
-                this._name.textContent = group.options[group.selected].name;
+                this._name.textContent = displayOption(group.options[group.selected]);
             });
             swatch.addEventListener('click', () => {
                 group.selected = index;
                 buttons.forEach((button, i) => button.classList.toggle('cs-active', i === index));
-                this._name.textContent = option.name;
+                this._name.textContent = displayOption(option);
                 this._onSelect(group, index);
             });
             return swatch;
         });
         buttons[group.selected].classList.add('cs-active');
-        this._name.textContent = group.options[group.selected].name;
+        this._name.textContent = displayOption(group.options[group.selected]);
     }
 }
 

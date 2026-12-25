@@ -18,28 +18,28 @@ import {
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Settings'>
-            <LabelGroup text='View'>
+        <Panel headerText='설정'>
+            <LabelGroup text='보기'>
                 <SelectInput
                     type='number'
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'view' }}
                     value={observer.get('view') ?? 0}
                     options={[
-                        { v: 0, t: 'Effect' },
-                        { v: 1, t: 'Logo Field' },
-                        { v: 2, t: 'Edge Field' }
+                        { v: 0, t: '효과' },
+                        { v: 1, t: '로고 필드' },
+                        { v: 2, t: '가장자리 필드' }
                     ]}
                 />
             </LabelGroup>
-            <LabelGroup text='Animate'>
+            <LabelGroup text='애니메이션 재생'>
                 <BooleanInput
                     type='toggle'
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'animate' }}
                 />
             </LabelGroup>
-            <LabelGroup text='Shine'>
+            <LabelGroup text='광택'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'shine' }}
@@ -48,7 +48,7 @@ export function Controls({ observer }) {
                     precision={2}
                 />
             </LabelGroup>
-            <LabelGroup text='Hue'>
+            <LabelGroup text='색조'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'hue' }}
@@ -57,7 +57,7 @@ export function Controls({ observer }) {
                     precision={0}
                 />
             </LabelGroup>
-            <LabelGroup text='Waves'>
+            <LabelGroup text='파도'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'waves' }}

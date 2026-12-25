@@ -1,7 +1,7 @@
 // @config
 //
-// A gaussian splat encased in a solid glass shape, cropped to the shape and refracted (with
-// chromatic dispersion) through its surface.
+// 가우시안 스플랫을 입체 유리 내부에 가두고 유리 모양에 맞춰 자릅니다. 유리 표면을 지나면서 빛이 굴절하고 색이 분산됩니다.
+//
 //
 // @credit
 // title: Knock Community Hall

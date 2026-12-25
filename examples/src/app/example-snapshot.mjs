@@ -10,14 +10,18 @@
  * @property {{ title: string, author: string, source?: string, license?: string }[]} credits - Parsed @credit attribution.
  */
 
-/** @type {(() => ExampleSnapshot) | null} */
+/** @type {(() => ExampleSnapshot | null) | null} */
 let provider = null;
 
+export const EXAMPLE_SNAPSHOT_READY = 'exampleSnapshotReady';
+export const notifyExampleSnapshot = () => window.dispatchEvent(new Event(EXAMPLE_SNAPSHOT_READY));
+
 /**
- * @param {(() => ExampleSnapshot) | null} fn - Snapshot accessor, or null to clear.
+ * @param {(() => ExampleSnapshot | null) | null} fn - Snapshot accessor, or null to clear.
  */
 export const setExampleSnapshotProvider = (fn) => {
     provider = fn;
+    notifyExampleSnapshot();
 };
 
 /**

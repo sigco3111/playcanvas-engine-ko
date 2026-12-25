@@ -1,6 +1,6 @@
 // @config
 //
-// This example demonstrates how to customize the shader handling the instancing of a StandardMaterial.
+// `StandardMaterial`에서 인스턴싱을 처리하는 셰이더를 사용자 정의합니다.
 
 import {
     AppBase,

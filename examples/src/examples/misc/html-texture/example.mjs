@@ -1,9 +1,6 @@
 // @config
 //
-// Renders live HTML content directly as a GPU texture via the
-// {accent:HTML-in-Canvas} API, supported on both {accent:WebGL} and
-// {accent:WebGPU}. Includes animated CSS gradients, text glow, and a pulsing
-// circle — all driven by standard CSS.
+// {accent:WebGL}과 {accent:WebGPU}에서 {accent:HTML-in-Canvas} API로 실행 중인 HTML을 GPU 텍스처에 직접 그립니다. 움직이는 그라데이션, 빛나는 글자, 맥박처럼 깜박이는 원 모두 표준 CSS로 구현했습니다.
 
 //
 // This example demonstrates the HTML-in-Canvas API: a styled HTML element with
@@ -83,6 +80,11 @@ window.addEventListener('resize', resize);
 // Create an HTML element to use as texture source. It must be a child of the
 // canvas and have the 'drawable' attribute to be drawn into the texture.
 // The 'inert' attribute prevents hit testing on the element.
+const koreanFont = new FontFace('PlayCanvas Texture Korean', "url('./assets/fonts/NotoSansKR.woff2')", { weight: '100 900' });
+document.fonts.add(koreanFont);
+await koreanFont.load().catch(() => null);
+app.on('destroy', () => document.fonts.delete(koreanFont));
+
 const htmlElement = document.createElement('div');
 htmlElement.setAttribute('drawable', '');
 htmlElement.setAttribute('inert', '');
@@ -95,7 +97,7 @@ htmlElement.style.background =
 htmlElement.style.backgroundSize = '400% 400%';
 htmlElement.style.animation = 'gradient-shift 4s ease infinite';
 htmlElement.style.borderRadius = '0';
-htmlElement.style.fontFamily = 'Arial, sans-serif';
+htmlElement.style.fontFamily = "'PlayCanvas Texture Korean', Arial, sans-serif";
 htmlElement.style.fontSize = '24px';
 htmlElement.style.color = 'white';
 htmlElement.style.textAlign = 'center';
@@ -104,8 +106,8 @@ htmlElement.style.flexDirection = 'column';
 htmlElement.style.justifyContent = 'center';
 htmlElement.style.alignItems = 'center';
 htmlElement.innerHTML = `
-    <h1 style="margin: 0 0 20px 0; animation: glow 3s ease-in-out infinite;">HTML in Canvas!</h1>
-    <p style="margin: 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">This texture is rendered live from HTML</p>
+    <h1 style="margin: 0 0 20px 0; animation: glow 3s ease-in-out infinite;">캔버스 속 HTML</h1>
+    <p style="margin: 0; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">HTML을 실시간으로 텍스처에 그립니다.</p>
     <div style="margin-top: 20px; width: 50px; height: 50px; border-radius: 50%; animation: pulse 2s infinite;"></div>
 `;
 
@@ -157,17 +159,17 @@ const createFallbackTexture = () => {
     ctx.fillRect(0, 0, 512, 512);
 
     ctx.fillStyle = 'white';
-    ctx.font = 'bold 36px Arial';
+    ctx.font = "bold 36px 'PlayCanvas Texture Korean', Arial";
     ctx.textAlign = 'center';
     ctx.shadowColor = 'rgba(0,0,0,0.5)';
     ctx.shadowBlur = 4;
     ctx.shadowOffsetX = 2;
     ctx.shadowOffsetY = 2;
-    ctx.fillText('HTML in Canvas!', 256, 180);
+    ctx.fillText('캔버스 속 HTML', 256, 180);
 
-    ctx.font = '20px Arial';
-    ctx.fillText('(Canvas Fallback)', 256, 220);
-    ctx.fillText('HTML-in-Canvas not available', 256, 260);
+    ctx.font = "20px 'PlayCanvas Texture Korean', Arial";
+    ctx.fillText('(캔버스 대체 화면)', 256, 220);
+    ctx.fillText('HTML-in-Canvas를 지원하지 않습니다.', 256, 260);
 
     ctx.beginPath();
     ctx.arc(256, 320, 25, 0, 2 * Math.PI);

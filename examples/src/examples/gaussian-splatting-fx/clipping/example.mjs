@@ -1,9 +1,7 @@
 // @config
 //
-// Demonstrates clipping gaussian splats by an animated world-space box, using custom varying
-// streams: the vertex stage customization classifies each splat against the box once per splat,
-// clipping splats fully inside and passing a flag to the fragment stage as a custom varying.
-// Only splats intersecting the box surface pay for the per-pixel clipping test.
+// 애니메이션으로 움직이는 월드 공간 상자에 맞춰 가우시안 스플랫을 클리핑합니다. 정점 단계에서 스플랫 하나당 상자 포함 여부를 한 번 계산해 완전히 안에 든 스플랫을 자릅니다. 사용자 정의 varying으로 프래그먼트 단계에 상태 플래그를 전달하므로 상자 표면과 교차하는 스플랫만 픽셀마다 클리핑을 검사합니다.
+//
 //
 // @credit
 // title: PLAYBOT

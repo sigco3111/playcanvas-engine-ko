@@ -145,7 +145,7 @@ const assets = {
         { url: './assets/cubemaps/xr-terrace-env-atlas.png' },
         { type: TEXTURETYPE_RGBP, mipmaps: false }
     ),
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
     click: new Asset('click', 'audio', { url: './assets/sounds/click.mp3' }),
     buttonTexture: new Asset('button', 'texture', { url: './assets/ui/menu-button.png' }, { srgb: true })
 };
@@ -269,13 +269,13 @@ const TURNS = ['snap', 'smooth', 'none'];
  * @param {boolean} on - Whether it is on.
  * @returns {string} ON or OFF.
  */
-const onOff = (on) => (on ? 'ON' : 'OFF');
+const onOff = (on) => (on ? '켜짐' : '꺼짐');
 
 /**
  * @param {string} turn - How the right thumbstick turns you: 'snap', 'smooth' or 'none'.
  * @returns {string} What the menu shows for it.
  */
-const turnLabel = (turn) => (turn === 'snap' ? 'SNAP' : turn === 'smooth' ? 'SMOOTH' : 'OFF');
+const turnLabel = (turn) => (turn === 'snap' ? '단계 회전' : turn === 'smooth' ? '부드러운 회전' : '꺼짐');
 
 // In VR, the menu shows on your left hand: press X on the left controller, or turn your left palm
 // toward you. Point at it and pull the trigger, or touch it with a finger.
@@ -290,15 +290,15 @@ const xrMenu = /** @type {XrMenu} */ (
     menu.script.create(XrMenu, {
         properties: {
             menuItems: [
-                { label: 'TELEPORT', eventName: 'menu:teleport' },
-                { type: 'number', label: 'MOVE', value: '', decEvent: 'menu:slower', incEvent: 'menu:faster' },
-                { label: 'TURN', eventName: 'menu:turn' },
-                { label: 'FOLLOW GROUND', eventName: 'menu:ground' },
-                { label: 'SNAP UP AND DOWN', eventName: 'menu:vertical' },
-                { label: 'BACK TO START', eventName: 'menu:start' },
-                { label: 'EXIT VR', eventName: 'menu:exit' }
+                { label: '순간 이동', eventName: 'menu:teleport' },
+                { type: 'number', label: '이동', value: '', decEvent: 'menu:slower', incEvent: 'menu:faster' },
+                { label: '회전', eventName: 'menu:turn' },
+                { label: '지면 따라가기', eventName: 'menu:ground' },
+                { label: '위아래 단계 이동', eventName: 'menu:vertical' },
+                { label: '시작점으로 돌아가기', eventName: 'menu:start' },
+                { label: 'VR 종료', eventName: 'menu:exit' }
             ],
-            // wide enough for the longest label, SNAP UP AND DOWN: OFF, at full size
+            // wide enough for the longest label, 위아래 단계 이동: OFF, at full size
             buttonWidth: 0.11,
             clickSound: assets.click,
             fontAsset: assets.font,
@@ -317,11 +317,11 @@ const apply = () => {
     navigation.followGround = data.get('data.followGround');
     navigation.enableSnapVertical = data.get('data.snapVertical');
 
-    xrMenu.setItemLabel(MENU_TELEPORT, `TELEPORT: ${onOff(navigation.enableTeleport)}`);
-    xrMenu.setItemValue(MENU_SPEED, speed > 0 ? `${speed} M/S` : 'OFF');
-    xrMenu.setItemLabel(MENU_TURN, `TURN: ${turnLabel(navigation.turnMode)}`);
-    xrMenu.setItemLabel(MENU_GROUND, `FOLLOW GROUND: ${onOff(navigation.followGround)}`);
-    xrMenu.setItemLabel(MENU_VERTICAL, `SNAP UP AND DOWN: ${onOff(navigation.enableSnapVertical)}`);
+    xrMenu.setItemLabel(MENU_TELEPORT, `순간 이동: ${onOff(navigation.enableTeleport)}`);
+    xrMenu.setItemValue(MENU_SPEED, speed > 0 ? `${speed} M/S` : '꺼짐');
+    xrMenu.setItemLabel(MENU_TURN, `회전: ${turnLabel(navigation.turnMode)}`);
+    xrMenu.setItemLabel(MENU_GROUND, `지면 따라가기: ${onOff(navigation.followGround)}`);
+    xrMenu.setItemLabel(MENU_VERTICAL, `위아래 단계 이동: ${onOff(navigation.enableSnapVertical)}`);
 };
 data.on('*:set', apply);
 data.set('data', {
@@ -359,8 +359,8 @@ if (app.xr.supported) {
         button.disabled = !available();
         message(
             available()
-                ? 'In VR, press X on the left controller, or turn your left palm toward you, for the settings.'
-                : 'Immersive VR is not available. Open this page in the browser of a VR headset.'
+                ? 'VR에서 왼쪽 컨트롤러의 X를 누르거나 왼손 손바닥을 자신 쪽으로 돌리면 설정이 열립니다.'
+                : '몰입형 VR을 사용할 수 없습니다. VR 헤드셋 브라우저로 이 페이지를 여세요.'
         );
     };
 
@@ -372,7 +372,7 @@ if (app.xr.supported) {
         if (!available()) return;
         camera.camera.startXr(XRTYPE_VR, XRSPACE_LOCALFLOOR, {
             callback: (err) => {
-                if (err) message(`Immersive VR failed to start: ${err.message}`);
+                if (err) message(`몰입형 VR을 시작하지 못했습니다: ${err.message}`);
             }
         });
     });
@@ -391,5 +391,5 @@ if (app.xr.supported) {
         }
     });
 } else {
-    message('This browser does not support WebXR.');
+    message('이 브라우저는 WebXR을 지원하지 않습니다.');
 }

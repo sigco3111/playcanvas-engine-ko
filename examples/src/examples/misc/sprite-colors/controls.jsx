@@ -18,8 +18,8 @@ import {
  */
 export function Controls({ observer }) {
     return (
-        <Panel headerText='Chromatic currents'>
-            <LabelGroup text='Jellyfish'>
+        <Panel headerText='색이 흐르는 바다'>
+            <LabelGroup text='해파리'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.count' }}
@@ -28,7 +28,7 @@ export function Controls({ observer }) {
                     precision={0}
                 />
             </LabelGroup>
-            <LabelGroup text='Speed'>
+            <LabelGroup text='속도'>
                 <SliderInput
                     binding={new BindingTwoWay()}
                     link={{ observer, path: 'settings.speed' }}
@@ -37,8 +37,8 @@ export function Controls({ observer }) {
                     precision={2}
                 />
             </LabelGroup>
-            {['motion', 'colors', 'opacity', 'animation'].map((name) => (
-                <LabelGroup key={name} text={name.charAt(0).toUpperCase() + name.slice(1)}>
+            {[['motion', '움직임'], ['colors', '색상'], ['opacity', '불투명도'], ['animation', '애니메이션']].map(([name, label]) => (
+                <LabelGroup key={name} text={label}>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -46,7 +46,7 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             ))}
-            <Label text='One atlas. Independent sprite colors.' />
+            <Label text='아틀라스 하나로 스프라이트 색상을 따로 제어합니다.' />
         </Panel>
     );
 }

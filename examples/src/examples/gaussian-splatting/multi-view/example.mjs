@@ -1,7 +1,6 @@
 // @config
 //
-// Renders Gaussian Splats from multiple camera viewports simultaneously with different projection
-// types.
+// 서로 다른 투영 방식을 쓰는 여러 카메라 뷰포트에서 가우시안 스플랫을 동시에 그립니다.
 
 import {
     AppBase,

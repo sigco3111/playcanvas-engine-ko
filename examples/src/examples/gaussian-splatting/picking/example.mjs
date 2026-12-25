@@ -1,6 +1,6 @@
 // @config
 //
-// This example shows how to use the Picker to pick GSplat objects in the scene.
+// `Picker`를 사용해 장면 속 `GSplat` 객체를 선택하는 방법을 보여 줍니다.
 
 import {
     AppBase,

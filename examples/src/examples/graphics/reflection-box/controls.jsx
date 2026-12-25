@@ -45,40 +45,40 @@ export function Controls({ observer }) {
 
     return (
         <>
-            <Panel headerText='Reflections'>
-                <LabelGroup text='Enabled'>{toggle('reflections.enabled')}</LabelGroup>
-                <LabelGroup text='Update'>
+            <Panel headerText='반사'>
+                <LabelGroup text='활성화'>{toggle('reflections.enabled')}</LabelGroup>
+                <LabelGroup text='갱신'>
                     <SelectInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.reflections.updateFrequency' }}
                         type='number'
                         options={[
-                            { v: 0, t: 'Once' },
-                            { v: 1, t: 'Every frame' },
-                            { v: 10, t: 'Every 10 frames' },
-                            { v: 30, t: 'Every 30 frames' }
+                            { v: 0, t: '한 번' },
+                            { v: 1, t: '매 프레임' },
+                            { v: 10, t: '10프레임마다' },
+                            { v: 30, t: '30프레임마다' }
                         ]}
                     />
                 </LabelGroup>
-                <LabelGroup text='Box Projection'>{toggle('reflections.boxProjection')}</LabelGroup>
-                <LabelGroup text='Reflectivity'>{slider('reflections.reflectivity')}</LabelGroup>
-                <LabelGroup text='Show Cubemap'>{toggle('reflections.showCubemap')}</LabelGroup>
+                <LabelGroup text='상자 투영'>{toggle('reflections.boxProjection')}</LabelGroup>
+                <LabelGroup text='반사율'>{slider('reflections.reflectivity')}</LabelGroup>
+                <LabelGroup text='큐브맵 표시'>{toggle('reflections.showCubemap')}</LabelGroup>
             </Panel>
-            <Panel headerText='Material'>
-                <LabelGroup text='Floor Roughness'>{slider('material.floorRoughness')}</LabelGroup>
-                <LabelGroup text='Floor Metalness'>{slider('material.floorMetalness')}</LabelGroup>
-                <LabelGroup text='Sphere Roughness'>
+            <Panel headerText='머티리얼'>
+                <LabelGroup text='바닥 거칠기'>{slider('material.floorRoughness')}</LabelGroup>
+                <LabelGroup text='바닥 금속성'>{slider('material.floorMetalness')}</LabelGroup>
+                <LabelGroup text='구 거칠기'>
                     {slider('material.sphereRoughness')}
                 </LabelGroup>
-                <LabelGroup text='Sphere Metalness'>
+                <LabelGroup text='구 금속성'>
                     {slider('material.sphereMetalness')}
                 </LabelGroup>
-                <LabelGroup text='Sphere Bumpiness'>
+                <LabelGroup text='구 요철 강도'>
                     {slider('material.sphereBumpiness')}
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Scene'>
-                <LabelGroup text='Animate'>{toggle('scene.animate')}</LabelGroup>
+            <Panel headerText='장면'>
+                <LabelGroup text='애니메이션 재생'>{toggle('scene.animate')}</LabelGroup>
             </Panel>
         </>
     );

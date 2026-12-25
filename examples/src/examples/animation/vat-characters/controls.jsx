@@ -37,29 +37,29 @@ export function Controls({ observer }) {
 
     return (
         <>
-            <Panel headerText='Characters'>
-                <LabelGroup text='Mode'>
+            <Panel headerText='캐릭터'>
+                <LabelGroup text='모드'>
                     <SelectInput
                         options={[
-                            { v: 'single', t: 'Single' },
-                            { v: 'crowd', t: 'Crowd' }
+                            { v: 'single', t: '단일' },
+                            { v: 'crowd', t: '군중' }
                         ]}
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.mode' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Material'>
+                <LabelGroup text='머티리얼'>
                     <SelectInput
                         options={[
-                            { v: 'shader', t: 'Shader' },
-                            { v: 'standard', t: 'Standard' }
+                            { v: 'shader', t: '셰이더' },
+                            { v: 'standard', t: '표준' }
                         ]}
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.material' }}
                     />
                 </LabelGroup>
                 {mode === 'single' && (
-                    <LabelGroup text='Animation'>
+                    <LabelGroup text='애니메이션'>
                         <SelectInput
                             key={names.join('|')}
                             type='number'
@@ -70,7 +70,7 @@ export function Controls({ observer }) {
                     </LabelGroup>
                 )}
                 {mode === 'single' && (
-                    <LabelGroup text='Speed'>
+                    <LabelGroup text='속도'>
                         <SliderInput
                             binding={new BindingTwoWay()}
                             link={{ observer, path: 'data.speed' }}
@@ -81,7 +81,7 @@ export function Controls({ observer }) {
                     </LabelGroup>
                 )}
                 {mode === 'crowd' && (
-                    <LabelGroup text='Count'>
+                    <LabelGroup text='개수'>
                         <SliderInput
                             binding={new BindingTwoWay()}
                             link={{ observer, path: 'data.count' }}
@@ -92,7 +92,7 @@ export function Controls({ observer }) {
                         />
                     </LabelGroup>
                 )}
-                <LabelGroup text='Shadows'>
+                <LabelGroup text='그림자'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -100,8 +100,8 @@ export function Controls({ observer }) {
                     />
                 </LabelGroup>
             </Panel>
-            <Panel headerText='Convert GLB' collapsible collapsed>
-                <LabelGroup text='Sample FPS'>
+            <Panel headerText='GLB 변환' collapsible collapsed>
+                <LabelGroup text='샘플링 FPS'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.fps' }}
@@ -111,7 +111,7 @@ export function Controls({ observer }) {
                         step={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Embed texture'>
+                <LabelGroup text='텍스처 포함'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
@@ -131,9 +131,9 @@ export function Controls({ observer }) {
                         event.target.value = '';
                     }}
                 />
-                <Button text='Pick GLB...' onClick={() => fileInput.current?.click()} />
-                <Button text='Save VAT' onClick={() => observer.emit('vat:save')} />
-                <LabelGroup text='Status'>
+                <Button text='GLB 선택…' onClick={() => fileInput.current?.click()} />
+                <Button text='VAT 저장' onClick={() => observer.emit('vat:save')} />
+                <LabelGroup text='상태'>
                     <Label
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'data.status' }}

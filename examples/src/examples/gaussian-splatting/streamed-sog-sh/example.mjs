@@ -1,6 +1,7 @@
 // @config
 //
-// Demonstrates LOD streaming combined with spherical harmonics for view-dependent effects.
+// LOD 스트리밍과 구면 조화 함수를 결합해 시점에 따라 달라지는 효과를 냅니다.
+//
 //
 // @credit
 // title: Skatepark

@@ -4,6 +4,7 @@ import { Button, Container, Panel } from '@playcanvas/pcui/react';
 import { CodeEditorBase, getShowMinimap } from './CodeEditorBase.mjs';
 import { getFirstExample } from '../../categories.mjs';
 import { downloadExampleProject } from '../../download-project.mjs';
+import { EXAMPLE_SNAPSHOT_READY, getExampleSnapshot } from '../../example-snapshot.mjs';
 import { iframe } from '../../iframe.mjs';
 import { jsx } from '../../jsx.mjs';
 import { assetPath, scriptsPath } from '../../paths.mjs';
@@ -134,8 +135,10 @@ class CodeEditorDesktop extends CodeEditorBase {
         this._onDownload = this._onDownload.bind(this);
     }
 
+    _updateDownloadState = () => this.setState({ canDownload: !!getExampleSnapshot() });
+
     async _onDownload() {
-        if (this.state.downloading) {
+        if (this.state.downloading || !getExampleSnapshot()) {
             return;
         }
         this.setState({ downloading: true });
@@ -246,6 +249,8 @@ class CodeEditorDesktop extends CodeEditorBase {
 
     componentDidMount() {
         super.componentDidMount();
+        window.addEventListener(EXAMPLE_SNAPSHOT_READY, this._updateDownloadState);
+        this._updateDownloadState();
         window.addEventListener('exampleHotReload', this._handleExampleHotReload);
         window.addEventListener('exampleError', this._handleExampleError);
         window.addEventListener('requestedFiles', this._handleRequestedFiles);
@@ -255,6 +260,7 @@ class CodeEditorDesktop extends CodeEditorBase {
 
     componentWillUnmount() {
         super.componentWillUnmount();
+        window.removeEventListener(EXAMPLE_SNAPSHOT_READY, this._updateDownloadState);
         window.removeEventListener('exampleHotReload', this._handleExampleHotReload);
         window.removeEventListener('exampleError', this._handleExampleError);
         window.removeEventListener('requestedFiles', this._handleRequestedFiles);
@@ -513,7 +519,7 @@ class CodeEditorDesktop extends CodeEditorBase {
         // Toggling minimap is only six key strokes: F1 mini enter (even "F1 mi enter" works)
         editor.addAction({
             id: 'view-toggle-minimap',
-            label: 'View: Toggle Minimap',
+            label: '보기: 미니맵 표시 전환',
             contextMenuOrder: 1.5,
             run: () => {
                 const showMinimap = !getShowMinimap();
@@ -605,7 +611,7 @@ class CodeEditorDesktop extends CodeEditorBase {
             const [, category, example] = getHashPath().split('/');
             path = `examples/src/examples/${category}/${example || getFirstExample(category)}/${selectedFile}`;
         }
-        const label = `View ${name} on GitHub`;
+        const label = `GitHub에서 ${name} 보기`;
         return jsx('a', {
             key: 'github-link',
             className: 'pcui-button code-editor-tab-github',
@@ -661,7 +667,7 @@ class CodeEditorDesktop extends CodeEditorBase {
                 },
                 readOnly: !!selectedScript,
                 readOnlyMessage: {
-                    value: 'Scripts used by the example are read-only.'
+                    value: '예제에서 불러온 스크립트는 읽기 전용입니다.'
                 },
                 minimap: {
                     enabled: showMinimap
@@ -678,7 +684,7 @@ class CodeEditorDesktop extends CodeEditorBase {
         return jsx(
             Panel,
             {
-                headerText: 'Code',
+                headerText: '코드',
                 headerSize: 44,
                 id: 'codePane',
                 class: this._codePaneCollapsed ? 'collapsed' : undefined,
@@ -703,8 +709,8 @@ class CodeEditorDesktop extends CodeEditorBase {
                         type: 'button',
                         id: 'play-button',
                         className: 'pcui-button',
-                        'data-tip': 'Reload example',
-                        'aria-label': 'Reload example',
+                        'data-tip': '예제 다시 실행',
+                        'aria-label': '예제 다시 실행',
                         onClick: () => iframe.fire('hotReload')
                     }, jsx('svg', {
                         viewBox: '0 0 24 24',
@@ -722,9 +728,9 @@ class CodeEditorDesktop extends CodeEditorBase {
                     jsx('button', {
                         type: 'button',
                         className: 'pcui-button',
-                        'data-tip': this.state.downloading ? 'Preparing download…' : 'Download as a Vite project (.zip)',
-                        'aria-label': 'Download as a Vite project (.zip)',
-                        disabled: this.state.downloading,
+                        'data-tip': this.state.downloading ? '다운로드 준비 중…' : this.state.canDownload ? 'Vite 프로젝트(.zip) 다운로드' : '예제 로드 중…',
+                        'aria-label': 'Vite 프로젝트(.zip) 다운로드',
+                        disabled: this.state.downloading || !this.state.canDownload,
                         onClick: this._onDownload
                     }, jsx('svg', {
                         viewBox: '0 0 24 24',

@@ -1,7 +1,6 @@
 // @config
 //
-// This example demonstrates anisotropy on a disc model. It showcases the rendering of anisotropic
-// highlights and material properties.
+// 원판 모델의 이방성 반사를 시연합니다. 이방성 하이라이트와 머티리얼 속성이 어떻게 표현되는지 보여 줍니다.
 
 import {
     AppBase,

@@ -18,8 +18,8 @@ import {
 export function Controls({ observer }) {
     return (
         <>
-            <Panel headerText='Settings'>
-                <LabelGroup text='Lifetime'>
+            <Panel headerText='설정'>
+                <LabelGroup text='수명'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.lifetime' }}
@@ -28,7 +28,7 @@ export function Controls({ observer }) {
                         precision={1}
                     />
                 </LabelGroup>
-                <LabelGroup text='Num Particles'>
+                <LabelGroup text='파티클 수'>
                     <SliderInput
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.numParticles' }}
@@ -37,28 +37,28 @@ export function Controls({ observer }) {
                         precision={0}
                     />
                 </LabelGroup>
-                <LabelGroup text='Enabled'>
+                <LabelGroup text='활성화'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.enabled' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Lighting'>
+                <LabelGroup text='조명'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.lighting' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Align To Motion'>
+                <LabelGroup text='이동 방향에 맞추기'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}
                         link={{ observer, path: 'settings.alignToMotion' }}
                     />
                 </LabelGroup>
-                <LabelGroup text='Textured'>
+                <LabelGroup text='텍스처 사용'>
                     <BooleanInput
                         type='toggle'
                         binding={new BindingTwoWay()}

@@ -1,10 +1,8 @@
 // @config
 //
-// A little platformer drawn from one **TexturePacker** sprite sheet. The texture atlas loads the
-// sheet's JSON, with each frame's pivot and the platform's 9-slice borders, and the frame names
-// give the slime and coins their animation clips. Collect all twelve coins.
+// **TexturePacker** 스프라이트 시트 한 장으로 그린 작은 플랫폼 게임입니다. 텍스처 아틀라스에서 각 프레임의 피벗과 플랫폼의 나인 슬라이스 경계가 들어 있는 시트 JSON을 읽습니다. 프레임 이름을 바탕으로 슬라임과 동전의 애니메이션 클립을 만듭니다. 동전 12개를 모두 모아 보세요.
 //
-// `←` `→` Hop · `Space` Jump
+// `←` `→` 좌우 이동 · `Space` 점프
 
 import {
     AppBase,

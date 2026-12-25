@@ -1,11 +1,6 @@
 // @config
 //
-// Generates the textures of a material on the GPU, using two render passes which are not attached
-// to any camera. The first pass renders an animated pattern into a texture, storing its color, and
-// its height in the alpha channel. The second pass renders a normal map from that height. The
-// passes render from the `prerender` event, before the cameras render the scene - every frame
-// while animating, and otherwise only when a setting changes. The mipmaps of both textures are
-// regenerated each time they are rendered.
+// 카메라에 연결되지 않은 렌더 패스 두 개로 GPU에서 머티리얼 텍스처를 만듭니다. 첫 번째 패스는 움직이는 무늬를 텍스처에 그리고 색을 RGB에, 높이를 알파 채널에 저장합니다. 두 번째 패스는 그 높이로 노멀 맵을 만듭니다. 패스는 카메라가 장면을 그리기 전 `prerender` 이벤트에서 실행합니다. 움직이는 중에는 매 프레임, 멈춰 있을 때는 설정이 바뀔 때만 실행합니다. 두 텍스처를 다시 그릴 때마다 밉맵도 다시 만듭니다.
 
 import {
     ADDRESS_REPEAT,

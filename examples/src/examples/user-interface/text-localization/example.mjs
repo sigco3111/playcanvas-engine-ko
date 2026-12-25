@@ -1,8 +1,6 @@
 // @config
 //
-// A shop card in four languages. Text elements with a localization **key** show the message of
-// the current locale. A message with a number picks its plural form with `getPluralText`, the
-// price is formatted for the locale, and *Français* asks for fr-CA, which falls back to fr-FR.
+// 다섯 가지 언어를 표시하는 상점 카드입니다. 번역 **키**가 있는 텍스트 요소는 현재 로캘의 문구를 보여 줍니다. 숫자가 포함된 문장은 `getPluralText`로 복수형을 고르고, 가격은 로캘에 맞게 표시합니다. *Français*를 선택하면 `fr-CA`를 요청하며, 이를 지원하지 않으면 `fr-FR`을 표시합니다.
 
 import {
     AppBase,
@@ -39,8 +37,8 @@ const canvas = /** @type {HTMLCanvasElement} */ (document.getElementById('applic
 window.focus();
 
 const assets = {
-    font: new Asset('font', 'font', { url: './assets/fonts/roboto-regular.json' }),
-    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-bold.json' }),
+    font: new Asset('font', 'font', { url: './assets/fonts/roboto-hangul-regular.json' }),
+    bold: new Asset('bold', 'font', { url: './assets/fonts/roboto-hangul-bold.json' }),
     ui: new Asset('ui', 'textureatlas', { url: './assets/ui/ui-atlas.png' }, uiAtlasData)
 };
 
@@ -178,6 +176,7 @@ buy.findByName('chosen').enabled = false;
 
 // The locales of the language buttons. There is no data for fr-CA, so it uses fr-FR
 const languages = [
+    ['한국어', 'ko-KR'],
     ['English', 'en-US'],
     ['Français', 'fr-CA'],
     ['Español', 'es-ES'],
@@ -192,7 +191,7 @@ const languages = [
 const caption = createElement(screen, 'caption', { type: ELEMENTTYPE_TEXT, fontSize: 22, color: MUTED });
 
 // Everything that isn't a localized text element is updated from the locale's change event
-const currencies = { 'en-US': 'USD', 'fr-FR': 'EUR', 'es-ES': 'EUR', 'pl-PL': 'PLN' };
+const currencies = { 'ko-KR': 'KRW', 'en-US': 'USD', 'fr-FR': 'EUR', 'es-ES': 'EUR', 'pl-PL': 'PLN' };
 const refresh = () => {
     const locale = app.i18n.locale;
     const available = app.i18n.findAvailableLocale(locale);
@@ -200,12 +199,13 @@ const refresh = () => {
     price.element.text = new Intl.NumberFormat(locale, { style: 'currency', currency: currencies[available] }).format(
         0.99
     );
-    caption.element.text = available === locale ? `Locale ${locale}` : `Locale ${locale}, using ${available}`;
+    caption.element.text = available === locale ? `로캘: ${locale}` : `요청: ${locale} · 적용: ${available}`;
     languages.forEach(({ button, locale: l }) => {
         button.findByName('chosen').enabled = l === locale;
     });
 };
 app.i18n.on('change', refresh);
+app.i18n.locale = 'ko-KR';
 refresh();
 
 buy.button.on('click', () => {
@@ -213,17 +213,17 @@ buy.button.on('click', () => {
     refresh();
 });
 
-// The language buttons in a row, on landscape canvases, and two rows on portrait ones
+// The language buttons in a row, on landscape canvases, and three rows on portrait ones
 const layout = () => {
     const portrait = device.height > device.width;
     const reference = portrait ? new Vec2(540, 960) : new Vec2(1280, 720);
     screen.screen.referenceResolution = reference;
     screen.screen.scaleBlend = device.width / reference.x > device.height / reference.y ? 1 : 0;
     languages.forEach(({ button }, i) => {
-        const x = portrait ? ((i % 2) - 0.5) * 170 : (i - 1.5) * 170;
+        const x = portrait ? (i === languages.length - 1 ? 0 : ((i % 2) - 0.5) * 170) : (i - (languages.length - 1) / 2) * 170;
         button.setLocalPosition(x, portrait ? -180 - Math.floor(i / 2) * 76 : -190, 0);
     });
-    caption.setLocalPosition(0, portrait ? -350 : -260, 0);
+    caption.setLocalPosition(0, portrait ? -420 : -260, 0);
 };
 device.on('resizecanvas', layout);
 layout();

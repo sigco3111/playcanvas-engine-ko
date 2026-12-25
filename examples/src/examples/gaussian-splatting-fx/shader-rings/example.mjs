@@ -1,8 +1,6 @@
 // @config
 //
-// This example demonstrates per-pixel customization of gaussian splat rendering using the
-// gsplatModifyPS shader chunk. Each splat is rendered as a ring of its own color, with an
-// adjustable ring width and a time based highlight pulse.
+// `gsplatModifyPS` 셰이더 청크로 가우시안 스플랫의 렌더링을 픽셀 단위로 바꿉니다. 각 스플랫을 고유한 색의 고리로 그립니다. 고리 두께를 조절할 수 있고 시간이 지나면서 빛의 세기가 변화합니다.
 
 import {
     AppBase,

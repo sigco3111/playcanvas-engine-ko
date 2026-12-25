@@ -1,8 +1,6 @@
 // @config
 //
-// Animate a globe-scale network of thick, blooming, world-width WideLines. Connections travel
-// between cities and launch towards a new destination on arrival, while every line shares one
-// instanced draw.
+// 지구 전체를 가로지르는 굵은 `WideLine` 네트워크를 그립니다. 선은 월드 공간 단위의 두께와 블룸을 사용합니다. 연결이 도시에 도착하면 새 목적지를 향해 출발합니다. 모든 선은 인스턴싱 드로우 한 번으로 처리합니다.
 
 import {
     AppBase,

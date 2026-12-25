@@ -1,7 +1,6 @@
 // @config
 //
-// Every shape a WireRenderer can draw, animated. Sizes, colors, orientations and tessellation are
-// driven per cell, so each shape is shown across the range of values it accepts.
+// `WireRenderer`가 그릴 수 있는 모든 도형에 애니메이션을 적용합니다. 칸마다 크기, 색상, 방향, 테셀레이션 값이 달라 각 도형에 사용할 수 있는 값의 범위를 볼 수 있습니다.
 
 import {
     AppBase,
