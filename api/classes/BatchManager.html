@@ -1,0 +1,271 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>BatchManager | PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 엔진 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">BatchManager</a></li></ul>
+<h1>클래스 BatchManager</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>여러 메시 인스턴스를 하나로 묶어 성능을 높입니다.</p>
+</div></section><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/batching/batch-manager.js#L66">scene/batching/batch-manager.js:66</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">둘러보기</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="생성자">생성자<a href="#생성자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#constructor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="메소드">메소드<a href="#메소드" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#addgroup" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>Group</span></a>
+<a href="#create" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>create</span></a>
+<a href="#generate" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>generate</span></a>
+<a href="#getgroupbyid" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Group<wbr/>By<wbr/>Id</span></a>
+<a href="#getgroupbyname" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Group<wbr/>By<wbr/>Name</span></a>
+<a href="#markgroupdirty" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>mark<wbr/>Group<wbr/>Dirty</span></a>
+<a href="#prepare" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>prepare</span></a>
+<a href="#removegroup" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Group</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="생성자-1">생성자<a href="#생성자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructorbatchmanager"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">BatchManager</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">device</span><span class="tsd-signature-symbol">:</span> <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">root</span><span class="tsd-signature-symbol">:</span> <a href="Entity.html" class="tsd-signature-type tsd-kind-class">Entity</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">scene</span><span class="tsd-signature-symbol">:</span> <a href="Scene.html" class="tsd-signature-type tsd-kind-class">Scene</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">BatchManager</a><a href="#constructorbatchmanager" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>새 BatchManager 인스턴스를 만듭니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">device</span>: <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a></span>
+<div class="tsd-comment tsd-typography"><p>배치 관리자가 사용하는 그래픽 장치입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">root</span>: <a href="Entity.html" class="tsd-signature-type tsd-kind-class">Entity</a></span>
+<div class="tsd-comment tsd-typography"><p>배치된 모델이 추가되는 엔티티입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">scene</span>: <a href="Scene.html" class="tsd-signature-type tsd-kind-class">Scene</a></span>
+<div class="tsd-comment tsd-typography"><p>배치 관리자가 영향을 주는 씬입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">BatchManager</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/batching/batch-manager.js#L74">scene/batching/batch-manager.js:74</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="메소드-1">메소드<a href="#메소드-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="addgroup"><span>add<wbr/>Group</span><a href="#addgroup" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="addgroup-1"><span class="tsd-kind-call-signature">addGroup</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">dynamic</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">maxAabbSize</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">id</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">layers</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="BatchGroup.html" class="tsd-signature-type tsd-kind-class">BatchGroup</a><a href="#addgroup-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>새 전역 배치 그룹을 추가합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>사용자 지정 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">dynamic</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>이 배치 그룹이 동적입니까? 배치된 뒤에도 객체가 이동, 회전, 스케일됩니까?</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">maxAabbSize</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>배치된 객체를 감싸는 경계 상자의 어느 한 변의 최대 크기입니다. <a href="#prepare" class="tsd-kind-method">prepare</a>는 이 크기를 기준으로 객체를 로컬 그룹으로 나눕니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">id</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>그룹의 고유 ID를 직접 지정할 수 있습니다. 지정하지 않으면 자동으로 만들어집니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">layers</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span></span>
+<div class="tsd-comment tsd-typography"><p>레이어 ID 배열입니다. 선택 사항이며 기본값은 [<a href="../variables/LAYERID_WORLD.html" class="tsd-kind-variable">LAYERID_WORLD</a>]입니다.
+배치 그룹 전체가 이 레이어에 속합니다. 원본 모델의 레이어는 무시됩니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="BatchGroup.html" class="tsd-signature-type tsd-kind-class">BatchGroup</a></h4><p>그룹 객체입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/batching/batch-manager.js#L114">scene/batching/batch-manager.js:114</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="create"><span>create</span><a href="#create" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="create-1"><span class="tsd-kind-call-signature">create</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">meshInstances</span><span class="tsd-signature-symbol">:</span> <a href="MeshInstance.html" class="tsd-signature-type tsd-kind-class">MeshInstance</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">dynamic</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">batchGroupId</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Batch.html" class="tsd-signature-type tsd-kind-class">Batch</a><a href="#create-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>다음으로 준비한 메시 인스턴스 목록을 받아 <a href="#prepare" class="tsd-kind-method">prepare</a>를 거친 결과인 <a href="Batch.html" class="tsd-kind-class">Batch</a> 객체를 반환합니다. 이 메서드는 주어진 모든 메시 인스턴스가 드로 호출 하나로 렌더링될 수 있다고 가정합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">meshInstances</span>: <a href="MeshInstance.html" class="tsd-signature-type tsd-kind-class">MeshInstance</a><span class="tsd-signature-symbol">[]</span></span>
+<div class="tsd-comment tsd-typography"><p>메시 인스턴스의 입력 목록입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">dynamic</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>정적 배치입니까, 동적 배치입니까? 배치된 뒤에도 객체가 변환됩니까?</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">batchGroupId</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>이 배치를 특정 배치 그룹에 연결합니다. 기본 배치에서는 자동으로 처리됩니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Batch.html" class="tsd-signature-type tsd-kind-class">Batch</a></h4><p>결과로 만들어진 배치 객체입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/batching/batch-manager.js#L678">scene/batching/batch-manager.js:678</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="generate"><span>generate</span><a href="#generate" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="generate-1"><span class="tsd-kind-call-signature">generate</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">groupIds</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#generate-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>모든 배치를 파괴하고 씬 모델을 기준으로 새로 만듭니다. 원본 모델은 숨깁니다. 앱을 시작할 때와 모델의 batchGroupIds가 바뀌었을 때 엔진이 자동으로 호출합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">groupIds</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span></span>
+<div class="tsd-comment tsd-typography"><p>갱신할 배치 그룹 ID 배열입니다. 선택 사항이며, 지정하지 않으면 모든 그룹을 갱신합니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/batching/batch-manager.js#L393">scene/batching/batch-manager.js:393</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getgroupbyid"><span>get<wbr/>Group<wbr/>By<wbr/>Id</span><a href="#getgroupbyid" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getgroupbyid-1"><span class="tsd-kind-call-signature">getGroupById</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">id</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="BatchGroup.html" class="tsd-signature-type tsd-kind-class">BatchGroup</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getgroupbyid-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p><a href="BatchGroup.html" class="tsd-kind-class">BatchGroup</a> 객체 중 id가 일치하는 것을 가져옵니다. 없으면 null입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">id</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>배치 그룹의 id입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="BatchGroup.html" class="tsd-signature-type tsd-kind-class">BatchGroup</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>id와 일치하는 배치 그룹이며, 찾지 못하면 null입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/batching/batch-manager.js#L195">scene/batching/batch-manager.js:195</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getgroupbyname"><span>get<wbr/>Group<wbr/>By<wbr/>Name</span><a href="#getgroupbyname" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getgroupbyname-1"><span class="tsd-kind-call-signature">getGroupByName</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="BatchGroup.html" class="tsd-signature-type tsd-kind-class">BatchGroup</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getgroupbyname-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p><a href="BatchGroup.html" class="tsd-kind-class">BatchGroup</a> 객체 중 이름이 일치하는 것을 가져옵니다. 없으면 null입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>이름입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="BatchGroup.html" class="tsd-signature-type tsd-kind-class">BatchGroup</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>이름과 일치하는 배치 그룹이며, 찾지 못하면 null입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/batching/batch-manager.js#L177">scene/batching/batch-manager.js:177</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="markgroupdirty"><span>mark<wbr/>Group<wbr/>Dirty</span><a href="#markgroupdirty" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="markgroupdirty-1"><span class="tsd-kind-call-signature">markGroupDirty</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">id</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#markgroupdirty-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>특정 배치 그룹을 변경된 것으로 표시합니다. 변경된 그룹은 다음 프레임을 렌더링하기 전에 다시 배치됩니다. 참고로 그룹을 다시 배치하는 작업은 비용이 클 수 있습니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">id</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>변경된 것으로 표시할 배치 그룹 ID입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/batching/batch-manager.js#L164">scene/batching/batch-manager.js:164</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="prepare"><span>prepare</span><a href="#prepare" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="prepare-1"><span class="tsd-kind-call-signature">prepare</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">meshInstances</span><span class="tsd-signature-symbol">:</span> <a href="MeshInstance.html" class="tsd-signature-type tsd-kind-class">MeshInstance</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">dynamic</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">maxAabbSize</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">translucent</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="MeshInstance.html" class="tsd-signature-type tsd-kind-class">MeshInstance</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">[]</span><a href="#prepare-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>배치할 메시 인스턴스 목록을 받아 드로 호출마다 하나씩 목록으로 나눕니다. 다음과 같은 경우 입력 목록이 나뉩니다:</p>
+<ul>
+<li>메시 인스턴스가 서로 다른 머티리얼을 사용합니다.</li>
+<li>메시 인스턴스가 서로 다른 매개변수(예: 라이트맵, 정적 라이트)를 가집니다.</li>
+<li>메시 인스턴스가 서로 다른 셰이더 define(그림자 받기, 화면 공간 정렬 여부 등)을 가집니다.</li>
+<li>단일 배치에 버텍스가 너무 많습니다(최대 65535개).</li>
+<li>단일 배치에 인스턴스가 너무 많습니다(하드웨어에 따라 다르며, 저사양에서 128, 고사양에서 1024 정도로 봅니다).</li>
+<li>배치의 경계 상자가 어느 한 축에서 maxAabbSize보다 큽니다.</li>
+<li>메시 인스턴스의 그림자 드리우기(다음 참고: <a href="MeshInstance.html#castshadows" class="tsd-kind-property">MeshInstance#castShadows</a>) 또는 방향성 그림자 캐스케이드 마스크(다음 참고: <a href="MeshInstance.html#shadowcascademask" class="tsd-kind-property">MeshInstance#shadowCascadeMask</a>).</li>
+</ul>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">meshInstances</span>: <a href="MeshInstance.html" class="tsd-signature-type tsd-kind-class">MeshInstance</a><span class="tsd-signature-symbol">[]</span></span>
+<div class="tsd-comment tsd-typography"><p>메시 인스턴스의 입력 목록입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">dynamic</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>동적 배치를 준비하는 중입니까? 그러면 인스턴스 수가 중요해집니다(아니면 중요하지 않습니다).</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">maxAabbSize</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = Number.POSITIVE_INFINITY</span></span>
+<div class="tsd-comment tsd-typography"><p>배치된 객체를 감싸는 경계 상자의 어느 한 변의 최대 크기입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">translucent</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>UI 요소나 스프라이트를 배치하는 중입니까?
+그러면 드로 호출 수와 그려지는 삼각형 수의 균형을 맞출 수 있습니다. 작은 배치는 카메라에 보이지 않을 때 숨길 수 있기 때문입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="MeshInstance.html" class="tsd-signature-type tsd-kind-class">MeshInstance</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">[]</span></h4><p>메시 인스턴스 배열의 배열이며, 각 배열은 다음에 전달할 수 있습니다: <a href="#create" class="tsd-kind-method">create</a>.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/batching/batch-manager.js#L474">scene/batching/batch-manager.js:474</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="removegroup"><span>remove<wbr/>Group</span><a href="#removegroup" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="removegroup-1"><span class="tsd-kind-call-signature">removeGroup</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">id</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#removegroup-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>id로 전역 배치 그룹을 제거합니다. 참고로 이 작업은 씬 그래프 전체를 순회하며 모든 컴포넌트에서 배치 그룹 id를 지웁니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">id</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>배치 그룹 ID입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/batching/batch-manager.js#L137">scene/batching/batch-manager.js:137</a></li></ul></aside></div></li></ul></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>목차</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>생성자</summary>
+<div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>메소드</summary>
+<div><a href="#addgroup"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add<wbr/>Group</span></a><a href="#create"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>create</span></a><a href="#generate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>generate</span></a><a href="#getgroupbyid"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Group<wbr/>By<wbr/>Id</span></a><a href="#getgroupbyname"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Group<wbr/>By<wbr/>Name</span></a><a href="#markgroupdirty"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>mark<wbr/>Group<wbr/>Dirty</span></a><a href="#prepare"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>prepare</span></a><a href="#removegroup"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove<wbr/>Group</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>Pose | PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 엔진 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">Pose</a></li></ul>
+<h1>클래스 Pose<code class="tsd-tag">Alpha</code></h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>3D 공간의 자세를 나타냅니다. 위치와 회전을 포함합니다. 다음이 만들어 내는 값입니다:
+<a href="InputController.html" class="tsd-kind-class">InputController</a> : 위치  <a href="#position" class="tsd-kind-property">position</a>, 각도(도) 기준 오일러  <a href="#angles" class="tsd-kind-property">angles</a>  와, 궤도 방식 컨트롤러의 경우 초점 지점까지의  <a href="#distance" class="tsd-kind-property">distance</a>  입니다. 다음처럼 선택적인 범위는
+<a href="#pitchrange" class="tsd-kind-property">pitchRange</a> 및 <a href="#yrange" class="tsd-kind-property">yRange</a>  의 결과를 제한합니다:  <a href="#rotate" class="tsd-kind-method">rotate</a> 및 <a href="#move" class="tsd-kind-method">move</a>.</p>
+</div></section><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L18">extras/input/pose.js:18</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">둘러보기</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="생성자">생성자<a href="#생성자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#constructor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="속성">속성<a href="#속성" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#angles" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>angles</span></a>
+<a href="#distance" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>distance</span></a>
+<a href="#pitchrange" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>pitch<wbr/>Range</span></a>
+<a href="#position" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>position</span></a>
+<a href="#xrange" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>x<wbr/>Range</span></a>
+<a href="#yawrange" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>yaw<wbr/>Range</span></a>
+<a href="#yrange" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>y<wbr/>Range</span></a>
+<a href="#zrange" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>z<wbr/>Range</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="메소드">메소드<a href="#메소드" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#clone" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>clone</span></a>
+<a href="#copy" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>copy</span></a>
+<a href="#equalsapprox" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>equals<wbr/>Approx</span></a>
+<a href="#getfocus" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Focus</span></a>
+<a href="#lerp" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>lerp</span></a>
+<a href="#look" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>look</span></a>
+<a href="#move" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>move</span></a>
+<a href="#rotate" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>rotate</span></a>
+<a href="#set" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="생성자-1">생성자<a href="#생성자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructorpose"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">Pose</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">position</span><span class="tsd-signature-symbol">?:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">angles</span><span class="tsd-signature-symbol">?:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">distance</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Pose</a><a href="#constructorpose" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>새 Pose 인스턴스를 만듭니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">position</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol"> = Vec3.ZERO</span></span>
+<div class="tsd-comment tsd-typography"><p>자세의 위치입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">angles</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol"> = Vec3.ZERO</span></span>
+<div class="tsd-comment tsd-typography"><p>자세의 각도(도)입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">distance</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0</span></span>
+<div class="tsd-comment tsd-typography"><p>위치에서 자세까지의 초점 거리입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">Pose</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L71">extras/input/pose.js:71</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="속성-1">속성<a href="#속성-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="angles"><code class="tsd-tag">Alpha</code><span>angles</span><a href="#angles" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">angles</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>앞쪽 벡터에서 계산한 자세의 각도(도)입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L27">extras/input/pose.js:27</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="distance"><code class="tsd-tag">Alpha</code><span>distance</span><a href="#distance" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">distance</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0</span></div>
+<div class="tsd-comment tsd-typography"><p>위치에서 자세까지의 초점 거리입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L32">extras/input/pose.js:32</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="pitchrange"><code class="tsd-tag">Alpha</code><span>pitch<wbr/>Range</span><a href="#pitchrange" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">pitchRange</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>허용되는 피치 각도 범위(도)로, (min, max) 형태로 저장합니다. 다음을 통해 자세를 회전할 때 적용됩니다:  <a href="#rotate" class="tsd-kind-method">rotate</a>.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L38">extras/input/pose.js:38</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="position"><code class="tsd-tag">Alpha</code><span>position</span><a href="#position" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">position</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>자세의 위치입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L22">extras/input/pose.js:22</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="xrange"><code class="tsd-tag">Alpha</code><span>x<wbr/>Range</span><a href="#xrange" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">xRange</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>x축 방향 허용 위치 범위로, (min, max) 형태로 저장합니다. 다음을 통해 자세를 이동할 때 적용됩니다:  <a href="#move" class="tsd-kind-method">move</a>.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L50">extras/input/pose.js:50</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="yawrange"><code class="tsd-tag">Alpha</code><span>yaw<wbr/>Range</span><a href="#yawrange" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">yawRange</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>허용되는 요 각도 범위(도)로, (min, max) 형태로 저장합니다. 다음을 통해 자세를 회전할 때 적용됩니다:  <a href="#rotate" class="tsd-kind-method">rotate</a>.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L44">extras/input/pose.js:44</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="yrange"><code class="tsd-tag">Alpha</code><span>y<wbr/>Range</span><a href="#yrange" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">yRange</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>y축 방향 허용 위치 범위로, (min, max) 형태로 저장합니다. 다음을 통해 자세를 이동할 때 적용됩니다:  <a href="#move" class="tsd-kind-method">move</a>.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L56">extras/input/pose.js:56</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="zrange"><code class="tsd-tag">Alpha</code><span>z<wbr/>Range</span><a href="#zrange" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">zRange</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>z축 방향 허용 위치 범위로, (min, max) 형태로 저장합니다. 다음을 통해 자세를 이동할 때 적용됩니다:  <a href="#move" class="tsd-kind-method">move</a>.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L62">extras/input/pose.js:62</a></li></ul></aside></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="메소드-1">메소드<a href="#메소드-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="clone"><span>clone</span><a href="#clone" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="clone-1"><span class="tsd-kind-call-signature">clone</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Pose</a><a href="#clone-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>이 자세의 복제본을 만듭니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">Pose</a></h4><p>위치, 각도, 거리가 같은 새 Pose 인스턴스입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L90">extras/input/pose.js:90</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="copy"><span>copy</span><a href="#copy" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="copy-1"><span class="tsd-kind-call-signature">copy</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">other</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Pose</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Pose</a><a href="#copy-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>다른 자세에서 위치와 회전을 복사합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">other</span>: <a href="" class="tsd-signature-type tsd-kind-class">Pose</a></span>
+<div class="tsd-comment tsd-typography"><p>복사해 올 자세입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">Pose</a></h4><p>갱신된 Pose 인스턴스입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L81">extras/input/pose.js:81</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="equalsapprox"><span>equals<wbr/>Approx</span><a href="#equalsapprox" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="equalsapprox-1"><span class="tsd-kind-call-signature">equalsApprox</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">other</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Pose</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">epsilon</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#equalsapprox-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>이 자세가 다른 자세와 주어진 엡실론 안에서 거의 같은지 검사합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">other</span>: <a href="" class="tsd-signature-type tsd-kind-class">Pose</a></span>
+<div class="tsd-comment tsd-typography"><p>비교할 자세입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">epsilon</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 1e-6</span></span>
+<div class="tsd-comment tsd-typography"><p>비교 허용 오차입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><p>자세가 거의 같으면 true, 아니면 false입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L101">extras/input/pose.js:101</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getfocus"><span>get<wbr/>Focus</span><a href="#getfocus" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getfocus-1"><span class="tsd-kind-call-signature">getFocus</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">out</span><span class="tsd-signature-symbol">?:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><a href="#getfocus-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>자세의 초점 지점을 가져옵니다. 위치에 앞쪽 벡터를 거리만큼 곱해 더한 값입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">out</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span>
+<div class="tsd-comment tsd-typography"><p>초점 지점을 담을 출력 벡터입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></h4><p>자세의 초점 지점입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L202">extras/input/pose.js:202</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="lerp"><span>lerp</span><a href="#lerp" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="lerp-1"><span class="tsd-kind-call-signature">lerp</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">lhs</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Pose</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">rhs</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Pose</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">alpha1</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">alpha2</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">alpha3</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Pose</a><a href="#lerp-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>주어진 알파 값으로 두 자세 사이를 보간합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">lhs</span>: <a href="" class="tsd-signature-type tsd-kind-class">Pose</a></span>
+<div class="tsd-comment tsd-typography"><p>왼쪽 자세입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">rhs</span>: <a href="" class="tsd-signature-type tsd-kind-class">Pose</a></span>
+<div class="tsd-comment tsd-typography"><p>오른쪽 자세입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">alpha1</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>위치 보간에 사용할 알파 값입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">alpha2</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = alpha1</span></span>
+<div class="tsd-comment tsd-typography"><p>각도 보간에 사용할 알파 값입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">alpha3</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = alpha1</span></span>
+<div class="tsd-comment tsd-typography"><p>거리 보간에 사용할 알파 값입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">Pose</a></h4><p>갱신된 Pose 인스턴스입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L117">extras/input/pose.js:117</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="look"><span>look</span><a href="#look" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="look-1"><span class="tsd-kind-call-signature">look</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">from</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">to</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Pose</a><a href="#look-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>주어진 벡터 방향을 바라보도록 자세를 설정합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">from</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span>
+<div class="tsd-comment tsd-typography"><p>바라보는 기준점입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">to</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span>
+<div class="tsd-comment tsd-typography"><p>바라볼 지점입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">Pose</a></h4><p>갱신된 Pose 인스턴스입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L186">extras/input/pose.js:186</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="move"><span>move</span><a href="#move" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="move-1"><span class="tsd-kind-call-signature">move</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">offset</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Pose</a><a href="#move-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>주어진 벡터만큼 자세를 이동합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">offset</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span>
+<div class="tsd-comment tsd-typography"><p>이동할 벡터입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">Pose</a></h4><p>갱신된 Pose 인스턴스입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L132">extras/input/pose.js:132</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="rotate"><span>rotate</span><a href="#rotate" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="rotate-1"><span class="tsd-kind-call-signature">rotate</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">euler</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Pose</a><a href="#rotate-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>주어진 각도(도)만큼 자세를 회전합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">euler</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span>
+<div class="tsd-comment tsd-typography"><p>회전할 각도입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">Pose</a></h4><p>갱신된 Pose 인스턴스입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L149">extras/input/pose.js:149</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="set"><span>set</span><a href="#set" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="set-1"><span class="tsd-kind-call-signature">set</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">position</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">angles</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">distance</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Pose</a><a href="#set-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>자세의 위치와 회전을 설정합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">position</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span>
+<div class="tsd-comment tsd-typography"><p>새 위치입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">angles</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span>
+<div class="tsd-comment tsd-typography"><p>새 각도(도)입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">distance</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>새 초점 거리입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">Pose</a></h4><p>갱신된 Pose 인스턴스입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/input/pose.js#L172">extras/input/pose.js:172</a></li></ul></aside></div></li></ul></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>목차</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>생성자</summary>
+<div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>속성</summary>
+<div><a href="#angles"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>angles</span></a><a href="#distance"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>distance</span></a><a href="#pitchrange"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>pitch<wbr/>Range</span></a><a href="#position"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>position</span></a><a href="#xrange"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>x<wbr/>Range</span></a><a href="#yawrange"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>yaw<wbr/>Range</span></a><a href="#yrange"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>y<wbr/>Range</span></a><a href="#zrange"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>z<wbr/>Range</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>메소드</summary>
+<div><a href="#clone"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>clone</span></a><a href="#copy"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>copy</span></a><a href="#equalsapprox"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>equals<wbr/>Approx</span></a><a href="#getfocus"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Focus</span></a><a href="#lerp"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>lerp</span></a><a href="#look"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>look</span></a><a href="#move"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>move</span></a><a href="#rotate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>rotate</span></a><a href="#set"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

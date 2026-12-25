@@ -1,0 +1,48 @@
+<!-- N.B. All single quote strings starting with '@' and are in all caps denote placeholders for replacement code  -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <title>PlayCanvas 예제 — 시차 매핑</title>
+    <meta charset="utf-8">
+    <!-- GitHub Pages serves this gallery at a repo subpath: derive the gallery root from the
+         share route before any URL in this page resolves, then swap to the canonical SPA
+         route so the app builds its own paths from the gallery root. -->
+    <base href="/playcanvas-engine-ko/gallery/">
+    <script>
+        (function () {
+            var url = new URL(window.location.href);
+            var root = url.pathname.replace(/share\/[^/]+\/(index\.html)?$/, '').replace(/\/$/, '');
+            var s = new URLSearchParams(url.search).get('s');
+            history.replaceState(null, '', root + '#/materials/parallax-mapping' + (s ? '?s=' + s : ''));
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#171E20">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="PlayCanvas 예제">
+
+    <!-- crawler meta: served when fetched non-interactively (twitter, slack, discord, etc.) -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@playcanvas" />
+    <meta name="twitter:title" content="PlayCanvas 예제 — 시차 매핑" />
+    <meta name="twitter:description" content="PlayCanvas 엔진 예제" />
+    <meta name="twitter:image" content="https://sigco3111.github.io/playcanvas-engine-ko/gallery/thumbnails/materials_parallax-mapping_large.webp" />
+    <meta name="twitter:url" content="https://sigco3111.github.io/playcanvas-engine-ko/gallery/share/materials_parallax-mapping/" />
+    <meta property="og:title" content="PlayCanvas 예제 — 시차 매핑" />
+    <meta property="og:description" content="PlayCanvas 엔진 예제" />
+    <meta property="og:image" content="https://sigco3111.github.io/playcanvas-engine-ko/gallery/thumbnails/materials_parallax-mapping_large.webp" />
+    <meta property="og:url" content="https://sigco3111.github.io/playcanvas-engine-ko/gallery/share/materials_parallax-mapping/" />
+
+    <!-- The base points to the examples root from the nested share route. -->
+    <link rel="icon" type="image/png" href="playcanvas-logo.png" />
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/playcanvas-180.png">
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+    <div id='app'></div>
+    <script src="index.js"></script>
+</body>
+</html>

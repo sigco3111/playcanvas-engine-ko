@@ -1,0 +1,703 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>XrInputSource | PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 엔진 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">XrInputSource</a></li></ul>
+<h1>클래스 XrInputSource</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>XR 입력 소스입니다. 관찰자와 같은 가상 공간에서 사용자가 대상을 향해 동작할 수 있게 하는 입력 수단입니다. 예를 들면 손에 쥐는 컨트롤러, 광학 기술로 추적하는 손, 터치스크린 탭, 관찰자의 자세를 이용하는 시선 입력이 있습니다.</p>
+</div></section>
+<section class="tsd-panel tsd-hierarchy" data-refl="29239">
+<h4>계층 (<a href="../hierarchy.html#XrInputSource">계층 요약 보기</a>)</h4>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">XrInputSource</span></li></ul></li></ul></section><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L29">framework/xr/xr-input-source.js:29</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">둘러보기</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="접근자">접근자<a href="#접근자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#elemententity" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>element<wbr/>Entity</span></a>
+<a href="#elementinput" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>element<wbr/>Input</span></a>
+<a href="#gamepad" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>gamepad</span></a>
+<a href="#grip" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>grip</span></a>
+<a href="#hand" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>hand</span></a>
+<a href="#handedness" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>handedness</span></a>
+<a href="#hittestsources" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>hit<wbr/>Test<wbr/>Sources</span></a>
+<a href="#id" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>id</span></a>
+<a href="#inputsource" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>input<wbr/>Source</span></a>
+<a href="#profiles" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>profiles</span></a>
+<a href="#selecting" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>selecting</span></a>
+<a href="#squeezing" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>squeezing</span></a>
+<a href="#targetraymode" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>target<wbr/>Ray<wbr/>Mode</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="메소드">메소드<a href="#메소드" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#fire" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>fire</span></a>
+<a href="#getdirection" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Direction</span></a>
+<a href="#getlinearvelocity" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Linear<wbr/>Velocity</span></a>
+<a href="#getlocalposition" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Local<wbr/>Position</span></a>
+<a href="#getlocalrotation" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Local<wbr/>Rotation</span></a>
+<a href="#getorigin" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Origin</span></a>
+<a href="#getposition" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Position</span></a>
+<a href="#getrotation" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Rotation</span></a>
+<a href="#hasevent" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Event</span></a>
+<a href="#hitteststart" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>hit<wbr/>Test<wbr/>Start</span></a>
+<a href="#off" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>off</span></a>
+<a href="#on" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on</span></a>
+<a href="#once" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>once</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="events">Events<a href="#events" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#event_hittestadd" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>HITTESTADD</span></a>
+<a href="#event_hittestremove" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>HITTESTREMOVE</span></a>
+<a href="#event_hittestresult" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>HITTESTRESULT</span></a>
+<a href="#event_remove" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>REMOVE</span></a>
+<a href="#event_select" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>SELECT</span></a>
+<a href="#event_selectend" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>SELECTEND</span></a>
+<a href="#event_selectstart" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>SELECTSTART</span></a>
+<a href="#event_squeeze" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>SQUEEZE</span></a>
+<a href="#event_squeezeend" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>SQUEEZEEND</span></a>
+<a href="#event_squeezestart" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>SQUEEZESTART</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="접근자-1">접근자<a href="#접근자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="elemententity"><span>element<wbr/>Entity</span><a href="#elemententity" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="elemententityelemententity"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">elementEntity</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Entity.html" class="tsd-signature-type tsd-kind-class">Entity</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p><a href="#elementinput" class="tsd-kind-accessor">elementInput</a>가 true이면 입력 소스가 가리키고 있는 Element 컴포넌트의 엔티티를 이 속성에 저장합니다. 가리키는 요소가 없으면 null입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Entity.html" class="tsd-signature-type tsd-kind-class">Entity</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L459">framework/xr/xr-input-source.js:459</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="elementinput"><span>element<wbr/>Input</span><a href="#elementinput" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="elementinputelementinput"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">elementInput</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>입력 소스가 상호 작용할 수 있는지 확인합니다. 대상 타입: <a href="ElementComponent.html" class="tsd-kind-class">ElementComponent</a>.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L449">framework/xr/xr-input-source.js:449</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="elementinputelementinput-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">elementInput</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>입력 소스가 상호 작용할 수 있는지 설정합니다. 대상 타입: <a href="ElementComponent.html" class="tsd-kind-class">ElementComponent</a>. 기본값은 true입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L432">framework/xr/xr-input-source.js:432</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="gamepad"><span>gamepad</span><a href="#gamepad" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="gamepadgamepad"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">gamepad</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="https://developer.mozilla.org/docs/Web/API/Gamepad" class="tsd-signature-type external" target="_blank">Gamepad</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>입력 소스에 버튼, 트리거, 썸스틱 또는 터치패드가 있으면 이 객체를 통해 각 입력 상태에 접근할 수 있습니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="https://developer.mozilla.org/docs/Web/API/Gamepad" class="tsd-signature-type external" target="_blank">Gamepad</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L405">framework/xr/xr-input-source.js:405</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="grip"><span>grip</span><a href="#grip" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="gripgrip"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">grip</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>손에 들 수 있는 입력 소스에는 월드 변환을 담은 노드가 있습니다. 이 노드를 사용해 화면에 표시되는 객체의 위치와 회전을 맞출 수 있습니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L384">framework/xr/xr-input-source.js:384</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="hand"><span>hand</span><a href="#hand" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="handhand"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">hand</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="XrHand.html" class="tsd-signature-type tsd-kind-class">XrHand</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>입력 소스가 추적하는 손이면 이 속성이 다음 타입의 객체를 가리킵니다: <a href="XrHand.html" class="tsd-kind-class">XrHand</a>. 그렇지 않으면 null입니다. 컨트롤러도 손가락 센서(SteamVR)를 이용해 손 자세를 제공할 수 있습니다. 이 경우에도 다음 기능은 유지됩니다: <a href="#grip" class="tsd-kind-accessor">XrInputSource#grip</a>, 대상 광선, 쥐기 동작.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="XrHand.html" class="tsd-signature-type tsd-kind-class">XrHand</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L395">framework/xr/xr-input-source.js:395</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="handedness"><span>handedness</span><a href="#handedness" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="handednesshandedness"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">handedness</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>입력 소스에 해당하는 손입니다. 다음 중 하나일 수 있습니다.</p>
+<ul>
+<li><a href="../variables/XRHAND_NONE.html" class="tsd-kind-variable">XRHAND_NONE</a>: 없음입니다. 손에 들도록 설계된 입력 소스가 아닙니다.</li>
+<li><a href="../variables/XRHAND_LEFT.html" class="tsd-kind-variable">XRHAND_LEFT</a>: 왼손입니다. 왼손에 들도록 설계된 입력 소스입니다.</li>
+<li><a href="../variables/XRHAND_RIGHT.html" class="tsd-kind-variable">XRHAND_RIGHT</a>: 오른손입니다. 오른손에 들도록 설계된 입력 소스입니다.</li>
+</ul>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L364">framework/xr/xr-input-source.js:364</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="hittestsources"><span>hit<wbr/>Test<wbr/>Sources</span><a href="#hittestsources" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="hittestsourceshittestsources"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">hitTestSources</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="XrHitTestSource.html" class="tsd-signature-type tsd-kind-class">XrHitTestSource</a><span class="tsd-signature-symbol">[]</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>다음 타입의 활성 객체 목록입니다: <a href="XrHitTestSource.html" class="tsd-kind-class">XrHitTestSource</a> 타입의 인스턴스 중 이 입력 소스에 연결된 목록입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="XrHitTestSource.html" class="tsd-signature-type tsd-kind-class">XrHitTestSource</a><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L468">framework/xr/xr-input-source.js:468</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="id"><span>id</span><a href="#id" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="idid"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">id</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>입력 소스 인스턴스를 구분하는 고유 숫자입니다. 같은 물리 장치를 다시 연결해도 ID는 서로 다릅니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L322">framework/xr/xr-input-source.js:322</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="inputsource"><span>input<wbr/>Source</span><a href="#inputsource" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="inputsourceinputsource"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">inputSource</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">XRInputSource</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이 입력 소스에 연결된 XRInputSource 객체입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">XRInputSource</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L331">framework/xr/xr-input-source.js:331</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="profiles"><span>profiles</span><a href="#profiles" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="profilesprofiles"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">profiles</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>입력 소스의 권장 시각 표현과 동작을 나타내는 입력 프로필 이름 목록입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L374">framework/xr/xr-input-source.js:374</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="selecting"><span>selecting</span><a href="#selecting" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="selectingselecting"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">selecting</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>selectstart와 selectend 이벤트 사이에 입력 소스의 기본 동작이 활성 상태이면 true입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L414">framework/xr/xr-input-source.js:414</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="squeezing"><span>squeezing</span><a href="#squeezing" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="squeezingsqueezing"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">squeezing</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>squeezestart와 squeezeend 이벤트 사이에 입력 소스의 쥐기 동작이 활성 상태이면 true입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L423">framework/xr/xr-input-source.js:423</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="targetraymode"><span>target<wbr/>Ray<wbr/>Mode</span><a href="#targetraymode" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="targetraymodetargetraymode"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">targetRayMode</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>입력 장치에서 사용하는 광선 유형입니다. 다음 중 하나일 수 있습니다.</p>
+<ul>
+<li><a href="../variables/XRTARGETRAY_GAZE.html" class="tsd-kind-variable">XRTARGETRAY_GAZE</a>: 시선입니다. 대상 광선은 관찰자의 위치에서 시작하여 관찰자가 보는 방향으로 향합니다. 머리에 착용하는 디스플레이에서는 보통 시선 입력이라고 부릅니다.</li>
+<li><a href="../variables/XRTARGETRAY_SCREEN.html" class="tsd-kind-variable">XRTARGETRAY_SCREEN</a>: 화면입니다. 인라인 세션의 출력을 표시하는 캔버스에서 마우스를 클릭하거나 화면을 터치하는 등 입력이 있었다는 뜻입니다.</li>
+<li><a href="../variables/XRTARGETRAY_POINTER.html" class="tsd-kind-variable">XRTARGETRAY_POINTER</a>: 추적 포인터입니다. 대상 광선은 손에 든 장치나 다른 손 추적 수단에서 시작합니다. 사용자가 손이나 손에 든 장치로 대상을 가리키는 입력입니다.</li>
+</ul>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L350">framework/xr/xr-input-source.js:350</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="메소드-1">메소드<a href="#메소드-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="fire"><span>fire</span><a href="#fire" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="fire-1"><span class="tsd-kind-call-signature">fire</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg1</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg2</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg3</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg4</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg5</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg6</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg7</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg8</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a><a href="#fire-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트를 발생시킵니다. 추가 인수는 모두 이벤트 리스너로 전달합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>발생시킬 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg1</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 첫 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg2</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 두 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg3</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 세 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg4</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 네 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg5</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 다섯 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg6</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 여섯 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg7</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 일곱 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg8</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 여덟 번째 인수입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a></h4><p>메서드를 이어서 호출할 수 있도록 이 객체를 반환합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제">예제<a href="#예제" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-7">&#39;This is the message&#39;</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="EventHandler.html">EventHandler</a>.<a href="EventHandler.html#fire">fire</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L288">core/event-handler.js:288</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getdirection"><span>get<wbr/>Direction</span><a href="#getdirection" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getdirection-1"><span class="tsd-kind-call-signature">getDirection</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><a href="#getdirection-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>월드 공간을 기준으로 입력 소스 광선의 방향을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></h4><p>월드 공간을 기준으로 한 입력 소스 광선의 방향입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L669">framework/xr/xr-input-source.js:669</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getlinearvelocity"><span>get<wbr/>Linear<wbr/>Velocity</span><a href="#getlinearvelocity" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getlinearvelocity-1"><span class="tsd-kind-call-signature">getLinearVelocity</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getlinearvelocity-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>손에 든 입력 소스의 선속도(초당 단위)를 가져옵니다(<a href="#grip" class="tsd-kind-accessor">grip</a>가 true인 경우). 그 외에는 null을 반환합니다. 속도는 XR 카메라의 상위 엔티티를 기준으로 하므로 상위 엔티티의 움직임은 포함하지 않습니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>손에 든 입력 소스의 월드 공간 선속도입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L639">framework/xr/xr-input-source.js:639</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getlocalposition"><span>get<wbr/>Local<wbr/>Position</span><a href="#getlocalposition" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getlocalposition-1"><span class="tsd-kind-call-signature">getLocalPosition</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getlocalposition-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>손에 든 입력 소스의 로컬 공간 위치를 가져옵니다(<a href="#grip" class="tsd-kind-accessor">grip</a>가 true인 경우). 로컬 공간은 XR 카메라의 상위 엔티티를 기준으로 합니다. 그 외에는 null을 반환합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>손에 든 입력 소스의 로컬 공간 위치입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L603">framework/xr/xr-input-source.js:603</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getlocalrotation"><span>get<wbr/>Local<wbr/>Rotation</span><a href="#getlocalrotation" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getlocalrotation-1"><span class="tsd-kind-call-signature">getLocalRotation</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Quat.html" class="tsd-signature-type tsd-kind-class">Quat</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getlocalrotation-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>손에 든 입력 소스의 로컬 공간 회전을 가져옵니다(<a href="#grip" class="tsd-kind-accessor">grip</a>가 true인 경우). 로컬 공간은 XR 카메라의 상위 엔티티를 기준으로 합니다. 그 외에는 null을 반환합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Quat.html" class="tsd-signature-type tsd-kind-class">Quat</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>손에 든 입력 소스의 로컬 공간 회전입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L628">framework/xr/xr-input-source.js:628</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getorigin"><span>get<wbr/>Origin</span><a href="#getorigin" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getorigin-1"><span class="tsd-kind-call-signature">getOrigin</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><a href="#getorigin-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>월드 공간을 기준으로 입력 소스 광선의 원점을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></h4><p>월드 공간을 기준으로 한 입력 소스 광선의 원점입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L659">framework/xr/xr-input-source.js:659</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getposition"><span>get<wbr/>Position</span><a href="#getposition" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getposition-1"><span class="tsd-kind-call-signature">getPosition</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getposition-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>손에 든 입력 소스의 월드 공간 위치를 가져옵니다(<a href="#grip" class="tsd-kind-accessor">grip</a>가 true인 경우). 그 외에는 null을 반환합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>손에 든 입력 소스의 월드 공간 위치입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L588">framework/xr/xr-input-source.js:588</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getrotation"><span>get<wbr/>Rotation</span><a href="#getrotation" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getrotation-1"><span class="tsd-kind-call-signature">getRotation</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Quat.html" class="tsd-signature-type tsd-kind-class">Quat</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getrotation-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>손에 든 입력 소스의 월드 공간 회전을 가져옵니다(<a href="#grip" class="tsd-kind-accessor">grip</a>가 true인 경우). 그 외에는 null을 반환합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Quat.html" class="tsd-signature-type tsd-kind-class">Quat</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>손에 든 입력 소스의 월드 공간 회전입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L613">framework/xr/xr-input-source.js:613</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="hasevent"><span>has<wbr/>Event</span><a href="#hasevent" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="hasevent-1"><span class="tsd-kind-call-signature">hasEvent</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#hasevent-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>지정한 이름의 이벤트에 연결된 핸들러가 있는지 확인합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>확인할 이벤트의 이름입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><p>이 객체에 지정한 이름의 이벤트와 연결된 핸들러가 있으면 <code>true</code>입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-1">예제<a href="#예제-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, () </span><span class="hl-1">=&gt;</span><span class="hl-2"> {}); </span><span class="hl-0">// bind an event to &#39;test&#39;</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">hasEvent</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">); </span><span class="hl-0">// returns true</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">hasEvent</span><span class="hl-2">(</span><span class="hl-7">&#39;hello&#39;</span><span class="hl-2">); </span><span class="hl-0">// returns false</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="EventHandler.html">EventHandler</a>.<a href="EventHandler.html#hasevent">hasEvent</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L342">core/event-handler.js:342</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="hitteststart"><span>hit<wbr/>Test<wbr/>Start</span><a href="#hitteststart" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="hitteststart-1"><span class="tsd-kind-call-signature">hitTestStart</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span><br/>        <span class="tsd-kind-property">callback</span><span class="tsd-signature-symbol">?:</span> <a href="../types/XrHitTestStartCallback.html" class="tsd-signature-type tsd-kind-type-alias">XrHitTestStartCallback</a><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">entityTypes</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">offsetRay</span><span class="tsd-signature-symbol">?:</span> <a href="Ray.html" class="tsd-signature-type tsd-kind-class">Ray</a><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#hitteststart-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이 입력 소스를 기준으로 히트 테스트 소스를 시작합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">options</span>: <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">callback</span><span class="tsd-signature-symbol">?:</span> <a href="../types/XrHitTestStartCallback.html" class="tsd-signature-type tsd-kind-type-alias">XrHitTestStartCallback</a><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">entityTypes</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">offsetRay</span><span class="tsd-signature-symbol">?:</span> <a href="Ray.html" class="tsd-signature-type tsd-kind-class">Ray</a> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol"> = {}</span></span>
+<div class="tsd-comment tsd-typography"><p>선택적 인수를 전달하는 객체입니다.</p>
+</div>
+<ul class="tsd-parameters">
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">callback</span><span class="tsd-signature-symbol">?: </span><a href="../types/XrHitTestStartCallback.html" class="tsd-signature-type tsd-kind-type-alias">XrHitTestStartCallback</a></h5>
+<div class="tsd-comment tsd-typography"><p>히트 테스트 소스가 생성되었거나 생성에 실패했을 때 한 번 호출하는 선택적 콜백입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">entityTypes</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></h5>
+<div class="tsd-comment tsd-typography"><p>히트 테스트 대상의 엔티티 유형 목록입니다. 선택 사항이며 기본값은 [<a href="../variables/XRTRACKABLE_PLANE.html" class="tsd-kind-variable">XRTRACKABLE_PLANE</a>]입니다. 다음 유형을 자유롭게 조합할 수 있습니다.</p>
+<ul>
+<li><a href="../variables/XRTRACKABLE_POINT.html" class="tsd-kind-variable">XRTRACKABLE_POINT</a>: 점입니다. 증강 현실 시스템이 검출한 특징점을 바탕으로 히트 테스트 결과를 계산합니다.</li>
+<li><a href="../variables/XRTRACKABLE_PLANE.html" class="tsd-kind-variable">XRTRACKABLE_PLANE</a>: 평면입니다. 증강 현실 시스템이 검출한 평면을 바탕으로 히트 테스트 결과를 계산합니다.</li>
+<li><a href="../variables/XRTRACKABLE_MESH.html" class="tsd-kind-variable">XRTRACKABLE_MESH</a>: 메시입니다. 증강 현실 시스템이 검출한 메시를 바탕으로 히트 테스트 결과를 계산합니다.</li>
+</ul>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">offsetRay</span><span class="tsd-signature-symbol">?: </span><a href="Ray.html" class="tsd-signature-type tsd-kind-class">Ray</a></h5>
+<div class="tsd-comment tsd-typography"><p>히트 테스트 광선에 오프셋을 적용하는 데 사용할 광선입니다. 선택 사항입니다.</p>
+</div></li></ul></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-2">예제<a href="#예제-2" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">xr</span><span class="hl-2">.</span><span class="hl-4">input</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;add&#39;</span><span class="hl-2">, (</span><span class="hl-4">inputSource</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">inputSource</span><span class="hl-2">.</span><span class="hl-5">hitTestStart</span><span class="hl-2">({</span><br/><span class="hl-2">        </span><span class="hl-5">callback</span><span class="hl-4">:</span><span class="hl-2"> (</span><span class="hl-4">err</span><span class="hl-2">, </span><span class="hl-4">hitTestSource</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">            </span><span class="hl-8">if</span><span class="hl-2"> (</span><span class="hl-4">err</span><span class="hl-2">) </span><span class="hl-8">return</span><span class="hl-2">;</span><br/><span class="hl-2">            </span><span class="hl-4">hitTestSource</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;result&#39;</span><span class="hl-2">, (</span><span class="hl-4">position</span><span class="hl-2">, </span><span class="hl-4">rotation</span><span class="hl-2">, </span><span class="hl-4">inputSource</span><span class="hl-2">, </span><span class="hl-4">hitTestResult</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">                </span><span class="hl-0">// position and rotation of hit test result</span><br/><span class="hl-2">                </span><span class="hl-0">// that will be created from touch on mobile devices</span><br/><span class="hl-2">            });</span><br/><span class="hl-2">        }</span><br/><span class="hl-2">    });</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L705">framework/xr/xr-input-source.js:705</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="off"><span>off</span><a href="#off" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="off-1"><span class="tsd-kind-call-signature">off</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">?:</span> <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">scope</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a><a href="#off-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트에 연결된 핸들러를 해제합니다. callback을 생략하면 해당 이벤트의 모든 콜백을 해제합니다. scope를 생략하면 해당 콜백을 사용하는 모든 이벤트에서 해제합니다.</p>
+<p>이 형태는 이름이 일치하는 모든 리스너를 제거하는 데 사용합니다. 콜백과 스코프도 지정할 수 있습니다. 이미 알고 있는 구독 하나만 해제하려면 다음 핸들을 보관하세요: <a href="EventHandle.html" class="tsd-kind-class">EventHandle</a>. 반환하는 메서드: <a href="EventHandler.html#on" class="tsd-kind-method">EventHandler#on</a> / <a href="EventHandler.html#once" class="tsd-kind-method">EventHandler#once</a>. 이 핸들의 해제 메서드: <a href="EventHandle.html#off" class="tsd-kind-method">EventHandle#off</a>. 콜백 목록을 검색하지 않고 해당 구독만 해제하므로 더 빠릅니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>연결을 해제할 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">callback</span>: <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>연결을 해제할 함수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">scope</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생했을 때 <code>this</code>로 사용한 객체입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a></h4><p>메서드를 이어서 호출할 수 있도록 이 객체를 반환합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-3">예제<a href="#예제-3" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-5">handler</span><span class="hl-2"> = () </span><span class="hl-1">=&gt;</span><span class="hl-2"> {};</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-4">handler</span><span class="hl-2">);</span><br/><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(); </span><span class="hl-0">// Removes all events</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">); </span><span class="hl-0">// Removes all events called &#39;test&#39;</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-4">handler</span><span class="hl-2">); </span><span class="hl-0">// Removes all handler functions, called &#39;test&#39;</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-4">handler</span><span class="hl-2">, </span><span class="hl-1">this</span><span class="hl-2">); </span><span class="hl-0">// Removes all handler functions, called &#39;test&#39; with scope this</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="EventHandler.html">EventHandler</a>.<a href="EventHandler.html#off">off</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L168">core/event-handler.js:168</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="on"><span>on</span><a href="#on" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="on-1"><span class="tsd-kind-call-signature">on</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">scope</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a><a href="#on-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트에 핸들러를 연결합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>콜백을 등록할 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">callback</span>: <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생하면 호출할 함수입니다. 콜백은 인수를 최대 8개까지 받습니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">scope</span>: <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생할 때 <code>this</code>로 사용할 객체입니다. 기본값은 현재 <code>this</code>입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a></h4><p>이벤트 핸들입니다. 나중에 해제하려면 핸들을 보관한 뒤 다음 메서드를 호출하세요: <a href="EventHandle.html#off" class="tsd-kind-method">EventHandle#off</a>. 다음 메서드보다 빠릅니다: <a href="EventHandler.html#off" class="tsd-kind-method">EventHandler#off</a>(이름과 콜백을 전달하는 방식). 콜백 목록을 검색하지 않고 해당 구독만 해제합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-4">예제<a href="#예제-4" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, (</span><span class="hl-4">a</span><span class="hl-2">, </span><span class="hl-4">b</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-4">a</span><span class="hl-2"> + </span><span class="hl-4">b</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">2</span><span class="hl-2">); </span><span class="hl-0">// prints 3 to the console</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-5">예제<a href="#예제-5" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">// preferred removal: retain the handle and call off() on it</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">evt</span><span class="hl-2"> = </span><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, (</span><span class="hl-4">a</span><span class="hl-2">, </span><span class="hl-4">b</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-4">a</span><span class="hl-2"> + </span><span class="hl-4">b</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-0">// some time later</span><br/><span class="hl-4">evt</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">();</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="EventHandler.html">EventHandler</a>.<a href="EventHandler.html#on">on</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L117">core/event-handler.js:117</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="once"><span>once</span><a href="#once" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="once-1"><span class="tsd-kind-call-signature">once</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">scope</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a><a href="#once-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트에 핸들러를 연결합니다. 핸들러를 호출하기 전에 연결을 해제하므로, 같은 이벤트를 다시 발생시키거나 예외를 던져도 한 번만 실행합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>콜백을 등록할 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">callback</span>: <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생하면 호출할 함수입니다. 콜백은 인수를 최대 8개까지 받습니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">scope</span>: <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생할 때 <code>this</code>로 사용할 객체입니다. 기본값은 현재 <code>this</code>입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a></h4><p>이벤트 핸들입니다. 이벤트가 발생하기 전에 해제하려면 핸들을 보관한 뒤 다음 메서드를 호출하세요: <a href="EventHandle.html#off" class="tsd-kind-method">EventHandle#off</a>. 다음 메서드보다 빠릅니다: <a href="EventHandler.html#off" class="tsd-kind-method">EventHandler#off</a>(이름과 콜백을 전달하는 방식). 콜백 목록을 검색하지 않고 해당 구독만 해제하므로 더 빠릅니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-6">예제<a href="#예제-6" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">once</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, (</span><span class="hl-4">a</span><span class="hl-2">, </span><span class="hl-4">b</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-4">a</span><span class="hl-2"> + </span><span class="hl-4">b</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">2</span><span class="hl-2">); </span><span class="hl-0">// prints 3 to the console</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">2</span><span class="hl-2">); </span><span class="hl-0">// not going to get handled</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="EventHandler.html">EventHandler</a>.<a href="EventHandler.html#once">once</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L141">core/event-handler.js:141</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Events"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="events-1">Events<a href="#events-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_hittestadd"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>HITTESTADD</span><a href="#event_hittestadd" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_HITTESTADD</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;hittest:add&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p>새 <a href="XrHitTestSource.html" class="tsd-kind-class">XrHitTestSource</a>가 입력 소스에 추가될 때 발생합니다. 핸들러에는 다음 타입의 객체를 전달합니다: <a href="XrHitTestSource.html" class="tsd-kind-class">XrHitTestSource</a>. 추가된 소스 객체입니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-7">예제<a href="#예제-7" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">inputSource</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;hittest:add&#39;</span><span class="hl-2">, (</span><span class="hl-4">hitTestSource</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-0">// new hit test source is added</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L137">framework/xr/xr-input-source.js:137</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_hittestremove"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>HITTESTREMOVE</span><a href="#event_hittestremove" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_HITTESTREMOVE</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;hittest:remove&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p><a href="XrHitTestSource.html" class="tsd-kind-class">XrHitTestSource</a>가 입력 소스에서 제거될 때 발생합니다. 핸들러에는 다음 타입의 객체를 전달합니다: <a href="XrHitTestSource.html" class="tsd-kind-class">XrHitTestSource</a>. 제거된 소스 객체입니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-8">예제<a href="#예제-8" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">inputSource</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;hittest:remove&#39;</span><span class="hl-2">, (</span><span class="hl-4">hitTestSource</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-0">// hit test source is removed</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L149">framework/xr/xr-input-source.js:149</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_hittestresult"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>HITTESTRESULT</span><a href="#event_hittestresult" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_HITTESTRESULT</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;hittest:result&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p>히트 테스트 소스가 새 결과를 받으면 발생합니다. 가리킨 실제 환경의 지오메트리에 맞추기 위한 변환 정보를 제공합니다. 핸들러에 전달하는 값은 <a href="XrHitTestSource.html" class="tsd-kind-class">XrHitTestSource</a> 타입의 소스(히트 결과를 생성한 소스), <a href="Vec3.html" class="tsd-kind-class">Vec3</a> 타입의 위치, <a href="Quat.html" class="tsd-kind-class">Quat</a> 타입의 회전, WebXR API가 생성한 <a href="https://developer.mozilla.org/en-US/docs/Web/API/XRHitTestResult">XRHitTestResult</a> 객체입니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-9">예제<a href="#예제-9" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">inputSource</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;hittest:result&#39;</span><span class="hl-2">, (</span><span class="hl-4">hitTestSource</span><span class="hl-2">, </span><span class="hl-4">position</span><span class="hl-2">, </span><span class="hl-4">rotation</span><span class="hl-2">, </span><span class="hl-4">hitTestResult</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">target</span><span class="hl-2">.</span><span class="hl-5">setPosition</span><span class="hl-2">(</span><span class="hl-4">position</span><span class="hl-2">);</span><br/><span class="hl-2">    </span><span class="hl-4">target</span><span class="hl-2">.</span><span class="hl-5">setRotation</span><span class="hl-2">(</span><span class="hl-4">rotation</span><span class="hl-2">);</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L165">framework/xr/xr-input-source.js:165</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_remove"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>REMOVE</span><a href="#event_remove" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_REMOVE</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;remove&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p><a href="#" class="tsd-kind-class">XrInputSource</a>가 제거될 때 발생합니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-10">예제<a href="#예제-10" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">inputSource</span><span class="hl-2">.</span><span class="hl-5">once</span><span class="hl-2">(</span><span class="hl-7">&#39;remove&#39;</span><span class="hl-2">, () </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-0">// input source is not available anymore</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L39">framework/xr/xr-input-source.js:39</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_select"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>SELECT</span><a href="#event_select" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_SELECT</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;select&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p>입력 소스에서 기본 동작이 일어나면 발생합니다. 예를 들어 트리거 버튼을 누르거나 화면을 터치할 때 발생합니다. 핸들러에는 WebXR API의 <a href="https://developer.mozilla.org/en-US/docs/Web/API/XRInputSourceEvent">XRInputSourceEvent</a> 객체를 전달합니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-11">예제<a href="#예제-11" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">ray</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">Ray</span><span class="hl-2">();</span><br/><span class="hl-4">inputSource</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;select&#39;</span><span class="hl-2">, (</span><span class="hl-4">evt</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">ray</span><span class="hl-2">.</span><span class="hl-5">set</span><span class="hl-2">(</span><span class="hl-4">inputSource</span><span class="hl-2">.</span><span class="hl-5">getOrigin</span><span class="hl-2">(), </span><span class="hl-4">inputSource</span><span class="hl-2">.</span><span class="hl-5">getDirection</span><span class="hl-2">());</span><br/><span class="hl-2">    </span><span class="hl-8">if</span><span class="hl-2"> (</span><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">intersectsRay</span><span class="hl-2">(</span><span class="hl-4">ray</span><span class="hl-2">)) {</span><br/><span class="hl-2">        </span><span class="hl-0">// selected an object with input source</span><br/><span class="hl-2">    }</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L57">framework/xr/xr-input-source.js:57</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_selectend"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>SELECTEND</span><a href="#event_selectend" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_SELECTEND</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;selectend&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p>입력 소스의 기본 동작이 끝나면 발생합니다. 핸들러에는 WebXR API의 <a href="https://developer.mozilla.org/en-US/docs/Web/API/XRInputSourceEvent">XRInputSourceEvent</a> 객체를 전달합니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-12">예제<a href="#예제-12" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">inputSource</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;selectend&#39;</span><span class="hl-2">, (</span><span class="hl-4">evt</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">&#39;Select ended&#39;</span><span class="hl-2">);</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L83">framework/xr/xr-input-source.js:83</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_selectstart"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>SELECTSTART</span><a href="#event_selectstart" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_SELECTSTART</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;selectstart&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p>입력 소스의 기본 동작이 시작되면 발생합니다. 핸들러에는 WebXR API의 <a href="https://developer.mozilla.org/en-US/docs/Web/API/XRInputSourceEvent">XRInputSourceEvent</a> 객체를 전달합니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-13">예제<a href="#예제-13" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">inputSource</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;selectstart&#39;</span><span class="hl-2">, (</span><span class="hl-4">evt</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">&#39;Select started&#39;</span><span class="hl-2">);</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L70">framework/xr/xr-input-source.js:70</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_squeeze"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>SQUEEZE</span><a href="#event_squeeze" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_SQUEEZE</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;squeeze&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p>입력 소스에서 쥐기 동작이 일어나면 발생합니다. 컨트롤러의 잡기 동작에 해당합니다. 핸들러에는 WebXR API의 <a href="https://developer.mozilla.org/en-US/docs/Web/API/XRInputSourceEvent">XRInputSourceEvent</a> 객체를 전달합니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-14">예제<a href="#예제-14" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">inputSource</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;squeeze&#39;</span><span class="hl-2">, (</span><span class="hl-4">evt</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">&#39;Squeeze&#39;</span><span class="hl-2">);</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L97">framework/xr/xr-input-source.js:97</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_squeezeend"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>SQUEEZEEND</span><a href="#event_squeezeend" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_SQUEEZEEND</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;squeezeend&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p>입력 소스의 쥐기 동작이 끝나면 발생합니다. 핸들러에는 WebXR API의 <a href="https://developer.mozilla.org/en-US/docs/Web/API/XRInputSourceEvent">XRInputSourceEvent</a> 객체를 전달합니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-15">예제<a href="#예제-15" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">inputSource</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;squeezeend&#39;</span><span class="hl-2">, (</span><span class="hl-4">evt</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">&#39;Squeeze ended&#39;</span><span class="hl-2">);</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L125">framework/xr/xr-input-source.js:125</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_squeezestart"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>SQUEEZESTART</span><a href="#event_squeezestart" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_SQUEEZESTART</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;squeezestart&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p>입력 소스의 쥐기 동작이 시작되면 발생합니다. 핸들러에는 WebXR API의 <a href="https://developer.mozilla.org/en-US/docs/Web/API/XRInputSourceEvent">XRInputSourceEvent</a> 객체를 전달합니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-16">예제<a href="#예제-16" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">inputSource</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;squeezestart&#39;</span><span class="hl-2">, (</span><span class="hl-4">evt</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-8">if</span><span class="hl-2"> (</span><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">containsPoint</span><span class="hl-2">(</span><span class="hl-4">inputSource</span><span class="hl-2">.</span><span class="hl-5">getPosition</span><span class="hl-2">())) {</span><br/><span class="hl-2">        </span><span class="hl-0">// grabbed an object</span><br/><span class="hl-2">    }</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-input-source.js#L112">framework/xr/xr-input-source.js:112</a></li></ul></aside></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>목차</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>접근자</summary>
+<div><a href="#elemententity"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>element<wbr/>Entity</span></a><a href="#elementinput"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>element<wbr/>Input</span></a><a href="#gamepad"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>gamepad</span></a><a href="#grip"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>grip</span></a><a href="#hand"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>hand</span></a><a href="#handedness"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>handedness</span></a><a href="#hittestsources"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>hit<wbr/>Test<wbr/>Sources</span></a><a href="#id"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>id</span></a><a href="#inputsource"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>input<wbr/>Source</span></a><a href="#profiles"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>profiles</span></a><a href="#selecting"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>selecting</span></a><a href="#squeezing"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>squeezing</span></a><a href="#targetraymode"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>target<wbr/>Ray<wbr/>Mode</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>메소드</summary>
+<div><a href="#fire" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>fire</span></a><a href="#getdirection"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Direction</span></a><a href="#getlinearvelocity"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Linear<wbr/>Velocity</span></a><a href="#getlocalposition"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Local<wbr/>Position</span></a><a href="#getlocalrotation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Local<wbr/>Rotation</span></a><a href="#getorigin"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Origin</span></a><a href="#getposition"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Position</span></a><a href="#getrotation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Rotation</span></a><a href="#hasevent" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Event</span></a><a href="#hitteststart"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>hit<wbr/>Test<wbr/>Start</span></a><a href="#off" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>off</span></a><a href="#on" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on</span></a><a href="#once" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>once</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Events"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Events</summary>
+<div><a href="#event_hittestadd"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>HITTESTADD</span></a><a href="#event_hittestremove"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>HITTESTREMOVE</span></a><a href="#event_hittestresult"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>HITTESTRESULT</span></a><a href="#event_remove"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>REMOVE</span></a><a href="#event_select"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>SELECT</span></a><a href="#event_selectend"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>SELECTEND</span></a><a href="#event_selectstart"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>SELECTSTART</span></a><a href="#event_squeeze"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>SQUEEZE</span></a><a href="#event_squeezeend"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>SQUEEZEEND</span></a><a href="#event_squeezestart"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>SQUEEZESTART</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

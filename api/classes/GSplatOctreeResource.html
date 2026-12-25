@@ -1,0 +1,160 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>GSplatOctreeResource | PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 엔진 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">GSplatOctreeResource</a></li></ul>
+<h1>클래스 GSplatOctreeResource</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>스트리밍 LOD 데이터를 위한 가우시안 스플랫 리소스로, 다음을 불러올 때 만들어집니다:
+<code>lod-meta.json</code> 또는 <code>.lcc2</code> 파일입니다. 스플랫은 시야 거리와 스플랫 예산에 따라 필요할 때 청크 단위로
+불러옵니다.</p>
+</div></section><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/gsplat-unified/gsplat-octree.resource.js#L12">scene/gsplat-unified/gsplat-octree.resource.js:12</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">둘러보기</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="속성">속성<a href="#속성" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#data" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>data</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="접근자">접근자<a href="#접근자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#aabb" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>aabb</span></a>
+<a href="#antialias" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>anti<wbr/>Alias</span></a>
+<a href="#extras" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>extras</span></a>
+<a href="#numsplats" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>num<wbr/>Splats</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="메소드">메소드<a href="#메소드" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#destroy" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="속성-1">속성<a href="#속성-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="data"><span>data</span><a href="#data" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">data</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span></div>
+<div class="tsd-comment tsd-typography"><p>파싱한 매니페스트 원본 데이터입니다. 옥트리가 직접 쓰지 않는 사용자 지정이나 확장
+필드를 읽는 쪽을 위해 보관합니다(예: <code>lod-meta.json</code>)에 딸린 애플리케이션별
+메타데이터). <code>tree</code> 필드는 null입니다. 리소스를 만들 때 노드 계층을 이미 소비하기 때문입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/gsplat-unified/gsplat-octree.resource.js#L54">scene/gsplat-unified/gsplat-octree.resource.js:54</a></li></ul></aside></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="접근자-1">접근자<a href="#접근자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="aabb"><span>aabb</span><a href="#aabb" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="aabbaabb"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">aabb</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="BoundingBox.html" class="tsd-signature-type tsd-kind-class">BoundingBox</a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>리소스의 로컬 공간에서 스플랫의 경계 상자를 가져옵니다. LOD 데이터에서 읽으며, <a href="GSplatComponent.html#customaabb" class="tsd-kind-accessor">GSplatComponent#customAabb</a>로 컴포넌트의 경계를
+덮어쓸 수 있습니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="BoundingBox.html" class="tsd-signature-type tsd-kind-class">BoundingBox</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/gsplat-unified/gsplat-octree.resource.js#L82">scene/gsplat-unified/gsplat-octree.resource.js:82</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="antialias"><span>anti<wbr/>Alias</span><a href="#antialias" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="antialiasantialias"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">antiAlias</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>스플랫을 안티앨리어싱으로 학습했는지 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/gsplat-unified/gsplat-octree.resource.js#L108">scene/gsplat-unified/gsplat-octree.resource.js:108</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="antialiasantialias-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">antiAlias</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>스플랫을 안티앨리어싱(밀 스플래팅처럼 불투명도를 보정하는 화면 공간 필터)으로 학습했는지
+설정합니다. 그래야 올바르게 보이도록 렌더링할 수 있습니다. 학습 모드를 기록한 파일의 <code>model</code> 필드, 즉 <code>lod-meta.json</code> 파일에서 설정하며, 스플랫을 스트리밍하는 모든 파일에
+적용됩니다. 학습 모드를 기록하지 않은 파일에는 직접 설정하세요.
+이 값은 <a href="GSplatParams.html#antialias" class="tsd-kind-accessor">GSplatParams#antiAlias</a>가 undefined일 때 기본값으로 쓰입니다.
+기본값은 false입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/gsplat-unified/gsplat-octree.resource.js#L96">scene/gsplat-unified/gsplat-octree.resource.js:96</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="extras"><span>extras</span><a href="#extras" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="extrasextras"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">extras</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>스트리밍 스플랫 씬과 함께 저장된 애플리케이션 정의 데이터입니다. glTF의 <code>extras</code>: lod-meta.json의 <code>extras</code> 값과 같습니다. 엔진은 이 값에 아무 의미도 부여하지 않습니다. 매니페스트에 없으면
+undefined입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">any</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/gsplat-unified/gsplat-octree.resource.js#L119">scene/gsplat-unified/gsplat-octree.resource.js:119</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="numsplats"><span>num<wbr/>Splats</span><a href="#numsplats" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="numsplatsnumsplats"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">numSplats</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>가장 높은 LOD(LOD 0)의 모든 리프 노드에 걸친 총 스플랫 수, 즉 캡처한 씬의
+전체 디테일 스플랫 수입니다. 실행 중에 이 전부가 상주하지는 않습니다. LOD
+스트리밍 시스템이 시야 거리와 설정한 스플랫 예산에 따라 노드마다 일부만 선택합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/gsplat-unified/gsplat-octree.resource.js#L131">scene/gsplat-unified/gsplat-octree.resource.js:131</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="메소드-1">메소드<a href="#메소드-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="destroy"><span>destroy</span><a href="#destroy" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="destroy-1"><span class="tsd-kind-call-signature">destroy</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#destroy-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>옥트리 리소스를 파괴하고 관련 리소스를 모두 정리합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/gsplat-unified/gsplat-octree.resource.js#L147">scene/gsplat-unified/gsplat-octree.resource.js:147</a></li></ul></aside></div></li></ul></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>목차</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>속성</summary>
+<div><a href="#data"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>data</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>접근자</summary>
+<div><a href="#aabb"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>aabb</span></a><a href="#antialias"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>anti<wbr/>Alias</span></a><a href="#extras"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>extras</span></a><a href="#numsplats"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>num<wbr/>Splats</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>메소드</summary>
+<div><a href="#destroy"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

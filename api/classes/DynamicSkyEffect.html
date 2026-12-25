@@ -1,0 +1,850 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>DynamicSkyEffect | PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 엔진 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">DynamicSkyEffect</a></li></ul>
+<h1>클래스 DynamicSkyEffect</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>다이나믹 스카이 이펙트입니다. 장면의 하늘 대신 카메라의 하늘, 즉 태양이 비추는 해석적 대기의 낮 하늘, 별과 달의 밤 하늘, 바람에 흘러가는 구름(선택 사항)을 렌더링합니다. 하루 중 시각은 태양의 위치로 정해집니다. 참고:
+<a href="#azimuth" class="tsd-kind-property">DynamicSkyEffect#azimuth</a> 및 <a href="#elevation" class="tsd-kind-property">DynamicSkyEffect#elevation</a>, 그리고 이펙트가 방향광을 태양 위치에 맞춰 동기화할 수 있습니다. 참고:  <a href="#light" class="tsd-kind-property">DynamicSkyEffect#light</a>.</p>
+<p>하늘에는 기본적으로 구름이 없습니다. 참고:  <a href="#cloudtype" class="tsd-kind-property">DynamicSkyEffect#cloudType</a>. 구름은 노이즈 한 겹으로 된 평면 레이어이거나 (<a href="../variables/CLOUDTYPE_FLAT.html" class="tsd-kind-variable">CLOUDTYPE_FLAT</a>), 3D 노이즈 레이어를 레이마칭하는 볼류메트릭 구름입니다 (<a href="../variables/CLOUDTYPE_VOLUMETRIC.html" class="tsd-kind-variable">CLOUDTYPE_VOLUMETRIC</a>). 볼류메트릭 구름은 하늘에서 비용이 가장 큰 부분이며, 기본적으로 낮춘 해상도의 자체 텍스처에 렌더링합니다. 참고:
+<a href="#cloudresolution" class="tsd-kind-property">DynamicSkyEffect#cloudResolution</a>. 이 구름의 노이즈는 처음 사용할 때 CPU에서 생성합니다.</p>
+<p>이펙트는 하늘로부터 장면의 라이팅도 생성합니다. 머티리얼을 비추는 환경 아틀라스를 다음에 할당하며,  <a href="Scene.html#envatlas" class="tsd-kind-accessor">Scene#envAtlas</a>, 참고:  <a href="#lighting" class="tsd-kind-property">DynamicSkyEffect#lighting</a>. 이펙트가 없는 카메라, 예를 들어 평면 반사를 렌더링하는 카메라는 이 환경 아틀라스에서 장면의 하늘을 렌더링합니다. 이는 이 하늘의 정지 이미지입니다.</p>
+<p>이펙트는 하늘로 장면에 헤이즈를 적용할 수도 있습니다. 참고:  <a href="#haze" class="tsd-kind-property">DynamicSkyEffect#haze</a>: 거리에 따라 라이팅된 머티리얼이 카메라 안개 대신 뒤쪽 하늘 색으로 옅어집니다.</p>
+<p>XR에서는 장면의 나머지와 마찬가지로 각 뷰에 대해 하늘과 평면 구름을 렌더링합니다. 볼류메트릭 구름은 카메라 뷰에 대해서만 자체 텍스처로 렌더링되므로, 눈의 뷰가 그 범위를 넘어가면 늘어나 보입니다. 다음을 사용하세요:  <a href="../variables/CLOUDTYPE_FLAT.html" class="tsd-kind-variable">CLOUDTYPE_FLAT</a>  구름을 XR에서 사용하세요.</p>
+<p>장면 자체 머티리얼의 셰이더도 하늘을 평가할 수 있습니다. 예를 들어 먼 지면을 뒤쪽 하늘 색으로 옅게 만들 때 사용합니다. 이펙트는 매 프레임 하늘의 유니폼을 그래픽 장치에 설정하며, 셰이더 청크  <code>dynamicSkyAtmospherePS</code> 가 GLSL과 WGSL에서 이 유니폼으로 하늘을 평가합니다. 셰이더에 이 청크를 포함하고 다음을 호출하면  <code>dynamicSkyBase(dir, ambient)</code>
+방향에 대한 하늘의 복사를 태양 원반, 별, 달을 제외하고 반환하며, 다음을  <code>ambient</code>  주변 하늘의 빛으로 설정합니다. 방향은 하늘 공간 기준이며, 월드 공간 방향을 장면 하늘의 회전만큼 돌린 값입니다.  <code>dynSkyRotation</code> 는 이펙트가 다른 유니폼들과 함께 설정하며, X축은 뒤집습니다:</p>
+<pre><code class="glsl"><span class="hl-8">#include</span><span class="hl-1"> </span><span class="hl-7">&quot;dynamicSkyAtmospherePS&quot;</span><br/><span class="hl-1">uniform</span><span class="hl-2"> </span><span class="hl-1">mat3</span><span class="hl-2"> dynSkyRotation;</span><br/><br/><span class="hl-1">vec3</span><span class="hl-2"> </span><span class="hl-5">skyColor</span><span class="hl-2">(vec3 </span><span class="hl-4">worldDir</span><span class="hl-2">) {</span><br/><span class="hl-2">    vec3 dir = worldDir * dynSkyRotation;</span><br/><span class="hl-2">    </span><span class="hl-4">dir</span><span class="hl-2">.</span><span class="hl-4">x</span><span class="hl-2"> = -</span><span class="hl-4">dir</span><span class="hl-2">.</span><span class="hl-4">x</span><span class="hl-2">;</span><br/><span class="hl-2">    vec3 ambient;</span><br/><span class="hl-2">    </span><span class="hl-8">return</span><span class="hl-2"> </span><span class="hl-5">dynamicSkyBase</span><span class="hl-2">(dir, ambient);</span><br/><span class="hl-2">}</span>
+</code><button type="button">복사</button></pre>
+
+<p>청크  <code>dynamicSkyHazePS</code>  가 하늘의 헤이즈를 적용합니다. 참고:  <a href="#haze" class="tsd-kind-property">DynamicSkyEffect#haze</a>, 헤이즈가 스스로 적용되지 않는 셰이더에서 사용합니다.  <code>dynamicSkyHaze(color, cameraPos, worldPos)</code>
+헤이즈를 통과해 보이는 선형 색상을 반환합니다:</p>
+<pre><code class="glsl"><span class="hl-8">#include</span><span class="hl-1"> </span><span class="hl-7">&quot;dynamicSkyHazePS&quot;</span><br/><br/><span class="hl-1">vec3</span><span class="hl-2"> hazed = </span><span class="hl-5">dynamicSkyHaze</span><span class="hl-2">(color, view_position, vPositionW);</span>
+</code><button type="button">복사</button></pre>
+
+<p>다이나믹 스카이가 둘 이상이면 머티리얼은 마지막으로 업데이트된 하늘로 렌더링합니다. CPU에서는  <a href="#getskycolor" class="tsd-kind-method">DynamicSkyEffect#getSkyColor</a>  가 같은 하늘을 방향에 대해 평가합니다.</p>
+<p>이 하늘은 카메라 프레임의 볼류메트릭 포그와 함께 동작하지 않습니다,
+<a href="CameraFrame.html#volumetricfog" class="tsd-kind-property">CameraFrame#volumetricFog</a>: 구름은 포그에 그림자를 드리우지 않고, 포그는 하늘의 빛을 받지 않습니다.</p>
+<p>이펙트는 기본적으로 카메라 프레임에 속하지 않습니다. 직접 만들어 카메라의 카메라 프레임에 추가하세요:</p>
+<pre><code class="javascript"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">sky</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">DynamicSkyEffect</span><span class="hl-2">(</span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">graphicsDevice</span><span class="hl-2">);</span><br/><span class="hl-4">sky</span><span class="hl-2">.</span><span class="hl-4">light</span><span class="hl-2"> = </span><span class="hl-4">sunEntity</span><span class="hl-2">.</span><span class="hl-4">light</span><span class="hl-2">;</span><br/><span class="hl-4">sky</span><span class="hl-2">.</span><span class="hl-4">cloudType</span><span class="hl-2"> = </span><span class="hl-3">CLOUDTYPE_VOLUMETRIC</span><span class="hl-2">;</span><br/><span class="hl-4">cameraFrame</span><span class="hl-2">.</span><span class="hl-5">addEffect</span><span class="hl-2">(</span><span class="hl-4">sky</span><span class="hl-2">);</span><br/><span class="hl-4">cameraFrame</span><span class="hl-2">.</span><span class="hl-5">update</span><span class="hl-2">();</span>
+</code><button type="button">복사</button></pre>
+
+<p>모든 이펙트와 마찬가지로 설정은 다음에 적용됩니다:  <a href="CameraFrame.html#update" class="tsd-kind-method">CameraFrame#update</a> 는 태양을 움직이는 낮/밤 사이클이 매 프레임 호출합니다. 구름은 애플리케이션 시간에 따라 흘러갑니다.</p>
+</div></section>
+<section class="tsd-panel tsd-hierarchy" data-refl="33463">
+<h4>계층 (<a href="../hierarchy.html#DynamicSkyEffect">계층 요약 보기</a>)</h4>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><a href="CameraFrameEffect.html" class="tsd-signature-type tsd-kind-class">CameraFrameEffect</a>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">DynamicSkyEffect</span></li></ul></li></ul></section><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L241">extras/effects/dynamic-sky/dynamic-sky-effect.js:241</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">둘러보기</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="생성자">생성자<a href="#생성자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#constructor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="속성">속성<a href="#속성" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#atlassize" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>atlas<wbr/>Size</span></a>
+<a href="#azimuth" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>azimuth</span></a>
+<a href="#cameraframe" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>camera<wbr/>Frame</span></a>
+<a href="#cloudbrightness" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Brightness</span></a>
+<a href="#cloudcoverage" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Coverage</span></a>
+<a href="#cloudheight" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Height</span></a>
+<a href="#cloudnightbrightness" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Night<wbr/>Brightness</span></a>
+<a href="#cloudopacity" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Opacity</span></a>
+<a href="#cloudquality" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Quality</span></a>
+<a href="#cloudresolution" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Resolution</span></a>
+<a href="#cloudsize" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Size</span></a>
+<a href="#cloudsoftness" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Softness</span></a>
+<a href="#cloudsundimming" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Sun<wbr/>Dimming</span></a>
+<a href="#cloudthickness" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Thickness</span></a>
+<a href="#cloudtype" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Type</span></a>
+<a href="#device" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>device</span></a>
+<a href="#elevation" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a>
+<a href="#enabled" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>enabled</span></a>
+<a href="#haze" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>haze</span></a>
+<a href="#hazebaseheight" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>haze<wbr/>Base<wbr/>Height</span></a>
+<a href="#hazedensity" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>haze<wbr/>Density</span></a>
+<a href="#hazeheight" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>haze<wbr/>Height</span></a>
+<a href="#light" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>light</span></a>
+<a href="#lighting" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>lighting</span></a>
+<a href="#lightingcloudthreshold" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>lighting<wbr/>Cloud<wbr/>Threshold</span></a>
+<a href="#lightinginterpolation" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>lighting<wbr/>Interpolation</span></a>
+<a href="#lightingresolution" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>lighting<wbr/>Resolution</span></a>
+<a href="#lightingthreshold" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>lighting<wbr/>Threshold</span></a>
+<a href="#luminance" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>luminance</span></a>
+<a href="#miecoefficient" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>mie<wbr/>Coefficient</span></a>
+<a href="#miedirectionalg" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>mie<wbr/>Directional<wbr/>G</span></a>
+<a href="#mooncolor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>moon<wbr/>Color</span></a>
+<a href="#moondirection" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>moon<wbr/>Direction</span></a>
+<a href="#moonglow" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>moon<wbr/>Glow</span></a>
+<a href="#moonintensity" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>moon<wbr/>Intensity</span></a>
+<a href="#moonsize" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>moon<wbr/>Size</span></a>
+<a href="#nightbrightness" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>night<wbr/>Brightness</span></a>
+<a href="#nightcolor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>night<wbr/>Color</span></a>
+<a href="#rayleigh" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>rayleigh</span></a>
+<a href="#rotation" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>rotation</span></a>
+<a href="#starbrightness" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>star<wbr/>Brightness</span></a>
+<a href="#stardensity" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>star<wbr/>Density</span></a>
+<a href="#starsize" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>star<wbr/>Size</span></a>
+<a href="#sunintensity" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>sun<wbr/>Intensity</span></a>
+<a href="#turbidity" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>turbidity</span></a>
+<a href="#twilightglow" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>twilight<wbr/>Glow</span></a>
+<a href="#winddirection" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>wind<wbr/>Direction</span></a>
+<a href="#windspeed" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>wind<wbr/>Speed</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="접근자">접근자<a href="#접근자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#active" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>active</span></a>
+<a href="#cameraexposurescale" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>camera<wbr/>Exposure<wbr/>Scale</span></a>
+<a href="#chunkname" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>chunk<wbr/>Name</span></a>
+<a href="#debugviews" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>debug<wbr/>Views</span></a>
+<a href="#definename" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>define<wbr/>Name</span></a>
+<a href="#entrypoint" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>entry<wbr/>Point</span></a>
+<a href="#glsl" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>glsl</span></a>
+<a href="#id" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>id</span></a>
+<a href="#requires" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>requires</span></a>
+<a href="#slot" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>slot</span></a>
+<a href="#wgsl" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>wgsl</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="메소드">메소드<a href="#메소드" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#bakelighting" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>bake<wbr/>Lighting</span></a>
+<a href="#destroy" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a>
+<a href="#frameupdate" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>frame<wbr/>Update</span></a>
+<a href="#getchunk" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Chunk</span></a>
+<a href="#getskycolor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sky<wbr/>Color</span></a>
+<a href="#resolvescene" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>resolve<wbr/>Scene</span></a>
+<a href="#setdefine" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Define</span></a>
+<a href="#setuniform" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Uniform</span></a>
+<a href="#update" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="생성자-1">생성자<a href="#생성자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructordynamicskyeffect"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">DynamicSkyEffect</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">device</span><span class="tsd-signature-symbol">:</span> <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">DynamicSkyEffect</a><a href="#constructordynamicskyeffect" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">device</span>: <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a></span>
+<div class="tsd-comment tsd-typography"><p>그래픽 장치입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">DynamicSkyEffect</a></h4><aside class="tsd-sources">
+<p>오버라이드 대상: <a href="CameraFrameEffect.html">CameraFrameEffect</a>.<a href="CameraFrameEffect.html#constructor">constructor</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L1015">extras/effects/dynamic-sky/dynamic-sky-effect.js:1015</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="속성-1">속성<a href="#속성-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="atlassize"><span>atlas<wbr/>Size</span><a href="#atlassize" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">atlasSize</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 512</span></div>
+<div class="tsd-comment tsd-typography"><p>라이팅을 생성할 환경 아틀라스의 크기입니다. 값이 클수록 광택 표면의 반사가 선명해지고, 이펙트가 없는 카메라(예: 평면 반사를 렌더링하는 카메라)가 보는 장면의 하늘도 선명해집니다. 기본값은 512입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L611">extras/effects/dynamic-sky/dynamic-sky-effect.js:611</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="azimuth"><span>azimuth</span><a href="#azimuth" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">azimuth</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0</span></div>
+<div class="tsd-comment tsd-typography"><p>태양의 방위각(도)입니다. 나침반 방향을 뜻합니다. 기본값은 0입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L247">extras/effects/dynamic-sky/dynamic-sky-effect.js:247</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="cameraframe"><span>camera<wbr/>Frame</span><a href="#cameraframe" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cameraFrame</span><span class="tsd-signature-symbol">:</span> <a href="CameraFrame.html" class="tsd-signature-type tsd-kind-class">CameraFrame</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></div>
+<div class="tsd-comment tsd-typography"><p>이 효과가 등록된 카메라 프레임입니다. 등록되지 않았으면 <code>null</code>입니다.</p>
+</div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffect.html">CameraFrameEffect</a>.<a href="CameraFrameEffect.html#cameraframe">cameraFrame</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L295">extras/render-passes/camera-frame-effect.js:295</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="cloudbrightness"><span>cloud<wbr/>Brightness</span><a href="#cloudbrightness" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cloudBrightness</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.6</span></div>
+<div class="tsd-comment tsd-typography"><p>구름에 내리쬐는 햇빛의 밝기입니다. 기본값은 0.6입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L468">extras/effects/dynamic-sky/dynamic-sky-effect.js:468</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="cloudcoverage"><span>cloud<wbr/>Coverage</span><a href="#cloudcoverage" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cloudCoverage</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.45</span></div>
+<div class="tsd-comment tsd-typography"><p>구름이 덮은 하늘의 비율입니다. 0~1 범위이며, 맑은 하늘에서 흐린 하늘까지입니다. 기본값은 0.45입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L445">extras/effects/dynamic-sky/dynamic-sky-effect.js:445</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="cloudheight"><span>cloud<wbr/>Height</span><a href="#cloudheight" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cloudHeight</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 2000</span></div>
+<div class="tsd-comment tsd-typography"><p>구름층의 고도(미터)입니다. 기본값은 2000입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L492">extras/effects/dynamic-sky/dynamic-sky-effect.js:492</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="cloudnightbrightness"><span>cloud<wbr/>Night<wbr/>Brightness</span><a href="#cloudnightbrightness" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cloudNightBrightness</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.05</span></div>
+<div class="tsd-comment tsd-typography"><p>밤에 구름에 비치는 달빛의 밝기입니다. 달빛은
+<a href="#light" class="tsd-kind-property">DynamicSkyEffect#light</a>  는 보통 달보다 훨씬 밝아서 밤 장면을 읽을 수 있게 유지합니다. 달빛을 받으면 구름이 어두운 밤하늘에서 빛나 보이기 때문입니다. 기본값은 0.05입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L477">extras/effects/dynamic-sky/dynamic-sky-effect.js:477</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="cloudopacity"><span>cloud<wbr/>Opacity</span><a href="#cloudopacity" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cloudOpacity</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 1</span></div>
+<div class="tsd-comment tsd-typography"><p>구름의 불투명도입니다. 0~1 범위입니다. 기본값은 1입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L461">extras/effects/dynamic-sky/dynamic-sky-effect.js:461</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="cloudquality"><span>cloud<wbr/>Quality</span><a href="#cloudquality" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cloudQuality</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.5</span></div>
+<div class="tsd-comment tsd-typography"><p>볼류메트릭 구름의 품질입니다. 0~1 범위이며, 구름층을 통과하는 스텝 수(24~64), 빛 방향 스텝 수(1~4), 구름 내부 스텝의 세밀도를 함께 조절합니다. 비용은 거의 선형으로 늘어나 0.5에서 1로 가면 두 배가 됩니다. 값이 낮으면 구름 가장자리가 덜 뚜렷해지고 셰이딩이 평평해집니다. 기본값은 0.5입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L427">extras/effects/dynamic-sky/dynamic-sky-effect.js:427</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="cloudresolution"><span>cloud<wbr/>Resolution</span><a href="#cloudresolution" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cloudResolution</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.5</span></div>
+<div class="tsd-comment tsd-typography"><p>볼류메트릭 구름을 렌더링하는 해상도입니다. 장면 해상도에 대한 비율로 0.25~1 범위입니다. 구름은 부드러워서 해상도를 낮추면 세부 손실은 적으면서 비용을 크게 줄일 수 있습니다. 하늘은 구름을 읽을 때 텍셀 3x3 범위로 블러해 스텝의 입자를 매끄럽게 하므로, 값을 낮추면 구름도 부드러워집니다. 기본값은 0.5입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L437">extras/effects/dynamic-sky/dynamic-sky-effect.js:437</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="cloudsize"><span>cloud<wbr/>Size</span><a href="#cloudsize" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cloudSize</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 8000</span></div>
+<div class="tsd-comment tsd-typography"><p>구름 패턴이 반복되는 거리(미터)입니다. 값이 클수록 구름이 커집니다. 기본값은 8000입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L485">extras/effects/dynamic-sky/dynamic-sky-effect.js:485</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="cloudsoftness"><span>cloud<wbr/>Softness</span><a href="#cloudsoftness" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cloudSoftness</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.7</span></div>
+<div class="tsd-comment tsd-typography"><p>구름의 부드러움입니다. 0.01~1 범위입니다. 값이 낮으면 가장자리가 선명하고 그림자가 깊은 짙은 구름이 되고, 값이 높으면 반투명하고 가느다란 구름이 되어 셰이딩이 부드러워집니다. 기본값은 0.7입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L454">extras/effects/dynamic-sky/dynamic-sky-effect.js:454</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="cloudsundimming"><span>cloud<wbr/>Sun<wbr/>Dimming</span><a href="#cloudsundimming" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cloudSunDimming</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.6</span></div>
+<div class="tsd-comment tsd-typography"><p>구름이 하늘을 완전히 덮었을 때 가리는 햇빛의 비율입니다. 다음의 밝기를 낮춥니다:
+<a href="#light" class="tsd-kind-property">DynamicSkyEffect#light</a>. 기본값은 0.6입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L508">extras/effects/dynamic-sky/dynamic-sky-effect.js:508</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="cloudthickness"><span>cloud<wbr/>Thickness</span><a href="#cloudthickness" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cloudThickness</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 2500</span></div>
+<div class="tsd-comment tsd-typography"><p>볼류메트릭 구름층의 두께(미터)입니다. 구름층 바닥 고도인 다음 위로의 두께입니다:
+<a href="#cloudheight" class="tsd-kind-property">DynamicSkyEffect#cloudHeight</a>. 기본값은 2500입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L500">extras/effects/dynamic-sky/dynamic-sky-effect.js:500</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="cloudtype"><span>cloud<wbr/>Type</span><a href="#cloudtype" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cloudType</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = CLOUDTYPE_NONE</span></div>
+<div class="tsd-comment tsd-typography"><p>하늘 구름의 유형입니다.  <a href="../variables/CLOUDTYPE_NONE.html" class="tsd-kind-variable">CLOUDTYPE_NONE</a>, <a href="../variables/CLOUDTYPE_FLAT.html" class="tsd-kind-variable">CLOUDTYPE_FLAT</a> 또는 <a href="../variables/CLOUDTYPE_VOLUMETRIC.html" class="tsd-kind-variable">CLOUDTYPE_VOLUMETRIC</a>. 기본값은 <a href="../variables/CLOUDTYPE_NONE.html" class="tsd-kind-variable">CLOUDTYPE_NONE</a>.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L417">extras/effects/dynamic-sky/dynamic-sky-effect.js:417</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="device"><span>device</span><a href="#device" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">device</span><span class="tsd-signature-symbol">:</span> <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a></div>
+<div class="tsd-comment tsd-typography"><p>그래픽 장치입니다.</p>
+</div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffect.html">CameraFrameEffect</a>.<a href="CameraFrameEffect.html#device">device</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L280">extras/render-passes/camera-frame-effect.js:280</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="elevation"><span>elevation</span><a href="#elevation" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">elevation</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 25</span></div>
+<div class="tsd-comment tsd-typography"><p>지평선 위로 태양이 떠 있는 고도(도)입니다. 값이 음수이면 태양이 지평선 아래로 가서 밤하늘이 됩니다. 기본값은 25입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L255">extras/effects/dynamic-sky/dynamic-sky-effect.js:255</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="enabled"><span>enabled</span><a href="#enabled" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">enabled</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = true</span></div>
+<div class="tsd-comment tsd-typography"><p>이펙트가 활성화되어 있는지 여부입니다. 이펙트는 자체 파라미터로 스스로를 비활성화할 수도 있습니다. 참고:  <a href="CameraFrameEffect.html#active" class="tsd-kind-accessor">CameraFrameEffect#active</a>.</p>
+</div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffect.html">CameraFrameEffect</a>.<a href="CameraFrameEffect.html#enabled">enabled</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L288">extras/render-passes/camera-frame-effect.js:288</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="haze"><span>haze</span><a href="#haze" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">haze</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = false</span></div>
+<div class="tsd-comment tsd-typography"><p>하늘이 카메라가 렌더링하는 장면에 헤이즈(대기 원근)를 적용할지 여부입니다. 거리에 따라 표면이 뒤쪽 하늘 색으로 옅어집니다. 낮게 뜬 태양 쪽은 따뜻하게, 반대쪽은 푸르게, 일몰 후에는 밤하늘의 그라디언트로 물듭니다. 헤이즈는 다음에서 가장 짙습니다:
+<a href="#hazebaseheight" class="tsd-kind-property">DynamicSkyEffect#hazeBaseHeight</a>  이고, 그 위로 높아질수록 옅어집니다. 참고:
+<a href="#hazeheight" class="tsd-kind-property">DynamicSkyEffect#hazeHeight</a>, 그래서 골짜기는 흐릿하게 남고 높은 곳에서 본 전망은 맑습니다.</p>
+<p>헤이즈는 카메라의 안개를 대신합니다.  <a href="Scene.html#fog" class="tsd-kind-accessor">Scene#fog</a> 또는 <a href="CameraComponent.html#fog" class="tsd-kind-accessor">CameraComponent#fog</a>: 헤이즈가 활성화되어 있는 동안 이펙트는 카메라에 자체 안개를 주고, 헤이즈를 끄면 카메라의 안개를 되돌려 줍니다. 카메라가 렌더링하는 라이팅 머티리얼, 예를 들어  <a href="StandardMaterial.html" class="tsd-kind-class">StandardMaterial</a>, 는 하늘 색으로 옅어지고, 파티클과 가우시안 스플랫 같은 다른 셰이더는 안개 없이 렌더링됩니다. 커스텀 셰이더는 다음 청크로 헤이즈를 적용할 수 있습니다:  <code>dynamicSkyHazePS</code>, 자세한 내용은 클래스 설명을 참고하세요. 머티리얼은 다음으로 헤이즈를 끄고 안개 없이 렌더링할 수 있습니다:  <a href="StandardMaterial.html#usefog" class="tsd-kind-property">StandardMaterial#useFog</a>, 또는 다음 define을 설정해서입니다:  <code>DYNAMIC_SKY_NO_HAZE</code>:</p>
+<pre><code class="javascript"><span class="hl-4">material</span><span class="hl-2">.</span><span class="hl-5">setDefine</span><span class="hl-2">(</span><span class="hl-7">&#39;DYNAMIC_SKY_NO_HAZE&#39;</span><span class="hl-2">, </span><span class="hl-1">true</span><span class="hl-2">);</span><br/><span class="hl-4">material</span><span class="hl-2">.</span><span class="hl-5">update</span><span class="hl-2">();</span>
+</code><button type="button">복사</button></pre>
+
+<p>다음 청크를  <code>fogPS</code>  를 자체 청크로 교체한 머티리얼에는 헤이즈가 적용되지 않고, 셰이더의 다음 define이  <code>FOG</code>
+이 다음 값으로 설정됩니다:  <code>DYNAMICSKYHAZE</code>  (카메라 기준). 헤이즈를 켜거나 끄면 카메라가 렌더링하는 라이팅 머티리얼의 셰이더가 다시 컴파일됩니다. 기본값은 false입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L552">extras/effects/dynamic-sky/dynamic-sky-effect.js:552</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="hazebaseheight"><span>haze<wbr/>Base<wbr/>Height</span><a href="#hazebaseheight" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">hazeBaseHeight</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0</span></div>
+<div class="tsd-comment tsd-typography"><p>헤이즈가 가장 짙은 높이입니다. 월드 단위이며, 보통 장면에서 가장 낮은 지면(예: 해수면)입니다. 그 아래로는 헤이즈가 더 짙어집니다. 기본값은 0입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L577">extras/effects/dynamic-sky/dynamic-sky-effect.js:577</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="hazedensity"><span>haze<wbr/>Density</span><a href="#hazedensity" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">hazeDensity</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.0005</span></div>
+<div class="tsd-comment tsd-typography"><p>다음 높이에서의 헤이즈 밀도입니다:  <a href="#hazebaseheight" class="tsd-kind-property">DynamicSkyEffect#hazeBaseHeight</a> 를 기준으로 한 월드 단위당 밀도이며, 단위 거리에서 빛이 산란되는 비율입니다. 그 높이에서 수평으로 본 장면은 약 3 / 밀도 거리에서 헤이즈에 95% 가려집니다. 기본값은 0.0005입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L561">extras/effects/dynamic-sky/dynamic-sky-effect.js:561</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="hazeheight"><span>haze<wbr/>Height</span><a href="#hazeheight" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">hazeHeight</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 1000</span></div>
+<div class="tsd-comment tsd-typography"><p>헤이즈 밀도가 약 3분의 1로 줄어드는 높이입니다. 월드 단위입니다. 값이 낮을수록 헤이즈가 지면 가까이에 머뭅니다. 기본값은 1000입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L569">extras/effects/dynamic-sky/dynamic-sky-effect.js:569</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="light"><span>light</span><a href="#light" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">light</span><span class="tsd-signature-symbol">:</span> <a href="LightComponent.html" class="tsd-signature-type tsd-kind-class">LightComponent</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></div>
+<div class="tsd-comment tsd-typography"><p>태양과 동기화되는 방향광입니다. 방향, 색, 세기를 맞춥니다. 낮에는 태양 방향에서 다음 세기로 비추고,  <a href="#sunintensity" class="tsd-kind-property">DynamicSkyEffect#sunIntensity</a>, 구름에 가려지며, 밤에는 달빛으로 바뀝니다. 참고:  <a href="#moonintensity" class="tsd-kind-property">DynamicSkyEffect#moonIntensity</a>. 기본값은 null입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L317">extras/effects/dynamic-sky/dynamic-sky-effect.js:317</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="lighting"><span>lighting</span><a href="#lighting" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">lighting</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = true</span></div>
+<div class="tsd-comment tsd-typography"><p>이펙트가 하늘로 장면의 라이팅을 생성할지 여부입니다. 머티리얼을 비추는 환경 아틀라스를 다음에 할당합니다:  <a href="Scene.html#envatlas" class="tsd-kind-accessor">Scene#envAtlas</a>. 이 작업은 메인 카메라의 이펙트 하나만 해야 합니다. 라이팅은 이펙트를 처음 사용할 때 생성되고, 태양이 다음만큼 움직이면 다시 생성됩니다:  <a href="#lightingthreshold" class="tsd-kind-property">DynamicSkyEffect#lightingThreshold</a>, 하늘 설정이 1% 넘게 바뀔 때, 구름이 다음만큼 흘러갈 때  <a href="#lightingcloudthreshold" class="tsd-kind-property">DynamicSkyEffect#lightingCloudThreshold</a>, 그리고
+<a href="#bakelighting" class="tsd-kind-method">DynamicSkyEffect#bakeLighting</a>  가 호출될 때입니다. 라이팅에서 구름은 정지 이미지로 처리되고, 태양 원반은 제외됩니다. 태양의 빛은 다음이 전달하기 때문입니다:  <a href="#light" class="tsd-kind-property">DynamicSkyEffect#light</a>  가 태양의 빛을 담당합니다. 기본값은 true입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L591">extras/effects/dynamic-sky/dynamic-sky-effect.js:591</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="lightingcloudthreshold"><span>lighting<wbr/>Cloud<wbr/>Threshold</span><a href="#lightingcloudthreshold" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">lightingCloudThreshold</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0</span></div>
+<div class="tsd-comment tsd-typography"><p>구름이 흘러가는 거리입니다. 다음에 대한 비율로 지정합니다:  <a href="#cloudsize" class="tsd-kind-property">DynamicSkyEffect#cloudSize</a>, 이 거리만큼 흐르면 라이팅을 다시 생성하므로 라이팅 속 구름이 하늘의 구름을 따라갑니다. 값이 0이면 이 기능이 꺼지고, 구름이 흘러도 라이팅을 다시 생성하지 않습니다. 기본값은 0입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L629">extras/effects/dynamic-sky/dynamic-sky-effect.js:629</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="lightinginterpolation"><span>lighting<wbr/>Interpolation</span><a href="#lightinginterpolation" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">lightingInterpolation</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = false</span></div>
+<div class="tsd-comment tsd-typography"><p>라이팅이 한 번에 바뀌지 않고 이전 업데이트에서 최신 업데이트로 블렌딩할지 여부입니다. 하루 시각을 애니메이션하는 것처럼 하늘이 점진적으로 변할 때, 각 업데이트는 이전 업데이트 이후의 시간에 걸쳐(최대 1초) 블렌딩되므로 라이팅이 하늘을 부드럽게 따라가며 약 한 번의 업데이트만큼 뒤처집니다. 이 옵션이 없으면 라이팅이 업데이트마다 계단처럼 바뀌고, 빠르게 변하는 하늘이 물 같은 광택 표면에 반사될 때 깜박임으로 나타납니다. 하루 시각을 건너뛰는 것 같은 급격한 변화와
+<a href="#bakelighting" class="tsd-kind-method">DynamicSkyEffect#bakeLighting</a>, 는 즉시 적용됩니다. 메모리로 환경 아틀라스 두 개가 더 들고, 블렌딩되는 동안 매 프레임 작은 패스가 하나 더 실행되므로 하늘이 계속 변할 때만 켜세요. 기본값은 false입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L644">extras/effects/dynamic-sky/dynamic-sky-effect.js:644</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="lightingresolution"><span>lighting<wbr/>Resolution</span><a href="#lightingresolution" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">lightingResolution</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 256</span></div>
+<div class="tsd-comment tsd-typography"><p>라이팅을 생성할 때 사용하는 하늘의 해상도입니다. 큐브맵 각 면의 크기를 텍셀 단위로 나타냅니다. 하늘은 이 해상도에서 환경 아틀라스로 다운샘플링되므로 아틀라스 해상도보다 충분히 높아야 합니다. 값이 낮으면 구름의 세부가 앨리어싱되고, 구름이 흘러갈 때 라이팅이 업데이트될 때마다 구름 반사가 깜박입니다. 기본값은 256입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L602">extras/effects/dynamic-sky/dynamic-sky-effect.js:602</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="lightingthreshold"><span>lighting<wbr/>Threshold</span><a href="#lightingthreshold" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">lightingThreshold</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.5</span></div>
+<div class="tsd-comment tsd-typography"><p>라이팅을 다시 생성하기까지 태양이 움직이는 각도(도)입니다. 낮/밤 사이클의 비용을 낮게 유지합니다. 기본값은 0.5입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L619">extras/effects/dynamic-sky/dynamic-sky-effect.js:619</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="luminance"><span>luminance</span><a href="#luminance" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">luminance</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 1</span></div>
+<div class="tsd-comment tsd-typography"><p>태양 빛에 대한 하늘의 밝기입니다. 값이 1이면 태양 고도와 관계없이 맑은 하늘처럼 태양 빛의 약 10분의 1로 장면을 비춥니다. 이때 파란 하늘과 태양이 비추는 지면의 밝기가 비슷해져 하나의 노출로 둘 다 감당할 수 있습니다. 값이 낮으면 하늘이 더 짙어지고, 높으면 하늘과 장면의 앰비언트 라이트가 더 밝아집니다. 기본값은 1입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L307">extras/effects/dynamic-sky/dynamic-sky-effect.js:307</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="miecoefficient"><span>mie<wbr/>Coefficient</span><a href="#miecoefficient" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">mieCoefficient</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.005</span></div>
+<div class="tsd-comment tsd-typography"><p>미(Mie, 에어로졸) 산란의 양입니다. 0~0.1 범위이며, 태양 주변 광휘의 밝기를 정합니다. 기본값은 0.005입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L288">extras/effects/dynamic-sky/dynamic-sky-effect.js:288</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="miedirectionalg"><span>mie<wbr/>Directional<wbr/>G</span><a href="#miedirectionalg" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">mieDirectionalG</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.8</span></div>
+<div class="tsd-comment tsd-typography"><p>미 산란의 방향성 이방성입니다. 0~1 범위이며, 광휘가 태양에 얼마나 밀착되는지를 정합니다. 기본값은 0.8입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L296">extras/effects/dynamic-sky/dynamic-sky-effect.js:296</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="mooncolor"><span>moon<wbr/>Color</span><a href="#mooncolor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">moonColor</span><span class="tsd-signature-symbol">:</span> <a href="Color.html" class="tsd-signature-type tsd-kind-class">Color</a><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>달빛과 달 원반의 색입니다. 기본값은 옅은 파란색입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L342">extras/effects/dynamic-sky/dynamic-sky-effect.js:342</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="moondirection"><span>moon<wbr/>Direction</span><a href="#moondirection" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">moonDirection</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>달을 향하는 방향입니다. 월드 공간 기준이며, 하늘의
+<a href="#rotation" class="tsd-kind-property">DynamicSkyEffect#rotation</a>  회전이 적용됩니다. 정규화하지 않아도 됩니다. 기본값은 하늘 높은 곳을 향하는 방향입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L351">extras/effects/dynamic-sky/dynamic-sky-effect.js:351</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="moonglow"><span>moon<wbr/>Glow</span><a href="#moonglow" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">moonGlow</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 3</span></div>
+<div class="tsd-comment tsd-typography"><p>밤하늘에서 달 원반의 밝기입니다. 기본값은 3입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L365">extras/effects/dynamic-sky/dynamic-sky-effect.js:365</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="moonintensity"><span>moon<wbr/>Intensity</span><a href="#moonintensity" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">moonIntensity</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 1</span></div>
+<div class="tsd-comment tsd-typography"><p>다음의 세기입니다:  <a href="#light" class="tsd-kind-property">DynamicSkyEffect#light</a>  의 밤 세기, 즉 달 방향에서 오는 어둡고 차가운 달빛입니다. 기본값은 1입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L335">extras/effects/dynamic-sky/dynamic-sky-effect.js:335</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="moonsize"><span>moon<wbr/>Size</span><a href="#moonsize" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">moonSize</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.6</span></div>
+<div class="tsd-comment tsd-typography"><p>달 원반의 각반지름(도)입니다. 기본값은 0.6입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L358">extras/effects/dynamic-sky/dynamic-sky-effect.js:358</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="nightbrightness"><span>night<wbr/>Brightness</span><a href="#nightbrightness" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">nightBrightness</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.052</span></div>
+<div class="tsd-comment tsd-typography"><p>밤하늘의 밝기입니다. 기본값은 0.052입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L379">extras/effects/dynamic-sky/dynamic-sky-effect.js:379</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="nightcolor"><span>night<wbr/>Color</span><a href="#nightcolor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">nightColor</span><span class="tsd-signature-symbol">:</span> <a href="Color.html" class="tsd-signature-type tsd-kind-class">Color</a><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>밤하늘의 색입니다. 기본값은 짙은 파란색입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L372">extras/effects/dynamic-sky/dynamic-sky-effect.js:372</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="rayleigh"><span>rayleigh</span><a href="#rayleigh" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">rayleigh</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 1.5</span></div>
+<div class="tsd-comment tsd-typography"><p>레일리 산란의 양입니다. 0~4 범위이며, 하늘의 푸르기를 정합니다. 기본값은 1.5입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L280">extras/effects/dynamic-sky/dynamic-sky-effect.js:280</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="rotation"><span>rotation</span><a href="#rotation" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">rotation</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0</span></div>
+<div class="tsd-comment tsd-typography"><p>수직축을 기준으로 하늘 전체를 회전시키는 각도(도)입니다. 태양의 방위각에 더해지므로 하늘, 태양, 달이 함께 돌고, 빛과 그림자도 함께 움직입니다. 기본값은 0입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L264">extras/effects/dynamic-sky/dynamic-sky-effect.js:264</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="starbrightness"><span>star<wbr/>Brightness</span><a href="#starbrightness" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">starBrightness</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.05</span></div>
+<div class="tsd-comment tsd-typography"><p>별의 밝기입니다. 값이 0이면 별을 표시하지 않습니다. 기본값은 0.05입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L386">extras/effects/dynamic-sky/dynamic-sky-effect.js:386</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="stardensity"><span>star<wbr/>Density</span><a href="#stardensity" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">starDensity</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.8</span></div>
+<div class="tsd-comment tsd-typography"><p>별의 밀도입니다. 0~1 범위이며, 하늘 격자 중 별을 담은 칸의 비율입니다. 기본값은 0.8입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L394">extras/effects/dynamic-sky/dynamic-sky-effect.js:394</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="starsize"><span>star<wbr/>Size</span><a href="#starsize" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">starSize</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.5</span></div>
+<div class="tsd-comment tsd-typography"><p>별 크기의 배율입니다. 기본값은 0.5입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L401">extras/effects/dynamic-sky/dynamic-sky-effect.js:401</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="sunintensity"><span>sun<wbr/>Intensity</span><a href="#sunintensity" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">sunIntensity</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 2</span></div>
+<div class="tsd-comment tsd-typography"><p>태양 빛의 세기입니다. 다음의 세기를 뜻합니다:  <a href="#light" class="tsd-kind-property">DynamicSkyEffect#light</a>  중 지평선 위에 태양이 있을 때의 세기와, 햇빛을 받는 구름의 세기입니다. 하늘 밝기도 이 값에 비례합니다. 참고:
+<a href="#luminance" class="tsd-kind-property">DynamicSkyEffect#luminance</a>, 그래서 카메라 노출에 맞춰 하루 전체의 밝기를 정합니다. 기본값은 2이며, 노출 1에서 맑은 날에 해당합니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L327">extras/effects/dynamic-sky/dynamic-sky-effect.js:327</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="turbidity"><span>turbidity</span><a href="#turbidity" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">turbidity</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 2</span></div>
+<div class="tsd-comment tsd-typography"><p>대기의 뿌옇기입니다. 1~20 범위입니다. 값이 높을수록 하늘이 더 뿌옇고 태양 주변 광휘가 커집니다. 기본값은 2입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L272">extras/effects/dynamic-sky/dynamic-sky-effect.js:272</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="twilightglow"><span>twilight<wbr/>Glow</span><a href="#twilightglow" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">twilightGlow</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0.52</span></div>
+<div class="tsd-comment tsd-typography"><p>태양이 지평선 바로 아래에 있을 때 지평선의 따뜻한 광휘 강도입니다. 기본값은 0.52입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L409">extras/effects/dynamic-sky/dynamic-sky-effect.js:409</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="winddirection"><span>wind<wbr/>Direction</span><a href="#winddirection" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">windDirection</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 45</span></div>
+<div class="tsd-comment tsd-typography"><p>구름이 흘러가는 방향입니다. 수직축 기준 각도(도)입니다. 기본값은 45입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L522">extras/effects/dynamic-sky/dynamic-sky-effect.js:522</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="windspeed"><span>wind<wbr/>Speed</span><a href="#windspeed" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">windSpeed</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 10</span></div>
+<div class="tsd-comment tsd-typography"><p>구름이 흘러가는 속도입니다. 초당 미터입니다. 기본값은 10입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L515">extras/effects/dynamic-sky/dynamic-sky-effect.js:515</a></li></ul></aside></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="접근자-1">접근자<a href="#접근자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="active"><span>active</span><a href="#active" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="activeactive"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">active</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이펙트가 프레임에 기여하는지 여부를 가져옵니다. 기본값은  <a href="CameraFrameEffect.html#enabled" class="tsd-kind-property">CameraFrameEffect#enabled</a> 입니다.
+파라미터로 조건이 걸리는 이펙트(강도가 0이거나 텍스처가 없는 경우)는 이 값을 재정의합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: CameraFrameEffect.active</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L499">extras/render-passes/camera-frame-effect.js:499</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="cameraexposurescale"><span>camera<wbr/>Exposure<wbr/>Scale</span><a href="#cameraexposurescale" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="cameraexposurescalecameraexposurescale"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">cameraExposureScale</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이 프레임에서 이펙트가 카메라 노출에 적용하는 배율을 가져옵니다. 장면의 노출, 또는 물리 단위를 쓰는 물리 카메라의 노출에 곱해지며, 카메라가 보는 밝기에 노출을 맞추는 이펙트에 쓰입니다. 이펙트가 프레임에 참여하는 동안 매 프레임 읽으며, 읽는 시점은
+<a href="CameraFrameEffect.html#frameupdate" class="tsd-kind-method">CameraFrameEffect#frameUpdate</a> 이후입니다. 카메라 프레임은 참여한 이펙트들의 배율을 모두 곱해 적용하고, 참여하는 이펙트가 없으면 카메라는 다시 자체 노출로 렌더링합니다. 기본값은 1입니다.</p>
+<pre><code class="javascript"><span class="hl-0">// an effect brightening the image by one stop</span><br/><span class="hl-4">get</span><span class="hl-2"> </span><span class="hl-5">cameraExposureScale</span><span class="hl-2">() {</span><br/><span class="hl-2">    </span><span class="hl-8">return</span><span class="hl-2"> </span><span class="hl-6">2</span><span class="hl-2">;</span><br/><span class="hl-2">}</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: CameraFrameEffect.cameraExposureScale</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L669">extras/render-passes/camera-frame-effect.js:669</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="chunkname"><span>chunk<wbr/>Name</span><a href="#chunkname" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="chunknamechunkname"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">chunkName</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>컴포즈 청크를 재정의할 때 쓰는 이름을 가져옵니다.  <a href="ShaderChunks.html" class="tsd-kind-class">ShaderChunks</a> 에서 내장 청크와 같은 방식으로 지정합니다. id에서 다음과 같이 유도되며,  <code>compose&lt;Id&gt;PS</code>  를 지정하지 않으면 이렇게 유도한 값을 사용합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: CameraFrameEffect.chunkName</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L443">extras/render-passes/camera-frame-effect.js:443</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="debugviews"><span>debug<wbr/>Views</span><a href="#debugviews" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="debugviewsdebugviews"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">debugViews</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이 청크가 제공하는 디버그 뷰의 이름을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: CameraFrameEffect.debugViews</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L433">extras/render-passes/camera-frame-effect.js:433</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="definename"><span>define<wbr/>Name</span><a href="#definename" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="definenamedefinename"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">defineName</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이펙트가 활성 상태일 때 컴포즈 셰이더에 설정되는 define을 가져옵니다. id를 대문자 스네이크 표기로 바꾼 값이며, 예를 들어  <code>colorEnhance</code>  는 다음 값이 됩니다:  <code>COLOR_ENHANCE</code>.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: CameraFrameEffect.defineName</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L465">extras/render-passes/camera-frame-effect.js:465</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="entrypoint"><span>entry<wbr/>Point</span><a href="#entrypoint" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="entrypointentrypoint"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">entryPoint</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이펙트의 슬롯에서 컴포지션이 호출하는 함수 이름을 가져옵니다. id에서 다음과 같이 유도되며,  <code>apply&lt;Id&gt;</code>  를 지정하지 않으면 이 값을 사용합니다. 시그니처는 슬롯에 따라 다릅니다. 색상 슬롯은 다음 인자를 받고
+<code>(vec3 color, vec2 uv)</code>  를 반환하며,  <a href="../variables/COMPOSESLOT_SCENE.html" class="tsd-kind-variable">COMPOSESLOT_SCENE</a>  슬롯은 다음 타입을 받아 그대로 반환합니다:
+<code>vec4</code>.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: CameraFrameEffect.entryPoint</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L455">extras/render-passes/camera-frame-effect.js:455</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="glsl"><span>glsl</span><a href="#glsl" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="glslglsl"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">glsl</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>합성 청크의 GLSL 소스를 가져옵니다. 효과에 합성 청크가 없으면 <code>null</code>입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: CameraFrameEffect.glsl</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L415">extras/render-passes/camera-frame-effect.js:415</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="id"><span>id</span><a href="#id" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="idid"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">id</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>효과의 식별자를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: CameraFrameEffect.id</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L396">extras/render-passes/camera-frame-effect.js:396</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="requires"><span>requires</span><a href="#requires" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="requiresrequires"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">requires</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이펙트에 필요한 프레임 리소스를 FRAMERESOURCE_* 상수로 가져옵니다. 패스에 필요한 것과 장면 깊이처럼 컴포즈 청크에 필요한 것이 있습니다. 카메라 프레임은 이펙트가 활성 상태일 때 이 리소스를 제공합니다. 기기에 따라 달라지는 요구 사항은 이펙트를 만들 때 계산합니다. 파라미터에 따라 달라지면 이 게터를 재정의하세요. 그러면 카메라 프레임이 다음 시점부터 반환값을 제공합니다:  <a href="CameraFrame.html#update" class="tsd-kind-method">CameraFrame#update</a>.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: CameraFrameEffect.requires</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L478">extras/render-passes/camera-frame-effect.js:478</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="slot"><span>slot</span><a href="#slot" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="slotslot"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">slot</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>진입 함수를 호출하는 합성 슬롯을 가져옵니다. 합성에 참여하지 않는 효과는 <code>null</code>을 반환합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: CameraFrameEffect.slot</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L406">extras/render-passes/camera-frame-effect.js:406</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="wgsl"><span>wgsl</span><a href="#wgsl" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="wgslwgsl"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">wgsl</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>합성 청크의 WGSL 소스를 가져옵니다. 효과에 합성 청크가 없으면 <code>null</code>입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: CameraFrameEffect.wgsl</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L424">extras/render-passes/camera-frame-effect.js:424</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="메소드-1">메소드<a href="#메소드-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="bakelighting"><span>bake<wbr/>Lighting</span><a href="#bakelighting" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="bakelighting-1"><span class="tsd-kind-call-signature">bakeLighting</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#bakelighting-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>다음 프레임이 렌더링되기 전에 장면의 라이팅을 하늘에서 다시 생성하도록 요청합니다. 라이팅이 스스로 다시 생성하지 않는 변경을 따라가야 할 때 사용합니다. 예를 들어  <a href="#lightingcloudthreshold" class="tsd-kind-property">DynamicSkyEffect#lightingCloudThreshold</a>
+비활성화된 상태에서 구름이 흘러가는 경우입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L1137">extras/effects/dynamic-sky/dynamic-sky-effect.js:1137</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="destroy"><span>destroy</span><a href="#destroy" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="destroy-1"><span class="tsd-kind-call-signature">destroy</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#destroy-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이펙트를 파괴합니다. 아직 등록되어 있으면 카메라 프레임에서 제거하고, 직접 만든 패스를 포함해 소유한 모든 것을 해제합니다. 생성자에서 리소스를 만드는 서브클래스는 재정의한 메서드에서 리소스를 해제하면서 다음을 호출합니다:  <code>super.destroy()</code>. 제거는 다음  <a href="CameraFrame.html#update" class="tsd-kind-method">CameraFrame#update</a> 이후에 렌더링되는 프레임부터 적용됩니다. 이 호출은 다음 프레임이 렌더링되기 전에 실행되기 때문입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>오버라이드 대상: <a href="CameraFrameEffect.html">CameraFrameEffect</a>.<a href="CameraFrameEffect.html#destroy">destroy</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L1069">extras/effects/dynamic-sky/dynamic-sky-effect.js:1069</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="frameupdate"><span>frame<wbr/>Update</span><a href="#frameupdate" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="frameupdate-1"><span class="tsd-kind-call-signature">frameUpdate</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">frame</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/CameraFrameEffectContext.html" class="tsd-signature-type tsd-kind-interface">CameraFrameEffectContext</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#frameupdate-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">frame</span>: <a href="../interfaces/CameraFrameEffectContext.html" class="tsd-signature-type tsd-kind-interface">CameraFrameEffectContext</a></span>
+<div class="tsd-comment tsd-typography"><p>이 프레임의 값입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>오버라이드 대상: <a href="CameraFrameEffect.html">CameraFrameEffect</a>.<a href="CameraFrameEffect.html#frameupdate">frameUpdate</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L1790">extras/effects/dynamic-sky/dynamic-sky-effect.js:1790</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="getchunk"><span>get<wbr/>Chunk</span><a href="#getchunk" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="getchunk-1"><span class="tsd-kind-call-signature">getChunk</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">shaderLanguage</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getchunk-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>지정한 셰이더 언어의 합성 청크 소스를 반환합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">shaderLanguage</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p><code>SHADERLANGUAGE_GLSL</code> 또는 <code>SHADERLANGUAGE_WGSL</code>입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>소스입니다. 효과에 청크가 없으면 <code>null</code>입니다.</p>
+<aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffect.html">CameraFrameEffect</a>.<a href="CameraFrameEffect.html#getchunk">getChunk</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L509">extras/render-passes/camera-frame-effect.js:509</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getskycolor"><span>get<wbr/>Sky<wbr/>Color</span><a href="#getskycolor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getskycolor-1"><span class="tsd-kind-call-signature">getSkyColor</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">direction</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">color</span><span class="tsd-signature-symbol">?:</span> <a href="Color.html" class="tsd-signature-type tsd-kind-class">Color</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Color.html" class="tsd-signature-type tsd-kind-class">Color</a><a href="#getskycolor-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>방향에 대한 하늘의 색을 가져옵니다. 태양 원반, 별, 달을 제외한 선형 복사값이며, 다음 함수가 계산하는 값과 같습니다:  <code>dynamicSkyBase</code>  이고, 셰이더 청크  <code>dynamicSkyAtmospherePS</code>
+가 이를 평가합니다. CPU에서 계산하는 라이팅, 예를 들어 하늘이 파티클에 주는 빛에 사용하세요. 마지막 다음 시점의 하늘로 평가합니다:  <a href="CameraFrame.html#update" class="tsd-kind-method">CameraFrame#update</a>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">direction</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span>
+<div class="tsd-comment tsd-typography"><p>방향입니다. 월드 공간 기준이며, 정규화하지 않아도 됩니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">color</span>: <a href="Color.html" class="tsd-signature-type tsd-kind-class">Color</a><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>결과를 받을 색상입니다. 지정하지 않으면 새로 만듭니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Color.html" class="tsd-signature-type tsd-kind-class">Color</a></h4><p>하늘의 색입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제">예제<a href="#예제" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">// the light of the sky from straight above</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">zenith</span><span class="hl-2"> = </span><span class="hl-4">sky</span><span class="hl-2">.</span><span class="hl-5">getSkyColor</span><span class="hl-2">(</span><span class="hl-4">Vec3</span><span class="hl-2">.</span><span class="hl-3">UP</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L1155">extras/effects/dynamic-sky/dynamic-sky-effect.js:1155</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="resolvescene"><span>resolve<wbr/>Scene</span><a href="#resolvescene" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="resolvescene-1"><span class="tsd-kind-call-signature">resolveScene</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">scene</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/CameraFrameEffectScene.html" class="tsd-signature-type tsd-kind-interface">CameraFrameEffectScene</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#resolvescene-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>패스가 resolve 단계에서 실행되는 이펙트에서 장면을 해석합니다. 참고:
+<a href="../interfaces/CameraFrameEffectPasses.html" class="tsd-kind-interface">CameraFrameEffectPasses</a>. 이펙트의 패스가 프레임에 참여하는 동안 매 프레임 호출되며, 어떤 패스가 렌더링되기 전이고  <a href="CameraFrameEffect.html#frameupdate" class="tsd-kind-method">CameraFrameEffect#frameUpdate</a>  가 어느 이펙트에서든 호출되기 전에, 이펙트가 등록된 순서대로 실행됩니다. 이펙트는 앞선 이펙트들이 해석한 장면 색상을 패스에 넘기고, 그 자리를 이번 프레임에 패스가 렌더링한 텍스처로 바꿉니다. 이후 이펙트와 절반 해상도 장면 복사본, 컴포지션이 이 텍스처를 읽습니다:</p>
+<pre><code class="javascript"><span class="hl-5">resolveScene</span><span class="hl-2">(</span><span class="hl-4">scene</span><span class="hl-2">) {</span><br/><span class="hl-2">    </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">_pass</span><span class="hl-2">.</span><span class="hl-5">setSourceTexture</span><span class="hl-2">(</span><span class="hl-4">scene</span><span class="hl-2">.</span><span class="hl-4">texture</span><span class="hl-2">);</span><br/><span class="hl-2">    </span><span class="hl-4">scene</span><span class="hl-2">.</span><span class="hl-4">texture</span><span class="hl-2"> = </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">_pass</span><span class="hl-2">.</span><span class="hl-4">outputTexture</span><span class="hl-2">;</span><br/><span class="hl-2">}</span>
+</code><button type="button">복사</button></pre>
+
+<p>장면을 다른 해상도로 해석하는 이펙트는 너비와 높이도 설정합니다. 기본 구현은 장면을 그대로 둡니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">scene</span>: <a href="../interfaces/CameraFrameEffectScene.html" class="tsd-signature-type tsd-kind-interface">CameraFrameEffectScene</a></span>
+<div class="tsd-comment tsd-typography"><p>현재 해석하는 씬입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffect.html">CameraFrameEffect</a>.<a href="CameraFrameEffect.html#resolvescene">resolveScene</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L625">extras/render-passes/camera-frame-effect.js:625</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="setdefine"><span>set<wbr/>Define</span><a href="#setdefine" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="setdefine-1"><span class="tsd-kind-call-signature">setDefine</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setdefine-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>컴포즈 셰이더에 define을 설정합니다. define은 바꿀 때까지 유지되므로 고정된 define은 생성자에서 한 번 설정하고,
+<a href="CameraFrameEffect.html#update" class="tsd-kind-method">CameraFrameEffect#update</a> 에서 오는 파라미터에 따라 달라지는 define은 그때그때 설정할 수 있습니다. 값이 false, null, undefined이면 define을 제거합니다. define을 바꾸면 컴포즈 셰이더를 다시 빌드합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>매크로 정의의 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>값입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffect.html">CameraFrameEffect</a>.<a href="CameraFrameEffect.html#setdefine">setDefine</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L522">extras/render-passes/camera-frame-effect.js:522</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="setuniform"><span>set<wbr/>Uniform</span><a href="#setuniform" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="setuniform-1"><span class="tsd-kind-call-signature">setUniform</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">ArrayBufferView</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setuniform-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이펙트의 셰이더 청크가 읽는 유니폼 값을 설정합니다. 머티리얼 파라미터처럼 값을 참조로 저장하므로 배열이나 텍스처를 그 자리에서 갱신할 수 있습니다. 값은  <a href="CameraFrameEffect.html#update" class="tsd-kind-method">CameraFrameEffect#update</a> 또는  <a href="CameraFrameEffect.html#frameupdate" class="tsd-kind-method">CameraFrameEffect#frameUpdate</a>  에서 설정하세요. 매 프레임 바뀌는 값은 후자를 사용합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>청크에 선언된 유니폼의 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">ArrayBufferView</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a></span>
+<div class="tsd-comment tsd-typography"><p>값입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffect.html">CameraFrameEffect</a>.<a href="CameraFrameEffect.html#setuniform">setUniform</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/render-passes/camera-frame-effect.js#L682">extras/render-passes/camera-frame-effect.js:682</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="update"><span>update</span><a href="#update" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="update-1"><span class="tsd-kind-call-signature">update</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#update-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이펙트의 파라미터를 적용합니다. 다음이 호출합니다:  <a href="CameraFrame.html#update" class="tsd-kind-method">CameraFrame#update</a>  이펙트가 활성 상태일 때 호출합니다. 유니폼 값은 다음으로 설정하고,  <a href="CameraFrameEffect.html#setuniform" class="tsd-kind-method">CameraFrameEffect#setUniform</a>  여기서 설정하세요. 파라미터에 따라 달라지는 define도 함께 설정합니다.
+설정한 값은 다음 업데이트까지 렌더링되는 프레임에 그대로 적용됩니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>오버라이드 대상: <a href="CameraFrameEffect.html">CameraFrameEffect</a>.<a href="CameraFrameEffect.html#update">update</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/effects/dynamic-sky/dynamic-sky-effect.js#L1738">extras/effects/dynamic-sky/dynamic-sky-effect.js:1738</a></li></ul></aside></div></li></ul></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>목차</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>생성자</summary>
+<div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>속성</summary>
+<div><a href="#atlassize"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>atlas<wbr/>Size</span></a><a href="#azimuth"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>azimuth</span></a><a href="#cameraframe" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>camera<wbr/>Frame</span></a><a href="#cloudbrightness"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Brightness</span></a><a href="#cloudcoverage"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Coverage</span></a><a href="#cloudheight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Height</span></a><a href="#cloudnightbrightness"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Night<wbr/>Brightness</span></a><a href="#cloudopacity"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Opacity</span></a><a href="#cloudquality"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Quality</span></a><a href="#cloudresolution"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Resolution</span></a><a href="#cloudsize"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Size</span></a><a href="#cloudsoftness"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Softness</span></a><a href="#cloudsundimming"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Sun<wbr/>Dimming</span></a><a href="#cloudthickness"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Thickness</span></a><a href="#cloudtype"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cloud<wbr/>Type</span></a><a href="#device" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>device</span></a><a href="#elevation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>elevation</span></a><a href="#enabled" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>enabled</span></a><a href="#haze"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>haze</span></a><a href="#hazebaseheight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>haze<wbr/>Base<wbr/>Height</span></a><a href="#hazedensity"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>haze<wbr/>Density</span></a><a href="#hazeheight"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>haze<wbr/>Height</span></a><a href="#light"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>light</span></a><a href="#lighting"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>lighting</span></a><a href="#lightingcloudthreshold"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>lighting<wbr/>Cloud<wbr/>Threshold</span></a><a href="#lightinginterpolation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>lighting<wbr/>Interpolation</span></a><a href="#lightingresolution"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>lighting<wbr/>Resolution</span></a><a href="#lightingthreshold"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>lighting<wbr/>Threshold</span></a><a href="#luminance"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>luminance</span></a><a href="#miecoefficient"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>mie<wbr/>Coefficient</span></a><a href="#miedirectionalg"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>mie<wbr/>Directional<wbr/>G</span></a><a href="#mooncolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>moon<wbr/>Color</span></a><a href="#moondirection"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>moon<wbr/>Direction</span></a><a href="#moonglow"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>moon<wbr/>Glow</span></a><a href="#moonintensity"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>moon<wbr/>Intensity</span></a><a href="#moonsize"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>moon<wbr/>Size</span></a><a href="#nightbrightness"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>night<wbr/>Brightness</span></a><a href="#nightcolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>night<wbr/>Color</span></a><a href="#rayleigh"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>rayleigh</span></a><a href="#rotation"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>rotation</span></a><a href="#starbrightness"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>star<wbr/>Brightness</span></a><a href="#stardensity"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>star<wbr/>Density</span></a><a href="#starsize"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>star<wbr/>Size</span></a><a href="#sunintensity"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>sun<wbr/>Intensity</span></a><a href="#turbidity"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>turbidity</span></a><a href="#twilightglow"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>twilight<wbr/>Glow</span></a><a href="#winddirection"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>wind<wbr/>Direction</span></a><a href="#windspeed"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>wind<wbr/>Speed</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>접근자</summary>
+<div><a href="#active" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>active</span></a><a href="#cameraexposurescale" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>camera<wbr/>Exposure<wbr/>Scale</span></a><a href="#chunkname" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>chunk<wbr/>Name</span></a><a href="#debugviews" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>debug<wbr/>Views</span></a><a href="#definename" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>define<wbr/>Name</span></a><a href="#entrypoint" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>entry<wbr/>Point</span></a><a href="#glsl" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>glsl</span></a><a href="#id" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>id</span></a><a href="#requires" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>requires</span></a><a href="#slot" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>slot</span></a><a href="#wgsl" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>wgsl</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>메소드</summary>
+<div><a href="#bakelighting"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>bake<wbr/>Lighting</span></a><a href="#destroy"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a><a href="#frameupdate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>frame<wbr/>Update</span></a><a href="#getchunk" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Chunk</span></a><a href="#getskycolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Sky<wbr/>Color</span></a><a href="#resolvescene" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>resolve<wbr/>Scene</span></a><a href="#setdefine" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Define</span></a><a href="#setuniform" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Uniform</span></a><a href="#update"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

@@ -1,0 +1,50 @@
+<!-- N.B. All single quote strings starting with '@' and are in all caps denote placeholders for replacement code  -->
+<html lang="ko">
+    <head><meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+        <base href="../static/" />
+        <link rel="stylesheet" href="../iframe/main.css" />
+        <title>렌더 타깃: 렌더 패스: 쿼드 셰이더</title>
+    </head>
+    <body>
+        <div id="app">
+            <div id="appInner">
+                <canvas id="application-canvas"></canvas>
+            </div>
+        </div>
+        <script type="importmap">
+            {
+                "imports": {
+                    "playcanvas": "../iframe/playcanvas.mjs",
+                    "playcanvas/scripts/": "./scripts/",
+                    "@playcanvas/inspector": "../modules/inspector/index.js",
+                    "3d-tiles-renderer/playcanvas": "../modules/3d-tiles-renderer/index.playcanvas.js",
+                    "examples/assets/": "./assets/",
+                    "examples/context": "../iframe/context.mjs"
+                }
+            }
+        </script>
+        <script type="module">
+            import { ExampleLoader } from '../iframe/loader.mjs';
+            const loader = new ExampleLoader();
+
+            Object.defineProperty(window, 'ready', { get: () => loader.ready });
+
+            window.addEventListener('requestFiles', () => loader.sendRequestedFiles());
+            window.addEventListener('stats', (event) => loader.setMiniStats(!!event.detail?.state));
+            window.addEventListener('inspector', (event) => loader.setInspector(!!event.detail?.state));
+            window.addEventListener('hotReload', () => loader.hotReload());
+            window.addEventListener('reloadFiles', (event) => loader.reloadFiles(event.detail));
+            window.addEventListener('destroy', () => loader.destroy());
+            window.addEventListener('beforeunload', () => loader.exit(), false);
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loader.start({
+                    engineUrl: "../iframe/playcanvas.mjs",
+                    fileNames: ["brush.glsl.frag","brush.wgsl.frag","controls.jsx","example.mjs","fade.glsl.frag","fade.wgsl.frag"],
+                    config: {"DESCRIPTION":"카메라에 연결되지 않은 `RenderPassShaderQuad` 패스 두 개로 텍스처에 빛의 궤적을 남깁니다. 매 프레임 페이드 패스가 역감산 블렌드 상태로 이미 그린 내용을 어둡게 합니다. 브러시 패스는 경로에 부드러운 점을 추가하고 뷰포트를 각 점 주위의 작은 사각형으로 지정합니다. 필요하면 스키서 사각형으로 경계를 비워 둡니다. **지우기**를 눌렀을 때만 텍스처를 초기화하며, 이 텍스처는 큐브의 발광 맵에 쓰입니다."},
+                });
+            });
+        </script>
+    </body>
+</html>

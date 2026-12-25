@@ -1,0 +1,117 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>createGraphicsDevice | PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 엔진 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">createGraphicsDevice</a></li></ul>
+<h1>함수 createGraphicsDevice</h1></div>
+<section class="tsd-panel">
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="creategraphicsdevice"><span class="tsd-kind-call-signature">createGraphicsDevice</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">canvas</span><span class="tsd-signature-symbol">:</span> <a href="https://developer.mozilla.org/docs/Web/API/HTMLCanvasElement" class="tsd-signature-type external" target="_blank">HTMLCanvasElement</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span><br/>        <span class="tsd-kind-property">alpha</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">antialias</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">depth</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">deviceTypes</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">displayFormat</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">glslangUrl</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">powerPreference</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">&quot;default&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;high-performance&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;low-power&quot;</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">stencil</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">transientColor</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">transientDepth</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">twgslUrl</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">xrCompatible</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><a href="../classes/GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a><span class="tsd-signature-symbol">&gt;</span><a href="#creategraphicsdevice" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>그래픽 장치를 만듭니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">canvas</span>: <a href="https://developer.mozilla.org/docs/Web/API/HTMLCanvasElement" class="tsd-signature-type external" target="_blank">HTMLCanvasElement</a></span>
+<div class="tsd-comment tsd-typography"><p>캔버스 요소입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">options</span>: <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">alpha</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">antialias</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">depth</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">deviceTypes</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">displayFormat</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">glslangUrl</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">powerPreference</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">&quot;default&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;high-performance&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;low-power&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">stencil</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">transientColor</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">transientDepth</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">twgslUrl</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">xrCompatible</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol"> = {}</span></span>
+<div class="tsd-comment tsd-typography"><p>그래픽 기기 옵션입니다.</p>
+</div>
+<ul class="tsd-parameters">
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">alpha</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>캔버스를 뒤쪽 페이지와 합성할지 지정하는 불리언입니다. 기본값은 true입니다. 메모리를 줄이는 옵션이 아니라 합성 옵션입니다. 두 백엔드 모두 메모리를 절약하는 알파 없는 백 버퍼 형식을 쓰지는 않습니다. 백엔드에 따라 구현이 다릅니다.</p>
+<ul>
+<li><a href="../variables/DEVICETYPE_WEBGL2.html" class="tsd-kind-variable">DEVICETYPE_WEBGL2</a>: 다음 WebGL 컨텍스트 속성으로 전달합니다: <code>alpha</code>. 그리기 버퍼에 실제 알파 채널을 둘지는 브라우저가 정합니다. 알파 채널이 없으면 <code>backBufferFormat</code>가 다음 포맷으로 바뀝니다: <a href="../variables/PIXELFORMAT_RGB8.html" class="tsd-kind-variable">PIXELFORMAT_RGB8</a>. 알파 채널이 있는 경우의 포맷은 <a href="../variables/PIXELFORMAT_RGBA8.html" class="tsd-kind-variable">PIXELFORMAT_RGBA8</a>입니다. 이 변경은 씬 색상을 캡처하는 패스의 포맷에도 적용됩니다.</li>
+<li><a href="../variables/DEVICETYPE_WEBGPU.html" class="tsd-kind-variable">DEVICETYPE_WEBGPU</a>: 캔버스 알파 모드를 지정합니다. true이면 'premultiplied', false이면 'opaque'입니다. 백 버퍼에 알파 채널이 항상 있으므로 <code>backBufferFormat</code>는 바뀌지 않습니다. 'opaque'는 합성기가 기존 알파를 무시하도록 지정합니다.</li>
+</ul>
+<p>두 백엔드 모두 알파를 미리 곱한 값으로 합성합니다. 투명 캔버스를 만들려면 카메라의 다음 프로퍼티에서 <a href="../classes/CameraComponent.html#clearcolor" class="tsd-kind-accessor">CameraComponent#clearColor</a> 알파와 RGB를 모두 0으로 설정해야 합니다. 알파가 0이고 RGB가 0이 아니면 올바른 데이터가 아니며 브라우저마다 합성 결과가 다를 수 있습니다.</p>
+<p>이 기본값은 이 함수에 적용합니다. 구형 생성자인 <a href="../classes/Application.html" class="tsd-kind-class">Application</a>에서 기본값이 false인 옵션은 <code>alpha</code>입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">antialias</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>가능하면 안티앨리어싱을 적용할지 지정합니다. 기본값은 true입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">depth</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>드로잉 버퍼에 16비트 이상의 깊이 버퍼를 요청할지 지정합니다. 기본값은 true입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">deviceTypes</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></h5>
+<div class="tsd-comment tsd-typography"><p>기기 생성을 시도할 순서를 나타내는 DEVICETYPE_*** 상수 배열입니다. 기본값은 빈 배열입니다. 배열에 <a href="../variables/DEVICETYPE_WEBGL2.html" class="tsd-kind-variable">DEVICETYPE_WEBGL2</a>가 없으면 배열 끝에 자동으로 추가합니다. 다음 타입은 <a href="../variables/DEVICETYPE_NULL.html" class="tsd-kind-variable">DEVICETYPE_NULL</a>입니다. 이 기기는 아무것도 렌더링하지 않으며 명시해야만 생성합니다. 일반적으로 다음 타입만 지정합니다: <a href="../variables/DEVICETYPE_WEBGPU.html" class="tsd-kind-variable">DEVICETYPE_WEBGPU</a>. 배열을 비워 둘 수도 있습니다. 다음 타입을 사용하면 <a href="../variables/DEVICETYPE_WEBGPU_BARE.html" class="tsd-kind-variable">DEVICETYPE_WEBGPU_BARE</a> 또는 <a href="../variables/DEVICETYPE_WEBGL2_BARE.html" class="tsd-kind-variable">DEVICETYPE_WEBGL2_BARE</a> 선택 기능을 빼고 성능이 낮은 기기의 한도로 제한한 기기를 만들 수 있습니다. 제약이 많은 기기에서 시험할 때 유용합니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">displayFormat</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span></h5>
+<div class="tsd-comment tsd-typography"><p>캔버스의 표시 형식입니다. 기본값은 <a href="../variables/DISPLAYFORMAT_LDR.html" class="tsd-kind-variable">DISPLAYFORMAT_LDR</a>입니다. 사용할 수 있는 값은 다음과 같습니다.</p>
+<ul>
+<li><a href="../variables/DISPLAYFORMAT_LDR.html" class="tsd-kind-variable">DISPLAYFORMAT_LDR</a></li>
+<li><a href="../variables/DISPLAYFORMAT_LDR_SRGB.html" class="tsd-kind-variable">DISPLAYFORMAT_LDR_SRGB</a></li>
+<li><a href="../variables/DISPLAYFORMAT_HDR.html" class="tsd-kind-variable">DISPLAYFORMAT_HDR</a></li>
+</ul>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">glslangUrl</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span></h5>
+<div class="tsd-comment tsd-typography"><p>지원 중단 예정: WebGPU에서 GLSL을 WGSL로 변환하는 기능은 Engine V3에서 제거될 예정입니다. 사용자 정의 셰이더와 셰이더 청크 재정의에는 WGSL을 사용하세요.</p>
+<p>glslang 스크립트의 URL입니다. 다음 기기 타입에서 <a href="../variables/DEVICETYPE_WEBGPU.html" class="tsd-kind-variable">DEVICETYPE_WEBGPU</a> GLSL 사용자 셰이더나 셰이더 청크 재정의를 WGSL로 변환할 때만 필요합니다. 엔진 내장 셰이더는 WGSL로 제공하므로 내장 셰이더만 쓰는 경우 필요하지 않습니다. 다음 기기 타입을 만들 때는 <a href="../variables/DEVICETYPE_WEBGL2.html" class="tsd-kind-variable">DEVICETYPE_WEBGL2</a> 사용하지 않습니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">powerPreference</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">&quot;default&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;high-performance&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;low-power&quot;</span></h5>
+<div class="tsd-comment tsd-typography"><p>어떤 GPU 구성을 선택할지 지정하는 힌트입니다. 가능한 값은 다음과 같습니다.</p>
+<ul>
+<li>'default': 어떤 GPU 구성이 적합한지 사용자 에이전트가 결정합니다. 기본값입니다.</li>
+<li>'high-performance': 전력 소비보다 렌더링 성능을 우선합니다.</li>
+<li>'low-power': 렌더링 성능보다 절전을 우선합니다.</li>
+</ul>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">stencil</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>드로잉 버퍼에 8비트 이상의 스텐실 버퍼를 요청할지 지정합니다. 기본값은 true입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">transientColor</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>백 버퍼의 멀티샘플링(MSAA) 색상 어태치먼트를 일시적(메모리리스)으로 할당할지 지정하는 불리언입니다. 타일 기반 GPU는 내용을 칩 내부 메모리에 유지하고 VRAM 할당을 피할 수 있습니다. WebGPU에서 안티앨리어싱(MSAA)을 켜야 적용합니다. 항상 화면에 표시하는 단일 샘플 색상에는 영향이 없습니다. 일시적 어태치먼트를 지원하지 않는 기기에서는 무시합니다. 다음 씬 색상 캡처 패스와 함께 사용할 수 없습니다: <code>sceneColorMap</code>. 어태치먼트는 로드할 때 지우고 저장할 때 버려야 합니다. 기본값은 false입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">transientDepth</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>백 버퍼의 깊이 어태치먼트를 일시적(메모리리스)으로 할당할지 지정하는 불리언입니다. 참고: <code>transientColor</code>. 단일 샘플과 멀티샘플 깊이에 모두 적용합니다. WebGPU 전용이며 일시적 어태치먼트를 지원하지 않는 기기에서는 무시합니다. 씬 깊이 캡처 패스인 <code>sceneDepthMap</code>, 깊이 사전 패스, 깊이 리졸브와 함께 사용할 수 없습니다. 깊이를 샘플링하거나 사본을 만들 수 없기 때문입니다. 기본값은 false입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">twgslUrl</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span></h5>
+<div class="tsd-comment tsd-typography"><p>지원 중단 예정입니다. 참고: <code>glslangUrl</code>. twgsl 스크립트의 URL입니다. glslangUrl을 지정했으면 필요합니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">xrCompatible</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>몰입형 XR 기기와 호환되는 그래픽 어댑터를 쓰도록 사용자 에이전트에 전달하는 불리언 힌트입니다. 브라우저에서 생략하면 기본값은 <code>true</code>입니다. 단, <code>navigator.xr</code>가 있을 때이며 없으면 <code>false</code>입니다. 참고: <a href="../classes/GraphicsDevice.html" class="tsd-kind-class">GraphicsDevice</a> 생성자.</p>
+</div></li></ul></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise" class="tsd-signature-type external" target="_blank">Promise</a><span class="tsd-signature-symbol">&lt;</span><a href="../classes/GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a><span class="tsd-signature-symbol">&gt;</span></h4><p>생성한 그래픽 기기로 이행하는 Promise입니다. 모든 기기 타입의 생성에 실패하면 다음 오류로 거부합니다: <code>AggregateError</code>. 다음 프로퍼티에 <code>errors</code> 각 기기 타입이 실패한 원인이 담깁니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/graphics-device-create.js#L97">platform/graphics/graphics-device-create.js:97</a></li></ul></aside></div></li></ul></section></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

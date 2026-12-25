@@ -1,0 +1,50 @@
+<!-- N.B. All single quote strings starting with '@' and are in all caps denote placeholders for replacement code  -->
+<html lang="ko">
+    <head><meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+        <base href="../static/" />
+        <link rel="stylesheet" href="../iframe/main.css" />
+        <title>데모: 오션 어설트</title>
+    </head>
+    <body>
+        <div id="app">
+            <div id="appInner">
+                <canvas id="application-canvas"></canvas>
+            </div>
+        </div>
+        <script type="importmap">
+            {
+                "imports": {
+                    "playcanvas": "../iframe/playcanvas.mjs",
+                    "playcanvas/scripts/": "./scripts/",
+                    "@playcanvas/inspector": "../modules/inspector/index.js",
+                    "3d-tiles-renderer/playcanvas": "../modules/3d-tiles-renderer/index.playcanvas.js",
+                    "examples/assets/": "./assets/",
+                    "examples/context": "../iframe/context.mjs"
+                }
+            }
+        </script>
+        <script type="module">
+            import { ExampleLoader } from '../iframe/loader.mjs';
+            const loader = new ExampleLoader();
+
+            Object.defineProperty(window, 'ready', { get: () => loader.ready });
+
+            window.addEventListener('requestFiles', () => loader.sendRequestedFiles());
+            window.addEventListener('stats', (event) => loader.setMiniStats(!!event.detail?.state));
+            window.addEventListener('inspector', (event) => loader.setInspector(!!event.detail?.state));
+            window.addEventListener('hotReload', () => loader.hotReload());
+            window.addEventListener('reloadFiles', (event) => loader.reloadFiles(event.detail));
+            window.addEventListener('destroy', () => loader.destroy());
+            window.addEventListener('beforeunload', () => loader.exit(), false);
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loader.start({
+                    engineUrl: "../iframe/playcanvas.mjs",
+                    fileNames: ["audio.mjs","example.mjs","sheet.mjs","stage.mjs"],
+                    config: {"DESCRIPTION":"**Ocean Assault**는 스프라이트 시트 하나로 화면을 그리고 오디오 파일 하나로 소리를 재생하는 종스크롤 슈팅 게임입니다. 기본 해상도는 192×256 픽셀입니다. 창에 들어가는 가장 큰 정수 배율로 확대해 그림의 모든 픽셀이 화면에서 정사각형으로 보입니다. 바다 위로 적이 무리를 지어 날아오고 뒤이어 비행선이 등장합니다. 적을 격추하고 폭격기가 떨어뜨린 강화 아이템을 모아 무기를 늘리세요.\n`←` `→` `↑` `↓` 비행 · `Space` 발사 · 또는 드래그하여 비행과 발사를 동시에"},
+                });
+            });
+        </script>
+    </body>
+</html>

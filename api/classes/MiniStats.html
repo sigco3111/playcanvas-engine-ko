@@ -1,0 +1,362 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>MiniStats | PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 엔진 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">MiniStats</a></li></ul>
+<h1>클래스 MiniStats</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>MiniStats는 실시간 성능 지표를 표시하는 작은 그래픽 오버레이입니다. 기본적으로 CPU와 GPU 소요 시간, 프레임 간격, 드로우 콜 수, 추정 GPU 리소스 메모리를 보여줍니다. 다음의 추가 카운터도 표시할 수 있습니다:  <a href="AppBase.html#stats" class="tsd-kind-accessor">AppBase#stats</a>.</p>
+<p>기본 CPU 타이밍(렌더링 시간, 드로우 콜 수, 메모리 추정 포함)은 모든 빌드에서 사용할 수 있습니다. GPU 타이밍은 기기 지원이 필요하며, MiniStats가 GPU 타이머를 만들 때 활성화됩니다.  <a href="AppStats.html#primitivecount" class="tsd-kind-accessor">AppStats#primitiveCount</a>  는 디버그 빌드가 필요합니다. 측정 범위와 사용 가능 여부는 다음을 참고하세요:  <a href="AppStats.html" class="tsd-kind-class">AppStats</a>  를 참고하세요. 세부 보기에서는 범주 제목을 클릭해 하위 카운터를 접거나 펼칠 수 있습니다. 오버레이의 다른 곳을 클릭하면 크기가 바뀝니다. 범주를 접어도 샘플링과 그래프 기록은 유지됩니다. Resources는 기본적으로 활성 상태이며 접혀 있고, 세부 보기에서 내부 리소스를 포함한 추적 중 리소스의 현재 개수를 표시합니다. 리소스 개수는 보이는 동안 textRefreshRate 주기로 갱신되며, 접힌 제목의 합계도 함께 갱신됩니다. 평균과 최대값은 없습니다. 그래프 보기에서 리소스 기록은 마지막으로 샘플링한 개수를 사용하고, 관측된 최대 개수에 맞춰 스케일됩니다.</p>
+</div></section><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L156">extras/mini-stats/mini-stats.js:156</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">둘러보기</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="생성자">생성자<a href="#생성자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#constructor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="접근자">접근자<a href="#접근자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#cpucollapsed" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>cpu<wbr/>Collapsed</span></a>
+<a href="#enabled" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>enabled</span></a>
+<a href="#enginecollapsed" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>engine<wbr/>Collapsed</span></a>
+<a href="#gpucollapsed" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>gpu<wbr/>Collapsed</span></a>
+<a href="#resourcescollapsed" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>resources<wbr/>Collapsed</span></a>
+<a href="#resourcesenabled" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>resources<wbr/>Enabled</span></a>
+<a href="#usercollapsed" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>user<wbr/>Collapsed</span></a>
+<a href="#vramcollapsed" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>vram<wbr/>Collapsed</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="메소드">메소드<a href="#메소드" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#destroy" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a>
+<a href="#getdefaultoptions" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Default<wbr/>Options</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="생성자-1">생성자<a href="#생성자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructorministats"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">MiniStats</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">app</span><span class="tsd-signature-symbol">:</span> <a href="AppBase.html" class="tsd-signature-type tsd-kind-class">AppBase</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <a href="../interfaces/MiniStatsOptions.html" class="tsd-signature-type tsd-kind-interface">MiniStatsOptions</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">MiniStats</a><a href="#constructorministats" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>새 MiniStats 인스턴스를 만듭니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">app</span>: <a href="AppBase.html" class="tsd-signature-type tsd-kind-class">AppBase</a></span>
+<div class="tsd-comment tsd-typography"><p>애플리케이션입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">options</span>: <a href="../interfaces/MiniStatsOptions.html" class="tsd-signature-type tsd-kind-interface">MiniStatsOptions</a><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>MiniStats 인스턴스의 옵션입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">MiniStats</a></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제">예제<a href="#예제" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">miniStats</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">MiniStats</span><span class="hl-2">(</span><span class="hl-4">app</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L165">extras/mini-stats/mini-stats.js:165</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="접근자-1">접근자<a href="#접근자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="cpucollapsed"><span>cpu<wbr/>Collapsed</span><a href="#cpucollapsed" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="cpucollapsedcpucollapsed"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">cpuCollapsed</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L535">extras/mini-stats/mini-stats.js:535</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="cpucollapsedcpucollapsed-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">cpuCollapsed</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>세부 보기에서 CPU 구역을 접을지 여부입니다. 기본값은 false입니다.
+접으면 하위 카운터를 숨기되 합계는 계속 보이고, 샘플링을 멈추거나 기록을 버리지 않습니다. 크기를 바꿔도 상태가 유지되며, 제목을 클릭하면 갱신됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-1">예제<a href="#예제-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">miniStats</span><span class="hl-2">.</span><span class="hl-4">cpuCollapsed</span><span class="hl-2"> = </span><span class="hl-1">true</span><span class="hl-2">;</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L530">extras/mini-stats/mini-stats.js:530</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="enabled"><span>enabled</span><a href="#enabled" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="enabledenabled"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">enabled</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L437">extras/mini-stats/mini-stats.js:437</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="enabledenabled-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">enabled</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>오버레이와 카운터 샘플링을 활성화할지 여부입니다. 기본값은 true입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L423">extras/mini-stats/mini-stats.js:423</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="enginecollapsed"><span>engine<wbr/>Collapsed</span><a href="#enginecollapsed" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="enginecollapsedenginecollapsed"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">engineCollapsed</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L498">extras/mini-stats/mini-stats.js:498</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="enginecollapsedenginecollapsed-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">engineCollapsed</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>세부 보기에서 Engine 구역을 접을지 여부입니다. 기본값은 false입니다.
+접으면 카운터를 숨기되 샘플링을 멈추거나 기록을 버리지 않습니다. 크기를 바꿔도 상태가 유지되며, 제목을 클릭하면 갱신됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-2">예제<a href="#예제-2" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">miniStats</span><span class="hl-2">.</span><span class="hl-4">engineCollapsed</span><span class="hl-2"> = </span><span class="hl-1">true</span><span class="hl-2">;</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L493">extras/mini-stats/mini-stats.js:493</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="gpucollapsed"><span>gpu<wbr/>Collapsed</span><a href="#gpucollapsed" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="gpucollapsedgpucollapsed"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">gpuCollapsed</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L554">extras/mini-stats/mini-stats.js:554</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="gpucollapsedgpucollapsed-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">gpuCollapsed</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>세부 보기에서 GPU 구역을 접을지 여부입니다. 기본값은 false입니다.
+접으면 하위 카운터를 숨기되 합계는 계속 보이고, 샘플링을 멈추거나 기록을 버리지 않습니다. 크기를 바꿔도 상태가 유지되며, 제목을 클릭하면 갱신됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-3">예제<a href="#예제-3" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">miniStats</span><span class="hl-2">.</span><span class="hl-4">gpuCollapsed</span><span class="hl-2"> = </span><span class="hl-1">true</span><span class="hl-2">;</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L549">extras/mini-stats/mini-stats.js:549</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="resourcescollapsed"><span>resources<wbr/>Collapsed</span><a href="#resourcescollapsed" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="resourcescollapsedresourcescollapsed"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">resourcesCollapsed</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L480">extras/mini-stats/mini-stats.js:480</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="resourcescollapsedresourcescollapsed-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">resourcesCollapsed</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>세부 보기에서 Resources 구역을 접을지 여부입니다. 기본값은 true입니다. 현재 개수는 구역이 보이고 MiniStats가 활성인 동안 설정된 textRefreshRate 주기로 샘플링됩니다. 접힌 제목에는 합계가 표시되어 리소스 증가를 알아채기 쉽습니다. 크기를 바꿔도 접힌 상태가 유지됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-4">예제<a href="#예제-4" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">miniStats</span><span class="hl-2">.</span><span class="hl-4">resourcesCollapsed</span><span class="hl-2"> = </span><span class="hl-1">false</span><span class="hl-2">;</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L475">extras/mini-stats/mini-stats.js:475</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="resourcesenabled"><span>resources<wbr/>Enabled</span><a href="#resourcesenabled" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="resourcesenabledresourcesenabled"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">resourcesEnabled</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L461">extras/mini-stats/mini-stats.js:461</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="resourcesenabledresourcesenabled-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">resourcesEnabled</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>세부 보기에서 Resources 구역을 표시할지 여부입니다. 기본값은 true입니다. 개수는 내부 리소스를 포함해 엔진의 기존 리소스 추적을 사용하며, 네이티브 GPU 객체의 완전한 목록은 아닙니다. 유니폼 버퍼에는 풀링된 GPU 백킹 버퍼가 포함되지만 스테이징 버퍼와 개별 임시 할당은 제외됩니다. 렌더 타깃은 초기화된 뒤에 집계되고, WebGPU 파이프라인은 캐시된 항목을 셉니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-5">예제<a href="#예제-5" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">miniStats</span><span class="hl-2">.</span><span class="hl-4">resourcesEnabled</span><span class="hl-2"> = </span><span class="hl-1">false</span><span class="hl-2">;</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L452">extras/mini-stats/mini-stats.js:452</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="usercollapsed"><span>user<wbr/>Collapsed</span><a href="#usercollapsed" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="usercollapsedusercollapsed"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">userCollapsed</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L516">extras/mini-stats/mini-stats.js:516</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="usercollapsedusercollapsed-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">userCollapsed</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>세부 보기에서 User 구역을 접을지 여부입니다. 기본값은 false입니다.
+접으면 카운터를 숨기되 샘플링을 멈추거나 기록을 버리지 않습니다. 크기를 바꿔도 상태가 유지되며, 제목을 클릭하면 갱신됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-6">예제<a href="#예제-6" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">miniStats</span><span class="hl-2">.</span><span class="hl-4">userCollapsed</span><span class="hl-2"> = </span><span class="hl-1">true</span><span class="hl-2">;</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L511">extras/mini-stats/mini-stats.js:511</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="vramcollapsed"><span>vram<wbr/>Collapsed</span><a href="#vramcollapsed" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="vramcollapsedvramcollapsed"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">vramCollapsed</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L573">extras/mini-stats/mini-stats.js:573</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="vramcollapsedvramcollapsed-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">vramCollapsed</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>세부 보기에서 VRAM 구역을 접을지 여부입니다. 기본값은 false입니다.
+접으면 하위 카운터를 숨기되 합계는 계속 보이고, 샘플링을 멈추거나 기록을 버리지 않습니다. 크기를 바꿔도 상태가 유지되며, 제목을 클릭하면 갱신됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-7">예제<a href="#예제-7" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">miniStats</span><span class="hl-2">.</span><span class="hl-4">vramCollapsed</span><span class="hl-2"> = </span><span class="hl-1">true</span><span class="hl-2">;</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L568">extras/mini-stats/mini-stats.js:568</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="메소드-1">메소드<a href="#메소드-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="destroy"><span>destroy</span><a href="#destroy" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="destroy-1"><span class="tsd-kind-call-signature">destroy</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#destroy-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>MiniStats 인스턴스를 파괴하고 이벤트 리스너, 텍스처, 메시를 해제합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-8">예제<a href="#예제-8" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">miniStats</span><span class="hl-2">.</span><span class="hl-5">destroy</span><span class="hl-2">();</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L290">extras/mini-stats/mini-stats.js:290</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getdefaultoptions"><code class="tsd-tag">Static</code><span>get<wbr/>Default<wbr/>Options</span><a href="#getdefaultoptions" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getdefaultoptions-1"><span class="tsd-kind-call-signature">getDefaultOptions</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">extraStats</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/MiniStatsOptions.html" class="tsd-signature-type tsd-kind-interface">MiniStatsOptions</a><a href="#getdefaultoptions-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>세 가지 크기에 대한 옵션을 반환합니다. 핵심 카운터만 보는 소형, 그룹별 평균을 보는 중형, 그룹별 평균과 최대값에 그래프 기록까지 보는 대형입니다. Engine 카운터가 먼저 나오고 드로우 콜과 프레임 시간으로 시작하며, 그 뒤에 User, CPU, GPU, VRAM이 옵니다. 세부 보기에서 Engine과 User는 접을 수 있는 제목을 가지며, 비어 있으면 생략됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">extraStats</span>: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol"> = []</span></span>
+<div class="tsd-comment tsd-typography"><p>포함할 프리셋입니다: 'gsplats', 'gsplatsCopy', 'compute'. 'compute' 프리셋은 컴퓨트 셰이더를 지원하는 기기에서 프레임마다의 컴퓨트 디스패치와 컴퓨트 패스를 보여줍니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="../interfaces/MiniStatsOptions.html" class="tsd-signature-type tsd-kind-interface">MiniStatsOptions</a></h4><p>MiniStats의 기본 옵션입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-9">예제<a href="#예제-9" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">options</span><span class="hl-2"> = </span><span class="hl-4">MiniStats</span><span class="hl-2">.</span><span class="hl-5">getDefaultOptions</span><span class="hl-2">([</span><span class="hl-7">&#39;gsplats&#39;</span><span class="hl-2">]);</span><br/><span class="hl-4">options</span><span class="hl-2">.</span><span class="hl-4">sizes</span><span class="hl-2">[</span><span class="hl-6">2</span><span class="hl-2">].</span><span class="hl-4">width</span><span class="hl-2"> = </span><span class="hl-6">280</span><span class="hl-2">;</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">miniStats</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">MiniStats</span><span class="hl-2">(</span><span class="hl-4">app</span><span class="hl-2">, </span><span class="hl-4">options</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/mini-stats/mini-stats.js#L348">extras/mini-stats/mini-stats.js:348</a></li></ul></aside></div></li></ul></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>목차</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>생성자</summary>
+<div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>접근자</summary>
+<div><a href="#cpucollapsed"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>cpu<wbr/>Collapsed</span></a><a href="#enabled"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>enabled</span></a><a href="#enginecollapsed"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>engine<wbr/>Collapsed</span></a><a href="#gpucollapsed"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>gpu<wbr/>Collapsed</span></a><a href="#resourcescollapsed"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>resources<wbr/>Collapsed</span></a><a href="#resourcesenabled"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>resources<wbr/>Enabled</span></a><a href="#usercollapsed"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>user<wbr/>Collapsed</span></a><a href="#vramcollapsed"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>vram<wbr/>Collapsed</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>메소드</summary>
+<div><a href="#destroy"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a><a href="#getdefaultoptions"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Default<wbr/>Options</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

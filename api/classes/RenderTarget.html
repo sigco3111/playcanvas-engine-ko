@@ -1,0 +1,604 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>RenderTarget | PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 엔진 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">RenderTarget</a></li></ul>
+<h1>클래스 RenderTarget</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃은 화면 대신 그리기 작업을 받는 직사각형 렌더링 표면입니다. 하나 이상의 색상 버퍼 <a href="Texture.html" class="tsd-kind-class">Texture</a>와 선택 사항인 깊이(및 스텐실) 버퍼를 묶습니다. 카메라나 렌더 패스가 렌더링한 결과는 색상 텍스처에 들어갑니다. 일반 텍스처처럼 머티리얼에 적용해 씬에 표시하거나 추가 처리에 입력할 수 있습니다. 씬 안의 화면, 거울과 포털, 반사, 피킹, 맞춤형 멀티패스 렌더링 등에 활용할 수 있습니다.</p>
+<h2 id="사용법" class="tsd-anchor-link">사용법<a href="#사용법" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>렌더링할 텍스처를 만들어 렌더 타깃에 연결한 뒤, 그 렌더 타깃을 카메라에 할당하세요. 텍스처에는 렌더링 가능한 비압축 포맷을 사용해야 합니다.</p>
+<pre><code class="javascript"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">texture</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">Texture</span><span class="hl-2">(</span><span class="hl-4">device</span><span class="hl-2">, {</span><br/><span class="hl-2">    </span><span class="hl-4">width:</span><span class="hl-2"> </span><span class="hl-6">512</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">height:</span><span class="hl-2"> </span><span class="hl-6">512</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">format:</span><span class="hl-2"> </span><span class="hl-3">PIXELFORMAT_SRGBA8</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">mipmaps:</span><span class="hl-2"> </span><span class="hl-1">false</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">minFilter:</span><span class="hl-2"> </span><span class="hl-3">FILTER_LINEAR</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">magFilter:</span><span class="hl-2"> </span><span class="hl-3">FILTER_LINEAR</span><br/><span class="hl-2">});</span><br/><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">renderTarget</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">RenderTarget</span><span class="hl-2">({</span><br/><span class="hl-2">    </span><span class="hl-4">colorBuffer:</span><span class="hl-2"> </span><span class="hl-4">texture</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">depth:</span><span class="hl-2"> </span><span class="hl-1">true</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">origin:</span><span class="hl-2"> </span><span class="hl-3">RENDERTARGET_ORIGIN_TOP</span><br/><span class="hl-2">});</span><br/><br/><span class="hl-0">// the camera renders into the texture instead of the screen</span><br/><span class="hl-4">cameraEntity</span><span class="hl-2">.</span><span class="hl-4">camera</span><span class="hl-2">.</span><span class="hl-4">renderTarget</span><span class="hl-2"> = </span><span class="hl-4">renderTarget</span><span class="hl-2">;</span><br/><br/><span class="hl-0">// and the texture can be used as any other, for example by a material</span><br/><span class="hl-4">material</span><span class="hl-2">.</span><span class="hl-4">emissiveMap</span><span class="hl-2"> = </span><span class="hl-4">texture</span><span class="hl-2">;</span>
+</code><button type="button">복사</button></pre>
+
+<p>이처럼 결과를 일반 텍스처로 샘플링할 때는 <code>origin</code> 옵션을 <a href="../variables/RENDERTARGET_ORIGIN_TOP.html" class="tsd-kind-variable">RENDERTARGET_ORIGIN_TOP</a>으로 지정합니다. 그러면 모든 그래픽 API에서 이미지가 같은 방향으로 저장됩니다. 색상 버퍼를 여러 개 연결하려면 <code>colorBuffers</code> 옵션을 사용합니다. 한 패스에서 여러 버퍼에 동시에 렌더링할 수 있습니다(MRT).</p>
+<p>실행 예제: <a href="https://playcanvas.github.io/#/graphics/render-to-texture">https://playcanvas.github.io/#/graphics/render-to-texture</a></p>
+<h2 id="멀티샘플링msaa" class="tsd-anchor-link">멀티샘플링(MSAA)<a href="#멀티샘플링msaa" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>하드웨어 안티앨리어싱을 사용하려면 <code>samples</code> 옵션을 1보다 큰 값으로 설정하세요. 렌더 타깃은 내부에 멀티샘플 버퍼를 할당해 그 버퍼에 렌더링합니다. 렌더 패스가 끝나면 자동으로 단일 샘플 <code>colorBuffer</code>에 리졸브합니다. 결과 색상 텍스처는 단일 샘플 렌더링의 결과와 같은 방식으로 사용합니다.</p>
+<pre><code class="javascript"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">renderTarget</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">RenderTarget</span><span class="hl-2">({ </span><span class="hl-4">colorBuffer:</span><span class="hl-2"> </span><span class="hl-4">texture</span><span class="hl-2">, </span><span class="hl-4">depth:</span><span class="hl-2"> </span><span class="hl-1">true</span><span class="hl-2">, </span><span class="hl-4">samples:</span><span class="hl-2"> </span><span class="hl-6">4</span><span class="hl-2"> });</span>
+</code><button type="button">복사</button></pre>
+
+<h2 id="명시적-멀티샘플-색상-버퍼와-맞춤형-리졸브webgpu" class="tsd-anchor-link">명시적 멀티샘플 색상 버퍼와 맞춤형 리졸브(WebGPU)<a href="#명시적-멀티샘플-색상-버퍼와-맞춤형-리졸브webgpu" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>멀티샘플 텍스처를 색상 버퍼로 직접 사용할 수 있습니다. 이 텍스처는 <a href="Texture.html" class="tsd-kind-class">Texture</a>의 <code>samples</code>를 1보다 큰 값으로 설정해 만들며, WebGPU에서만 지원합니다. 렌더 타깃은 텍스처의 개별 샘플에 직접 렌더링하고, 샘플 수는 텍스처에서 가져옵니다. 표준 하드웨어 리졸브를 사용하려면 <code>resolveBuffer</code>를 지정합니다. 생략하면 개별 샘플이 보존됩니다. 셰이더에서 <code>textureLoad</code>로 <code>texture_multisampled_2d</code>의 개별 샘플을 읽을 수 있습니다. 보통 후속 패스에서 톤 매핑이나 최솟값·최댓값 리졸브처럼 하드웨어가 지원하지 않는 맞춤형 리졸브를 구현할 때 사용합니다. 정수 포맷처럼 하드웨어가 리졸브할 수 없는 포맷에는 이 방법으로만 멀티샘플링을 사용할 수 있습니다.</p>
+<pre><code class="javascript"><span class="hl-0">// a multisampled texture, rendered into directly</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">msColor</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">Texture</span><span class="hl-2">(</span><span class="hl-4">device</span><span class="hl-2">, {</span><br/><span class="hl-2">    </span><span class="hl-4">width:</span><span class="hl-2"> </span><span class="hl-6">512</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">height:</span><span class="hl-2"> </span><span class="hl-6">512</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">format:</span><span class="hl-2"> </span><span class="hl-3">PIXELFORMAT_RGBA16F</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">samples:</span><span class="hl-2"> </span><span class="hl-6">4</span><br/><span class="hl-2">});</span><br/><br/><span class="hl-0">// renders into the samples of msColor, which are stored (no resolve buffer),</span><br/><span class="hl-0">// to be read by a custom resolve pass using textureLoad</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">renderTarget</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">RenderTarget</span><span class="hl-2">({ </span><span class="hl-4">colorBuffer:</span><span class="hl-2"> </span><span class="hl-4">msColor</span><span class="hl-2">, </span><span class="hl-4">depth:</span><span class="hl-2"> </span><span class="hl-1">true</span><span class="hl-2"> });</span>
+</code><button type="button">복사</button></pre>
+
+<p>실행 예제: <a href="https://playcanvas.github.io/#/graphics-advanced/custom-msaa-resolve">https://playcanvas.github.io/#/graphics-advanced/custom-msaa-resolve</a></p>
+</div></section><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L94">platform/graphics/render-target.js:94</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">둘러보기</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="생성자">생성자<a href="#생성자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#constructor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="속성">속성<a href="#속성" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#autoresolve" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>auto<wbr/>Resolve</span></a>
+<a href="#name" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>name</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="접근자">접근자<a href="#접근자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#colorbuffer" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>color<wbr/>Buffer</span></a>
+<a href="#colorbuffercount" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>color<wbr/>Buffer<wbr/>Count</span></a>
+<a href="#depth" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth</span></a>
+<a href="#depthbuffer" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Buffer</span></a>
+<a href="#depthresolvebuffer" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Resolve<wbr/>Buffer</span></a>
+<a href="#depthresolvemode" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Resolve<wbr/>Mode</span></a>
+<a href="#face" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>face</span></a>
+<a href="#height" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>height</span></a>
+<a href="#layer" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>layer</span></a>
+<a href="#miplevel" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>mip<wbr/>Level</span></a>
+<a href="#mipmaps" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>mipmaps</span></a>
+<a href="#origin" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>origin</span></a>
+<a href="#resolvebuffer" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>resolve<wbr/>Buffer</span></a>
+<a href="#samples" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>samples</span></a>
+<a href="#slice" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>slice</span></a>
+<a href="#stencil" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>stencil</span></a>
+<a href="#transientcolor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>transient<wbr/>Color</span></a>
+<a href="#transientdepth" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>transient<wbr/>Depth</span></a>
+<a href="#width" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>width</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="메소드">메소드<a href="#메소드" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#copy" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>copy</span></a>
+<a href="#destroy" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a>
+<a href="#getcolorbuffer" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Color<wbr/>Buffer</span></a>
+<a href="#getresolvebuffer" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Resolve<wbr/>Buffer</span></a>
+<a href="#resize" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>resize</span></a>
+<a href="#resolve" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>resolve</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="생성자-1">생성자<a href="#생성자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructorrendertarget"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">RenderTarget</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span><br/>        <span class="tsd-kind-property">autoResolve</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">colorBuffer</span><span class="tsd-signature-symbol">?:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">colorBuffers</span><span class="tsd-signature-symbol">?:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">depth</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">depthBuffer</span><span class="tsd-signature-symbol">?:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">depthResolveBuffer</span><span class="tsd-signature-symbol">?:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">depthResolveMode</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">face</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">layer</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">mipLevel</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">name</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">origin</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">resolveBuffer</span><span class="tsd-signature-symbol">?:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">resolveBuffers</span><span class="tsd-signature-symbol">?:</span> (<a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span>)<span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">samples</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">slice</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">stencil</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">transientColor</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">transientDepth</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">RenderTarget</a><a href="#constructorrendertarget" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>새 RenderTarget 인스턴스를 만듭니다. 색상 버퍼와 깊이 버퍼 중 적어도 하나를 설정해야 합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">options</span>: <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">autoResolve</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">colorBuffer</span><span class="tsd-signature-symbol">?:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">colorBuffers</span><span class="tsd-signature-symbol">?:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">depth</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">depthBuffer</span><span class="tsd-signature-symbol">?:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">depthResolveBuffer</span><span class="tsd-signature-symbol">?:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">depthResolveMode</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">face</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">layer</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">mipLevel</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">name</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">origin</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">resolveBuffer</span><span class="tsd-signature-symbol">?:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">resolveBuffers</span><span class="tsd-signature-symbol">?:</span> (<a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span>)<span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">samples</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">slice</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">stencil</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">transientColor</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">transientDepth</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol"> = {}</span></span>
+<div class="tsd-comment tsd-typography"><p>선택적 인수를 전달하는 객체입니다.</p>
+</div>
+<ul class="tsd-parameters">
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">autoResolve</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>samples가 1보다 클 때 이 렌더 타깃에 렌더링한 뒤 자동으로 MSAA를 리졸브할지 설정합니다(<a href="#resolve" class="tsd-kind-method">resolve</a> 참고). 암시적 멀티샘플 경로에만 적용됩니다. 명시적 멀티샘플 어태치먼트(멀티샘플 <code>colorBuffer</code>에 <code>resolveBuffer</code>를 지정한 경우 또는 멀티샘플 <code>depthBuffer</code>에 <code>depthResolveBuffer</code>가 있는 경우)의 리졸브는 패스별 리졸브 플래그로 제어합니다. 기본값은 true입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">colorBuffer</span><span class="tsd-signature-symbol">?: </span><a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a></h5>
+<div class="tsd-comment tsd-typography"><p>이 렌더 타깃에서 렌더링 표면으로 사용할 텍스처입니다. 멀티샘플 텍스처(<code>samples</code>가 1보다 큰 텍스처)도 지정할 수 있습니다(WebGPU 전용). 이 경우 렌더 타깃은 텍스처의 샘플에 직접 렌더링하고, 샘플 수는 텍스처에서 가져옵니다. <code>resolveBuffer</code>를 지정하면 이 버퍼에 하드웨어 리졸브 결과가 저장됩니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">colorBuffers</span><span class="tsd-signature-symbol">?: </span><a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a><span class="tsd-signature-symbol">[]</span></h5>
+<div class="tsd-comment tsd-typography"><p>렌더 타깃이 렌더링 표면으로 사용할 텍스처들입니다. 이 옵션을 지정하면 colorBuffer 옵션은 무시합니다. 모든 텍스처의 샘플 수가 같아야 합니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">depth</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>true이면 깊이 버퍼를 만듭니다. 기본값은 true입니다. depthBuffer를 지정하면 이 옵션은 무시합니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">depthBuffer</span><span class="tsd-signature-symbol">?: </span><a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a></h5>
+<div class="tsd-comment tsd-typography"><p>이 렌더 타깃에서 깊이/스텐실 표면으로 사용할 텍스처입니다. 지정하면 depth와 stencil 옵션은 무시합니다. 사용할 수 있는 포맷은 <a href="../variables/PIXELFORMAT_DEPTH.html" class="tsd-kind-variable">PIXELFORMAT_DEPTH</a>, <a href="../variables/PIXELFORMAT_DEPTH16.html" class="tsd-kind-variable">PIXELFORMAT_DEPTH16</a> 또는 <a href="../variables/PIXELFORMAT_DEPTHSTENCIL.html" class="tsd-kind-variable">PIXELFORMAT_DEPTHSTENCIL</a>입니다. WebGPU에서는 멀티샘플 텍스처(<code>samples</code>가 1보다 큰 텍스처)를 지정할 수 있습니다. 이 경우 렌더 타깃은 깊이 샘플에 직접 렌더링합니다. 이후 셰이더에서 <code>textureLoad</code>로 <code>texture_depth_multisampled_2d</code>의 개별 샘플을 읽거나 결과를 선택 사항인 <code>depthResolveBuffer</code>로 리졸브할 수 있습니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">depthResolveBuffer</span><span class="tsd-signature-symbol">?: </span><a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a></h5>
+<div class="tsd-comment tsd-typography"><p>단일 샘플 <a href="../variables/PIXELFORMAT_R32F.html" class="tsd-kind-variable">PIXELFORMAT_R32F</a> 텍스처입니다. 렌더 패스가 끝나면 멀티샘플 깊이 버퍼를 이 텍스처로 리졸브합니다. 셰이더 기반 리졸브이며 <a href="#depthresolvemode" class="tsd-kind-accessor">RenderTarget#depthResolveMode</a>로 방식을 지정합니다. 하드웨어 깊이 리졸브를 쓰지 않으며 WebGPU에서만 지원합니다. <code>depthBuffer</code>가 멀티샘플 텍스처일 때만 유효하며, 그 텍스처와 크기가 같아야 합니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">depthResolveMode</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span></h5>
+<div class="tsd-comment tsd-typography"><p>멀티샘플 깊이 버퍼의 개별 샘플을 깊이 값 하나로 합치는 방식을 지정합니다(WebGPU 전용). 렌더 타깃의 깊이를 셰이더로 리졸브하는 경우, 즉 씬 깊이 캡처 패스(<code>sceneDepthMap</code>), 깊이 복사(<a href="#copy" class="tsd-kind-method">copy</a>) 또는 제공된 <code>depthBuffer</code>가 대상인 자동 리졸브에 적용됩니다. 명시적 멀티샘플 깊이 버퍼를 쓸 때는 depthResolveBuffer가 자동 리졸브 대상입니다. 다음 중 하나를 지정합니다.</p>
+<ul>
+<li><a href="../variables/DEPTHRESOLVE_MIN.html" class="tsd-kind-variable">DEPTHRESOLVE_MIN</a>: 샘플의 최솟값입니다. 일반 깊이 버퍼에서는 가장 가까운 표면을 선택하므로, 깊이를 사용하는 효과에 보수적이고 안정적인 선택입니다.</li>
+<li><a href="../variables/DEPTHRESOLVE_MAX.html" class="tsd-kind-variable">DEPTHRESOLVE_MAX</a>: 샘플의 최댓값입니다. 일반 깊이 버퍼에서는 가장 먼 표면을 선택합니다.</li>
+<li><a href="../variables/DEPTHRESOLVE_SAMPLE0.html" class="tsd-kind-variable">DEPTHRESOLVE_SAMPLE0</a>: 인덱스 0인 샘플의 값입니다.</li>
+</ul>
+<p>기본값은 <a href="../variables/DEPTHRESOLVE_MIN.html" class="tsd-kind-variable">DEPTHRESOLVE_MIN</a>입니다. WebGL2는 구현에 따라 리졸브에 사용할 샘플을 정하므로 이 옵션을 무시합니다. 언제든지 <a href="#depthresolvemode" class="tsd-kind-accessor">RenderTarget#depthResolveMode</a> 프로퍼티로 바꿀 수 있습니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">face</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>colorBuffer 또는 depthBuffer가 큐브맵인 경우 렌더링할 면을 지정합니다. 다음 중 하나를 사용하세요.</p>
+<ul>
+<li><a href="../variables/CUBEFACE_POSX.html" class="tsd-kind-variable">CUBEFACE_POSX</a></li>
+<li><a href="../variables/CUBEFACE_NEGX.html" class="tsd-kind-variable">CUBEFACE_NEGX</a></li>
+<li><a href="../variables/CUBEFACE_POSY.html" class="tsd-kind-variable">CUBEFACE_POSY</a></li>
+<li><a href="../variables/CUBEFACE_NEGY.html" class="tsd-kind-variable">CUBEFACE_NEGY</a></li>
+<li><a href="../variables/CUBEFACE_POSZ.html" class="tsd-kind-variable">CUBEFACE_POSZ</a></li>
+<li><a href="../variables/CUBEFACE_NEGZ.html" class="tsd-kind-variable">CUBEFACE_NEGZ</a></li>
+</ul>
+<p>기본값은 <a href="../variables/CUBEFACE_POSX.html" class="tsd-kind-variable">CUBEFACE_POSX</a>.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">layer</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>colorBuffer 또는 depthBuffer가 2D 배열 텍스처(<code>arrayLength</code>를 지정해 만든 텍스처)인 경우 렌더링할 배열 레이어를 지정합니다. 여러 레이어에 렌더링하려면 같은 텍스처를 공유하는 렌더 타깃을 레이어마다 만드세요. 깊이 버퍼도 텍스처 배열이거나 모든 레이어의 렌더 타깃이 공유하는 2D 텍스처일 수 있습니다. 이 텍스처의 한 레이어에 렌더링하는 동안에는 같은 렌더 패스에서 해당 텍스처를 샘플링할 수 없습니다. WebGPU에서는 렌더링 중인 레이어를 제외한 <a href="TextureView.html" class="tsd-kind-class">TextureView</a>를 사용해 다른 레이어를 샘플링할 수 있습니다. <a href="Texture.html#getview" class="tsd-kind-method">Texture#getView</a> 문서를 참고하세요. 기본값은 0입니다.</p>
+<p>색상 버퍼에 밉맵이 있으면 레이어 또는 큐브맵 면에 렌더링한 뒤 밉맵을 다시 만듭니다. WebGPU에서는 렌더링한 레이어의 밉맵만 다시 만듭니다. WebGL2에서는 모든 레이어의 밉맵을 다시 만들어 여러 레이어에 렌더링할 때 비용이 큽니다. 밉맵을 한 번만 생성하려면 마지막 렌더 타깃을 제외한 나머지에 <code>mipLevel: 0</code> 옵션을 전달하세요.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">mipLevel</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>0보다 큰 값을 지정하면 렌더 타깃이 색상 버퍼의 지정된 밉 레벨에 렌더링합니다. 이 옵션을 생략하고 색상 버퍼에 밉맵이 있으면 렌더 패스마다 밉맵을 다시 만듭니다. 값을 명시하면 0을 지정한 경우에도 밉맵을 다시 만들지 않습니다. 기본값은 0입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">name</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span></h5>
+<div class="tsd-comment tsd-typography"><p>렌더 타깃의 이름입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">origin</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">string</span></h5>
+<div class="tsd-comment tsd-typography"><p>렌더 타깃에 저장되는 이미지의 세로 방향을 제어합니다. 텍스처를 샘플링하는 방식에 맞춰 선택하세요.</p>
+<ul>
+<li><a href="../variables/RENDERTARGET_ORIGIN_TOP.html" class="tsd-kind-variable">RENDERTARGET_ORIGIN_TOP</a>: 모든 그래픽 API에서 저장된 이미지의 0번째 행은 렌더링한 이미지의 맨 위 행입니다. 이미지 텍스처와 같은 배치입니다. 메시 UV로 샘플링하거나 큐브맵 면으로 쓰거나 픽셀을 읽어서 이미지로 저장하는 등 그림처럼 다룰 때 사용하세요. 새 콘텐츠에 권장합니다. 로드한 이미지와 같은 방향으로 샘플링 코드를 작성하세요. 내부적으로 WebGL2에서 이미지를 상하 반전해 렌더링합니다.</li>
+<li><a href="../variables/RENDERTARGET_ORIGIN_BOTTOM.html" class="tsd-kind-variable">RENDERTARGET_ORIGIN_BOTTOM</a>: 모든 그래픽 API에서 저장된 이미지의 0번째 행은 렌더링한 이미지의 맨 아래 행입니다. WebGL2의 기본 배치와 같습니다. 투영된 NDC 좌표나 투영 배율·오프셋 행렬에서 UV를 구하는 셰이더, 뷰포트 사각형으로 셀을 지정하는 텍스처 아틀라스 등 WebGL 규칙을 따르는 코드를 여러 API에서 그대로 쓸 수 있습니다. WebGPU에서는 뷰포트와 시저 사각형이 저장된 텍셀 행을 직접 지정합니다. WebGL2에서는 맞지만 WebGPU에서 상하가 뒤집힌 렌더 타깃이라면 이 값을 대신 지정할 수 있습니다. 장기적으로는 샘플링 코드를 이미지 방향 기준으로 고치고 <a href="../variables/RENDERTARGET_ORIGIN_TOP.html" class="tsd-kind-variable">RENDERTARGET_ORIGIN_TOP</a>을 쓰는 편이 좋습니다. 내부적으로 WebGPU에서 이미지를 상하 반전해 렌더링합니다.</li>
+<li><a href="../variables/RENDERTARGET_ORIGIN_NATIVE.html" class="tsd-kind-variable">RENDERTARGET_ORIGIN_NATIVE</a>: 그래픽 API의 기본 방향으로 저장합니다. 행 순서는 WebGL2에서 아래에서 위로, WebGPU에서 위에서 아래로입니다. 상하 반전하지 않습니다. gl_FragCoord에서 UV를 구하거나, 그림자 맵처럼 렌더링에 사용한 행렬과 같은 행렬로 샘플링하거나, 정수 좌표로 텍셀을 가져오는 등 이미지 방향에 의존하지 않는 경우에만 적합합니다.</li>
+</ul>
+<p>지원이 중단될 예정인 <code>flipY</code> 옵션보다 우선합니다. 기본값은 <a href="../variables/RENDERTARGET_ORIGIN_NATIVE.html" class="tsd-kind-variable">RENDERTARGET_ORIGIN_NATIVE</a>입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">resolveBuffer</span><span class="tsd-signature-symbol">?: </span><a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h5>
+<div class="tsd-comment tsd-typography"><p>렌더 패스가 끝날 때 멀티샘플 색상 버퍼를 하드웨어로 리졸브할 대상인 단일 샘플 텍스처입니다. <code>colorBuffer</code>가 멀티샘플 텍스처일 때만 유효하며 포맷과 크기가 같아야 합니다. 생략하면 멀티샘플 색상 버퍼의 개별 샘플을 보존합니다. 이 경우 셰이더에서 <code>textureLoad</code>로 샘플을 읽어 맞춤형 리졸브를 구현할 수 있습니다. 정수 포맷과 <a href="../variables/PIXELFORMAT_R32F.html" class="tsd-kind-variable">PIXELFORMAT_R32F</a> 포맷은 하드웨어로 리졸브할 수 없습니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">resolveBuffers</span><span class="tsd-signature-symbol">?: </span>(<a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span>)<span class="tsd-signature-symbol">[]</span></h5>
+<div class="tsd-comment tsd-typography"><p>어태치먼트별 리졸브 텍스처입니다. 인덱스는 <code>colorBuffers</code>와 일치합니다. 하드웨어로 리졸브하지 않을 어태치먼트에는 null을 지정하세요. 이 옵션을 지정하면 resolveBuffer를 함께 사용할 수 없습니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">samples</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>하드웨어 안티앨리어싱 샘플 수입니다. 기본값은 1입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">slice</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>colorBuffer가 볼륨 텍스처(<code>volume: true</code>로 만든 텍스처)인 경우 렌더링할 깊이 슬라이스를 지정합니다. 여러 슬라이스에 렌더링하려면 같은 텍스처를 공유하는 렌더 타깃을 슬라이스마다 만드세요. 볼륨 텍스처를 깊이 버퍼로 사용할 수 없으므로 깊이 버퍼에는 2D 텍스처를 써야 합니다. 이 2D 텍스처는 모든 슬라이스의 렌더 타깃이 공유할 수 있습니다. 볼륨 텍스처에 렌더링할 때는 멀티샘플링을 지원하지 않으며 <code>samples</code> 옵션을 무시합니다. 이 텍스처의 한 슬라이스에 렌더링하는 동안에는 같은 렌더 패스에서 해당 텍스처를 샘플링할 수 없습니다. 기본값은 0입니다.</p>
+<p>색상 버퍼에 밉맵이 있으면 한 슬라이스에 렌더링한 뒤에도 텍스처 전체의 밉맵을 다시 만듭니다. 밉 레벨마다 여러 깊이 슬라이스를 필터링해 생성하기 때문입니다. 여러 슬라이스를 렌더링한 뒤 밉맵을 한 번만 생성하려면 마지막 렌더 타깃을 제외한 모두에 <code>mipLevel: 0</code> 옵션을 전달하세요.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">stencil</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>true이면 깊이 버퍼에 스텐실을 포함합니다. 기본값은 false입니다. depthBuffer를 지정했거나 depth가 false이면 무시합니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">transientColor</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>true이면 멀티샘플(MSAA) 색상 어태치먼트를 VRAM을 따로 할당하지 않는 일시적 어태치먼트로 할당합니다. 타일 기반 GPU는 내용을 칩 내부 메모리에 보관해 VRAM 할당을 줄일 수 있습니다. WebGPU에서만 지원하며 samples가 1보다 클 때만 적용됩니다. 항상 저장되는 단일 샘플 색상에는 적용되지 않습니다. 일시적 어태치먼트를 지원하지 않는 기기에서는 무시합니다. 어태치먼트는 로드할 때 지우고 저장 단계에서 버려야 하므로 씬 색상 캡처 패스(<code>sceneColorMap</code>)와 함께 사용할 수 없습니다. 기본값은 false입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">transientDepth</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>true이면 엔진이 할당하는 깊이 어태치먼트를 VRAM을 따로 할당하지 않는 일시적 어태치먼트로 할당합니다(<code>transientColor</code> 참고). 단일 샘플과 멀티샘플 깊이 모두에 적용됩니다. WebGPU에서만 지원하며 일시적 어태치먼트를 지원하지 않는 기기에서는 무시합니다. 명시적 <code>depthBuffer</code>를 제공하면 경고를 표시하고 이 옵션을 무시합니다. 씬 깊이 캡처 패스(<code>sceneDepthMap</code>), 깊이 사전 패스, 깊이 리졸브와 함께 사용할 수 없습니다. 깊이를 샘플링하거나 복사해 낼 수 없기 때문입니다. 기본값은 false입니다.</p>
+</div></li></ul></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">RenderTarget</a></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제">예제<a href="#예제" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">// Create a 512x512x24-bit render target with a depth buffer</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">colorBuffer</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">Texture</span><span class="hl-2">(</span><span class="hl-4">graphicsDevice</span><span class="hl-2">, {</span><br/><span class="hl-2">    </span><span class="hl-4">width:</span><span class="hl-2"> </span><span class="hl-6">512</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">height:</span><span class="hl-2"> </span><span class="hl-6">512</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">format:</span><span class="hl-2"> </span><span class="hl-3">PIXELFORMAT_RGB8</span><br/><span class="hl-2">});</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">renderTarget</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">RenderTarget</span><span class="hl-2">({</span><br/><span class="hl-2">    </span><span class="hl-4">colorBuffer:</span><span class="hl-2"> </span><span class="hl-4">colorBuffer</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">depth:</span><span class="hl-2"> </span><span class="hl-1">true</span><br/><span class="hl-2">});</span><br/><br/><span class="hl-0">// Set the render target on a camera component</span><br/><span class="hl-4">camera</span><span class="hl-2">.</span><span class="hl-4">renderTarget</span><span class="hl-2"> = </span><span class="hl-4">renderTarget</span><span class="hl-2">;</span><br/><br/><span class="hl-0">// Destroy render target at a later stage. Note that the color buffer needs</span><br/><span class="hl-0">// to be destroyed separately.</span><br/><span class="hl-4">renderTarget</span><span class="hl-2">.</span><span class="hl-4">colorBuffer</span><span class="hl-2">.</span><span class="hl-5">destroy</span><span class="hl-2">();</span><br/><span class="hl-4">renderTarget</span><span class="hl-2">.</span><span class="hl-5">destroy</span><span class="hl-2">();</span><br/><span class="hl-4">camera</span><span class="hl-2">.</span><span class="hl-4">renderTarget</span><span class="hl-2"> = </span><span class="hl-1">null</span><span class="hl-2">;</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L388">platform/graphics/render-target.js:388</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="속성-1">속성<a href="#속성-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="autoresolve"><span>auto<wbr/>Resolve</span><a href="#autoresolve" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">autoResolve</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L173">platform/graphics/render-target.js:173</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="name"><span>name</span><a href="#name" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-comment tsd-typography"><p>렌더 타깃의 이름입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L100">platform/graphics/render-target.js:100</a></li></ul></aside></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="접근자-1">접근자<a href="#접근자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="colorbuffer"><span>color<wbr/>Buffer</span><a href="#colorbuffer" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="colorbuffercolorbuffer"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">colorBuffer</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃에 설정된 색상 버퍼입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1028">platform/graphics/render-target.js:1028</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="colorbuffercount"><span>color<wbr/>Buffer<wbr/>Count</span><a href="#colorbuffercount" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="colorbuffercountcolorbuffercount"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">colorBufferCount</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃에 설정된 색상 버퍼(어태치먼트)의 수입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1037">platform/graphics/render-target.js:1037</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="depth"><span>depth</span><a href="#depth" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="depthdepth"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">depth</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃에 깊이 어태치먼트가 있으면 true입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1010">platform/graphics/render-target.js:1010</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="depthbuffer"><span>depth<wbr/>Buffer</span><a href="#depthbuffer" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="depthbufferdepthbuffer"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">depthBuffer</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃에 설정된 깊이 버퍼입니다. 생성자에 depthBuffer를 지정했을 때만 사용할 수 있습니다. 대신 depth를 설정한 경우에는 사용할 수 없습니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1080">platform/graphics/render-target.js:1080</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="depthresolvebuffer"><span>depth<wbr/>Resolve<wbr/>Buffer</span><a href="#depthresolvebuffer" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="depthresolvebufferdepthresolvebuffer"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">depthResolveBuffer</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 패스가 끝날 때 멀티샘플 깊이 버퍼를 리졸브할 대상인 단일 샘플 텍스처입니다. <code>depthResolveBuffer</code> 생성자 옵션을 참고하세요. 지정하지 않으면 null입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1090">platform/graphics/render-target.js:1090</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="depthresolvemode"><span>depth<wbr/>Resolve<wbr/>Mode</span><a href="#depthresolvemode" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="depthresolvemodedepthresolvemode"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">depthResolveMode</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>멀티샘플 깊이 버퍼의 개별 샘플을 깊이 값 하나로 리졸브하는 방식을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L981">platform/graphics/render-target.js:981</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="depthresolvemodedepthresolvemode-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">depthResolveMode</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>멀티샘플 깊이 버퍼의 개별 샘플을 깊이 값 하나로 리졸브하는 방식을 설정합니다(WebGPU 전용). 언제든지 바꿀 수 있으며 깊이를 리졸브하는 시점의 값을 사용합니다. <code>depthResolveMode</code> 생성자 옵션에서 지정합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L969">platform/graphics/render-target.js:969</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="face"><span>face</span><a href="#face" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="faceface"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">face</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃에 큐브맵이 연결된 경우 렌더링할 면을 지정합니다. 가능한 값은 다음과 같습니다.</p>
+<ul>
+<li><a href="../variables/CUBEFACE_POSX.html" class="tsd-kind-variable">CUBEFACE_POSX</a></li>
+<li><a href="../variables/CUBEFACE_NEGX.html" class="tsd-kind-variable">CUBEFACE_NEGX</a></li>
+<li><a href="../variables/CUBEFACE_POSY.html" class="tsd-kind-variable">CUBEFACE_POSY</a></li>
+<li><a href="../variables/CUBEFACE_NEGY.html" class="tsd-kind-variable">CUBEFACE_NEGY</a></li>
+<li><a href="../variables/CUBEFACE_POSZ.html" class="tsd-kind-variable">CUBEFACE_POSZ</a></li>
+<li><a href="../variables/CUBEFACE_NEGZ.html" class="tsd-kind-variable">CUBEFACE_NEGZ</a></li>
+</ul>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1107">platform/graphics/render-target.js:1107</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="height"><span>height</span><a href="#height" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="heightheight"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">height</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃의 높이(픽셀)입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1164">platform/graphics/render-target.js:1164</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="layer"><span>layer</span><a href="#layer" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="layerlayer"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">layer</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃에 2D 배열 텍스처가 연결된 경우 렌더링하는 배열 레이어입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1117">platform/graphics/render-target.js:1117</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="miplevel"><span>mip<wbr/>Level</span><a href="#miplevel" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="miplevelmiplevel"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">mipLevel</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃이 렌더링하는 밉 레벨입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1136">platform/graphics/render-target.js:1136</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="mipmaps"><span>mipmaps</span><a href="#mipmaps" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="mipmapsmipmaps"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">mipmaps</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>색상 버퍼에 밉 체인이 있고 밉맵을 자동으로 생성하면 true입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1146">platform/graphics/render-target.js:1146</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="origin"><span>origin</span><a href="#origin" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="originorigin"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">origin</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃에 저장되는 이미지의 세로 방향을 가져옵니다. 생성 시 <code>origin</code> 옵션으로 결정하거나 지원이 중단될 예정인 flipY 옵션 또는 프로퍼티에서 가져옵니다. 가능한 값은 <a href="../variables/RENDERTARGET_ORIGIN_TOP.html" class="tsd-kind-variable">RENDERTARGET_ORIGIN_TOP</a>, <a href="../variables/RENDERTARGET_ORIGIN_BOTTOM.html" class="tsd-kind-variable">RENDERTARGET_ORIGIN_BOTTOM</a> 또는 <a href="../variables/RENDERTARGET_ORIGIN_NATIVE.html" class="tsd-kind-variable">RENDERTARGET_ORIGIN_NATIVE</a>입니다. 자세한 내용은 생성자의 <code>origin</code> 옵션을 참고하세요.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L949">platform/graphics/render-target.js:949</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="resolvebuffer"><span>resolve<wbr/>Buffer</span><a href="#resolvebuffer" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="resolvebufferresolvebuffer"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">resolveBuffer</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>명시적 멀티샘플 색상 버퍼를 쓰고 리졸브 버퍼를 제공한 경우 첫 색상 어태치먼트의 리졸브 텍스처입니다. <code>resolveBuffer</code> 생성자 옵션을 참고하세요. 그 외에는 null입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1058">platform/graphics/render-target.js:1058</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="samples"><span>samples</span><a href="#samples" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="samplessamples"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">samples</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃에서 사용하는 안티앨리어싱 샘플 수입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L958">platform/graphics/render-target.js:958</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="slice"><span>slice</span><a href="#slice" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="sliceslice"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">slice</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃에 볼륨 텍스처가 연결된 경우 렌더링하는 깊이 슬라이스입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1127">platform/graphics/render-target.js:1127</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="stencil"><span>stencil</span><a href="#stencil" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="stencilstencil"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">stencil</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃에 스텐실 어태치먼트가 있으면 true입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1019">platform/graphics/render-target.js:1019</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="transientcolor"><span>transient<wbr/>Color</span><a href="#transientcolor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="transientcolortransientcolor"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">transientColor</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>멀티샘플 색상 어태치먼트를 VRAM을 따로 할당하지 않는 일시적 어태치먼트로 할당하면 true입니다(WebGPU 전용). <code>transientColor</code> 생성자 옵션을 참고하세요.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L991">platform/graphics/render-target.js:991</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="transientdepth"><span>transient<wbr/>Depth</span><a href="#transientdepth" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="transientdepthtransientdepth"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">transientDepth</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>깊이 어태치먼트를 VRAM을 따로 할당하지 않는 일시적 어태치먼트로 할당하면 true입니다(WebGPU 전용). <code>transientDepth</code> 생성자 옵션을 참고하세요.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1001">platform/graphics/render-target.js:1001</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="width"><span>width</span><a href="#width" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="widthwidth"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">width</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃의 너비(픽셀)입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1155">platform/graphics/render-target.js:1155</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="메소드-1">메소드<a href="#메소드-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="copy"><span>copy</span><a href="#copy" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="copy-1"><span class="tsd-kind-call-signature">copy</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">source</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">RenderTarget</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">color</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">depth</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#copy-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>소스 렌더 타깃의 색상 또는 깊이나 둘 다를 이 렌더 타깃으로 복사합니다. 포맷, 크기 및 샘플 수가 일치해야 합니다. 단, 아래의 셰이더 기반 깊이 리졸브는 예외입니다.</p>
+<p>깊이 복사는 다음 경우에 지원합니다.</p>
+<ul>
+<li>WebGL2: 샘플 수가 같은 렌더 타깃 사이의 복사.</li>
+<li>WebGPU: 단일 샘플 렌더 타깃 사이의 복사.</li>
+<li>WebGPU: 멀티샘플 소스에서 이 렌더 타깃의 멀티샘플 <code>depthBuffer</code>로 복사. 샘플 수와 포맷이 같아야 하며 개별 샘플을 포함한 깊이 전체를 복사합니다.</li>
+<li>WebGPU: 멀티샘플 소스에서 이 렌더 타깃의 단일 샘플 <a href="../variables/PIXELFORMAT_R32F.html" class="tsd-kind-variable">PIXELFORMAT_R32F</a> 색상 버퍼로 복사. 셰이더로 리졸브하며 방식은 소스의 <a href="#depthresolvemode" class="tsd-kind-accessor">RenderTarget#depthResolveMode</a>로 정합니다.</li>
+</ul>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">source</span>: <a href="" class="tsd-signature-type tsd-kind-class">RenderTarget</a></span>
+<div class="tsd-comment tsd-typography"><p>복사할 소스 렌더 타깃입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">color</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>true이면 색상 버퍼를 복사합니다. 기본값은 false입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">depth</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>true이면 깊이 버퍼를 복사합니다. 기본값은 false입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><p>복사에 성공하면 true를, 실패하면 false를 반환합니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L898">platform/graphics/render-target.js:898</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="destroy"><span>destroy</span><a href="#destroy" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="destroy-1"><span class="tsd-kind-call-signature">destroy</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#destroy-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이 렌더 타깃에 연결된 렌더링 리소스를 해제합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L650">platform/graphics/render-target.js:650</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getcolorbuffer"><span>get<wbr/>Color<wbr/>Buffer</span><a href="#getcolorbuffer" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getcolorbuffer-1"><span class="tsd-kind-call-signature">getColorBuffer</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">index</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a><a href="#getcolorbuffer-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃에서 여러 색상 버퍼 중 하나를 가져옵니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">index</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>가져올 색상 버퍼의 인덱스입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a></h4><p>지정한 인덱스의 색상 버퍼입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1047">platform/graphics/render-target.js:1047</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getresolvebuffer"><span>get<wbr/>Resolve<wbr/>Buffer</span><a href="#getresolvebuffer" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getresolvebuffer-1"><span class="tsd-kind-call-signature">getResolveBuffer</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">index</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getresolvebuffer-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>어태치먼트에 지정된 리졸브 텍스처를 가져옵니다. <code>resolveBuffers</code> 생성자 옵션을 참고하세요.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">index</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0</span></span>
+<div class="tsd-comment tsd-typography"><p>색상 어태치먼트의 인덱스입니다. 기본값은 0입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>지정한 인덱스의 리졸브 텍스처입니다. 어태치먼트에 리졸브 텍스처가 없으면 null입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L1070">platform/graphics/render-target.js:1070</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="resize"><span>resize</span><a href="#resize" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="resize-1"><span class="tsd-kind-call-signature">resize</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">width</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">height</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#resize-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃을 지정한 너비와 높이로 조정합니다. 연결된 색상 및 깊이 텍스처 버퍼와 리졸브 텍스처의 크기도 바꿉니다. 0보다 큰 밉 레벨에 렌더링하는 타깃에서는 크기를 바꾸지 않습니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">width</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>렌더 타깃의 너비(픽셀)입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">height</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>렌더 타깃의 높이(픽셀)입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L711">platform/graphics/render-target.js:711</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="resolve"><span>resolve</span><a href="#resolve" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="resolve-1"><span class="tsd-kind-call-signature">resolve</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">color</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">depth</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#resolve-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>samples가 1보다 크면 안티앨리어싱한 렌더 타깃을 리졸브합니다(WebGL2 전용). 이런 타깃에 렌더링하면 읽을 수 있는 텍스처에 직접 쓰는 대신, 픽셀별 샘플을 MSAA 버퍼에 따로 저장합니다. 결과를 읽으려면 먼저 리졸브해야 합니다. 색상 리졸브는 각 픽셀의 샘플을 평균 내어 픽셀당 색상 하나를 만듭니다. 이 함수는 옵션에 따라 색상 버퍼와 깊이 버퍼를 갱신합니다. autoResolve가 true이면 이 렌더 타깃에 렌더링할 때마다 리졸브하며, 아니면 앱 업데이트 등에서 직접 호출할 수 있습니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">color</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = true</span></span>
+<div class="tsd-comment tsd-typography"><p>색상 버퍼를 리졸브할지 지정합니다. 기본값은 true입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">depth</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>깊이 버퍼를 리졸브할지 지정합니다. 렌더 타깃에 깊이 버퍼가 있으면 기본값은 true입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-target.js#L867">platform/graphics/render-target.js:867</a></li></ul></aside></div></li></ul></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>목차</h3></summary>
+<div class="tsd-accordion-details"><a href="#사용법"><span>사용법</span></a><a href="#멀티샘플링msaa"><span>멀티샘플링(<wbr/>MSAA)</span></a><a href="#명시적-멀티샘플-색상-버퍼와-맞춤형-리졸브webgpu"><span>명시적 멀티샘플 색상 버퍼와 맞춤형 리졸브(<wbr/>Web<wbr/>GPU)</span></a>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>생성자</summary>
+<div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>속성</summary>
+<div><a href="#autoresolve"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>auto<wbr/>Resolve</span></a><a href="#name"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>name</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>접근자</summary>
+<div><a href="#colorbuffer"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>color<wbr/>Buffer</span></a><a href="#colorbuffercount"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>color<wbr/>Buffer<wbr/>Count</span></a><a href="#depth"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth</span></a><a href="#depthbuffer"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Buffer</span></a><a href="#depthresolvebuffer"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Resolve<wbr/>Buffer</span></a><a href="#depthresolvemode"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Resolve<wbr/>Mode</span></a><a href="#face"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>face</span></a><a href="#height"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>height</span></a><a href="#layer"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>layer</span></a><a href="#miplevel"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>mip<wbr/>Level</span></a><a href="#mipmaps"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>mipmaps</span></a><a href="#origin"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>origin</span></a><a href="#resolvebuffer"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>resolve<wbr/>Buffer</span></a><a href="#samples"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>samples</span></a><a href="#slice"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>slice</span></a><a href="#stencil"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>stencil</span></a><a href="#transientcolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>transient<wbr/>Color</span></a><a href="#transientdepth"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>transient<wbr/>Depth</span></a><a href="#width"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>width</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>메소드</summary>
+<div><a href="#copy"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>copy</span></a><a href="#destroy"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a><a href="#getcolorbuffer"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Color<wbr/>Buffer</span></a><a href="#getresolvebuffer"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Resolve<wbr/>Buffer</span></a><a href="#resize"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>resize</span></a><a href="#resolve"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>resolve</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

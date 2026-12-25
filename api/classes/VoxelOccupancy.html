@@ -1,0 +1,288 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>VoxelOccupancy | PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 엔진 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">VoxelOccupancy</a></li></ul>
+<h1>클래스 VoxelOccupancy</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>장면의 솔리드 복셀입니다. <a href="https://github.com/playcanvas/splat-transform">splat-transform</a>이 가우시안 스플랫에서 자체 복셀 포맷으로 생성하며, 복셀 격자 각 칸은 솔리드이거나 비어 있고 다음 파일로 기록됩니다:
+<code>.voxel.json</code>  파일과  <code>.voxel.bin</code>  파일입니다. VoxelOccupancy는 위치가 솔리드 복셀 안인지, 광선이 처음 만나는 솔리드 복셀이 어디인지 같은 질의를 CPU에서 처리하므로 캐릭터 컨트롤러 같은 충돌 로직을 그 위에 만들 수 있습니다. 복셀을 텍스처로도 제공해 셰이더가 GPU에서 조회할 수 있습니다.</p>
+<p>복셀은 저장된 희소 옥트리에 유지되므로 전체 격자에 비해 메모리를 일부만 사용합니다. 질의는 복셀 데이터 공간의 위치를 받으며, 이 공간은 복셀을 생성한 가우시안 스플랫의 공간을 Z축 기준 180도 회전한 것입니다. 이는 스플랫 엔티티의 일반적인 회전이므로, 그만큼 회전하고 다른 변환은 하지 않은 스플랫 엔티티가 복셀과 정렬됩니다.</p>
+<p>격자 밖의 복셀은 비어 있습니다.</p>
+</div></section><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/voxel/voxel-occupancy.js#L68">extras/voxel/voxel-occupancy.js:68</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">둘러보기</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="생성자">생성자<a href="#생성자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#constructor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="접근자">접근자<a href="#접근자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#bounds" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>bounds</span></a>
+<a href="#gridsize" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>grid<wbr/>Size</span></a>
+<a href="#voxelsize" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>voxel<wbr/>Size</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="메소드">메소드<a href="#메소드" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#destroy" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a>
+<a href="#gettexture" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Texture</span></a>
+<a href="#issolid" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>is<wbr/>Solid</span></a>
+<a href="#isvoxelsolid" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>is<wbr/>Voxel<wbr/>Solid</span></a>
+<a href="#raycast" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>raycast</span></a>
+<a href="#readblock" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>read<wbr/>Block</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="생성자-1">생성자<a href="#생성자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructorvoxeloccupancy"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">VoxelOccupancy</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">metadata</span><span class="tsd-signature-symbol">:</span> <a href="../interfaces/VoxelOccupancyMetadata.html" class="tsd-signature-type tsd-kind-interface">VoxelOccupancyMetadata</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">data</span><span class="tsd-signature-symbol">:</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" class="tsd-signature-type external" target="_blank">ArrayBuffer</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">VoxelOccupancy</a><a href="#constructorvoxeloccupancy" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>splat-transform이 기록하는 두 파일로 새 VoxelOccupancy를 만듭니다. 두 파일은 json 애셋과 바이너리 애셋으로 로드됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">metadata</span>: <a href="../interfaces/VoxelOccupancyMetadata.html" class="tsd-signature-type tsd-kind-interface">VoxelOccupancyMetadata</a></span>
+<div class="tsd-comment tsd-typography"><p>다음 파일의 내용입니다:  <code>.voxel.json</code>  파일의 내용입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">data</span>: <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer" class="tsd-signature-type external" target="_blank">ArrayBuffer</a></span>
+<div class="tsd-comment tsd-typography"><p>다음 파일의 내용입니다:  <code>.voxel.bin</code>  파일입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">VoxelOccupancy</a></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제">예제<a href="#예제" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">voxels</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">VoxelOccupancy</span><span class="hl-2">(</span><span class="hl-4">jsonAsset</span><span class="hl-2">.</span><span class="hl-4">resource</span><span class="hl-2">, </span><span class="hl-4">binaryAsset</span><span class="hl-2">.</span><span class="hl-4">resource</span><span class="hl-2">);</span><br/><span class="hl-8">if</span><span class="hl-2"> (</span><span class="hl-4">voxels</span><span class="hl-2">.</span><span class="hl-5">isSolid</span><span class="hl-2">(</span><span class="hl-4">entity</span><span class="hl-2">.</span><span class="hl-5">getPosition</span><span class="hl-2">())) {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">&#39;inside a wall&#39;</span><span class="hl-2">);</span><br/><span class="hl-2">}</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/voxel/voxel-occupancy.js#L154">extras/voxel/voxel-occupancy.js:154</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="접근자-1">접근자<a href="#접근자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="bounds"><span>bounds</span><a href="#bounds" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="boundsbounds"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">bounds</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="BoundingBox.html" class="tsd-signature-type tsd-kind-class">BoundingBox</a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>복셀 격자의 경계를 가져옵니다. 수정하지 마세요.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="BoundingBox.html" class="tsd-signature-type tsd-kind-class">BoundingBox</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/voxel/voxel-occupancy.js#L210">extras/voxel/voxel-occupancy.js:210</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="gridsize"><span>grid<wbr/>Size</span><a href="#gridsize" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="gridsizegridsize"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">gridSize</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>각 축 방향 격자의 복셀 수를 가져옵니다. 수정하지 마세요.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/voxel/voxel-occupancy.js#L219">extras/voxel/voxel-occupancy.js:219</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="voxelsize"><span>voxel<wbr/>Size</span><a href="#voxelsize" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="voxelsizevoxelsize"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">voxelSize</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>복셀의 크기를 가져옵니다. 월드 단위입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/voxel/voxel-occupancy.js#L201">extras/voxel/voxel-occupancy.js:201</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="메소드-1">메소드<a href="#메소드-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="destroy"><span>destroy</span><a href="#destroy" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="destroy-1"><span class="tsd-kind-call-signature">destroy</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#destroy-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>복셀 텍스처를 해제합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/voxel/voxel-occupancy.js#L188">extras/voxel/voxel-occupancy.js:188</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="gettexture"><span>get<wbr/>Texture</span><a href="#gettexture" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="gettexture-1"><span class="tsd-kind-call-signature">getTexture</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">device</span><span class="tsd-signature-symbol">:</span> <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a><a href="#gettexture-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>셰이더가 복셀을 조회할 수 있도록 복셀 텍스처를 가져옵니다. 다음 포맷의 볼륨 텍스처입니다:  <a href="../variables/PIXELFORMAT_RG32U.html" class="tsd-kind-variable">PIXELFORMAT_RG32U</a>, 4x4x4 복셀 블록마다 텍셀 하나이며, 크기는
+<a href="#gridsize" class="tsd-kind-accessor">gridSize</a>  를 4로 나눈 값입니다. 텍셀의 빨강 채널은 블록 마스크의 하위 32비트, 초록 채널은 상위 32비트를 담습니다. 참고:  <a href="#readblock" class="tsd-kind-method">readBlock</a>. 최근접 필터링으로 샘플링하며, 보통 WGSL에서는  <code>textureLoad</code>  로, GLSL에서는  <code>texelFetch</code>  로 읽습니다. 셰이더에서 위치의 복셀을 찾는 방법은 다음과 같습니다:</p>
+<pre><code class="wgsl"><span class="hl-1">let</span><span class="hl-2"> </span><span class="hl-4">voxel</span><span class="hl-2"> = </span><span class="hl-5">vec3i</span><span class="hl-2">(</span><span class="hl-5">floor</span><span class="hl-2">((</span><span class="hl-4">position</span><span class="hl-2"> - gridMin) / voxelSize));</span><br/><span class="hl-1">let</span><span class="hl-2"> </span><span class="hl-4">masks</span><span class="hl-2"> = </span><span class="hl-5">textureLoad</span><span class="hl-2">(</span><span class="hl-4">voxels</span><span class="hl-2">, </span><span class="hl-4">voxel</span><span class="hl-2"> &gt;&gt; </span><span class="hl-5">vec3u</span><span class="hl-2">(</span><span class="hl-6">2u</span><span class="hl-2">), </span><span class="hl-6">0</span><span class="hl-2">).rg;</span><br/><span class="hl-1">let</span><span class="hl-2"> </span><span class="hl-4">bit</span><span class="hl-2"> = </span><span class="hl-5">u32</span><span class="hl-2">((</span><span class="hl-4">voxel</span><span class="hl-2">.x &amp; </span><span class="hl-6">3</span><span class="hl-2">) | ((</span><span class="hl-4">voxel</span><span class="hl-2">.y &amp; </span><span class="hl-6">3</span><span class="hl-2">) &lt;&lt; </span><span class="hl-6">2</span><span class="hl-2">) | ((</span><span class="hl-4">voxel</span><span class="hl-2">.z &amp; </span><span class="hl-6">3</span><span class="hl-2">) &lt;&lt; </span><span class="hl-6">4</span><span class="hl-2">));</span><br/><span class="hl-1">let</span><span class="hl-2"> </span><span class="hl-4">solid</span><span class="hl-2"> = ((</span><span class="hl-5">select</span><span class="hl-2">(</span><span class="hl-4">masks</span><span class="hl-2">.x, </span><span class="hl-4">masks</span><span class="hl-2">.y, </span><span class="hl-4">bit</span><span class="hl-2"> &gt;= </span><span class="hl-6">32u</span><span class="hl-2">) &gt;&gt; (</span><span class="hl-4">bit</span><span class="hl-2"> &amp; </span><span class="hl-6">31u</span><span class="hl-2">)) &amp; </span><span class="hl-6">1u</span><span class="hl-2">) != </span><span class="hl-6">0u</span><span class="hl-2">;</span>
+</code><button type="button">복사</button></pre>
+
+<pre><code class="glsl"><span class="hl-1">ivec3</span><span class="hl-2"> voxel = </span><span class="hl-1">ivec3</span><span class="hl-2">(</span><span class="hl-5">floor</span><span class="hl-2">((position - gridMin) / voxelSize));</span><br/><span class="hl-1">uvec2</span><span class="hl-2"> masks = </span><span class="hl-5">texelFetch</span><span class="hl-2">(voxels, voxel &gt;&gt; </span><span class="hl-6">2</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">).rg;</span><br/><span class="hl-1">int</span><span class="hl-2"> bit = (voxel.x &amp; </span><span class="hl-6">3</span><span class="hl-2">) | ((voxel.y &amp; </span><span class="hl-6">3</span><span class="hl-2">) &lt;&lt; </span><span class="hl-6">2</span><span class="hl-2">) | ((voxel.z &amp; </span><span class="hl-6">3</span><span class="hl-2">) &lt;&lt; </span><span class="hl-6">4</span><span class="hl-2">);</span><br/><span class="hl-1">bool</span><span class="hl-2"> solid = (((bit &lt; </span><span class="hl-6">32</span><span class="hl-2"> ? </span><span class="hl-4">masks</span><span class="hl-2">.</span><span class="hl-4">x</span><span class="hl-2"> : masks.y) &gt;&gt; (bit &amp; </span><span class="hl-6">31</span><span class="hl-2">)) &amp; </span><span class="hl-6">1u</span><span class="hl-2">) != </span><span class="hl-6">0u</span><span class="hl-2">;</span>
+</code><button type="button">복사</button></pre>
+
+<p>격자 밖의 복셀은 비어 있으며, 셰이더가 이를 따로 검사합니다.</p>
+<p>텍스처는 처음 호출할 때 만들어지고 VoxelOccupancy가 소유하며, 다음에서 파괴합니다:  <a href="#destroy" class="tsd-kind-method">destroy</a>. CPU 메모리에 복셀 사본을 두지 않으며, 그래픽 장치가 손실 후 복원되면 옥트리에서 복셀을 다시 기록합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">device</span>: <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a></span>
+<div class="tsd-comment tsd-typography"><p>그래픽 장치입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a></h4><p>텍스처입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/voxel/voxel-occupancy.js#L513">extras/voxel/voxel-occupancy.js:513</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="issolid"><span>is<wbr/>Solid</span><a href="#issolid" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="issolid-1"><span class="tsd-kind-call-signature">isSolid</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">position</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#issolid-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>위치가 솔리드 복셀 안인지 검사합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">position</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span>
+<div class="tsd-comment tsd-typography"><p>위치입니다. 복셀 공간 기준입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><p>그 위치의 복셀이 솔리드이면 true입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-1">예제<a href="#예제-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-8">if</span><span class="hl-2"> (</span><span class="hl-4">voxels</span><span class="hl-2">.</span><span class="hl-5">isSolid</span><span class="hl-2">(</span><span class="hl-4">position</span><span class="hl-2">)) {</span><br/><span class="hl-2">    </span><span class="hl-4">position</span><span class="hl-2">.</span><span class="hl-5">copy</span><span class="hl-2">(</span><span class="hl-4">previousPosition</span><span class="hl-2">);</span><br/><span class="hl-2">}</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/voxel/voxel-occupancy.js#L331">extras/voxel/voxel-occupancy.js:331</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="isvoxelsolid"><span>is<wbr/>Voxel<wbr/>Solid</span><a href="#isvoxelsolid" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="isvoxelsolid-1"><span class="tsd-kind-call-signature">isVoxelSolid</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">ix</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">iy</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">iz</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#isvoxelsolid-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>주어진 복셀 좌표의 복셀이 솔리드인지 검사합니다. 이웃 복셀 사이를 이동하는 것처럼 격자 단위로 동작하는 질의에 사용합니다. 참고:  <a href="#issolid" class="tsd-kind-method">isSolid</a>  (위치 기준 질의).</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">ix</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>복셀의 x 좌표입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">iy</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>복셀의 y 좌표입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">iz</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>복셀의 z 좌표입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><p>복셀이 솔리드이면 true, 비어 있거나 격자 밖이면 false입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/voxel/voxel-occupancy.js#L306">extras/voxel/voxel-occupancy.js:306</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="raycast"><span>raycast</span><a href="#raycast" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="raycast-1"><span class="tsd-kind-call-signature">raycast</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">ray</span><span class="tsd-signature-symbol">:</span> <a href="Ray.html" class="tsd-signature-type tsd-kind-class">Ray</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">maxDistance</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">point</span><span class="tsd-signature-symbol">?:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">normal</span><span class="tsd-signature-symbol">?:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#raycast-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>광선을 따라 처음 만나는 솔리드 복셀을 찾습니다. 솔리드 복셀 안에서 시작하는 광선은 시작점에서 그 복셀에 닿은 것으로 봅니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">ray</span>: <a href="Ray.html" class="tsd-signature-type tsd-kind-class">Ray</a></span>
+<div class="tsd-comment tsd-typography"><p>광선입니다. 복셀 공간 기준이며, 방향은 정규화되어야 합니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">maxDistance</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = Infinity</span></span>
+<div class="tsd-comment tsd-typography"><p>광선을 따라 탐색할 거리입니다. 기본값은 Infinity입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">point</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span>
+<div class="tsd-comment tsd-typography"><p>광선이 솔리드 복셀에 들어가는 위치를 받습니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">normal</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span>
+<div class="tsd-comment tsd-typography"><p>광선이 들어가는 복셀 면의 법선을 받습니다. 광선이 복셀 안에서 시작하면 광선 방향의 반대 벡터를 받습니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><p>광선이 솔리드 복셀에 닿으면 true입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-2">예제<a href="#예제-2" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">camera</span><span class="hl-2">.</span><span class="hl-4">camera</span><span class="hl-2">.</span><span class="hl-5">screenToWorld</span><span class="hl-2">(</span><span class="hl-4">x</span><span class="hl-2">, </span><span class="hl-4">y</span><span class="hl-2">, </span><span class="hl-4">camera</span><span class="hl-2">.</span><span class="hl-4">camera</span><span class="hl-2">.</span><span class="hl-4">nearClip</span><span class="hl-2">, </span><span class="hl-4">ray</span><span class="hl-2">.</span><span class="hl-4">origin</span><span class="hl-2">);</span><br/><span class="hl-4">camera</span><span class="hl-2">.</span><span class="hl-4">camera</span><span class="hl-2">.</span><span class="hl-5">screenToWorld</span><span class="hl-2">(</span><span class="hl-4">x</span><span class="hl-2">, </span><span class="hl-4">y</span><span class="hl-2">, </span><span class="hl-4">camera</span><span class="hl-2">.</span><span class="hl-4">camera</span><span class="hl-2">.</span><span class="hl-4">farClip</span><span class="hl-2">, </span><span class="hl-4">ray</span><span class="hl-2">.</span><span class="hl-4">direction</span><span class="hl-2">);</span><br/><span class="hl-4">ray</span><span class="hl-2">.</span><span class="hl-4">direction</span><span class="hl-2">.</span><span class="hl-5">sub</span><span class="hl-2">(</span><span class="hl-4">ray</span><span class="hl-2">.</span><span class="hl-4">origin</span><span class="hl-2">).</span><span class="hl-5">normalize</span><span class="hl-2">();</span><br/><span class="hl-8">if</span><span class="hl-2"> (</span><span class="hl-4">voxels</span><span class="hl-2">.</span><span class="hl-5">raycast</span><span class="hl-2">(</span><span class="hl-4">ray</span><span class="hl-2">, </span><span class="hl-6">100</span><span class="hl-2">, </span><span class="hl-4">hitPoint</span><span class="hl-2">, </span><span class="hl-4">hitNormal</span><span class="hl-2">)) {</span><br/><span class="hl-2">    </span><span class="hl-4">marker</span><span class="hl-2">.</span><span class="hl-5">setPosition</span><span class="hl-2">(</span><span class="hl-4">hitPoint</span><span class="hl-2">);</span><br/><span class="hl-2">}</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/voxel/voxel-occupancy.js#L360">extras/voxel/voxel-occupancy.js:360</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="readblock"><span>read<wbr/>Block</span><a href="#readblock" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="readblock-1"><span class="tsd-kind-call-signature">readBlock</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">bx</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">by</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">bz</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">out</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array" class="tsd-signature-type external" target="_blank">Uint32Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array" class="tsd-signature-type external" target="_blank">Uint32Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span><a href="#readblock-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>4x4x4 복셀 블록의 마스크를 읽습니다. 블록 안 (x, y, z)의 복셀은 64비트 마스크의 다음 비트입니다:
+<code>x + y * 4 + z * 16</code>  이며, 그중  <code>out[0]</code>  가 하위 32비트를,
+<code>out[1]</code>  가 상위 32비트를 담습니다. 격자 밖 블록은 비어 있습니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">bx</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>블록의 x 좌표입니다. 블록 안 복셀의 x 좌표를 4로 나눈 값입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">by</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>블록의 y 좌표입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">bz</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>블록의 z 좌표입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">out</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array" class="tsd-signature-type external" target="_blank">Uint32Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>두 마스크를 받습니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array" class="tsd-signature-type external" target="_blank">Uint32Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span></h4><p>out 배열입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/extras/voxel/voxel-occupancy.js#L279">extras/voxel/voxel-occupancy.js:279</a></li></ul></aside></div></li></ul></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>목차</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>생성자</summary>
+<div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>접근자</summary>
+<div><a href="#bounds"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>bounds</span></a><a href="#gridsize"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>grid<wbr/>Size</span></a><a href="#voxelsize"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>voxel<wbr/>Size</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>메소드</summary>
+<div><a href="#destroy"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a><a href="#gettexture"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Texture</span></a><a href="#issolid"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>is<wbr/>Solid</span></a><a href="#isvoxelsolid"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>is<wbr/>Voxel<wbr/>Solid</span></a><a href="#raycast"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>raycast</span></a><a href="#readblock"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>read<wbr/>Block</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

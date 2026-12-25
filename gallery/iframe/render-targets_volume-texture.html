@@ -1,0 +1,50 @@
+<!-- N.B. All single quote strings starting with '@' and are in all caps denote placeholders for replacement code  -->
+<html lang="ko">
+    <head><meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+        <base href="../static/" />
+        <link rel="stylesheet" href="../iframe/main.css" />
+        <title>렌더 타깃: 볼륨 텍스처</title>
+    </head>
+    <body>
+        <div id="app">
+            <div id="appInner">
+                <canvas id="application-canvas"></canvas>
+            </div>
+        </div>
+        <script type="importmap">
+            {
+                "imports": {
+                    "playcanvas": "../iframe/playcanvas.mjs",
+                    "playcanvas/scripts/": "./scripts/",
+                    "@playcanvas/inspector": "../modules/inspector/index.js",
+                    "3d-tiles-renderer/playcanvas": "../modules/3d-tiles-renderer/index.playcanvas.js",
+                    "examples/assets/": "./assets/",
+                    "examples/context": "../iframe/context.mjs"
+                }
+            }
+        </script>
+        <script type="module">
+            import { ExampleLoader } from '../iframe/loader.mjs';
+            const loader = new ExampleLoader();
+
+            Object.defineProperty(window, 'ready', { get: () => loader.ready });
+
+            window.addEventListener('requestFiles', () => loader.sendRequestedFiles());
+            window.addEventListener('stats', (event) => loader.setMiniStats(!!event.detail?.state));
+            window.addEventListener('inspector', (event) => loader.setInspector(!!event.detail?.state));
+            window.addEventListener('hotReload', () => loader.hotReload());
+            window.addEventListener('reloadFiles', (event) => loader.reloadFiles(event.detail));
+            window.addEventListener('destroy', () => loader.destroy());
+            window.addEventListener('beforeunload', () => loader.exit(), false);
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loader.start({
+                    engineUrl: "../iframe/playcanvas.mjs",
+                    fileNames: ["controls.jsx","example.mjs","shader.glsl.frag","shader.glsl.vert","shader.wgsl.frag","shader.wgsl.vert","slice.glsl.frag","slice.wgsl.frag"],
+                    config: {"DESCRIPTION":"색이 있는 안개 데이터로 3D(볼륨) 텍스처를 채웁니다. 전체 화면 사각형을 이용해 광선을 따라 샘플링하고, 장면의 깊이 맵을 써서 지오메트리까지 그립니다. 안개를 CPU에서 정적으로 채우거나, GPU에서 깊이 슬라이스마다 렌더 타깃을 써서 매 프레임 동적으로 그릴 수 있습니다. 볼륨 텍스처의 밉맵은 업로드한 데이터에서 만들거나 슬라이스 렌더링 후 생성할 수 있습니다."},
+                });
+            });
+        </script>
+    </body>
+</html>

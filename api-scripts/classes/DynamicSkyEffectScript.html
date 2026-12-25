@@ -1,0 +1,600 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>DynamicSkyEffectScript | PlayCanvas 스크립트 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 스크립트 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 스크립트 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">DynamicSkyEffectScript</a></li></ul>
+<h1>클래스 DynamicSkyEffectScript</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>다음을 추가합니다: DynamicSkyEffect 를, 붙어 있는 카메라 엔티티의 카메라 프레임에서 <code>cameraFrame</code> 스크립트입니다. 이 효과는 카메라의 하늘을 렌더링합니다. 태양이 비추는 해석적 대기의 낮 하늘, 별과 달의 밤 하늘, 선택적으로 바람에 흘러가는 구름입니다. 태양의 위치가 시간대를 정하고, 효과는 다음의 <a href="DynamicSkySun.html#light" class="tsd-kind-property">DynamicSkySun#light</a> 엔티티의 방향광을 태양에 맞춰 동기화합니다. 하늘에서 씬 조명도 생성합니다.</p>
+<p>속성은 효과의 프로퍼티를 그대로 반영합니다. 시간대를 애니메이션하려면 다음을 바꾸세요:
+<code>sun.elevation</code> (다른 스크립트에서).</p>
+</div></section>
+<section class="tsd-panel tsd-hierarchy" data-refl="1482">
+<h4>계층 (<a href="../hierarchy.html#DynamicSkyEffectScript">계층 요약 보기</a>)</h4>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><a href="CameraFrameEffectScript.html" class="tsd-signature-type tsd-kind-class">CameraFrameEffectScript</a>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">DynamicSkyEffectScript</span></li></ul></li></ul></section><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/scripts/esm/dynamic-sky.mjs#L484">scripts/esm/dynamic-sky.mjs:484</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">둘러보기</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="생성자">생성자<a href="#생성자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#constructor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="속성">속성<a href="#속성" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#app" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>app</span></a>
+<a href="#clouds" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>clouds</span></a>
+<a href="#day" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>day</span></a>
+<a href="#effect" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>effect</span></a>
+<a href="#entity" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>entity</span></a>
+<a href="#lighting" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>lighting</span></a>
+<a href="#night" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>night</span></a>
+<a href="#sun" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>sun</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="접근자">접근자<a href="#접근자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#debugview" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>debug<wbr/>View</span></a>
+<a href="#enabled" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>enabled</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="메소드">메소드<a href="#메소드" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#attacheffect" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>attach<wbr/>Effect</span></a>
+<a href="#createeffect" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>create<wbr/>Effect</span></a>
+<a href="#fire" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>fire</span></a>
+<a href="#hasevent" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Event</span></a>
+<a href="#initscript" class="tsd-index-link tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>init<wbr/>Script</span></a>
+<a href="#off" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>off</span></a>
+<a href="#on" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on</span></a>
+<a href="#once" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>once</span></a>
+<a href="#updateeffect" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Effect</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="events">Events<a href="#events" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#event_attr" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>ATTR</span></a>
+<a href="#event_destroy" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>DESTROY</span></a>
+<a href="#event_disable" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>DISABLE</span></a>
+<a href="#event_enable" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>ENABLE</span></a>
+<a href="#event_error" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>ERROR</span></a>
+<a href="#event_state" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>STATE</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="생성자-1">생성자<a href="#생성자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructordynamicskyeffectscript"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">DynamicSkyEffectScript</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">args</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">app</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/classes/AppBase.html" class="tsd-signature-type external" target="_blank">AppBase</a><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">entity</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/classes/Entity.html" class="tsd-signature-type external" target="_blank">Entity</a> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">DynamicSkyEffectScript</a><a href="#constructordynamicskyeffectscript" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>새 <code>Script</code> 인스턴스를 만듭니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">args</span>: <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">app</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/classes/AppBase.html" class="tsd-signature-type external" target="_blank">AppBase</a><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">entity</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/classes/Entity.html" class="tsd-signature-type external" target="_blank">Entity</a> <span class="tsd-signature-symbol">}</span></span>
+<div class="tsd-comment tsd-typography"><p>입력 인수를 담은 객체입니다.</p>
+</div>
+<ul class="tsd-parameters">
+<li class="tsd-parameter">
+<h5><span class="tsd-kind-property">app</span><span class="tsd-signature-symbol">: </span><a href="https://api.playcanvas.com/engine/classes/AppBase.html" class="tsd-signature-type external" target="_blank">AppBase</a></h5>
+<div class="tsd-comment tsd-typography"><p>이 스크립트를 실행하는 <code>AppBase</code>입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><span class="tsd-kind-property">entity</span><span class="tsd-signature-symbol">: </span><a href="https://api.playcanvas.com/engine/classes/Entity.html" class="tsd-signature-type external" target="_blank">Entity</a></h5>
+<div class="tsd-comment tsd-typography"><p>이 스크립트가 연결된 <code>Entity</code>입니다.</p>
+</div></li></ul></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">DynamicSkyEffectScript</a></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#constructor">constructor</a></p>
+<ul>
+<li>정의 위치: build/playcanvas/src/framework/script/script.d.ts:238</li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="속성-1">속성<a href="#속성-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="app"><span>app</span><a href="#app" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">app</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/classes/AppBase.html" class="tsd-signature-type external" target="_blank">AppBase</a></div>
+<div class="tsd-comment tsd-typography"><p>이 스크립트 인스턴스가 속한 <a href="https://api.playcanvas.com/engine/classes/AppBase.html">AppBase</a>입니다.</p>
+</div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#app">app</a></p>
+<ul>
+<li>정의 위치: build/playcanvas/src/framework/script/script.d.ts:247</li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="clouds"><span>clouds</span><a href="#clouds" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">clouds</span><span class="tsd-signature-symbol">:</span> <a href="DynamicSkyClouds.html" class="tsd-signature-type tsd-kind-class">DynamicSkyClouds</a><span class="tsd-signature-symbol"> = ...</span></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/scripts/esm/dynamic-sky.mjs#L509">scripts/esm/dynamic-sky.mjs:509</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="day"><span>day</span><a href="#day" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">day</span><span class="tsd-signature-symbol">:</span> <a href="DynamicSkyDay.html" class="tsd-signature-type tsd-kind-class">DynamicSkyDay</a><span class="tsd-signature-symbol"> = ...</span></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/scripts/esm/dynamic-sky.mjs#L497">scripts/esm/dynamic-sky.mjs:497</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="effect"><span>effect</span><a href="#effect" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">effect</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">CameraFrameEffect</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></div>
+<div class="tsd-comment tsd-typography"><p>이 스크립트가 구동하는 효과이며, 다음에서 만듭니다: <code>initialize</code>.</p>
+</div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#effect">effect</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/scripts/esm/camera-frame-effect.mjs#L46">scripts/esm/camera-frame-effect.mjs:46</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="entity"><span>entity</span><a href="#entity" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">entity</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/classes/Entity.html" class="tsd-signature-type external" target="_blank">Entity</a></div>
+<div class="tsd-comment tsd-typography"><p>이 스크립트 인스턴스가 속한 <a href="https://api.playcanvas.com/engine/classes/Entity.html">Entity</a>입니다.</p>
+</div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#entity">entity</a></p>
+<ul>
+<li>정의 위치: build/playcanvas/src/framework/script/script.d.ts:253</li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="lighting"><span>lighting</span><a href="#lighting" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">lighting</span><span class="tsd-signature-symbol">:</span> <a href="DynamicSkyLighting.html" class="tsd-signature-type tsd-kind-class">DynamicSkyLighting</a><span class="tsd-signature-symbol"> = ...</span></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/scripts/esm/dynamic-sky.mjs#L515">scripts/esm/dynamic-sky.mjs:515</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="night"><span>night</span><a href="#night" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">night</span><span class="tsd-signature-symbol">:</span> <a href="DynamicSkyNight.html" class="tsd-signature-type tsd-kind-class">DynamicSkyNight</a><span class="tsd-signature-symbol"> = ...</span></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/scripts/esm/dynamic-sky.mjs#L503">scripts/esm/dynamic-sky.mjs:503</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="sun"><span>sun</span><a href="#sun" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">sun</span><span class="tsd-signature-symbol">:</span> <a href="DynamicSkySun.html" class="tsd-signature-type tsd-kind-class">DynamicSkySun</a><span class="tsd-signature-symbol"> = ...</span></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/scripts/esm/dynamic-sky.mjs#L491">scripts/esm/dynamic-sky.mjs:491</a></li></ul></aside></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="접근자-1">접근자<a href="#접근자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="debugview"><span>debug<wbr/>View</span><a href="#debugview" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="debugviewdebugview"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">debugView</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>카메라 출력 대신 표시할 효과의 디버그 뷰이며, 다음 중 하나입니다:
+CameraFrameEffect#debugViews, 없으면 null입니다. 효과의 디버그 뷰를 노출하려면 재정의하세요. 보통 속성에서 가져옵니다:</p>
+<pre><code class="javascript"><span class="hl-2">get</span><span class="hl-1"> </span><span class="hl-4">debugView</span><span class="hl-1">() {</span><br/><span class="hl-1">    </span><span class="hl-0">return</span><span class="hl-1"> </span><span class="hl-5">this</span><span class="hl-1">.</span><span class="hl-2">debug</span><span class="hl-1"> ? </span><span class="hl-3">&#39;tint&#39;</span><span class="hl-1"> : </span><span class="hl-5">null</span><span class="hl-1">;</span><br/><span class="hl-1">}</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: CameraFrameEffectScript.debugView</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/scripts/esm/camera-frame-effect.mjs#L134">scripts/esm/camera-frame-effect.mjs:134</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="enabled"><span>enabled</span><a href="#enabled" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="enabledenabled"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">enabled</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>스크립트 인스턴스의 실행 상태를 가져옵니다. 스크립트 인스턴스가 활성화되어 있고, 소유한 <a href="https://api.playcanvas.com/engine/classes/Entity.html">Entity</a> (및 모든 상위 항목)과 ScriptComponent도
+활성화되어 있으면 true를 반환하고, 그렇지 않으면 false를 반환합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: CameraFrameEffectScript.enabled</p>
+<ul>
+<li>정의 위치: build/playcanvas/src/framework/script/script.d.ts:289</li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="enabledenabled-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">enabled</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>스크립트 인스턴스의 활성화 상태를 설정합니다. 비활성화되면 매 틱마다 업데이트 메서드가
+호출되지 않습니다. <code>initialize</code> 및 <code>postInitialize</code> 메서드는 스크립트 인스턴스가
+다음 앱 틱에서 <code>enabled</code> 상태가 될 때 한 번 실행됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: CameraFrameEffectScript.enabled</p>
+<ul>
+<li>정의 위치: build/playcanvas/src/framework/script/script.d.ts:281</li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="메소드-1">메소드<a href="#메소드-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="attacheffect"><span>attach<wbr/>Effect</span><a href="#attacheffect" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="attacheffect-1"><span class="tsd-kind-call-signature">attachEffect</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">cameraFrame</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/classes/CameraFrame.html" class="tsd-signature-type external" target="_blank">CameraFrame</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">effect</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">CameraFrameEffect</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#attacheffect-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>효과를 카메라 프레임에 등록합니다. 같은 컴포즈 슬롯을 공유하는 다른 효과 앞에 두려면 재정의하며, 다음을 사용합니다: CameraFrame#insertEffectBefore.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">cameraFrame</span>: <a href="https://api.playcanvas.com/engine/classes/CameraFrame.html" class="tsd-signature-type external" target="_blank">CameraFrame</a></span>
+<div class="tsd-comment tsd-typography"><p>카메라 프레임입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">effect</span>: <span class="tsd-signature-type">CameraFrameEffect</span></span>
+<div class="tsd-comment tsd-typography"><p>효과입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#attacheffect">attachEffect</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/scripts/esm/camera-frame-effect.mjs#L145">scripts/esm/camera-frame-effect.mjs:145</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="createeffect"><span>create<wbr/>Effect</span><a href="#createeffect" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="createeffect-1"><span class="tsd-kind-call-signature">createEffect</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">device</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">DynamicSkyEffect</span><a href="#createeffect-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>효과를 만듭니다. 서브클래스에서 구현합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">device</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>그래픽 장치입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">DynamicSkyEffect</span></h4><p>효과입니다.</p>
+<aside class="tsd-sources">
+<p>오버라이드 대상: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#createeffect">createEffect</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/scripts/esm/dynamic-sky.mjs#L517">scripts/esm/dynamic-sky.mjs:517</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="fire"><span>fire</span><a href="#fire" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="fire-1"><span class="tsd-kind-call-signature">fire</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg1</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg2</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg3</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg4</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg5</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg6</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg7</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg8</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/classes/EventHandler.html" class="tsd-signature-type external" target="_blank">EventHandler</a><a href="#fire-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트를 발생시킵니다. 추가 인수는 모두 이벤트 리스너로 전달합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>발생시킬 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg1</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 첫 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg2</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 두 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg3</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 세 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg4</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 네 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg5</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 다섯 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg6</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 여섯 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg7</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 일곱 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg8</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 여덟 번째 인수입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="https://api.playcanvas.com/engine/classes/EventHandler.html" class="tsd-signature-type external" target="_blank">EventHandler</a></h4><p>메서드를 이어서 호출할 수 있도록 이 객체를 반환합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제">예제<a href="#예제" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-2">obj</span><span class="hl-1">.</span><span class="hl-4">fire</span><span class="hl-1">(</span><span class="hl-3">&#39;test&#39;</span><span class="hl-1">, </span><span class="hl-3">&#39;This is the message&#39;</span><span class="hl-1">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#fire">fire</a></p>
+<ul>
+<li>정의 위치: build/playcanvas/src/core/event-handler.d.ts:158</li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="hasevent"><span>has<wbr/>Event</span><a href="#hasevent" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="hasevent-1"><span class="tsd-kind-call-signature">hasEvent</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#hasevent-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>지정한 이름의 이벤트에 연결된 핸들러가 있는지 확인합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>확인할 이벤트의 이름입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><p>이 객체에 지정한 이름의 이벤트와 연결된 핸들러가 있으면 <code>true</code>입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-1">예제<a href="#예제-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-2">obj</span><span class="hl-1">.</span><span class="hl-4">on</span><span class="hl-1">(</span><span class="hl-3">&#39;test&#39;</span><span class="hl-1">, () </span><span class="hl-5">=&gt;</span><span class="hl-1"> {}); </span><span class="hl-8">// bind an event to &#39;test&#39;</span><br/><span class="hl-2">obj</span><span class="hl-1">.</span><span class="hl-4">hasEvent</span><span class="hl-1">(</span><span class="hl-3">&#39;test&#39;</span><span class="hl-1">); </span><span class="hl-8">// returns true</span><br/><span class="hl-2">obj</span><span class="hl-1">.</span><span class="hl-4">hasEvent</span><span class="hl-1">(</span><span class="hl-3">&#39;hello&#39;</span><span class="hl-1">); </span><span class="hl-8">// returns false</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#hasevent">hasEvent</a></p>
+<ul>
+<li>정의 위치: build/playcanvas/src/core/event-handler.d.ts:169</li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-protected tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="initscript"><code class="tsd-tag">Protected</code><span>init<wbr/>Script</span><a href="#initscript" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-protected tsd-is-inherited">
+<li class="tsd-is-protected tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="initscript-1"><span class="tsd-kind-call-signature">initScript</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">args</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">app</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/classes/AppBase.html" class="tsd-signature-type external" target="_blank">AppBase</a><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">enabled</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">entity</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/classes/Entity.html" class="tsd-signature-type external" target="_blank">Entity</a> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#initscript-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Protected</code>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">args</span>: <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">app</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/classes/AppBase.html" class="tsd-signature-type external" target="_blank">AppBase</a><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">enabled</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">entity</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/classes/Entity.html" class="tsd-signature-type external" target="_blank">Entity</a> <span class="tsd-signature-symbol">}</span></span>
+<div class="tsd-comment tsd-typography"><p>입력 인수를 담은 객체입니다.</p>
+</div>
+<ul class="tsd-parameters">
+<li class="tsd-parameter">
+<h5><span class="tsd-kind-property">app</span><span class="tsd-signature-symbol">: </span><a href="https://api.playcanvas.com/engine/classes/AppBase.html" class="tsd-signature-type external" target="_blank">AppBase</a></h5>
+<div class="tsd-comment tsd-typography"><ul>
+<li>스크립트를 실행 중인 AppBase입니다.</li>
+</ul>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">enabled</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><ul>
+<li>스크립트 인스턴스가 실행 상태이면 true입니다.</li>
+</ul>
+</div></li>
+<li class="tsd-parameter">
+<h5><span class="tsd-kind-property">entity</span><span class="tsd-signature-symbol">: </span><a href="https://api.playcanvas.com/engine/classes/Entity.html" class="tsd-signature-type external" target="_blank">Entity</a></h5>
+<div class="tsd-comment tsd-typography"><ul>
+<li>스크립트가 붙어 있는 Entity입니다.</li>
+</ul>
+</div></li></ul></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#initscript">initScript</a></p>
+<ul>
+<li>정의 위치: build/playcanvas/src/framework/script/script.d.ts:300</li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="off"><span>off</span><a href="#off" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="off-1"><span class="tsd-kind-call-signature">off</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">?:</span> <a href="https://api.playcanvas.com/engine/types/HandleEventCallback.html" class="tsd-signature-type external" target="_blank">HandleEventCallback</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">scope</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">object</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/classes/EventHandler.html" class="tsd-signature-type external" target="_blank">EventHandler</a><a href="#off-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트에 연결된 핸들러를 해제합니다. callback을 생략하면 해당 이벤트의 모든 콜백을 해제합니다. scope를 생략하면 해당 콜백을 사용하는 모든 이벤트에서 해제합니다.</p>
+<p>이 형태는 이름이 일치하는 모든 리스너를 제거하는 데 사용합니다. 콜백과 스코프도 지정할 수 있습니다. 이미 알고 있는 구독 하나만 해제하려면 다음 핸들을 보관하세요: <a href="https://api.playcanvas.com/engine/classes/EventHandle.html">EventHandle</a>. 반환하는 메서드: <a href="AnnotationManager.html#on" class="tsd-kind-method">EventHandler#on</a> / <a href="AnnotationManager.html#once" class="tsd-kind-method">EventHandler#once</a>. 이 핸들의 해제 메서드: <a href="https://api.playcanvas.com/engine/classes/EventHandle.html#off">EventHandle#off</a>. 콜백 목록을 검색하지 않고 해당 구독만 해제하므로 더 빠릅니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>연결을 해제할 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">callback</span>: <a href="https://api.playcanvas.com/engine/types/HandleEventCallback.html" class="tsd-signature-type external" target="_blank">HandleEventCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>연결을 해제할 함수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">scope</span>: <span class="tsd-signature-type">object</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생했을 때 <code>this</code>로 사용한 객체입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="https://api.playcanvas.com/engine/classes/EventHandler.html" class="tsd-signature-type external" target="_blank">EventHandler</a></h4><p>메서드를 이어서 호출할 수 있도록 이 객체를 반환합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-2">예제<a href="#예제-2" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-4">handler</span><span class="hl-1"> = () </span><span class="hl-5">=&gt;</span><span class="hl-1"> {};</span><br/><span class="hl-2">obj</span><span class="hl-1">.</span><span class="hl-4">on</span><span class="hl-1">(</span><span class="hl-3">&#39;test&#39;</span><span class="hl-1">, </span><span class="hl-2">handler</span><span class="hl-1">);</span><br/><br/><span class="hl-2">obj</span><span class="hl-1">.</span><span class="hl-4">off</span><span class="hl-1">(); </span><span class="hl-8">// Removes all events</span><br/><span class="hl-2">obj</span><span class="hl-1">.</span><span class="hl-4">off</span><span class="hl-1">(</span><span class="hl-3">&#39;test&#39;</span><span class="hl-1">); </span><span class="hl-8">// Removes all events called &#39;test&#39;</span><br/><span class="hl-2">obj</span><span class="hl-1">.</span><span class="hl-4">off</span><span class="hl-1">(</span><span class="hl-3">&#39;test&#39;</span><span class="hl-1">, </span><span class="hl-2">handler</span><span class="hl-1">); </span><span class="hl-8">// Removes all handler functions, called &#39;test&#39;</span><br/><span class="hl-2">obj</span><span class="hl-1">.</span><span class="hl-4">off</span><span class="hl-1">(</span><span class="hl-3">&#39;test&#39;</span><span class="hl-1">, </span><span class="hl-2">handler</span><span class="hl-1">, </span><span class="hl-5">this</span><span class="hl-1">); </span><span class="hl-8">// Removes all handler functions, called &#39;test&#39; with scope this</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#off">off</a></p>
+<ul>
+<li>정의 위치: build/playcanvas/src/core/event-handler.d.ts:133</li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="on"><span>on</span><a href="#on" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="on-1"><span class="tsd-kind-call-signature">on</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/types/HandleEventCallback.html" class="tsd-signature-type external" target="_blank">HandleEventCallback</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">scope</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">object</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/classes/EventHandle.html" class="tsd-signature-type external" target="_blank">EventHandle</a><a href="#on-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트에 핸들러를 연결합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>콜백을 등록할 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">callback</span>: <a href="https://api.playcanvas.com/engine/types/HandleEventCallback.html" class="tsd-signature-type external" target="_blank">HandleEventCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생하면 호출할 함수입니다. 콜백은 인수를 최대 8개까지 받습니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">scope</span>: <span class="tsd-signature-type">object</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생할 때 <code>this</code>로 사용할 객체입니다. 기본값은 현재 <code>this</code>입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="https://api.playcanvas.com/engine/classes/EventHandle.html" class="tsd-signature-type external" target="_blank">EventHandle</a></h4><p>이벤트 핸들입니다. 나중에 해제하려면 핸들을 보관한 뒤 다음 메서드를 호출하세요: <a href="https://api.playcanvas.com/engine/classes/EventHandle.html#off">EventHandle#off</a>. 다음 메서드보다 빠릅니다: <a href="AnnotationManager.html#off" class="tsd-kind-method">EventHandler#off</a>(이름과 콜백을 전달하는 방식). 콜백 목록을 검색하지 않고 해당 구독만 해제합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-3">예제<a href="#예제-3" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-2">obj</span><span class="hl-1">.</span><span class="hl-4">on</span><span class="hl-1">(</span><span class="hl-3">&#39;test&#39;</span><span class="hl-1">, (</span><span class="hl-2">a</span><span class="hl-1">, </span><span class="hl-2">b</span><span class="hl-1">) </span><span class="hl-5">=&gt;</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-2">console</span><span class="hl-1">.</span><span class="hl-4">log</span><span class="hl-1">(</span><span class="hl-2">a</span><span class="hl-1"> + </span><span class="hl-2">b</span><span class="hl-1">);</span><br/><span class="hl-1">});</span><br/><span class="hl-2">obj</span><span class="hl-1">.</span><span class="hl-4">fire</span><span class="hl-1">(</span><span class="hl-3">&#39;test&#39;</span><span class="hl-1">, </span><span class="hl-6">1</span><span class="hl-1">, </span><span class="hl-6">2</span><span class="hl-1">); </span><span class="hl-8">// prints 3 to the console</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-4">예제<a href="#예제-4" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-8">// preferred removal: retain the handle and call off() on it</span><br/><span class="hl-5">const</span><span class="hl-1"> </span><span class="hl-9">evt</span><span class="hl-1"> = </span><span class="hl-2">obj</span><span class="hl-1">.</span><span class="hl-4">on</span><span class="hl-1">(</span><span class="hl-3">&#39;test&#39;</span><span class="hl-1">, (</span><span class="hl-2">a</span><span class="hl-1">, </span><span class="hl-2">b</span><span class="hl-1">) </span><span class="hl-5">=&gt;</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-2">console</span><span class="hl-1">.</span><span class="hl-4">log</span><span class="hl-1">(</span><span class="hl-2">a</span><span class="hl-1"> + </span><span class="hl-2">b</span><span class="hl-1">);</span><br/><span class="hl-1">});</span><br/><span class="hl-8">// some time later</span><br/><span class="hl-2">evt</span><span class="hl-1">.</span><span class="hl-4">off</span><span class="hl-1">();</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#on">on</a></p>
+<ul>
+<li>정의 위치: build/playcanvas/src/core/event-handler.d.ts:88</li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="once"><span>once</span><a href="#once" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="once-1"><span class="tsd-kind-call-signature">once</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/types/HandleEventCallback.html" class="tsd-signature-type external" target="_blank">HandleEventCallback</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">scope</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">object</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="https://api.playcanvas.com/engine/classes/EventHandle.html" class="tsd-signature-type external" target="_blank">EventHandle</a><a href="#once-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트에 핸들러를 연결합니다. 핸들러를 호출하기 전에 연결을 해제하므로, 같은 이벤트를 다시 발생시키거나 예외를 던져도 한 번만 실행합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>콜백을 등록할 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">callback</span>: <a href="https://api.playcanvas.com/engine/types/HandleEventCallback.html" class="tsd-signature-type external" target="_blank">HandleEventCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생하면 호출할 함수입니다. 콜백은 인수를 최대 8개까지 받습니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">scope</span>: <span class="tsd-signature-type">object</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생할 때 <code>this</code>로 사용할 객체입니다. 기본값은 현재 <code>this</code>입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="https://api.playcanvas.com/engine/classes/EventHandle.html" class="tsd-signature-type external" target="_blank">EventHandle</a></h4><p>이벤트 핸들입니다. 이벤트가 발생하기 전에 해제하려면 핸들을 보관한 뒤 다음 메서드를 호출하세요: <a href="https://api.playcanvas.com/engine/classes/EventHandle.html#off">EventHandle#off</a>. 다음 메서드보다 빠릅니다: <a href="AnnotationManager.html#off" class="tsd-kind-method">EventHandler#off</a>(이름과 콜백을 전달하는 방식). 콜백 목록을 검색하지 않고 해당 구독만 해제하므로 더 빠릅니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-5">예제<a href="#예제-5" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-2">obj</span><span class="hl-1">.</span><span class="hl-4">once</span><span class="hl-1">(</span><span class="hl-3">&#39;test&#39;</span><span class="hl-1">, (</span><span class="hl-2">a</span><span class="hl-1">, </span><span class="hl-2">b</span><span class="hl-1">) </span><span class="hl-5">=&gt;</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-2">console</span><span class="hl-1">.</span><span class="hl-4">log</span><span class="hl-1">(</span><span class="hl-2">a</span><span class="hl-1"> + </span><span class="hl-2">b</span><span class="hl-1">);</span><br/><span class="hl-1">});</span><br/><span class="hl-2">obj</span><span class="hl-1">.</span><span class="hl-4">fire</span><span class="hl-1">(</span><span class="hl-3">&#39;test&#39;</span><span class="hl-1">, </span><span class="hl-6">1</span><span class="hl-1">, </span><span class="hl-6">2</span><span class="hl-1">); </span><span class="hl-8">// prints 3 to the console</span><br/><span class="hl-2">obj</span><span class="hl-1">.</span><span class="hl-4">fire</span><span class="hl-1">(</span><span class="hl-3">&#39;test&#39;</span><span class="hl-1">, </span><span class="hl-6">1</span><span class="hl-1">, </span><span class="hl-6">2</span><span class="hl-1">); </span><span class="hl-8">// not going to get handled</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#once">once</a></p>
+<ul>
+<li>정의 위치: build/playcanvas/src/core/event-handler.d.ts:109</li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="updateeffect"><span>update<wbr/>Effect</span><a href="#updateeffect" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="updateeffect-1"><span class="tsd-kind-call-signature">updateEffect</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">effect</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#updateeffect-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>스크립트의 속성을 효과로 복사합니다. 효과가 등록된 뒤 매 프레임 호출됩니다. 서브클래스에서 구현합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">effect</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>효과입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>오버라이드 대상: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#updateeffect">updateEffect</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/scripts/esm/dynamic-sky.mjs#L521">scripts/esm/dynamic-sky.mjs:521</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Events"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="events-1">Events<a href="#events-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="event_attr"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>ATTR</span><a href="#event_attr" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_ATTR</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-comment tsd-typography"><p>스크립트 속성이 변경되면 발생합니다. 이 이벤트는 두 가지 형태가 있으며
+다음과 같습니다:</p>
+<ol>
+<li><code>attr</code> - 모든 속성 변경에 대해 발생합니다. 핸들러에는 변경된 속성 이름, 변경 전 속성 값, 변경 후 속성 값이
+전달됩니다.</li>
+<li><code>attr:[name]</code> - 특정 속성 변경에 대해 발생합니다. 핸들러에는 변경 전 속성 값과 변경 후 속성 값이
+전달됩니다.</li>
+</ol>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-6">예제<a href="#예제-6" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">export</span><span class="hl-1"> </span><span class="hl-5">class</span><span class="hl-1"> </span><span class="hl-7">PlayerController</span><span class="hl-1"> </span><span class="hl-5">extends</span><span class="hl-1"> </span><span class="hl-7">Script</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-5">static</span><span class="hl-1"> </span><span class="hl-2">scriptName</span><span class="hl-1"> = </span><span class="hl-3">&#39;playerController&#39;</span><span class="hl-1">;</span><br/><span class="hl-1">    </span><span class="hl-4">initialize</span><span class="hl-1">() {</span><br/><span class="hl-1">        </span><span class="hl-5">this</span><span class="hl-1">.</span><span class="hl-4">on</span><span class="hl-1">(</span><span class="hl-3">&#39;attr&#39;</span><span class="hl-1">, (</span><span class="hl-2">name</span><span class="hl-1">, </span><span class="hl-2">newValue</span><span class="hl-1">, </span><span class="hl-2">oldValue</span><span class="hl-1">) </span><span class="hl-5">=&gt;</span><span class="hl-1"> {</span><br/><span class="hl-1">            </span><span class="hl-2">console</span><span class="hl-1">.</span><span class="hl-4">log</span><span class="hl-1">(</span><span class="hl-3">`Attribute &#39;</span><span class="hl-5">${</span><span class="hl-2">name</span><span class="hl-5">}</span><span class="hl-3">&#39; changed from &#39;</span><span class="hl-5">${</span><span class="hl-2">oldValue</span><span class="hl-5">}</span><span class="hl-3">&#39; to &#39;</span><span class="hl-5">${</span><span class="hl-2">newValue</span><span class="hl-5">}</span><span class="hl-3">&#39;`</span><span class="hl-1">);</span><br/><span class="hl-1">        });</span><br/><span class="hl-1">    }</span><br/><span class="hl-1">};</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-7">예제<a href="#예제-7" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">export</span><span class="hl-1"> </span><span class="hl-5">class</span><span class="hl-1"> </span><span class="hl-7">PlayerController</span><span class="hl-1"> </span><span class="hl-5">extends</span><span class="hl-1"> </span><span class="hl-7">Script</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-5">static</span><span class="hl-1"> </span><span class="hl-2">scriptName</span><span class="hl-1"> = </span><span class="hl-3">&#39;playerController&#39;</span><span class="hl-1">;</span><br/><span class="hl-1">    </span><span class="hl-4">initialize</span><span class="hl-1">() {</span><br/><span class="hl-1">        </span><span class="hl-5">this</span><span class="hl-1">.</span><span class="hl-4">on</span><span class="hl-1">(</span><span class="hl-3">&#39;attr:speed&#39;</span><span class="hl-1">, (</span><span class="hl-2">newValue</span><span class="hl-1">, </span><span class="hl-2">oldValue</span><span class="hl-1">) </span><span class="hl-5">=&gt;</span><span class="hl-1"> {</span><br/><span class="hl-1">            </span><span class="hl-2">console</span><span class="hl-1">.</span><span class="hl-4">log</span><span class="hl-1">(</span><span class="hl-3">`Attribute &#39;speed&#39; changed from &#39;</span><span class="hl-5">${</span><span class="hl-2">oldValue</span><span class="hl-5">}</span><span class="hl-3">&#39; to &#39;</span><span class="hl-5">${</span><span class="hl-2">newValue</span><span class="hl-5">}</span><span class="hl-3">&#39;`</span><span class="hl-1">);</span><br/><span class="hl-1">        });</span><br/><span class="hl-1">    }</span><br/><span class="hl-1">};</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#event_attr">EVENT_ATTR</a></p>
+<ul>
+<li>정의 위치: build/playcanvas/src/framework/script/script.d.ts:179</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="event_destroy"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>DESTROY</span><a href="#event_destroy" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_DESTROY</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-comment tsd-typography"><p>스크립트 인스턴스가 파괴되어 컴포넌트에서 제거될 때 발생합니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-8">예제<a href="#예제-8" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">export</span><span class="hl-1"> </span><span class="hl-5">class</span><span class="hl-1"> </span><span class="hl-7">PlayerController</span><span class="hl-1"> </span><span class="hl-5">extends</span><span class="hl-1"> </span><span class="hl-7">Script</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-5">static</span><span class="hl-1"> </span><span class="hl-2">scriptName</span><span class="hl-1"> = </span><span class="hl-3">&#39;playerController&#39;</span><span class="hl-1">;</span><br/><span class="hl-1">    </span><span class="hl-4">initialize</span><span class="hl-1">() {</span><br/><span class="hl-1">        </span><span class="hl-5">this</span><span class="hl-1">.</span><span class="hl-4">on</span><span class="hl-1">(</span><span class="hl-3">&#39;destroy&#39;</span><span class="hl-1">, () </span><span class="hl-5">=&gt;</span><span class="hl-1"> {</span><br/><span class="hl-1">            </span><span class="hl-8">// no longer part of the entity</span><br/><span class="hl-1">            </span><span class="hl-8">// this is a good place to clean up allocated resources used by the script</span><br/><span class="hl-1">        });</span><br/><span class="hl-1">    }</span><br/><span class="hl-1">};</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#event_destroy">EVENT_DESTROY</a></p>
+<ul>
+<li>정의 위치: build/playcanvas/src/framework/script/script.d.ts:148</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="event_disable"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>DISABLE</span><a href="#event_disable" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_DISABLE</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-comment tsd-typography"><p>스크립트 인스턴스가 비활성화될 때 발생합니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-9">예제<a href="#예제-9" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">export</span><span class="hl-1"> </span><span class="hl-5">class</span><span class="hl-1"> </span><span class="hl-7">PlayerController</span><span class="hl-1"> </span><span class="hl-5">extends</span><span class="hl-1"> </span><span class="hl-7">Script</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-5">static</span><span class="hl-1"> </span><span class="hl-2">scriptName</span><span class="hl-1"> = </span><span class="hl-3">&#39;playerController&#39;</span><span class="hl-1">;</span><br/><span class="hl-1">    </span><span class="hl-4">initialize</span><span class="hl-1">() {</span><br/><span class="hl-1">        </span><span class="hl-5">this</span><span class="hl-1">.</span><span class="hl-4">on</span><span class="hl-1">(</span><span class="hl-3">&#39;disable&#39;</span><span class="hl-1">, () </span><span class="hl-5">=&gt;</span><span class="hl-1"> {</span><br/><span class="hl-1">            </span><span class="hl-8">// Script Instance is now disabled</span><br/><span class="hl-1">        });</span><br/><span class="hl-1">    }</span><br/><span class="hl-1">};</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#event_disable">EVENT_DISABLE</a></p>
+<ul>
+<li>정의 위치: build/playcanvas/src/framework/script/script.d.ts:116</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="event_enable"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>ENABLE</span><a href="#event_enable" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_ENABLE</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-comment tsd-typography"><p>스크립트 인스턴스가 활성화될 때 발생합니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-10">예제<a href="#예제-10" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">export</span><span class="hl-1"> </span><span class="hl-5">class</span><span class="hl-1"> </span><span class="hl-7">PlayerController</span><span class="hl-1"> </span><span class="hl-5">extends</span><span class="hl-1"> </span><span class="hl-7">Script</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-5">static</span><span class="hl-1"> </span><span class="hl-2">scriptName</span><span class="hl-1"> = </span><span class="hl-3">&#39;playerController&#39;</span><span class="hl-1">;</span><br/><span class="hl-1">    </span><span class="hl-4">initialize</span><span class="hl-1">() {</span><br/><span class="hl-1">        </span><span class="hl-5">this</span><span class="hl-1">.</span><span class="hl-4">on</span><span class="hl-1">(</span><span class="hl-3">&#39;enable&#39;</span><span class="hl-1">, () </span><span class="hl-5">=&gt;</span><span class="hl-1"> {</span><br/><span class="hl-1">            </span><span class="hl-8">// Script Instance is now enabled</span><br/><span class="hl-1">        });</span><br/><span class="hl-1">    }</span><br/><span class="hl-1">};</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#event_enable">EVENT_ENABLE</a></p>
+<ul>
+<li>정의 위치: build/playcanvas/src/framework/script/script.d.ts:101</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="event_error"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>ERROR</span><a href="#event_error" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_ERROR</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-comment tsd-typography"><p>스크립트 인스턴스에서 예외가 발생했을 때 발생합니다. 스크립트 인스턴스는 자동으로 비활성화됩니다. 핸들러는 예외의 세부 정보가 담긴 <code>Error</code> 객체와 예외를 던진 메서드의 이름을 전달받습니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-11">예제<a href="#예제-11" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">export</span><span class="hl-1"> </span><span class="hl-5">class</span><span class="hl-1"> </span><span class="hl-7">PlayerController</span><span class="hl-1"> </span><span class="hl-5">extends</span><span class="hl-1"> </span><span class="hl-7">Script</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-5">static</span><span class="hl-1"> </span><span class="hl-2">scriptName</span><span class="hl-1"> = </span><span class="hl-3">&#39;playerController&#39;</span><span class="hl-1">;</span><br/><span class="hl-1">    </span><span class="hl-4">initialize</span><span class="hl-1">() {</span><br/><span class="hl-1">        </span><span class="hl-5">this</span><span class="hl-1">.</span><span class="hl-4">on</span><span class="hl-1">(</span><span class="hl-3">&#39;error&#39;</span><span class="hl-1">, (</span><span class="hl-2">err</span><span class="hl-1">, </span><span class="hl-2">method</span><span class="hl-1">) </span><span class="hl-5">=&gt;</span><span class="hl-1"> {</span><br/><span class="hl-1">            </span><span class="hl-8">// caught an exception</span><br/><span class="hl-1">            </span><span class="hl-2">console</span><span class="hl-1">.</span><span class="hl-4">log</span><span class="hl-1">(</span><span class="hl-2">err</span><span class="hl-1">.</span><span class="hl-2">stack</span><span class="hl-1">);</span><br/><span class="hl-1">        });</span><br/><span class="hl-1">    }</span><br/><span class="hl-1">};</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#event_error">EVENT_ERROR</a></p>
+<ul>
+<li>정의 위치: build/playcanvas/src/framework/script/script.d.ts:197</li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="event_state"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>STATE</span><a href="#event_state" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_STATE</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-comment tsd-typography"><p>스크립트 인스턴스가 활성 또는 비활성 상태로 바뀔 때 발생합니다. 핸들러는 인스턴스의 현재 활성화 여부를 나타내는 불리언 값을 전달받습니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-12">예제<a href="#예제-12" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">export</span><span class="hl-1"> </span><span class="hl-5">class</span><span class="hl-1"> </span><span class="hl-7">PlayerController</span><span class="hl-1"> </span><span class="hl-5">extends</span><span class="hl-1"> </span><span class="hl-7">Script</span><span class="hl-1"> {</span><br/><span class="hl-1">    </span><span class="hl-5">static</span><span class="hl-1"> </span><span class="hl-2">scriptName</span><span class="hl-1"> = </span><span class="hl-3">&#39;playerController&#39;</span><span class="hl-1">;</span><br/><span class="hl-1">    </span><span class="hl-4">initialize</span><span class="hl-1">() {</span><br/><span class="hl-1">        </span><span class="hl-5">this</span><span class="hl-1">.</span><span class="hl-4">on</span><span class="hl-1">(</span><span class="hl-3">&#39;state&#39;</span><span class="hl-1">, (</span><span class="hl-2">enabled</span><span class="hl-1">) </span><span class="hl-5">=&gt;</span><span class="hl-1"> {</span><br/><span class="hl-1">            </span><span class="hl-2">console</span><span class="hl-1">.</span><span class="hl-4">log</span><span class="hl-1">(</span><span class="hl-3">`Script Instance is now </span><span class="hl-5">${</span><span class="hl-2">enabled</span><span class="hl-10"> </span><span class="hl-1">?</span><span class="hl-10"> </span><span class="hl-3">&#39;enabled&#39;</span><span class="hl-10"> </span><span class="hl-1">:</span><span class="hl-10"> </span><span class="hl-3">&#39;disabled&#39;</span><span class="hl-5">}</span><span class="hl-3">`</span><span class="hl-1">);</span><br/><span class="hl-1">        });</span><br/><span class="hl-1">    }</span><br/><span class="hl-1">};</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="CameraFrameEffectScript.html">CameraFrameEffectScript</a>.<a href="CameraFrameEffectScript.html#event_state">EVENT_STATE</a></p>
+<ul>
+<li>정의 위치: build/playcanvas/src/framework/script/script.d.ts:132</li></ul></aside></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>목차</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>생성자</summary>
+<div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>속성</summary>
+<div><a href="#app" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>app</span></a><a href="#clouds"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>clouds</span></a><a href="#day"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>day</span></a><a href="#effect" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>effect</span></a><a href="#entity" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>entity</span></a><a href="#lighting"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>lighting</span></a><a href="#night"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>night</span></a><a href="#sun"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>sun</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>접근자</summary>
+<div><a href="#debugview" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>debug<wbr/>View</span></a><a href="#enabled" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>enabled</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>메소드</summary>
+<div><a href="#attacheffect" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>attach<wbr/>Effect</span></a><a href="#createeffect"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>create<wbr/>Effect</span></a><a href="#fire" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>fire</span></a><a href="#hasevent" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Event</span></a><a href="#initscript" class="tsd-is-protected tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>init<wbr/>Script</span></a><a href="#off" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>off</span></a><a href="#on" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on</span></a><a href="#once" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>once</span></a><a href="#updateeffect"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update<wbr/>Effect</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Events"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Events</summary>
+<div><a href="#event_attr" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>ATTR</span></a><a href="#event_destroy" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>DESTROY</span></a><a href="#event_disable" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>DISABLE</span></a><a href="#event_enable" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>ENABLE</span></a><a href="#event_error" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>ERROR</span></a><a href="#event_state" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>STATE</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../modules.html">PlayCanvas 스크립트 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

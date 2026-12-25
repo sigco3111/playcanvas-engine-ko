@@ -1,0 +1,838 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>AssetRegistry | PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 엔진 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">AssetRegistry</a></li></ul>
+<h1>클래스 AssetRegistry</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>AssetRegistry는 애플리케이션에 알려진 모든 <a href="Asset.html" class="tsd-kind-class">Asset</a> 인스턴스를 관리합니다. 에셋을 로드할 때 이 로더를 사용합니다: <a href="ResourceLoader.html" class="tsd-kind-class">ResourceLoader</a>. 애플리케이션마다 하나씩 있으며 다음 프로퍼티에 있습니다: <a href="AppBase.html#assets" class="tsd-kind-property">AppBase#assets</a>.</p>
+<p>에셋을 ID로 찾으려면 <a href="#get" class="tsd-kind-method">get</a>을, 이름과 유형으로 찾으려면 <a href="#find" class="tsd-kind-method">find</a> 및 <a href="#findall" class="tsd-kind-method">findAll</a>을, URL로 찾으려면 <a href="#getbyurl" class="tsd-kind-method">getByUrl</a>을, 태그로 찾으려면 <a href="#findbytag" class="tsd-kind-method">findByTag</a>를 사용합니다. 에셋을 등록하려면 <a href="#add" class="tsd-kind-method">add</a>를 호출하세요. 한 번에 생성하고 로드하려면 <a href="#loadfromurl" class="tsd-kind-method">loadFromUrl</a>을 호출합니다. 같은 URL의 에셋이 이미 등록되어 있으면 기존 에셋을 재사용합니다.</p>
+<p>다음 프로퍼티인 <a href="Asset.html#preload" class="tsd-kind-accessor">Asset#preload</a>에서 true로 설정되어 있지 않으면 등록만으로 가져오지 않습니다. <a href="#load" class="tsd-kind-method">load</a>를 호출한 다음, 완료될 때까지 <a href="Asset.html#ready" class="tsd-kind-method">Asset#ready</a>로 기다리거나 레지스트리 이벤트를 수신하세요: <code>load</code>, <code>error</code>, <code>add</code>, <code>remove</code>. 이 이벤트들은 에셋마다 다음과 같은 형태로도 발생합니다: <code>load:[id]</code>. URL별 변형 이벤트가 없는 종류는 <code>error</code>입니다. 나머지는 URL마다 다음과 같은 형태로도 발생합니다: <code>load:url:[url]</code>.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제">예제<a href="#예제" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">asset</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">find</span><span class="hl-2">(</span><span class="hl-7">&#39;brick&#39;</span><span class="hl-2">, </span><span class="hl-7">&#39;texture&#39;</span><span class="hl-2">);</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">load</span><span class="hl-2">(</span><span class="hl-4">asset</span><span class="hl-2">);</span><br/><span class="hl-4">asset</span><span class="hl-2">.</span><span class="hl-5">ready</span><span class="hl-2">((</span><span class="hl-4">asset</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">material</span><span class="hl-2">.</span><span class="hl-4">diffuseMap</span><span class="hl-2"> = </span><span class="hl-4">asset</span><span class="hl-2">.</span><span class="hl-4">resource</span><span class="hl-2">;</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-1">예제<a href="#예제-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">loadFromUrl</span><span class="hl-2">(</span><span class="hl-7">&#39;models/robot.glb&#39;</span><span class="hl-2">, </span><span class="hl-7">&#39;container&#39;</span><span class="hl-2">, (</span><span class="hl-4">err</span><span class="hl-2">, </span><span class="hl-4">asset</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">root</span><span class="hl-2">.</span><span class="hl-5">addChild</span><span class="hl-2">(</span><span class="hl-4">asset</span><span class="hl-2">.</span><span class="hl-4">resource</span><span class="hl-2">.</span><span class="hl-5">instantiateRenderEntity</span><span class="hl-2">());</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div></section>
+<section class="tsd-panel tsd-hierarchy" data-refl="25263">
+<h4>계층 (<a href="../hierarchy.html#AssetRegistry">계층 요약 보기</a>)</h4>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">AssetRegistry</span></li></ul></li></ul></section><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L69">framework/asset/asset-registry.js:69</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">둘러보기</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="생성자">생성자<a href="#생성자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#constructor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="속성">속성<a href="#속성" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#bundles" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>bundles</span></a>
+<a href="#prefix" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>prefix</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="메소드">메소드<a href="#메소드" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#add" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add</span></a>
+<a href="#filter" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>filter</span></a>
+<a href="#find" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find</span></a>
+<a href="#findall" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find<wbr/>All</span></a>
+<a href="#findbytag" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find<wbr/>By<wbr/>Tag</span></a>
+<a href="#fire" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>fire</span></a>
+<a href="#get" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get</span></a>
+<a href="#getbyurl" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>By<wbr/>Url</span></a>
+<a href="#hasevent" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Event</span></a>
+<a href="#list" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>list</span></a>
+<a href="#load" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>load</span></a>
+<a href="#loadfromurl" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>load<wbr/>From<wbr/>Url</span></a>
+<a href="#loadfromurlandfilename" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>load<wbr/>From<wbr/>Url<wbr/>And<wbr/>Filename</span></a>
+<a href="#off" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>off</span></a>
+<a href="#on" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on</span></a>
+<a href="#once" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>once</span></a>
+<a href="#remove" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="events">Events<a href="#events" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#event_add" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>ADD</span></a>
+<a href="#event_error" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>ERROR</span></a>
+<a href="#event_load" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>LOAD</span></a>
+<a href="#event_remove" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>REMOVE</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="생성자-1">생성자<a href="#생성자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructorassetregistry"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">AssetRegistry</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">loader</span><span class="tsd-signature-symbol">:</span> <a href="ResourceLoader.html" class="tsd-signature-type tsd-kind-class">ResourceLoader</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">AssetRegistry</a><a href="#constructorassetregistry" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>AssetRegistry 인스턴스를 생성합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">loader</span>: <a href="ResourceLoader.html" class="tsd-signature-type tsd-kind-class">ResourceLoader</a></span>
+<div class="tsd-comment tsd-typography"><p>에셋 파일을 로드하는 데 사용할 ResourceLoader입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">AssetRegistry</a></h4><aside class="tsd-sources">
+<p>오버라이드 대상: EventHandler.constructor</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L245">framework/asset/asset-registry.js:245</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="속성-1">속성<a href="#속성-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="bundles"><span>bundles</span><a href="#bundles" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">bundles</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">BundleRegistry</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></div>
+<div class="tsd-comment tsd-typography"><p>어떤 에셋이 번들 에셋에 포함되어 있는지 추적하고, 로드한 번들에서 해당 파일을 제공하는 번들 레지스트리입니다. 애플리케이션이 번들 레지스트리를 만들 때 할당되며, 그 전에는 null입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L238">framework/asset/asset-registry.js:238</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="prefix"><span>prefix</span><a href="#prefix" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">prefix</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></div>
+<div class="tsd-comment tsd-typography"><p>모든 에셋 로드 요청에 붙일 URL 접두사입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L229">framework/asset/asset-registry.js:229</a></li></ul></aside></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="메소드-1">메소드<a href="#메소드-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="add"><span>add</span><a href="#add" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="add-1"><span class="tsd-kind-call-signature">add</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">asset</span><span class="tsd-signature-symbol">:</span> <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#add-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>레지스트리에 에셋을 추가합니다. <a href="Asset.html#preload" class="tsd-kind-accessor">Asset#preload</a>가 <code>true</code>이면 로드도 시작합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">asset</span>: <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>추가할 에셋입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-2">예제<a href="#예제-2" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">asset</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">Asset</span><span class="hl-2">(</span><span class="hl-7">&quot;My Asset&quot;</span><span class="hl-2">, </span><span class="hl-7">&quot;texture&quot;</span><span class="hl-2">, {</span><br/><span class="hl-2">    </span><span class="hl-4">url:</span><span class="hl-2"> </span><span class="hl-7">&quot;../path/to/image.jpg&quot;</span><br/><span class="hl-2">});</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">add</span><span class="hl-2">(</span><span class="hl-4">asset</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L286">framework/asset/asset-registry.js:286</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="filter"><span>filter</span><a href="#filter" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="filter-1"><span class="tsd-kind-call-signature">filter</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <a href="../types/FilterAssetCallback.html" class="tsd-signature-type tsd-kind-type-alias">FilterAssetCallback</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">[]</span><a href="#filter-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>필터 콜백의 조건을 충족하는 에셋을 모두 반환합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">callback</span>: <a href="../types/FilterAssetCallback.html" class="tsd-signature-type tsd-kind-type-alias">FilterAssetCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>에셋을 필터링하는 콜백입니다. 반환 배열에 에셋을 포함하려면 <code>true</code>를 반환하세요.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">[]</span></h4><p>찾은 모든 에셋의 목록입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-3">예제<a href="#예제-3" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">assets</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">filter</span><span class="hl-2">(</span><span class="hl-4">asset</span><span class="hl-2"> </span><span class="hl-1">=&gt;</span><span class="hl-2"> </span><span class="hl-4">asset</span><span class="hl-2">.</span><span class="hl-4">name</span><span class="hl-2">.</span><span class="hl-5">includes</span><span class="hl-2">(</span><span class="hl-7">&#39;monster&#39;</span><span class="hl-2">));</span><br/><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">`Found </span><span class="hl-1">${</span><span class="hl-4">assets</span><span class="hl-10">.</span><span class="hl-4">length</span><span class="hl-1">}</span><span class="hl-7"> assets with a name containing &#39;monster&#39;`</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L832">framework/asset/asset-registry.js:832</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="find"><span>find</span><a href="#find" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="find-1"><span class="tsd-kind-call-signature">find</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#findtype">Type</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">&amp;</span> <span class="tsd-signature-symbol">{}</span> <span class="tsd-signature-symbol">|</span> <a href="../types/AssetType.html" class="tsd-signature-type tsd-kind-type-alias">AssetType</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">type</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#findtype">Type</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#findtype">Type</a><span class="tsd-signature-symbol">,</span> <a href="../types/AssetResource.html" class="tsd-signature-type tsd-kind-type-alias">AssetResource</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#findtype">Type</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#find-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>레지스트리에서 지정한 이름과 유형에 맞는 첫 에셋을 반환합니다.</p>
+<p>인수 <code>type</code>은 반환값의 타입에도 반영됩니다. 예를 들어 <code>find('brick', 'texture')</code>의 반환 타입은 <code>Asset&lt;'texture'&gt; | null</code>입니다. 에셋을 찾았다면 <code>resource</code> 타입은 <a href="Texture.html" class="tsd-kind-class">Texture</a>입니다. 참고: <a href="../interfaces/AssetMap.html" class="tsd-kind-interface">AssetMap</a>.</p>
+</div>
+<section class="tsd-panel">
+<h4>타입 매개변수</h4>
+<ul class="tsd-type-parameter-list">
+<li><span id="findtype"><span class="tsd-kind-type-parameter">Type</span> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">&amp;</span> <span class="tsd-signature-symbol">{}</span> <span class="tsd-signature-symbol">|</span> <a href="../types/AssetType.html" class="tsd-signature-type tsd-kind-type-alias">AssetType</a></span></li></ul></section>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>찾을 에셋의 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">type</span>: <a class="tsd-signature-type tsd-kind-type-parameter" href="#findtype">Type</a></span>
+<div class="tsd-comment tsd-typography"><p>찾을 에셋의 유형입니다(<a href="../types/AssetType.html" class="tsd-kind-type-alias">AssetType</a>).</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#findtype">Type</a><span class="tsd-signature-symbol">,</span> <a href="../types/AssetResource.html" class="tsd-signature-type tsd-kind-type-alias">AssetResource</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#findtype">Type</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>찾은 에셋 하나를 반환하며, 없으면 null을 반환합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-4">예제<a href="#예제-4" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">asset</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">find</span><span class="hl-2">(</span><span class="hl-7">&quot;myTextureAsset&quot;</span><span class="hl-2">, </span><span class="hl-7">&quot;texture&quot;</span><span class="hl-2">);</span><br/><span class="hl-8">if</span><span class="hl-2"> (</span><span class="hl-4">asset</span><span class="hl-2">) {</span><br/><span class="hl-2">    </span><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">texture</span><span class="hl-2"> = </span><span class="hl-4">asset</span><span class="hl-2">.</span><span class="hl-4">resource</span><span class="hl-2">; </span><span class="hl-0">// a Texture</span><br/><span class="hl-2">}</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L843">framework/asset/asset-registry.js:843</a></li></ul></aside></div></li>
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="find-2"><span class="tsd-kind-call-signature">find</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">type</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#find-2" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>레지스트리에서 지정한 이름의 첫 에셋을 반환합니다. 유형을 제한할 필요가 없거나 유형을 다음 타입으로만 알고 있을 때 사용합니다: <code>string</code>. 결과의 타입은 일반 <code>Asset</code>입니다. 이 에셋의 <code>resource</code>의 타입은 <code>unknown</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>찾을 에셋의 이름입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">type</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>찾을 에셋의 유형입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>찾은 에셋 하나를 반환하며, 없으면 null을 반환합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-5">예제<a href="#예제-5" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">asset</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">find</span><span class="hl-2">(</span><span class="hl-7">&quot;myAsset&quot;</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L857">framework/asset/asset-registry.js:857</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="findall"><span>find<wbr/>All</span><a href="#findall" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="findall-1"><span class="tsd-kind-call-signature">findAll</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#findalltype">Type</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">&amp;</span> <span class="tsd-signature-symbol">{}</span> <span class="tsd-signature-symbol">|</span> <a href="../types/AssetType.html" class="tsd-signature-type tsd-kind-type-alias">AssetType</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">type</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#findalltype">Type</a><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#findalltype">Type</a><span class="tsd-signature-symbol">,</span> <a href="../types/AssetResource.html" class="tsd-signature-type tsd-kind-type-alias">AssetResource</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#findalltype">Type</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">[]</span><a href="#findall-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>레지스트리에서 지정한 이름과 유형에 맞는 모든 에셋을 반환합니다.</p>
+<p>인수 <code>type</code>은 다음과 마찬가지로 반환값의 타입에도 반영됩니다: <a href="#find" class="tsd-kind-method">AssetRegistry#find</a>:
+<code>findAll('brick', 'texture')</code>의 반환 타입은 <code>Asset&lt;'texture'&gt;[]</code>.</p>
+</div>
+<section class="tsd-panel">
+<h4>타입 매개변수</h4>
+<ul class="tsd-type-parameter-list">
+<li><span id="findalltype"><span class="tsd-kind-type-parameter">Type</span> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">&amp;</span> <span class="tsd-signature-symbol">{}</span> <span class="tsd-signature-symbol">|</span> <a href="../types/AssetType.html" class="tsd-signature-type tsd-kind-type-alias">AssetType</a></span></li></ul></section>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>찾을 에셋들의 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">type</span>: <a class="tsd-signature-type tsd-kind-type-parameter" href="#findalltype">Type</a></span>
+<div class="tsd-comment tsd-typography"><p>찾을 에셋들의 유형입니다(<a href="../types/AssetType.html" class="tsd-kind-type-alias">AssetType</a>).</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#findalltype">Type</a><span class="tsd-signature-symbol">,</span> <a href="../types/AssetResource.html" class="tsd-signature-type tsd-kind-type-alias">AssetResource</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#findalltype">Type</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">[]</span></h4><p>찾은 모든 에셋의 목록입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-6">예제<a href="#예제-6" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">assets</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">findAll</span><span class="hl-2">(</span><span class="hl-7">&#39;brick&#39;</span><span class="hl-2">, </span><span class="hl-7">&#39;texture&#39;</span><span class="hl-2">);</span><br/><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">`Found </span><span class="hl-1">${</span><span class="hl-4">assets</span><span class="hl-10">.</span><span class="hl-4">length</span><span class="hl-1">}</span><span class="hl-7"> texture assets named &#39;brick&#39;`</span><span class="hl-2">);</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">textures</span><span class="hl-2"> = </span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">map</span><span class="hl-2">(</span><span class="hl-4">asset</span><span class="hl-2"> </span><span class="hl-1">=&gt;</span><span class="hl-2"> </span><span class="hl-4">asset</span><span class="hl-2">.</span><span class="hl-4">resource</span><span class="hl-2">); </span><span class="hl-0">// Texture[]</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L889">framework/asset/asset-registry.js:889</a></li></ul></aside></div></li>
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="findall-2"><span class="tsd-kind-call-signature">findAll</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">type</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">[]</span><a href="#findall-2" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>레지스트리에서 지정한 이름의 모든 에셋을 반환합니다. 유형을 제한할 필요가 없거나 유형을 다음 타입으로만 알고 있을 때 사용합니다: <code>string</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>찾을 에셋들의 이름입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">type</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>찾을 에셋들의 유형입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">[]</span></h4><p>찾은 모든 에셋의 목록입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-7">예제<a href="#예제-7" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">assets</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">findAll</span><span class="hl-2">(</span><span class="hl-7">&#39;brick&#39;</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L902">framework/asset/asset-registry.js:902</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="findbytag"><span>find<wbr/>By<wbr/>Tag</span><a href="#findbytag" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="findbytag-1"><span class="tsd-kind-call-signature">findByTag</span><span class="tsd-signature-symbol">(</span><span class="tsd-signature-symbol">...</span><span class="tsd-kind-parameter">query</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">[]</span><a href="#findbytag-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>검색 조건에 맞는 모든 에셋을 반환합니다. 문자열 하나나 쉼표로 구분한 문자열 여러 개를 전달하면 조건 하나 이상에 맞는 에셋을 포함합니다. 태그 배열을 조건으로 사용하면 배열의 태그를 모두 가진 에셋을 찾습니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-signature-symbol">...</span><span class="tsd-kind-parameter">query</span>: <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">[]</span></span>
+<div class="tsd-comment tsd-typography"><p>태그 이름 또는 태그 배열입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">[]</span></h4><p>검색 조건에 맞는 모든 에셋의 목록입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-8">예제<a href="#예제-8" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">assets</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">findByTag</span><span class="hl-2">(</span><span class="hl-7">&quot;level-1&quot;</span><span class="hl-2">);</span><br/><span class="hl-0">// returns all assets that tagged by `level-1`</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-9">예제<a href="#예제-9" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">assets</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">findByTag</span><span class="hl-2">(</span><span class="hl-7">&quot;level-1&quot;</span><span class="hl-2">, </span><span class="hl-7">&quot;level-2&quot;</span><span class="hl-2">);</span><br/><span class="hl-0">// returns all assets that tagged by `level-1` OR `level-2`</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-10">예제<a href="#예제-10" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">assets</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">findByTag</span><span class="hl-2">([</span><span class="hl-7">&quot;level-1&quot;</span><span class="hl-2">, </span><span class="hl-7">&quot;monster&quot;</span><span class="hl-2">]);</span><br/><span class="hl-0">// returns all assets that tagged by `level-1` AND `monster`</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-11">예제<a href="#예제-11" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">assets</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">findByTag</span><span class="hl-2">([</span><span class="hl-7">&quot;level-1&quot;</span><span class="hl-2">, </span><span class="hl-7">&quot;monster&quot;</span><span class="hl-2">], [</span><span class="hl-7">&quot;level-2&quot;</span><span class="hl-2">, </span><span class="hl-7">&quot;monster&quot;</span><span class="hl-2">]);</span><br/><span class="hl-0">// returns all assets that tagged by (`level-1` AND `monster`) OR (`level-2` AND `monster`)</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L818">framework/asset/asset-registry.js:818</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="fire"><span>fire</span><a href="#fire" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="fire-1"><span class="tsd-kind-call-signature">fire</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg1</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg2</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg3</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg4</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg5</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg6</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg7</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg8</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a><a href="#fire-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트를 발생시킵니다. 추가 인수는 모두 이벤트 리스너로 전달합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>발생시킬 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg1</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 첫 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg2</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 두 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg3</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 세 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg4</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 네 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg5</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 다섯 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg6</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 여섯 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg7</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 일곱 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg8</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 여덟 번째 인수입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a></h4><p>메서드를 이어서 호출할 수 있도록 이 객체를 반환합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-12">예제<a href="#예제-12" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-7">&#39;This is the message&#39;</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="EventHandler.html">EventHandler</a>.<a href="EventHandler.html#fire">fire</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L288">core/event-handler.js:288</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="get"><span>get</span><a href="#get" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="get-1"><span class="tsd-kind-call-signature">get</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">id</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><a href="#get-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>id 필드로 레지스트리에서 에셋을 가져옵니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">id</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>가져올 에셋의 ID입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></h4><p>에셋입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-13">예제<a href="#예제-13" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">asset</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">get</span><span class="hl-2">(</span><span class="hl-6">100</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L409">framework/asset/asset-registry.js:409</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getbyurl"><span>get<wbr/>By<wbr/>Url</span><a href="#getbyurl" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getbyurl-1"><span class="tsd-kind-call-signature">getByUrl</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">url</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><a href="#getbyurl-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>파일의 URL 필드로 레지스트리에서 에셋을 가져옵니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">url</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>가져올 에셋의 URL입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></h4><p>에셋입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-14">예제<a href="#예제-14" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">asset</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">getByUrl</span><span class="hl-2">(</span><span class="hl-7">&quot;../path/to/image.jpg&quot;</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L422">framework/asset/asset-registry.js:422</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="hasevent"><span>has<wbr/>Event</span><a href="#hasevent" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="hasevent-1"><span class="tsd-kind-call-signature">hasEvent</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#hasevent-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>지정한 이름의 이벤트에 연결된 핸들러가 있는지 확인합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>확인할 이벤트의 이름입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><p>이 객체에 지정한 이름의 이벤트와 연결된 핸들러가 있으면 <code>true</code>입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-15">예제<a href="#예제-15" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, () </span><span class="hl-1">=&gt;</span><span class="hl-2"> {}); </span><span class="hl-0">// bind an event to &#39;test&#39;</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">hasEvent</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">); </span><span class="hl-0">// returns true</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">hasEvent</span><span class="hl-2">(</span><span class="hl-7">&#39;hello&#39;</span><span class="hl-2">); </span><span class="hl-0">// returns false</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="EventHandler.html">EventHandler</a>.<a href="EventHandler.html#hasevent">hasEvent</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L342">core/event-handler.js:342</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="list"><span>list</span><a href="#list" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="list-1"><span class="tsd-kind-call-signature">list</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">filters</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">preload</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">[]</span><a href="#list-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>레지스트리에서 조건에 맞는 에셋 목록을 만듭니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">filters</span>: <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">preload</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol"> = {}</span></span>
+<div class="tsd-comment tsd-typography"><p>필터 옵션입니다.</p>
+</div>
+<ul class="tsd-parameters">
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">preload</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>미리 로드하는 설정에 따라 필터링합니다.</p>
+</div></li></ul></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">[]</span></h4><p>조건에 맞는 에셋 목록입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L268">framework/asset/asset-registry.js:268</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="load"><span>load</span><a href="#load" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="load-1"><span class="tsd-kind-call-signature">load</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">asset</span><span class="tsd-signature-symbol">:</span> <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span><br/>        <span class="tsd-kind-property">bundlesFilter</span><span class="tsd-signature-symbol">?:</span> <a href="../types/BundlesFilterCallback.html" class="tsd-signature-type tsd-kind-type-alias">BundlesFilterCallback</a><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">bundlesIgnore</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">force</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#load-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>원격 위치에서 에셋 파일을 로드합니다. 로드 완료 시점을 확인하려면 에셋의 다음 이벤트를 수신하세요: <code>load</code>.</p>
+<p>컨테이너 기반 렌더 에셋은 다음 필드가 참조하는 컨테이너가 <code>data.containerAsset</code>등록되고 로드될 때까지 기다린 뒤 다음 이벤트를 발생시킵니다: <code>load</code>. 컨테이너는 나중에 등록해도 되지만 끝내 등록되지 않으면 렌더 에셋의 로드는 완료되지 않습니다. 이 렌더 에셋을 미리 로드하도록 설정했다면 다음 단계도 <a href="AppBase.html#preload" class="tsd-kind-method">AppBase#preload</a>완료되지 않습니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">asset</span>: <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>로드할 에셋입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">options</span>: <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">bundlesFilter</span><span class="tsd-signature-symbol">?:</span> <a href="../types/BundlesFilterCallback.html" class="tsd-signature-type tsd-kind-type-alias">BundlesFilterCallback</a><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">bundlesIgnore</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">force</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></span>
+<div class="tsd-comment tsd-typography"><p>에셋 로드 옵션입니다.</p>
+</div>
+<ul class="tsd-parameters">
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">bundlesFilter</span><span class="tsd-signature-symbol">?: </span><a href="../types/BundlesFilterCallback.html" class="tsd-signature-type tsd-kind-type-alias">BundlesFilterCallback</a></h5>
+<div class="tsd-comment tsd-typography"><p>번들에 포함된 에셋을 로드할 때 호출하는 콜백입니다. 에셋을 포함한 번들의 배열을 받으며 콜백이 반환한 번들에서 에셋을 로드합니다. 기본적으로 파일 크기가 가장 작은 번들을 선택합니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">bundlesIgnore</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>true이면 번들에서 에셋을 로드하지 않습니다. 기본값은 false입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">force</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>true이면 에셋을 로드 중이거나 이미 로드했는지 확인하지 않고 무조건 로드를 수행합니다.</p>
+</div></li></ul></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-16">예제<a href="#예제-16" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">// load some assets</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">assetsToLoad</span><span class="hl-2"> = [</span><br/><span class="hl-2">    </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">find</span><span class="hl-2">(</span><span class="hl-7">&quot;My Asset&quot;</span><span class="hl-2">),</span><br/><span class="hl-2">    </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">find</span><span class="hl-2">(</span><span class="hl-7">&quot;Another Asset&quot;</span><span class="hl-2">)</span><br/><span class="hl-2">];</span><br/><span class="hl-1">let</span><span class="hl-2"> </span><span class="hl-4">count</span><span class="hl-2"> = </span><span class="hl-6">0</span><span class="hl-2">;</span><br/><span class="hl-4">assetsToLoad</span><span class="hl-2">.</span><span class="hl-5">forEach</span><span class="hl-2">((</span><span class="hl-4">assetToLoad</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">assetToLoad</span><span class="hl-2">.</span><span class="hl-5">ready</span><span class="hl-2">((</span><span class="hl-4">asset</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">        </span><span class="hl-4">count</span><span class="hl-2">++;</span><br/><span class="hl-2">        </span><span class="hl-8">if</span><span class="hl-2"> (</span><span class="hl-4">count</span><span class="hl-2"> === </span><span class="hl-4">assetsToLoad</span><span class="hl-2">.</span><span class="hl-4">length</span><span class="hl-2">) {</span><br/><span class="hl-2">            </span><span class="hl-0">// done</span><br/><span class="hl-2">        }</span><br/><span class="hl-2">    });</span><br/><span class="hl-2">    </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">load</span><span class="hl-2">(</span><span class="hl-4">assetToLoad</span><span class="hl-2">);</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L462">framework/asset/asset-registry.js:462</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="loadfromurl"><span>load<wbr/>From<wbr/>Url</span><a href="#loadfromurl" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="loadfromurl-1"><span class="tsd-kind-call-signature">loadFromUrl</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#loadfromurltype">Type</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">&amp;</span> <span class="tsd-signature-symbol">{}</span> <span class="tsd-signature-symbol">|</span> <a href="../types/AssetType.html" class="tsd-signature-type tsd-kind-type-alias">AssetType</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">url</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">type</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#loadfromurltype">Type</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <a href="../types/LoadAssetCallback.html" class="tsd-signature-type tsd-kind-type-alias">LoadAssetCallback</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#loadfromurltype">Type</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#loadfromurl-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>아직 만들어 두지 않은 에셋을 생성해 로드합니다. 보통 PlayCanvas 에디터와 연동하지 않을 때 사용합니다.</p>
+<p>인수 <code>type</code>은 로드한 에셋의 타입에도 반영됩니다. 예를 들어 <code>loadFromUrl(url, 'texture', callback)</code>은 <code>Asset&lt;'texture'&gt;</code>을 <code>callback</code>에 전달합니다. 이 에셋의 <code>resource</code> 타입은 <a href="Texture.html" class="tsd-kind-class">Texture</a>입니다. 참고: <a href="../interfaces/AssetMap.html" class="tsd-kind-interface">AssetMap</a>.
+이미 해당 URL에 등록된 에셋이 있으면 유형이 달라도 재사용합니다. 하나의 URL을 한 유형으로만 로드하세요. 그렇지 않으면 콜백이 요청한 유형과 다른 에셋을 받을 수 있습니다.</p>
+</div>
+<section class="tsd-panel">
+<h4>타입 매개변수</h4>
+<ul class="tsd-type-parameter-list">
+<li><span id="loadfromurltype"><span class="tsd-kind-type-parameter">Type</span> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">&amp;</span> <span class="tsd-signature-symbol">{}</span> <span class="tsd-signature-symbol">|</span> <a href="../types/AssetType.html" class="tsd-signature-type tsd-kind-type-alias">AssetType</a></span></li></ul></section>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">url</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>로드할 URL입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">type</span>: <a class="tsd-signature-type tsd-kind-type-parameter" href="#loadfromurltype">Type</a></span>
+<div class="tsd-comment tsd-typography"><p>로드할 에셋 유형입니다(<a href="../types/AssetType.html" class="tsd-kind-type-alias">AssetType</a>).</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">callback</span>: <a href="../types/LoadAssetCallback.html" class="tsd-signature-type tsd-kind-type-alias">LoadAssetCallback</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#loadfromurltype">Type</a><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>에셋 로드가 끝나면 호출하는 함수입니다. 인수는 (err, asset)이며, 오류가 없으면 err는 null입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-17">예제<a href="#예제-17" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">loadFromUrl</span><span class="hl-2">(</span><span class="hl-7">&quot;../path/to/texture.jpg&quot;</span><span class="hl-2">, </span><span class="hl-7">&quot;texture&quot;</span><span class="hl-2">, </span><span class="hl-1">function</span><span class="hl-2"> (</span><span class="hl-4">err</span><span class="hl-2">, </span><span class="hl-4">asset</span><span class="hl-2">) {</span><br/><span class="hl-2">    </span><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">texture</span><span class="hl-2"> = </span><span class="hl-4">asset</span><span class="hl-2">.</span><span class="hl-4">resource</span><span class="hl-2">; </span><span class="hl-0">// a Texture</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L602">framework/asset/asset-registry.js:602</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="loadfromurlandfilename"><span>load<wbr/>From<wbr/>Url<wbr/>And<wbr/>Filename</span><a href="#loadfromurlandfilename" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="loadfromurlandfilename-1"><span class="tsd-kind-call-signature">loadFromUrlAndFilename</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#loadfromurlandfilenametype">Type</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">&amp;</span> <span class="tsd-signature-symbol">{}</span> <span class="tsd-signature-symbol">|</span> <a href="../types/AssetType.html" class="tsd-signature-type tsd-kind-type-alias">AssetType</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">url</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">filename</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">type</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#loadfromurlandfilenametype">Type</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <a href="../types/LoadAssetCallback.html" class="tsd-signature-type tsd-kind-type-alias">LoadAssetCallback</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#loadfromurlandfilenametype">Type</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#loadfromurlandfilename-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>URL과 파일 이름이 모두 필요한 에셋을 생성해 로드합니다. 예를 들어 URL만으로 파일을 충분히 식별할 수 없는 BLOB 에셋을 로드할 때 사용합니다.</p>
+</div>
+<section class="tsd-panel">
+<h4>타입 매개변수</h4>
+<ul class="tsd-type-parameter-list">
+<li><span id="loadfromurlandfilenametype"><span class="tsd-kind-type-parameter">Type</span> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">&amp;</span> <span class="tsd-signature-symbol">{}</span> <span class="tsd-signature-symbol">|</span> <a href="../types/AssetType.html" class="tsd-signature-type tsd-kind-type-alias">AssetType</a></span></li></ul></section>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">url</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>로드할 URL입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">filename</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>로드할 에셋의 파일 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">type</span>: <a class="tsd-signature-type tsd-kind-type-parameter" href="#loadfromurlandfilenametype">Type</a></span>
+<div class="tsd-comment tsd-typography"><p>로드할 에셋 유형입니다(<a href="../types/AssetType.html" class="tsd-kind-type-alias">AssetType</a>).</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">callback</span>: <a href="../types/LoadAssetCallback.html" class="tsd-signature-type tsd-kind-type-alias">LoadAssetCallback</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#loadfromurlandfilenametype">Type</a><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>에셋 로드가 끝나면 호출하는 함수입니다. 인수는 (err, asset)이며, 오류가 없으면 err는 null입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-18">예제<a href="#예제-18" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">file</span><span class="hl-2"> = </span><span class="hl-5">magicallyObtainAFile</span><span class="hl-2">();</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">loadFromUrlAndFilename</span><span class="hl-2">(</span><span class="hl-3">URL</span><span class="hl-2">.</span><span class="hl-5">createObjectURL</span><span class="hl-2">(</span><span class="hl-4">file</span><span class="hl-2">), </span><span class="hl-7">&quot;texture.png&quot;</span><span class="hl-2">, </span><span class="hl-7">&quot;texture&quot;</span><span class="hl-2">, </span><span class="hl-1">function</span><span class="hl-2"> (</span><span class="hl-4">err</span><span class="hl-2">, </span><span class="hl-4">asset</span><span class="hl-2">) {</span><br/><span class="hl-2">    </span><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">texture</span><span class="hl-2"> = </span><span class="hl-4">asset</span><span class="hl-2">.</span><span class="hl-4">resource</span><span class="hl-2">; </span><span class="hl-0">// a Texture</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L623">framework/asset/asset-registry.js:623</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="off"><span>off</span><a href="#off" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="off-1"><span class="tsd-kind-call-signature">off</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">?:</span> <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">scope</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a><a href="#off-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트에 연결된 핸들러를 해제합니다. callback을 생략하면 해당 이벤트의 모든 콜백을 해제합니다. scope를 생략하면 해당 콜백을 사용하는 모든 이벤트에서 해제합니다.</p>
+<p>이 형태는 이름이 일치하는 모든 리스너를 제거하는 데 사용합니다. 콜백과 스코프도 지정할 수 있습니다. 이미 알고 있는 구독 하나만 해제하려면 다음 핸들을 보관하세요: <a href="EventHandle.html" class="tsd-kind-class">EventHandle</a>. 반환하는 메서드: <a href="EventHandler.html#on" class="tsd-kind-method">EventHandler#on</a> / <a href="EventHandler.html#once" class="tsd-kind-method">EventHandler#once</a>. 이 핸들의 해제 메서드: <a href="EventHandle.html#off" class="tsd-kind-method">EventHandle#off</a>. 콜백 목록을 검색하지 않고 해당 구독만 해제하므로 더 빠릅니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>연결을 해제할 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">callback</span>: <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>연결을 해제할 함수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">scope</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생했을 때 <code>this</code>로 사용한 객체입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a></h4><p>메서드를 이어서 호출할 수 있도록 이 객체를 반환합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-19">예제<a href="#예제-19" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-5">handler</span><span class="hl-2"> = () </span><span class="hl-1">=&gt;</span><span class="hl-2"> {};</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-4">handler</span><span class="hl-2">);</span><br/><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(); </span><span class="hl-0">// Removes all events</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">); </span><span class="hl-0">// Removes all events called &#39;test&#39;</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-4">handler</span><span class="hl-2">); </span><span class="hl-0">// Removes all handler functions, called &#39;test&#39;</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-4">handler</span><span class="hl-2">, </span><span class="hl-1">this</span><span class="hl-2">); </span><span class="hl-0">// Removes all handler functions, called &#39;test&#39; with scope this</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="EventHandler.html">EventHandler</a>.<a href="EventHandler.html#off">off</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L168">core/event-handler.js:168</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="on"><span>on</span><a href="#on" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="on-1"><span class="tsd-kind-call-signature">on</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">scope</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a><a href="#on-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트에 핸들러를 연결합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>콜백을 등록할 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">callback</span>: <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생하면 호출할 함수입니다. 콜백은 인수를 최대 8개까지 받습니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">scope</span>: <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생할 때 <code>this</code>로 사용할 객체입니다. 기본값은 현재 <code>this</code>입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a></h4><p>이벤트 핸들입니다. 나중에 해제하려면 핸들을 보관한 뒤 다음 메서드를 호출하세요: <a href="EventHandle.html#off" class="tsd-kind-method">EventHandle#off</a>. 다음 메서드보다 빠릅니다: <a href="EventHandler.html#off" class="tsd-kind-method">EventHandler#off</a>(이름과 콜백을 전달하는 방식). 콜백 목록을 검색하지 않고 해당 구독만 해제합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-20">예제<a href="#예제-20" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, (</span><span class="hl-4">a</span><span class="hl-2">, </span><span class="hl-4">b</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-4">a</span><span class="hl-2"> + </span><span class="hl-4">b</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">2</span><span class="hl-2">); </span><span class="hl-0">// prints 3 to the console</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-21">예제<a href="#예제-21" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">// preferred removal: retain the handle and call off() on it</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">evt</span><span class="hl-2"> = </span><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, (</span><span class="hl-4">a</span><span class="hl-2">, </span><span class="hl-4">b</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-4">a</span><span class="hl-2"> + </span><span class="hl-4">b</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-0">// some time later</span><br/><span class="hl-4">evt</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">();</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="EventHandler.html">EventHandler</a>.<a href="EventHandler.html#on">on</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L117">core/event-handler.js:117</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="once"><span>once</span><a href="#once" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="once-1"><span class="tsd-kind-call-signature">once</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">scope</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a><a href="#once-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트에 핸들러를 연결합니다. 핸들러를 호출하기 전에 연결을 해제하므로, 같은 이벤트를 다시 발생시키거나 예외를 던져도 한 번만 실행합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>콜백을 등록할 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">callback</span>: <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생하면 호출할 함수입니다. 콜백은 인수를 최대 8개까지 받습니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">scope</span>: <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생할 때 <code>this</code>로 사용할 객체입니다. 기본값은 현재 <code>this</code>입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a></h4><p>이벤트 핸들입니다. 이벤트가 발생하기 전에 해제하려면 핸들을 보관한 뒤 다음 메서드를 호출하세요: <a href="EventHandle.html#off" class="tsd-kind-method">EventHandle#off</a>. 다음 메서드보다 빠릅니다: <a href="EventHandler.html#off" class="tsd-kind-method">EventHandler#off</a>(이름과 콜백을 전달하는 방식). 콜백 목록을 검색하지 않고 해당 구독만 해제하므로 더 빠릅니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-22">예제<a href="#예제-22" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">once</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, (</span><span class="hl-4">a</span><span class="hl-2">, </span><span class="hl-4">b</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-4">a</span><span class="hl-2"> + </span><span class="hl-4">b</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">2</span><span class="hl-2">); </span><span class="hl-0">// prints 3 to the console</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">2</span><span class="hl-2">); </span><span class="hl-0">// not going to get handled</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="EventHandler.html">EventHandler</a>.<a href="EventHandler.html#once">once</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L141">core/event-handler.js:141</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="remove"><span>remove</span><a href="#remove" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="remove-1"><span class="tsd-kind-call-signature">remove</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">asset</span><span class="tsd-signature-symbol">:</span> <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#remove-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>레지스트리에서 에셋을 제거합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">asset</span>: <a href="Asset.html" class="tsd-signature-type tsd-kind-class">Asset</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>제거할 에셋입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><p>에셋을 제거했으면 true, 그렇지 않으면 false입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-23">예제<a href="#예제-23" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">asset</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">get</span><span class="hl-2">(</span><span class="hl-6">100</span><span class="hl-2">);</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">remove</span><span class="hl-2">(</span><span class="hl-4">asset</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L332">framework/asset/asset-registry.js:332</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Events"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="events-1">Events<a href="#events-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_add"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>ADD</span><a href="#event_add" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_ADD</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;add&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p>에셋이 레지스트리에 추가될 때 발생합니다. 이 이벤트는 세 가지 형태로 제공됩니다.</p>
+<ol>
+<li><code>add</code> - 에셋이 레지스트리에 추가되면 발생합니다.</li>
+<li><code>add:[id]</code> - 특정 에셋이 레지스트리에 추가되면 발생합니다. 여기서 <code>[id]</code>는 에셋의 고유 ID입니다.</li>
+<li><code>add:url:[url]</code> - 추가된 에셋의 URL이 <code>[url]</code>와 일치할 때 발생합니다. 여기서 <code>[url]</code>은 에셋의 URL입니다.</li>
+</ol>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-24">예제<a href="#예제-24" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;add&#39;</span><span class="hl-2">, (</span><span class="hl-4">asset</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">   </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">`Asset added: </span><span class="hl-1">${</span><span class="hl-4">asset</span><span class="hl-10">.</span><span class="hl-4">name</span><span class="hl-1">}</span><span class="hl-7">`</span><span class="hl-2">);</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-25">예제<a href="#예제-25" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">id</span><span class="hl-2"> = </span><span class="hl-6">123456</span><span class="hl-2">;</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;add:&#39;</span><span class="hl-2"> + </span><span class="hl-4">id</span><span class="hl-2">, (</span><span class="hl-4">asset</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">   </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">`Asset added: </span><span class="hl-1">${</span><span class="hl-4">asset</span><span class="hl-10">.</span><span class="hl-4">name</span><span class="hl-1">}</span><span class="hl-7">`</span><span class="hl-2">);</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-26">예제<a href="#예제-26" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">id</span><span class="hl-2"> = </span><span class="hl-6">123456</span><span class="hl-2">;</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">asset</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">get</span><span class="hl-2">(</span><span class="hl-4">id</span><span class="hl-2">);</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;add:url:&#39;</span><span class="hl-2"> + </span><span class="hl-4">asset</span><span class="hl-2">.</span><span class="hl-4">file</span><span class="hl-2">.</span><span class="hl-4">url</span><span class="hl-2">, (</span><span class="hl-4">asset</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">   </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">`Asset added: </span><span class="hl-1">${</span><span class="hl-4">asset</span><span class="hl-10">.</span><span class="hl-4">name</span><span class="hl-1">}</span><span class="hl-7">`</span><span class="hl-2">);</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L129">framework/asset/asset-registry.js:129</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_error"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>ERROR</span><a href="#event_error" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_ERROR</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;error&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p>에셋 로드 도중 오류가 발생하면 발생합니다. 이 이벤트는 두 가지 형태로 제공됩니다.</p>
+<ol>
+<li><code>error</code> - 에셋 로드 오류가 발생하면 호출됩니다.</li>
+<li><code>error:[id]</code> - 특정 에셋에서 로드 오류가 발생하면 호출됩니다. 여기서 <code>[id]</code>는 에셋의 고유 ID입니다.</li>
+</ol>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-27">예제<a href="#예제-27" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">id</span><span class="hl-2"> = </span><span class="hl-6">123456</span><span class="hl-2">;</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">asset</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">get</span><span class="hl-2">(</span><span class="hl-4">id</span><span class="hl-2">);</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;error&#39;</span><span class="hl-2">, (</span><span class="hl-4">err</span><span class="hl-2">, </span><span class="hl-4">asset</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">error</span><span class="hl-2">(</span><span class="hl-4">err</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">load</span><span class="hl-2">(</span><span class="hl-4">asset</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-28">예제<a href="#예제-28" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">id</span><span class="hl-2"> = </span><span class="hl-6">123456</span><span class="hl-2">;</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">asset</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">get</span><span class="hl-2">(</span><span class="hl-4">id</span><span class="hl-2">);</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;error:&#39;</span><span class="hl-2"> + </span><span class="hl-4">id</span><span class="hl-2">, (</span><span class="hl-4">err</span><span class="hl-2">, </span><span class="hl-4">asset</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">error</span><span class="hl-2">(</span><span class="hl-4">err</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">load</span><span class="hl-2">(</span><span class="hl-4">asset</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L185">framework/asset/asset-registry.js:185</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_load"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>LOAD</span><a href="#event_load" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_LOAD</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;load&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p>에셋 로드가 완료될 때 발생합니다. 이 이벤트는 세 가지 형태로 제공됩니다.</p>
+<ol>
+<li><code>load</code> - 에셋의 로드가 완료되면 발생합니다.</li>
+<li><code>load:[id]</code> - 특정 에셋의 로드가 완료되면 발생합니다. 여기서 <code>[id]</code>는 에셋의 고유 ID입니다.</li>
+<li><code>load:url:[url]</code> - 로드가 완료된 에셋의 URL이 <code>[url]</code>와 일치할 때 발생합니다. 여기서 <code>[url]</code>은 에셋의 URL입니다.</li>
+</ol>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-29">예제<a href="#예제-29" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;load&#39;</span><span class="hl-2">, (</span><span class="hl-4">asset</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">`Asset loaded: </span><span class="hl-1">${</span><span class="hl-4">asset</span><span class="hl-10">.</span><span class="hl-4">name</span><span class="hl-1">}</span><span class="hl-7">`</span><span class="hl-2">);</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-30">예제<a href="#예제-30" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">id</span><span class="hl-2"> = </span><span class="hl-6">123456</span><span class="hl-2">;</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">asset</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">get</span><span class="hl-2">(</span><span class="hl-4">id</span><span class="hl-2">);</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;load:&#39;</span><span class="hl-2"> + </span><span class="hl-4">id</span><span class="hl-2">, (</span><span class="hl-4">asset</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">`Asset loaded: </span><span class="hl-1">${</span><span class="hl-4">asset</span><span class="hl-10">.</span><span class="hl-4">name</span><span class="hl-1">}</span><span class="hl-7">`</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">load</span><span class="hl-2">(</span><span class="hl-4">asset</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-31">예제<a href="#예제-31" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">id</span><span class="hl-2"> = </span><span class="hl-6">123456</span><span class="hl-2">;</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">asset</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">get</span><span class="hl-2">(</span><span class="hl-4">id</span><span class="hl-2">);</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;load:url:&#39;</span><span class="hl-2"> + </span><span class="hl-4">asset</span><span class="hl-2">.</span><span class="hl-4">file</span><span class="hl-2">.</span><span class="hl-4">url</span><span class="hl-2">, (</span><span class="hl-4">asset</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">`Asset loaded: </span><span class="hl-1">${</span><span class="hl-4">asset</span><span class="hl-10">.</span><span class="hl-4">name</span><span class="hl-1">}</span><span class="hl-7">`</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">load</span><span class="hl-2">(</span><span class="hl-4">asset</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L100">framework/asset/asset-registry.js:100</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_remove"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>REMOVE</span><a href="#event_remove" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_REMOVE</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;remove&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p>에셋이 레지스트리에서 제거될 때 발생합니다. 이 이벤트는 세 가지 형태로 제공됩니다.</p>
+<ol>
+<li><code>remove</code> - 에셋이 레지스트리에서 제거될 때 발생합니다.</li>
+<li><code>remove:[id]</code> - 특정 에셋이 레지스트리에서 제거될 때 발생합니다. 여기서 <code>[id]</code>는 에셋의 고유 ID입니다.</li>
+<li><code>remove:url:[url]</code> - 제거된 에셋의 URL이 <code>[url]</code>와 일치할 때 발생합니다. 여기서 <code>[url]</code>은 에셋의 URL입니다.</li>
+</ol>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-param">
+<h4 class="tsd-anchor-link" id="param-asset">Param: asset<a href="#param-asset" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>제거된 에셋입니다.</p>
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-32">예제<a href="#예제-32" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;remove&#39;</span><span class="hl-2">, (</span><span class="hl-4">asset</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">   </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">`Asset removed: </span><span class="hl-1">${</span><span class="hl-4">asset</span><span class="hl-10">.</span><span class="hl-4">name</span><span class="hl-1">}</span><span class="hl-7">`</span><span class="hl-2">);</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-33">예제<a href="#예제-33" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">id</span><span class="hl-2"> = </span><span class="hl-6">123456</span><span class="hl-2">;</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;remove:&#39;</span><span class="hl-2"> + </span><span class="hl-4">id</span><span class="hl-2">, (</span><span class="hl-4">asset</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">   </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">`Asset removed: </span><span class="hl-1">${</span><span class="hl-4">asset</span><span class="hl-10">.</span><span class="hl-4">name</span><span class="hl-1">}</span><span class="hl-7">`</span><span class="hl-2">);</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-34">예제<a href="#예제-34" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">id</span><span class="hl-2"> = </span><span class="hl-6">123456</span><span class="hl-2">;</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">asset</span><span class="hl-2"> = </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">get</span><span class="hl-2">(</span><span class="hl-4">id</span><span class="hl-2">);</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">assets</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;remove:url:&#39;</span><span class="hl-2"> + </span><span class="hl-4">asset</span><span class="hl-2">.</span><span class="hl-4">file</span><span class="hl-2">.</span><span class="hl-4">url</span><span class="hl-2">, (</span><span class="hl-4">asset</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">   </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">`Asset removed: </span><span class="hl-1">${</span><span class="hl-4">asset</span><span class="hl-10">.</span><span class="hl-4">name</span><span class="hl-1">}</span><span class="hl-7">`</span><span class="hl-2">);</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/asset/asset-registry.js#L159">framework/asset/asset-registry.js:159</a></li></ul></aside></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>목차</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>생성자</summary>
+<div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>속성</summary>
+<div><a href="#bundles"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>bundles</span></a><a href="#prefix"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>prefix</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>메소드</summary>
+<div><a href="#add"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>add</span></a><a href="#filter"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>filter</span></a><a href="#find"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find</span></a><a href="#findall"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find<wbr/>All</span></a><a href="#findbytag"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>find<wbr/>By<wbr/>Tag</span></a><a href="#fire" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>fire</span></a><a href="#get"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get</span></a><a href="#getbyurl"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>By<wbr/>Url</span></a><a href="#hasevent" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Event</span></a><a href="#list"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>list</span></a><a href="#load"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>load</span></a><a href="#loadfromurl"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>load<wbr/>From<wbr/>Url</span></a><a href="#loadfromurlandfilename"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>load<wbr/>From<wbr/>Url<wbr/>And<wbr/>Filename</span></a><a href="#off" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>off</span></a><a href="#on" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on</span></a><a href="#once" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>once</span></a><a href="#remove"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>remove</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Events"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Events</summary>
+<div><a href="#event_add"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>ADD</span></a><a href="#event_error"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>ERROR</span></a><a href="#event_load"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>LOAD</span></a><a href="#event_remove"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>REMOVE</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

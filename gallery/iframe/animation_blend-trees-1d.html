@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이 데모는 제공되지 않습니다 · PlayCanvas 엔진 예제</title>
+<style>
+@font-face{font-family:"PlayCanvas Korean UI";src:url("../fonts/NotoSansKR.woff2") format("woff2");font-display:swap}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1b1f24;color:#e8eaed;font-family:"PlayCanvas Korean UI",system-ui,sans-serif}
+main{max-width:640px;padding:32px}
+h1{font-size:22px;margin:0 0 16px}
+p{line-height:1.7;margin:0 0 12px;color:#c7cbd1}
+code{background:#2a2f36;padding:2px 6px;border-radius:4px;color:#e8eaed}
+a{color:#7cc4ff}
+.note{border-left:3px solid #7cc4ff;padding-left:14px;margin:20px 0}
+</style><script>
+/* Tell the gallery the frame has finished loading so its "불러오는 중" overlay clears and this
+   notice is readable. The frame runs no demo code and requests no assets. */
+(function () {
+    function signal() {
+        try {
+            var host = window.parent;
+            if (host && host !== window) {
+                host.dispatchEvent(new host.CustomEvent('exampleLoad', { detail: { files: { 'example.mjs': '// unavailable in this public build - see the notice' } } }));
+            }
+        } catch (e) {}
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', signal);
+    } else {
+        signal();
+    }
+    setTimeout(signal, 400);
+})();
+</script>
+</head>
+<body><main>
+<h1>이 데모는 이 공개 빌드에서 제공되지 않습니다</h1>
+<p><code>animation/blend-trees-1d</code> 예제가 사용하는 에셋(비트모지 모델과 애니메이션)의 재배포 조건을 확인하는 중입니다.</p>
+<div class="note"><p>확인이 끝날 때까지 해당 에셋과 이 데모는 공개 빌드에 포함하지 않습니다. 엔진 코드와 문서의 한국어 번역에는 영향이 없습니다.</p></div>
+<p><a href="../index.html">예제 목록으로 돌아가기</a> · <a href="../unavailable.html">제공되지 않는 예제 목록</a></p>
+</main></body></html>

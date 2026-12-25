@@ -1,0 +1,50 @@
+<!-- N.B. All single quote strings starting with '@' and are in all caps denote placeholders for replacement code  -->
+<html lang="ko">
+    <head><meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+        <base href="../static/" />
+        <link rel="stylesheet" href="../iframe/main.css" />
+        <title>사용자 인터페이스: 이미지 맞춤</title>
+    </head>
+    <body>
+        <div id="app">
+            <div id="appInner">
+                <canvas id="application-canvas"></canvas>
+            </div>
+        </div>
+        <script type="importmap">
+            {
+                "imports": {
+                    "playcanvas": "../iframe/playcanvas.mjs",
+                    "playcanvas/scripts/": "./scripts/",
+                    "@playcanvas/inspector": "../modules/inspector/index.js",
+                    "3d-tiles-renderer/playcanvas": "../modules/3d-tiles-renderer/index.playcanvas.js",
+                    "examples/assets/": "./assets/",
+                    "examples/context": "../iframe/context.mjs"
+                }
+            }
+        </script>
+        <script type="module">
+            import { ExampleLoader } from '../iframe/loader.mjs';
+            const loader = new ExampleLoader();
+
+            Object.defineProperty(window, 'ready', { get: () => loader.ready });
+
+            window.addEventListener('requestFiles', () => loader.sendRequestedFiles());
+            window.addEventListener('stats', (event) => loader.setMiniStats(!!event.detail?.state));
+            window.addEventListener('inspector', (event) => loader.setInspector(!!event.detail?.state));
+            window.addEventListener('hotReload', () => loader.hotReload());
+            window.addEventListener('reloadFiles', (event) => loader.reloadFiles(event.detail));
+            window.addEventListener('destroy', () => loader.destroy());
+            window.addEventListener('beforeunload', () => loader.exit(), false);
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loader.start({
+                    engineUrl: "../iframe/playcanvas.mjs",
+                    fileNames: ["example.mjs"],
+                    config: {"DESCRIPTION":"네 가지 비율의 그림을 쓰는 레벨 선택 화면입니다. 카드는 **Cover**로 사각 영역을 채우고 마스크로 잘라 냅니다. 카드의 피벗에 따라 잘리지 않는 부분이 달라집니다. 미리보기는 **Contain**으로 전체 이미지를 표시하고 지도는 **rect**로 텍스처 일부를 표시합니다. 카드를 눌러 보세요."},
+                });
+            });
+        </script>
+    </body>
+</html>

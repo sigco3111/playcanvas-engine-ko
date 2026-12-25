@@ -1,0 +1,237 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>TransformFeedback | PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 엔진 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">TransformFeedback</a></li></ul>
+<h1>클래스 TransformFeedback</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>트랜스폼 피드백을 설정하고 사용하는 객체입니다(WebGL2 전용).</p>
+<ol>
+<li><code>app.graphicsDevice.isWebGL2</code> 값으로 WebGL2를 사용 중인지 확인하세요.</li>
+<li>버텍스 셰이더에서 <code>out vec3 out_vertex_position</code>처럼 출력을 선언합니다. 캡처할 변수 목록을 따로 전달하지 않으면 엔진은 버텍스 어트리뷰트 이름에 <code>out_</code>을 붙여 출력 변수 이름을 만듭니다. 버텍스 셰이더에서 출력 변수에 값을 대입하세요. 출력의 순서와 크기는 출력 버퍼의 레이아웃과 일치해야 합니다.</li>
+<li><code>TransformFeedback.createShader(device, vsCode, yourShaderName)</code>으로 셰이더를 만듭니다.</li>
+<li>입력 <code>VertexBuffer</code>를 만들거나 <code>Mesh</code>에서 가져옵니다.</li>
+<li><code>const tf = new TransformFeedback(inputBuffer)</code>로 트랜스폼 피드백 객체를 만듭니다. 출력 버퍼를 전달하지 않으면 내부에서 만듭니다.</li>
+<li><code>tf.process(shader)</code>로 셰이더를 실행합니다. 입력 버퍼를 처리한 결과를 출력 버퍼에 쓰고, 기본 설정에서는 입력과 출력 버퍼의 GPU 저장 공간을 맞바꿉니다.</li>
+</ol>
+<pre><code class="javascript"><span class="hl-0">// *** shader asset ***</span><br/><span class="hl-4">attribute</span><span class="hl-2"> </span><span class="hl-4">vec3</span><span class="hl-2"> </span><span class="hl-4">vertex_position</span><span class="hl-2">;</span><br/><span class="hl-4">attribute</span><span class="hl-2"> </span><span class="hl-4">vec3</span><span class="hl-2"> </span><span class="hl-4">vertex_normal</span><span class="hl-2">;</span><br/><span class="hl-4">attribute</span><span class="hl-2"> </span><span class="hl-4">vec2</span><span class="hl-2"> </span><span class="hl-4">vertex_texCoord0</span><span class="hl-2">;</span><br/><span class="hl-4">out</span><span class="hl-2"> </span><span class="hl-4">vec3</span><span class="hl-2"> </span><span class="hl-4">out_vertex_position</span><span class="hl-2">;</span><br/><span class="hl-4">out</span><span class="hl-2"> </span><span class="hl-4">vec3</span><span class="hl-2"> </span><span class="hl-4">out_vertex_normal</span><span class="hl-2">;</span><br/><span class="hl-4">out</span><span class="hl-2"> </span><span class="hl-4">vec2</span><span class="hl-2"> </span><span class="hl-4">out_vertex_texCoord0</span><span class="hl-2">;</span><br/><span class="hl-1">void</span><span class="hl-2"> </span><span class="hl-5">main</span><span class="hl-2">(</span><span class="hl-1">void</span><span class="hl-2">) {</span><br/><span class="hl-2">    </span><span class="hl-0">// read position and normal, write new position (push away)</span><br/><span class="hl-2">    </span><span class="hl-4">out_vertex_position</span><span class="hl-2"> = </span><span class="hl-4">vertex_position</span><span class="hl-2"> + </span><span class="hl-4">vertex_normal</span><span class="hl-2"> * </span><span class="hl-6">0.01</span><span class="hl-2">;</span><br/><span class="hl-2">    </span><span class="hl-0">// pass other attributes unchanged</span><br/><span class="hl-2">    </span><span class="hl-4">out_vertex_normal</span><span class="hl-2"> = </span><span class="hl-4">vertex_normal</span><span class="hl-2">;</span><br/><span class="hl-2">    </span><span class="hl-4">out_vertex_texCoord0</span><span class="hl-2"> = </span><span class="hl-4">vertex_texCoord0</span><span class="hl-2">;</span><br/><span class="hl-2">}</span>
+</code><button type="button">복사</button></pre>
+
+<pre><code class="javascript"><span class="hl-0">// *** script asset ***</span><br/><span class="hl-1">var</span><span class="hl-2"> </span><span class="hl-4">TransformExample</span><span class="hl-2"> = </span><span class="hl-5">createScript</span><span class="hl-2">(</span><span class="hl-7">&#39;transformExample&#39;</span><span class="hl-2">);</span><br/><br/><span class="hl-0">// attribute that references shader asset and material</span><br/><span class="hl-4">TransformExample</span><span class="hl-2">.</span><span class="hl-4">attributes</span><span class="hl-2">.</span><span class="hl-5">add</span><span class="hl-2">(</span><span class="hl-7">&#39;shaderCode&#39;</span><span class="hl-2">, { </span><span class="hl-4">type:</span><span class="hl-2"> </span><span class="hl-7">&#39;asset&#39;</span><span class="hl-2">, </span><span class="hl-4">assetType:</span><span class="hl-2"> </span><span class="hl-7">&#39;shader&#39;</span><span class="hl-2"> });</span><br/><span class="hl-4">TransformExample</span><span class="hl-2">.</span><span class="hl-4">attributes</span><span class="hl-2">.</span><span class="hl-5">add</span><span class="hl-2">(</span><span class="hl-7">&#39;material&#39;</span><span class="hl-2">, { </span><span class="hl-4">type:</span><span class="hl-2"> </span><span class="hl-7">&#39;asset&#39;</span><span class="hl-2">, </span><span class="hl-4">assetType:</span><span class="hl-2"> </span><span class="hl-7">&#39;material&#39;</span><span class="hl-2"> });</span><br/><br/><span class="hl-9">TransformExample</span><span class="hl-2">.</span><span class="hl-4">prototype</span><span class="hl-2">.</span><span class="hl-5">initialize</span><span class="hl-2"> = </span><span class="hl-1">function</span><span class="hl-2">() {</span><br/><span class="hl-2">    </span><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">device</span><span class="hl-2"> = </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">graphicsDevice</span><span class="hl-2">;</span><br/><span class="hl-2">    </span><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">mesh</span><span class="hl-2"> = </span><span class="hl-4">Mesh</span><span class="hl-2">.</span><span class="hl-5">fromGeometry</span><span class="hl-2">(</span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">graphicsDevice</span><span class="hl-2">, </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">TorusGeometry</span><span class="hl-2">({ </span><span class="hl-4">tubeRadius:</span><span class="hl-2"> </span><span class="hl-6">0.01</span><span class="hl-2">, </span><span class="hl-4">ringRadius:</span><span class="hl-2"> </span><span class="hl-6">3</span><span class="hl-2"> }));</span><br/><span class="hl-2">    </span><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">meshInstance</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">MeshInstance</span><span class="hl-2">(</span><span class="hl-4">mesh</span><span class="hl-2">, </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">material</span><span class="hl-2">.</span><span class="hl-4">resource</span><span class="hl-2">);</span><br/><span class="hl-2">    </span><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">entity</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">Entity</span><span class="hl-2">();</span><br/><span class="hl-2">    </span><span class="hl-4">entity</span><span class="hl-2">.</span><span class="hl-5">addComponent</span><span class="hl-2">(</span><span class="hl-7">&#39;render&#39;</span><span class="hl-2">, {</span><br/><span class="hl-2">        </span><span class="hl-4">type:</span><span class="hl-2"> </span><span class="hl-7">&#39;asset&#39;</span><span class="hl-2">,</span><br/><span class="hl-2">        </span><span class="hl-4">meshInstances:</span><span class="hl-2"> [</span><span class="hl-4">meshInstance</span><span class="hl-2">]</span><br/><span class="hl-2">    });</span><br/><span class="hl-2">    </span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">root</span><span class="hl-2">.</span><span class="hl-5">addChild</span><span class="hl-2">(</span><span class="hl-4">entity</span><span class="hl-2">);</span><br/><br/><span class="hl-2">    </span><span class="hl-0">// if webgl2 is not supported, transform-feedback is not available</span><br/><span class="hl-2">    </span><span class="hl-8">if</span><span class="hl-2"> (!</span><span class="hl-4">device</span><span class="hl-2">.</span><span class="hl-4">isWebGL2</span><span class="hl-2">) </span><span class="hl-8">return</span><span class="hl-2">;</span><br/><span class="hl-2">    </span><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">inputBuffer</span><span class="hl-2"> = </span><span class="hl-4">mesh</span><span class="hl-2">.</span><span class="hl-4">vertexBuffer</span><span class="hl-2">;</span><br/><span class="hl-2">    </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">tf</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">TransformFeedback</span><span class="hl-2">(</span><span class="hl-4">inputBuffer</span><span class="hl-2">);</span><br/><span class="hl-2">    </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">shader</span><span class="hl-2"> = </span><span class="hl-4">TransformFeedback</span><span class="hl-2">.</span><span class="hl-5">createShader</span><span class="hl-2">(</span><span class="hl-4">device</span><span class="hl-2">, </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">shaderCode</span><span class="hl-2">.</span><span class="hl-4">resource</span><span class="hl-2">, </span><span class="hl-7">&quot;tfMoveUp&quot;</span><span class="hl-2">);</span><br/><span class="hl-2">};</span><br/><br/><span class="hl-9">TransformExample</span><span class="hl-2">.</span><span class="hl-4">prototype</span><span class="hl-2">.</span><span class="hl-5">update</span><span class="hl-2"> = </span><span class="hl-1">function</span><span class="hl-2">(</span><span class="hl-4">dt</span><span class="hl-2">) {</span><br/><span class="hl-2">    </span><span class="hl-8">if</span><span class="hl-2"> (!</span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">graphicsDevice</span><span class="hl-2">.</span><span class="hl-4">isWebGL2</span><span class="hl-2">) </span><span class="hl-8">return</span><span class="hl-2">;</span><br/><span class="hl-2">    </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">tf</span><span class="hl-2">.</span><span class="hl-5">process</span><span class="hl-2">(</span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">shader</span><span class="hl-2">);</span><br/><span class="hl-2">};</span>
+</code><button type="button">복사</button></pre>
+
+</div></section><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/transform-feedback.js#L89">platform/graphics/transform-feedback.js:89</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">둘러보기</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="생성자">생성자<a href="#생성자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#constructor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="접근자">접근자<a href="#접근자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#inputbuffer" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>input<wbr/>Buffer</span></a>
+<a href="#inputbuffers" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>input<wbr/>Buffers</span></a>
+<a href="#outputbuffer" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>output<wbr/>Buffer</span></a>
+<a href="#outputbuffers" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>output<wbr/>Buffers</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="메소드">메소드<a href="#메소드" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#destroy" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a>
+<a href="#process" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>process</span></a>
+<a href="#createshader" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>create<wbr/>Shader</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="생성자-1">생성자<a href="#생성자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructortransformfeedback"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">TransformFeedback</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">inputBuffer</span><span class="tsd-signature-symbol">:</span> <a href="VertexBuffer.html" class="tsd-signature-type tsd-kind-class">VertexBuffer</a> <span class="tsd-signature-symbol">|</span> <a href="../interfaces/TransformFeedbackStream.html" class="tsd-signature-type tsd-kind-interface">TransformFeedbackStream</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">outputBuffer</span><span class="tsd-signature-symbol">?:</span> <a href="VertexBuffer.html" class="tsd-signature-type tsd-kind-class">VertexBuffer</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">usage</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">TransformFeedback</a><a href="#constructortransformfeedback" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>새 TransformFeedback 인스턴스를 만듭니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">inputBuffer</span>: <a href="VertexBuffer.html" class="tsd-signature-type tsd-kind-class">VertexBuffer</a> <span class="tsd-signature-symbol">|</span> <a href="../interfaces/TransformFeedbackStream.html" class="tsd-signature-type tsd-kind-interface">TransformFeedbackStream</a><span class="tsd-signature-symbol">[]</span></span>
+<div class="tsd-comment tsd-typography"><p>입력 버텍스 버퍼입니다. 버퍼가 여러 개면 버퍼 기술자 배열을 사용하며, 기술자마다 다음 역할 중 하나를 지정합니다.</p>
+<ul>
+<li><code>{ input, output }</code>: 셰이더가 읽고 트랜스폼 피드백이 씁니다. 각 단계가 끝나면 두 버퍼의 GPU 저장 공간을 서로 바꾸므로 <code>input</code>에는 항상 최신 데이터가 들어 있습니다(기본 설정).</li>
+<li><code>{ input }</code>: 셰이더에서 읽기만 합니다. 변하지 않는 항목별 데이터에 적합합니다. 이렇게 지정하면 매 단계 트랜스폼 피드백을 통해 복사하지 않아도 됩니다.</li>
+<li><code>{ output }</code>: 트랜스폼 피드백이 쓰기만 합니다. 인스턴싱 렌더링에 전달하는 스트림처럼 후속 패스만 사용하는 데이터에 적합합니다.</li>
+</ul>
+<p><code>output</code>이 있는 기술자만 등장 순서대로 트랜스폼 피드백 버퍼 인덱스를 배정받습니다. 따라서 이 순서가 캡처할 셰이더 출력 변수 순서와 일치해야 합니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">outputBuffer</span>: <a href="VertexBuffer.html" class="tsd-signature-type tsd-kind-class">VertexBuffer</a></span>
+<div class="tsd-comment tsd-typography"><p>입력 버퍼 하나를 지정할 때 사용할 선택적 출력 버퍼입니다. 생략하면 입력 버퍼와 같은 매개변수로 출력 버퍼를 만듭니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">usage</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = BUFFER_GPUDYNAMIC</span></span>
+<div class="tsd-comment tsd-typography"><p>새로 만드는 출력 버텍스 버퍼의 용도입니다. 선택 사항이며 다음 값을 사용할 수 있습니다.</p>
+<ul>
+<li><a href="../variables/BUFFER_STATIC.html" class="tsd-kind-variable">BUFFER_STATIC</a></li>
+<li><a href="../variables/BUFFER_DYNAMIC.html" class="tsd-kind-variable">BUFFER_DYNAMIC</a></li>
+<li><a href="../variables/BUFFER_STREAM.html" class="tsd-kind-variable">BUFFER_STREAM</a></li>
+<li><a href="../variables/BUFFER_GPUDYNAMIC.html" class="tsd-kind-variable">BUFFER_GPUDYNAMIC</a></li>
+</ul>
+<p>기본값은 <a href="../variables/BUFFER_GPUDYNAMIC.html" class="tsd-kind-variable">BUFFER_GPUDYNAMIC</a>(지속해서 업데이트할 때 권장).</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">TransformFeedback</a></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제">예제<a href="#예제" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">// a simulation writing its state back to itself, plus a stream consumed by instancing</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">tf</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">TransformFeedback</span><span class="hl-2">([</span><br/><span class="hl-2">    { </span><span class="hl-4">input:</span><span class="hl-2"> </span><span class="hl-4">positions</span><span class="hl-2">, </span><span class="hl-4">output:</span><span class="hl-2"> </span><span class="hl-4">positionsOut</span><span class="hl-2"> },  </span><span class="hl-0">// read and written, swapped each step</span><br/><span class="hl-2">    { </span><span class="hl-4">input:</span><span class="hl-2"> </span><span class="hl-4">constants</span><span class="hl-2"> },                        </span><span class="hl-0">// read only, never modified</span><br/><span class="hl-2">    { </span><span class="hl-4">output:</span><span class="hl-2"> </span><span class="hl-4">instances</span><span class="hl-2"> }                        </span><span class="hl-0">// written only, for the render pass</span><br/><span class="hl-2">]);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/transform-feedback.js#L124">platform/graphics/transform-feedback.js:124</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="접근자-1">접근자<a href="#접근자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="inputbuffer"><span>input<wbr/>Buffer</span><a href="#inputbuffer" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="inputbufferinputbuffer"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">inputBuffer</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="VertexBuffer.html" class="tsd-signature-type tsd-kind-class">VertexBuffer</a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>현재 입력 버퍼입니다. 입력 버퍼가 여러 개면 그중 첫 번째 버퍼입니다. <a href="#inputbuffers" class="tsd-kind-accessor">TransformFeedback#inputBuffers</a>도 참고하세요.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="VertexBuffer.html" class="tsd-signature-type tsd-kind-class">VertexBuffer</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/transform-feedback.js#L334">platform/graphics/transform-feedback.js:334</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="inputbuffers"><span>input<wbr/>Buffers</span><a href="#inputbuffers" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="inputbuffersinputbuffers"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">inputBuffers</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="VertexBuffer.html" class="tsd-signature-type tsd-kind-class">VertexBuffer</a><span class="tsd-signature-symbol">[]</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>셰이더가 읽는 버퍼를 전달한 순서대로 담은 배열입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="VertexBuffer.html" class="tsd-signature-type tsd-kind-class">VertexBuffer</a><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/transform-feedback.js#L353">platform/graphics/transform-feedback.js:353</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="outputbuffer"><span>output<wbr/>Buffer</span><a href="#outputbuffer" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="outputbufferoutputbuffer"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">outputBuffer</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="VertexBuffer.html" class="tsd-signature-type tsd-kind-class">VertexBuffer</a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>현재 출력 버퍼입니다. 출력 버퍼가 여러 개면 그중 첫 번째 버퍼입니다. <a href="#outputbuffers" class="tsd-kind-accessor">TransformFeedback#outputBuffers</a>도 참고하세요.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="VertexBuffer.html" class="tsd-signature-type tsd-kind-class">VertexBuffer</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/transform-feedback.js#L344">platform/graphics/transform-feedback.js:344</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="outputbuffers"><span>output<wbr/>Buffers</span><a href="#outputbuffers" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="outputbuffersoutputbuffers"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">outputBuffers</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="VertexBuffer.html" class="tsd-signature-type tsd-kind-class">VertexBuffer</a><span class="tsd-signature-symbol">[]</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>트랜스폼 피드백이 쓰는 버퍼를 캡처할 출력 변수의 순서대로 담은 배열입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="VertexBuffer.html" class="tsd-signature-type tsd-kind-class">VertexBuffer</a><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/transform-feedback.js#L362">platform/graphics/transform-feedback.js:362</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="메소드-1">메소드<a href="#메소드-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="destroy"><span>destroy</span><a href="#destroy" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="destroy-1"><span class="tsd-kind-call-signature">destroy</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#destroy-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>트랜스폼 피드백 도우미 객체를 해제합니다. 도우미가 직접 만든 출력 버퍼도 해제합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/transform-feedback.js#L244">platform/graphics/transform-feedback.js:244</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="process"><span>process</span><a href="#process" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="process-1"><span class="tsd-kind-call-signature">process</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">shader</span><span class="tsd-signature-symbol">:</span> <a href="Shader.html" class="tsd-signature-type tsd-kind-class">Shader</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">swap</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#process-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>지정한 셰이더로 입력 버퍼를 처리해 출력 버퍼에 결과를 씁니다. 설정에 따라 입력과 출력의 GPU 저장 공간을 서로 바꿉니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">shader</span>: <a href="Shader.html" class="tsd-signature-type tsd-kind-class">Shader</a></span>
+<div class="tsd-comment tsd-typography"><p>실행할 버텍스 셰이더입니다. <a href="#createshader" class="tsd-kind-method">TransformFeedback.createShader</a>로 만든 셰이더를 전달하세요.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">swap</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = true</span></span>
+<div class="tsd-comment tsd-typography"><p>입력과 출력이 짝을 이루는 버퍼의 GPU 저장 공간을 서로 바꿀지 지정합니다. 같은 데이터를 계속 처리할 때 유용합니다. 기본값은 true입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/transform-feedback.js#L257">platform/graphics/transform-feedback.js:257</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="createshader"><code class="tsd-tag">Static</code><span>create<wbr/>Shader</span><a href="#createshader" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="createshader-1"><span class="tsd-kind-call-signature">createShader</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">graphicsDevice</span><span class="tsd-signature-symbol">:</span> <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">vertexCode</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">feedbackVaryings</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">feedbackVaryingsMode</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="Shader.html" class="tsd-signature-type tsd-kind-class">Shader</a><a href="#createshader-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>지정한 코드로 트랜스폼 피드백용 버텍스 셰이더를 만듭니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">graphicsDevice</span>: <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a></span>
+<div class="tsd-comment tsd-typography"><p>렌더러가 사용하는 그래픽 장치입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">vertexCode</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>버텍스 셰이더 코드입니다. 출력 변수 이름은 버텍스 어트리뷰트 이름에 &quot;out_&quot;을 붙여 만들거나, feedbackVaryings에 캡처할 출력 변수 이름을 직접 지정하세요.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>셰이더 캐싱에 사용할 고유 이름입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">feedbackVaryings</span>: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></span>
+<div class="tsd-comment tsd-typography"><p>캡처할 셰이더 출력 변수 이름의 목록입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">feedbackVaryingsMode</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = TRANSFORM_FEEDBACK_INTERLEAVED</span></span>
+<div class="tsd-comment tsd-typography"><p>트랜스폼 피드백으로 캡처한 출력 변수를 GPU 버퍼에 쓰는 방식을 지정합니다. <a href="../variables/TRANSFORM_FEEDBACK_INTERLEAVED.html" class="tsd-kind-variable">TRANSFORM_FEEDBACK_INTERLEAVED</a>를 쓰면 모든 출력 변수를 버퍼 하나에 모아 저장하고, <a href="../variables/TRANSFORM_FEEDBACK_SEPARATE.html" class="tsd-kind-variable">TRANSFORM_FEEDBACK_SEPARATE</a>를 쓰면 변수마다 별도의 버퍼에 저장합니다. useTransformFeedback을 켠 경우에만 적용됩니다. 기본값은 <a href="../variables/TRANSFORM_FEEDBACK_INTERLEAVED.html" class="tsd-kind-variable">TRANSFORM_FEEDBACK_INTERLEAVED</a>입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Shader.html" class="tsd-signature-type tsd-kind-class">Shader</a></h4><p>process()에서 사용할 셰이더입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/transform-feedback.js#L230">platform/graphics/transform-feedback.js:230</a></li></ul></aside></div></li></ul></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>목차</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>생성자</summary>
+<div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>접근자</summary>
+<div><a href="#inputbuffer"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>input<wbr/>Buffer</span></a><a href="#inputbuffers"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>input<wbr/>Buffers</span></a><a href="#outputbuffer"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>output<wbr/>Buffer</span></a><a href="#outputbuffers"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>output<wbr/>Buffers</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>메소드</summary>
+<div><a href="#destroy"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a><a href="#process"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>process</span></a><a href="#createshader"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>create<wbr/>Shader</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

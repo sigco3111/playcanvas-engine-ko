@@ -1,0 +1,50 @@
+<!-- N.B. All single quote strings starting with '@' and are in all caps denote placeholders for replacement code  -->
+<html lang="ko">
+    <head><meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+        <base href="../static/" />
+        <link rel="stylesheet" href="../iframe/main.css" />
+        <title>머티리얼: 확산 투과</title>
+    </head>
+    <body>
+        <div id="app">
+            <div id="appInner">
+                <canvas id="application-canvas"></canvas>
+            </div>
+        </div>
+        <script type="importmap">
+            {
+                "imports": {
+                    "playcanvas": "../iframe/playcanvas.mjs",
+                    "playcanvas/scripts/": "./scripts/",
+                    "@playcanvas/inspector": "../modules/inspector/index.js",
+                    "3d-tiles-renderer/playcanvas": "../modules/3d-tiles-renderer/index.playcanvas.js",
+                    "examples/assets/": "./assets/",
+                    "examples/context": "../iframe/context.mjs"
+                }
+            }
+        </script>
+        <script type="module">
+            import { ExampleLoader } from '../iframe/loader.mjs';
+            const loader = new ExampleLoader();
+
+            Object.defineProperty(window, 'ready', { get: () => loader.ready });
+
+            window.addEventListener('requestFiles', () => loader.sendRequestedFiles());
+            window.addEventListener('stats', (event) => loader.setMiniStats(!!event.detail?.state));
+            window.addEventListener('inspector', (event) => loader.setInspector(!!event.detail?.state));
+            window.addEventListener('hotReload', () => loader.hotReload());
+            window.addEventListener('reloadFiles', (event) => loader.reloadFiles(event.detail));
+            window.addEventListener('destroy', () => loader.destroy());
+            window.addEventListener('beforeunload', () => loader.exit(), false);
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loader.start({
+                    engineUrl: "../iframe/playcanvas.mjs",
+                    fileNames: ["example.mjs"],
+                    config: {"CREDITS":[{"title":"Diffuse Transmission Test","author":"Eric Chadwick / Darmstadt Graphics Group GmbH","source":"https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DiffuseTransmissionTest","license":"CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)"}],"DESCRIPTION":"확산 투과는 잎사귀, 종이, 전등갓 같은 얇은 표면을 빛이 통과해 뒤에서 비출 때 밝게 보이게 합니다. 이 예제는 glTF의 [KHR_materials_diffuse_transmission](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_diffuse_transmission) 확장 테스트 모델입니다. 방향성 광원이 카메라를 향하므로 사각형은 빛의 반대쪽에서 보입니다. 각 열에서 `diffuseTransmission`을 0부터 1까지 높입니다. 첫 행은 흰 빛을 통과시키고, 두 번째는 `diffuseTransmissionColor`로 물들입니다. 세 번째는 `diffuseTransmissionMap`의 줄무늬로 빛을 가리고, 네 번째는 `diffuseTransmissionColorMap`으로 색을 입힙니다."},
+                });
+            });
+        </script>
+    </body>
+</html>

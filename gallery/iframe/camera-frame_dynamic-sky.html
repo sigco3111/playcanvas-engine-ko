@@ -1,0 +1,50 @@
+<!-- N.B. All single quote strings starting with '@' and are in all caps denote placeholders for replacement code  -->
+<html lang="ko">
+    <head><meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+        <base href="../static/" />
+        <link rel="stylesheet" href="../iframe/main.css" />
+        <title>카메라 프레임: 동적 하늘</title>
+    </head>
+    <body>
+        <div id="app">
+            <div id="appInner">
+                <canvas id="application-canvas"></canvas>
+            </div>
+        </div>
+        <script type="importmap">
+            {
+                "imports": {
+                    "playcanvas": "../iframe/playcanvas.mjs",
+                    "playcanvas/scripts/": "./scripts/",
+                    "@playcanvas/inspector": "../modules/inspector/index.js",
+                    "3d-tiles-renderer/playcanvas": "../modules/3d-tiles-renderer/index.playcanvas.js",
+                    "examples/assets/": "./assets/",
+                    "examples/context": "../iframe/context.mjs"
+                }
+            }
+        </script>
+        <script type="module">
+            import { ExampleLoader } from '../iframe/loader.mjs';
+            const loader = new ExampleLoader();
+
+            Object.defineProperty(window, 'ready', { get: () => loader.ready });
+
+            window.addEventListener('requestFiles', () => loader.sendRequestedFiles());
+            window.addEventListener('stats', (event) => loader.setMiniStats(!!event.detail?.state));
+            window.addEventListener('inspector', (event) => loader.setInspector(!!event.detail?.state));
+            window.addEventListener('hotReload', () => loader.hotReload());
+            window.addEventListener('reloadFiles', (event) => loader.reloadFiles(event.detail));
+            window.addEventListener('destroy', () => loader.destroy());
+            window.addEventListener('beforeunload', () => loader.exit(), false);
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loader.start({
+                    engineUrl: "../iframe/playcanvas.mjs",
+                    fileNames: ["controls.jsx","example.mjs"],
+                    config: {"CREDITS":[{"title":"Tropical Island","author":"Elin","source":"https://sketchfab.com/3d-models/tropical-island-f91862f8c38b481aa19edccac851eefb","license":"CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"},{"title":"Caustic Lighting","author":"Davis3D","source":"https://opengameart.org/content/caustic-lighting","license":"CC0 (https://creativecommons.org/publicdomain/zero/1.0/)"}],"DESCRIPTION":"카메라 프레임의 `DynamicSkyEffect`가 하루 동안 변하는 대기, 별과 달, 바람을 타고 흐르는 볼류메트릭 구름을 렌더링합니다. 같은 효과가 장면을 비추고 하늘 변화에 맞춰 태양광을 갱신합니다."},
+                });
+            });
+        </script>
+    </body>
+</html>

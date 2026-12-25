@@ -1,0 +1,687 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>Mesh | PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 엔진 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">Mesh</a></li></ul>
+<h1>클래스 Mesh</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>그래픽 기본 요소입니다. 메시는 <a href="VertexBuffer.html" class="tsd-kind-class">VertexBuffer</a>와 선택 사항인 <a href="IndexBuffer.html" class="tsd-kind-class">IndexBuffer</a>로 정의됩니다. 또한 기본 요소의 종류와 버텍스 또는 인덱스 버퍼에서 사용할 범위를 정하는 기본 요소 정의를 담고 있습니다.</p>
+<p>메시는 지오메트리만 담습니다. 그리려면 다음을 <a href="Material.html" class="tsd-kind-class">Material</a>에 지정해 <a href="MeshInstance.html" class="tsd-kind-class">MeshInstance</a>로 묶고, 그 인스턴스를 다음에 넘깁니다: <a href="RenderComponent.html" class="tsd-kind-class">RenderComponent</a> 또는 <a href="Layer.html" class="tsd-kind-class">Layer</a>. 메시 하나를 여러 인스턴스가 참조할 수 있습니다. <a href="#fromgeometry" class="tsd-kind-method">Mesh.fromGeometry</a>는 <a href="Geometry.html" class="tsd-kind-class">Geometry</a> 같은 <a href="BoxGeometry.html" class="tsd-kind-class">BoxGeometry</a>로 한 번에 메시를 만듭니다. 메시는 참조 카운트로 관리됩니다. 모든 <a href="MeshInstance.html" class="tsd-kind-class">MeshInstance</a>가 자신의 메시에 대한 참조를 가지므로, 직접 만든 메시에는 어떤 인스턴스도 그 메시를 쓰지 않게 되었을 때만 다음을 호출하세요: <a href="#destroy" class="tsd-kind-method">destroy</a>.</p>
+<h2 id="메시-api" class="tsd-anchor-link">메시 API<a href="#메시-api" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>메시를 만들거나 갱신하는 방법은 두 가지입니다.</p>
+<h3 id="간단한-메시-api" class="tsd-anchor-link">간단한 메시 API<a href="#간단한-메시-api" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p><a href="#" class="tsd-kind-class">Mesh</a> 클래스는 <a href="#setpositions" class="tsd-kind-method">setPositions</a> 및 <a href="#setuvs" class="tsd-kind-method">setUvs</a>처럼 메시에 버텍스와 인덱스 데이터를 간단히 넘기는 인터페이스를 제공하며, 다음을 만드는 복잡함을 감춥니다: <a href="VertexFormat.html" class="tsd-kind-class">VertexFormat</a>. 이 방법을 쓰는 것을 권장합니다.</p>
+<p>다음은 위치 좌표만 가진 정점 3개로 삼각형 하나를 만드는 간단한 예입니다.</p>
+<pre><code class="javascript"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">mesh</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">Mesh</span><span class="hl-2">(</span><span class="hl-4">device</span><span class="hl-2">);</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">positions</span><span class="hl-2"> = [</span><br/><span class="hl-2">    </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-0">// pos 0</span><br/><span class="hl-2">    </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-0">// pos 1</span><br/><span class="hl-2">    </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">  </span><span class="hl-0">// pos 2</span><br/><span class="hl-2">];</span><br/><span class="hl-4">mesh</span><span class="hl-2">.</span><span class="hl-5">setPositions</span><span class="hl-2">(</span><span class="hl-4">positions</span><span class="hl-2">);</span><br/><span class="hl-4">mesh</span><span class="hl-2">.</span><span class="hl-5">update</span><span class="hl-2">();</span>
+</code><button type="button">복사</button></pre>
+
+<p>다음은 정점 4개에 채널 0의 위치와 uv 좌표를 담고, 인덱스 버퍼로 삼각형 둘을 만드는 예입니다. 위치와 uv에는 Float32Array를 사용합니다.</p>
+<pre><code class="javascript"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">mesh</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">Mesh</span><span class="hl-2">(</span><span class="hl-4">device</span><span class="hl-2">);</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">positions</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">Float32Array</span><span class="hl-2">([</span><br/><span class="hl-2">    </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-0">// pos 0</span><br/><span class="hl-2">    </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-0">// pos 1</span><br/><span class="hl-2">    </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-0">// pos 2</span><br/><span class="hl-2">    </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">  </span><span class="hl-0">// pos 3</span><br/><span class="hl-2">]);</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">uvs</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">Float32Array</span><span class="hl-2">([</span><br/><span class="hl-2">    </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">  </span><span class="hl-0">// uv 3</span><br/><span class="hl-2">    </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-0">// uv 2</span><br/><span class="hl-2">    </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-0">// uv 1</span><br/><span class="hl-2">    </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-0">// uv 0</span><br/><span class="hl-2">]);</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">indices</span><span class="hl-2"> = [</span><br/><span class="hl-2">    </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">2</span><span class="hl-2">, </span><span class="hl-0">// triangle 0</span><br/><span class="hl-2">    </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-6">2</span><span class="hl-2">, </span><span class="hl-6">3</span><span class="hl-2">  </span><span class="hl-0">// triangle 1</span><br/><span class="hl-2">];</span><br/><span class="hl-4">mesh</span><span class="hl-2">.</span><span class="hl-5">setPositions</span><span class="hl-2">(</span><span class="hl-4">positions</span><span class="hl-2">);</span><br/><span class="hl-4">mesh</span><span class="hl-2">.</span><span class="hl-5">setNormals</span><span class="hl-2">(</span><span class="hl-5">calculateNormals</span><span class="hl-2">(</span><span class="hl-4">positions</span><span class="hl-2">, </span><span class="hl-4">indices</span><span class="hl-2">));</span><br/><span class="hl-4">mesh</span><span class="hl-2">.</span><span class="hl-5">setUvs</span><span class="hl-2">(</span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-4">uvs</span><span class="hl-2">);</span><br/><span class="hl-4">mesh</span><span class="hl-2">.</span><span class="hl-5">setIndices</span><span class="hl-2">(</span><span class="hl-4">indices</span><span class="hl-2">);</span><br/><span class="hl-4">mesh</span><span class="hl-2">.</span><span class="hl-5">update</span><span class="hl-2">();</span>
+</code><button type="button">복사</button></pre>
+
+<p>이 예는 위치나 노멀 같은 버텍스 어트리뷰트와 인덱스를 일반 배열([])과 형식화 배열(Float32Array 등) 어느 쪽으로도 전달할 수 있음을 보여 줍니다. 참고로 형식화 배열은 성능이 더 좋아 매 프레임 처리하거나 큰 메시에 주로 권장되지만, new 연산자로 만드는 비용이 큽니다. 정점이나 인덱스 수가 적을 때만 처리한다면 일반 배열을 써서 형식화 배열 할당에 따르는 부담을 피하세요.</p>
+<p>더 복잡한 예는 다음 링크를 참고하세요.</p>
+<ul>
+<li><a href="https://playcanvas.github.io/#graphics/mesh-decals">https://playcanvas.github.io/#graphics/mesh-decals</a></li>
+<li><a href="https://playcanvas.github.io/#graphics/mesh-deformation">https://playcanvas.github.io/#graphics/mesh-deformation</a></li>
+<li><a href="https://playcanvas.github.io/#graphics/mesh-generation">https://playcanvas.github.io/#graphics/mesh-generation</a></li>
+<li><a href="https://playcanvas.github.io/#graphics/point-cloud-simulation">https://playcanvas.github.io/#graphics/point-cloud-simulation</a></li>
+</ul>
+<h3 id="버텍스-및-인덱스-버퍼-직접-갱신" class="tsd-anchor-link">버텍스 및 인덱스 버퍼 직접 갱신<a href="#버텍스-및-인덱스-버퍼-직접-갱신" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>이 방법은 더 유연하지만 사용하기 복잡합니다. 여러 메시가 버텍스 버퍼나 인덱스 버퍼를 공유하는 등 고급 구성이 가능합니다. 다음을 참고하세요: <a href="VertexBuffer.html" class="tsd-kind-class">VertexBuffer</a>,
+<a href="IndexBuffer.html" class="tsd-kind-class">IndexBuffer</a> 및 <a href="VertexFormat.html" class="tsd-kind-class">VertexFormat</a>.</p>
+</div></section>
+<section class="tsd-panel tsd-hierarchy" data-refl="9918">
+<h4>계층 (<a href="../hierarchy.html#Mesh">계층 요약 보기</a>)</h4>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><a href="RefCountedObject.html" class="tsd-signature-type tsd-kind-class">RefCountedObject</a>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">Mesh</span></li></ul></li></ul></section><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L203">scene/mesh.js:203</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">둘러보기</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="생성자">생성자<a href="#생성자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#constructor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="속성">속성<a href="#속성" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#indexbuffer" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>index<wbr/>Buffer</span></a>
+<a href="#primitive" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>primitive</span></a>
+<a href="#skin" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>skin</span></a>
+<a href="#vertexbuffer" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>vertex<wbr/>Buffer</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="접근자">접근자<a href="#접근자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#aabb" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>aabb</span></a>
+<a href="#morph" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>morph</span></a>
+<a href="#refcount" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>ref<wbr/>Count</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="메소드">메소드<a href="#메소드" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#clear" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>clear</span></a>
+<a href="#decrefcount" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>dec<wbr/>Ref<wbr/>Count</span></a>
+<a href="#destroy" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a>
+<a href="#getcolors" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Colors</span></a>
+<a href="#getindices" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Indices</span></a>
+<a href="#getnormals" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Normals</span></a>
+<a href="#getpositions" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Positions</span></a>
+<a href="#getuvs" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Uvs</span></a>
+<a href="#getvertexstream" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Vertex<wbr/>Stream</span></a>
+<a href="#increfcount" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>inc<wbr/>Ref<wbr/>Count</span></a>
+<a href="#setcolors" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Colors</span></a>
+<a href="#setcolors32" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Colors32</span></a>
+<a href="#setindices" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Indices</span></a>
+<a href="#setnormals" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Normals</span></a>
+<a href="#setpositions" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Positions</span></a>
+<a href="#setuvs" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Uvs</span></a>
+<a href="#setvertexstream" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Vertex<wbr/>Stream</span></a>
+<a href="#update" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update</span></a>
+<a href="#fromgeometry" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>from<wbr/>Geometry</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="생성자-1">생성자<a href="#생성자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructormesh"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">Mesh</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">graphicsDevice</span><span class="tsd-signature-symbol">:</span> <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">storageIndex</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">storageVertex</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Mesh</a><a href="#constructormesh" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>새 Mesh 인스턴스를 만듭니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">graphicsDevice</span>: <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a></span>
+<div class="tsd-comment tsd-typography"><p>이 메시를 관리하는 그래픽 장치입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">options</span>: <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">storageIndex</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">storageVertex</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">}</span></span>
+<div class="tsd-comment tsd-typography"><p>선택적 인수를 전달하는 객체입니다.</p>
+</div>
+<ul class="tsd-parameters">
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">storageIndex</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>인덱스 버퍼를 컴퓨트 셰이더의 저장소 버퍼로 쓸 수 있는지 정의합니다. 기본값은 false입니다. WebGPU에서만 지원됩니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">storageVertex</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>버텍스 버퍼를 컴퓨트 셰이더의 저장소 버퍼로 쓸 수 있는지 정의합니다. 기본값은 false입니다. WebGPU에서만 지원됩니다.</p>
+</div></li></ul></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">Mesh</a></h4><aside class="tsd-sources">
+<p>오버라이드 대상: RefCountedObject.constructor</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L315">scene/mesh.js:315</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="속성-1">속성<a href="#속성-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="indexbuffer"><span>index<wbr/>Buffer</span><a href="#indexbuffer" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">indexBuffer</span><span class="tsd-signature-symbol">:</span> <a href="IndexBuffer.html" class="tsd-signature-type tsd-kind-class">IndexBuffer</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>인덱스 버퍼의 배열입니다. 인덱스가 없는 메시에서는 이 배열이 비어 있을 수 있습니다. 배열의 첫 번째 인덱스 버퍼는 <a href="MeshInstance.html" class="tsd-kind-class">MeshInstance</a> 중 <code>renderStyle</code> 프로퍼티가 <a href="../variables/RENDERSTYLE_SOLID.html" class="tsd-kind-variable">RENDERSTYLE_SOLID</a>로 설정된 인스턴스가 사용합니다. 배열의 두 번째 인덱스 버퍼는 다음 조건에서 사용합니다: <code>renderStyle</code>일 때입니다.<a href="../variables/RENDERSTYLE_WIREFRAME.html" class="tsd-kind-variable">RENDERSTYLE_WIREFRAME</a>.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L212">scene/mesh.js:212</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="primitive"><span>primitive</span><a href="#primitive" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">primitive</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">base</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">baseVertex</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">count</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">indexed</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">type</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol"> = ...</span></div>
+<div class="tsd-comment tsd-typography"><p>메시의 버텍스(및 인덱스) 데이터를 그래픽 장치가 어떻게 해석할지 정의하는 기본 요소 객체의 배열입니다.</p>
+<ul>
+<li>
+<p><code>type</code>는 렌더링할 기본 요소의 종류입니다. 다음 중 하나입니다:</p>
+<ul>
+<li><a href="../variables/PRIMITIVE_POINTS.html" class="tsd-kind-variable">PRIMITIVE_POINTS</a></li>
+<li><a href="../variables/PRIMITIVE_LINES.html" class="tsd-kind-variable">PRIMITIVE_LINES</a></li>
+<li><a href="../variables/PRIMITIVE_LINELOOP.html" class="tsd-kind-variable">PRIMITIVE_LINELOOP</a></li>
+<li><a href="../variables/PRIMITIVE_LINESTRIP.html" class="tsd-kind-variable">PRIMITIVE_LINESTRIP</a></li>
+<li><a href="../variables/PRIMITIVE_TRIANGLES.html" class="tsd-kind-variable">PRIMITIVE_TRIANGLES</a></li>
+<li><a href="../variables/PRIMITIVE_TRISTRIP.html" class="tsd-kind-variable">PRIMITIVE_TRISTRIP</a></li>
+<li><a href="../variables/PRIMITIVE_TRIFAN.html" class="tsd-kind-variable">PRIMITIVE_TRIFAN</a></li>
+</ul>
+</li>
+<li>
+<p><code>base</code>는 드로 호출에서 처음으로 처리할 인덱스 또는 버텍스의 오프셋입니다.</p>
+</li>
+<li>
+<p><code>baseVertex</code>는 버텍스 버퍼를 인덱싱하기 전에 각 인덱스 값에 더하는 수입니다. (WebGPU에서만 지원하며 WebGL2에서는 무시됩니다)</p>
+</li>
+<li>
+<p><code>count</code>는 드로 호출에서 처리할 인덱스 또는 버텍스 수입니다.</p>
+</li>
+<li>
+<p><code>indexed</code>는 기본 요소를 인덱스 방식으로 해석할지 지정하며, 그러면 현재 설정된 인덱스 버퍼를 사용합니다.</p>
+</li>
+</ul>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L243">scene/mesh.js:243</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="skin"><span>skin</span><a href="#skin" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">skin</span><span class="tsd-signature-symbol">:</span> <a href="Skin.html" class="tsd-signature-type tsd-kind-class">Skin</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></div>
+<div class="tsd-comment tsd-typography"><p>이 메시의 스킨드 메시 애니메이션을 구동하는 스킨 데이터입니다(있는 경우).</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L255">scene/mesh.js:255</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="vertexbuffer"><span>vertex<wbr/>Buffer</span><a href="#vertexbuffer" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">vertexBuffer</span><span class="tsd-signature-symbol">:</span> <a href="VertexBuffer.html" class="tsd-signature-type tsd-kind-class">VertexBuffer</a><span class="tsd-signature-symbol"> = null</span></div>
+<div class="tsd-comment tsd-typography"><p>메시의 버텍스 데이터를 담는 버텍스 버퍼입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L219">scene/mesh.js:219</a></li></ul></aside></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="접근자-1">접근자<a href="#접근자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="aabb"><span>aabb</span><a href="#aabb" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="aabbaabb"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">aabb</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="BoundingBox.html" class="tsd-signature-type tsd-kind-class">BoundingBox</a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이 메시의 오브젝트 공간 정점에 대한 축 정렬 경계 상자를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="BoundingBox.html" class="tsd-signature-type tsd-kind-class">BoundingBox</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L428">scene/mesh.js:428</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="aabbaabb-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">aabb</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">aabb</span><span class="tsd-signature-symbol">:</span> <a href="BoundingBox.html" class="tsd-signature-type tsd-kind-class">BoundingBox</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이 메시의 오브젝트 공간 정점에 대한 축 정렬 경계 상자를 설정합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">aabb</span>: <a href="BoundingBox.html" class="tsd-signature-type tsd-kind-class">BoundingBox</a></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L418">scene/mesh.js:418</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="morph"><span>morph</span><a href="#morph" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="morphmorph"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">morph</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Morph.html" class="tsd-signature-type tsd-kind-class">Morph</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이 메시의 모프 타깃 애니메이션을 구동하는 모프 데이터를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Morph.html" class="tsd-signature-type tsd-kind-class">Morph</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L409">scene/mesh.js:409</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="morphmorph-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">morph</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">morph</span><span class="tsd-signature-symbol">:</span> <a href="Morph.html" class="tsd-signature-type tsd-kind-class">Morph</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이 메시의 모프 타깃 애니메이션을 구동하는 모프 데이터를 설정합니다. 모핑을 쓰지 않으면 null로 설정합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">morph</span>: <a href="Morph.html" class="tsd-signature-type tsd-kind-class">Morph</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L389">scene/mesh.js:389</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="refcount"><span>ref<wbr/>Count</span><a href="#refcount" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="refcountrefcount"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">refCount</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>현재 참조 횟수를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: RefCountedObject.refCount</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/ref-counted-object.js#L29">core/ref-counted-object.js:29</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="메소드-1">메소드<a href="#메소드-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="clear"><span>clear</span><a href="#clear" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="clear-1"><span class="tsd-kind-call-signature">clear</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">verticesDynamic</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">indicesDynamic</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">maxVertices</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">maxIndices</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#clear-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>메시의 기존 정점과 인덱스를 지우고, 메시에 연결된 <a href="VertexFormat.html" class="tsd-kind-class">VertexFormat</a>을 초기화합니다. 이 호출 뒤에는 보통 다음과 같은 메서드를 호출합니다: <a href="#setpositions" class="tsd-kind-method">setPositions</a>, <a href="#setvertexstream" class="tsd-kind-method">setVertexStream</a> 또는 <a href="#setindices" class="tsd-kind-method">setIndices</a>를 호출하고 마지막으로 <a href="#update" class="tsd-kind-method">update</a>를 호출해 메시를 다시 만듭니다. 이때 다른 <a href="VertexFormat.html" class="tsd-kind-class">VertexFormat</a>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">verticesDynamic</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>다음 버퍼의 용도를 정합니다: <a href="VertexBuffer.html" class="tsd-kind-class">VertexBuffer</a>를 <a href="../variables/BUFFER_DYNAMIC.html" class="tsd-kind-variable">BUFFER_DYNAMIC</a> 용도로 생성합니다. 지정하지 않으면 <a href="../variables/BUFFER_STATIC.html" class="tsd-kind-variable">BUFFER_STATIC</a>를 사용합니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">indicesDynamic</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>다음 버퍼의 용도를 정합니다: <a href="IndexBuffer.html" class="tsd-kind-class">IndexBuffer</a>를 <a href="../variables/BUFFER_DYNAMIC.html" class="tsd-kind-variable">BUFFER_DYNAMIC</a> 용도로 생성합니다. 지정하지 않으면 <a href="../variables/BUFFER_STATIC.html" class="tsd-kind-variable">BUFFER_STATIC</a>를 사용합니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">maxVertices</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0</span></span>
+<div class="tsd-comment tsd-typography"><p><a href="VertexBuffer.html" class="tsd-kind-class">VertexBuffer</a>가 최소 maxVertices 크기로 할당되므로, 이후 정점을 추가해도 재할당 없이 넣을 수 있습니다. 값을 지정하지 않으면 주어진 정점에 맞는 크기로 할당됩니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">maxIndices</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = 0</span></span>
+<div class="tsd-comment tsd-typography"><p>다음 버퍼 <a href="IndexBuffer.html" class="tsd-kind-class">IndexBuffer</a>가 최소 maxIndices 크기로 할당되므로, 이후 인덱스를 추가해도 재할당 없이 넣을 수 있습니다. 값을 지정하지 않으면 주어진 인덱스에 맞는 크기로 할당됩니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L635">scene/mesh.js:635</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="decrefcount"><span>dec<wbr/>Ref<wbr/>Count</span><a href="#decrefcount" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="decrefcount-1"><span class="tsd-kind-call-signature">decRefCount</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#decrefcount-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>참조 횟수를 하나 줄입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RefCountedObject.html">RefCountedObject</a>.<a href="RefCountedObject.html#decrefcount">decRefCount</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/ref-counted-object.js#L20">core/ref-counted-object.js:20</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="destroy"><span>destroy</span><a href="#destroy" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="destroy-1"><span class="tsd-kind-call-signature">destroy</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#destroy-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>메시에 연결된 <a href="VertexBuffer.html" class="tsd-kind-class">VertexBuffer</a> 및 <a href="IndexBuffer.html" class="tsd-kind-class">IndexBuffer</a>를 파괴합니다. 보통 다음이 호출하므로 직접 호출할 필요는 없습니다: <a href="Model.html#destroy" class="tsd-kind-method">Model#destroy</a>.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L436">scene/mesh.js:436</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getcolors"><span>get<wbr/>Colors</span><a href="#getcolors" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getcolors-1"><span class="tsd-kind-call-signature">getColors</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">colors</span><span class="tsd-signature-symbol">:</span> <a href="../types/NumericArray.html" class="tsd-signature-type tsd-kind-type-alias">NumericArray</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getcolors-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>버텍스 색상 데이터를 가져옵니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">colors</span>: <a href="../types/NumericArray.html" class="tsd-signature-type tsd-kind-type-alias">NumericArray</a></span>
+<div class="tsd-comment tsd-typography"><p>버텍스 데이터로 채울 배열입니다. 형식화 배열을 넘기면 공간을 충분히 확보해야 하며, 그렇지 않으면 일부 데이터만 복사됩니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><p>채워진 정점 수를 반환합니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L858">scene/mesh.js:858</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getindices"><span>get<wbr/>Indices</span><a href="#getindices" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getindices-1"><span class="tsd-kind-call-signature">getIndices</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">indices</span><span class="tsd-signature-symbol">:</span><br/>        <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span><br/>        <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" class="tsd-signature-type external" target="_blank">Uint8Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span><br/>        <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint16Array" class="tsd-signature-type external" target="_blank">Uint16Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span><br/>        <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array" class="tsd-signature-type external" target="_blank">Uint32Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getindices-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>인덱스 데이터를 가져옵니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">indices</span>: <br/>    <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span><br/>    <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" class="tsd-signature-type external" target="_blank">Uint8Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span><br/>    <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint16Array" class="tsd-signature-type external" target="_blank">Uint16Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span><br/>    <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array" class="tsd-signature-type external" target="_blank">Uint32Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>인덱스 데이터로 채울 배열입니다. 형식화 배열을 넘기면 공간을 충분히 확보해야 하며, 그렇지 않으면 일부 데이터만 복사됩니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><p>채워진 인덱스 수를 반환합니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L870">scene/mesh.js:870</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getnormals"><span>get<wbr/>Normals</span><a href="#getnormals" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getnormals-1"><span class="tsd-kind-call-signature">getNormals</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">normals</span><span class="tsd-signature-symbol">:</span> <a href="../types/NumericArray.html" class="tsd-signature-type tsd-kind-type-alias">NumericArray</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getnormals-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>버텍스 노멀 데이터를 가져옵니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">normals</span>: <a href="../types/NumericArray.html" class="tsd-signature-type tsd-kind-type-alias">NumericArray</a></span>
+<div class="tsd-comment tsd-typography"><p>버텍스 데이터로 채울 배열입니다. 형식화 배열을 넘기면 공간을 충분히 확보해야 하며, 그렇지 않으면 일부 데이터만 복사됩니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><p>채워진 정점 수를 반환합니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L833">scene/mesh.js:833</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getpositions"><span>get<wbr/>Positions</span><a href="#getpositions" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getpositions-1"><span class="tsd-kind-call-signature">getPositions</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">positions</span><span class="tsd-signature-symbol">:</span> <a href="../types/NumericArray.html" class="tsd-signature-type tsd-kind-type-alias">NumericArray</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getpositions-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>버텍스 위치 데이터를 가져옵니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">positions</span>: <a href="../types/NumericArray.html" class="tsd-signature-type tsd-kind-type-alias">NumericArray</a></span>
+<div class="tsd-comment tsd-typography"><p>버텍스 데이터로 채울 배열입니다. 형식화 배열을 넘기면 공간을 충분히 확보해야 하며, 그렇지 않으면 일부 데이터만 복사됩니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><p>채워진 정점 수를 반환합니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L821">scene/mesh.js:821</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getuvs"><span>get<wbr/>Uvs</span><a href="#getuvs" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getuvs-1"><span class="tsd-kind-call-signature">getUvs</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">channel</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">uvs</span><span class="tsd-signature-symbol">:</span> <a href="../types/NumericArray.html" class="tsd-signature-type tsd-kind-type-alias">NumericArray</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getuvs-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>버텍스 uv 데이터를 가져옵니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">channel</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>uv 채널입니다. [0..7] 범위입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">uvs</span>: <a href="../types/NumericArray.html" class="tsd-signature-type tsd-kind-type-alias">NumericArray</a></span>
+<div class="tsd-comment tsd-typography"><p>버텍스 데이터로 채울 배열입니다. 형식화 배열을 넘기면 공간을 충분히 확보해야 하며, 그렇지 않으면 일부 데이터만 복사됩니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><p>채워진 정점 수를 반환합니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L846">scene/mesh.js:846</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getvertexstream"><span>get<wbr/>Vertex<wbr/>Stream</span><a href="#getvertexstream" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getvertexstream-1"><span class="tsd-kind-call-signature">getVertexStream</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">semantic</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">data</span><span class="tsd-signature-symbol">:</span> <a href="../types/NumericArray.html" class="tsd-signature-type tsd-kind-type-alias">NumericArray</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><a href="#getvertexstream-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>시맨틱에 해당하는 버텍스 데이터를 가져옵니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">semantic</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>가져올 버텍스 요소의 시맨틱입니다. 지원하는 시맨틱은 다음의 SEMANTIC_*을 참고하세요: <a href="VertexFormat.html" class="tsd-kind-class">VertexFormat</a>.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">data</span>: <a href="../types/NumericArray.html" class="tsd-signature-type tsd-kind-type-alias">NumericArray</a></span>
+<div class="tsd-comment tsd-typography"><p>버텍스 데이터로 채울 배열입니다. 형식화 배열을 넘기면 공간을 충분히 확보해야 하며, 그렇지 않으면 일부 데이터만 복사됩니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><p>채워진 정점 수를 반환합니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L691">scene/mesh.js:691</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="increfcount"><span>inc<wbr/>Ref<wbr/>Count</span><a href="#increfcount" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="increfcount-1"><span class="tsd-kind-call-signature">incRefCount</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#increfcount-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>참조 횟수를 하나 늘립니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RefCountedObject.html">RefCountedObject</a>.<a href="RefCountedObject.html#increfcount">incRefCount</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/ref-counted-object.js#L13">core/ref-counted-object.js:13</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="setcolors"><span>set<wbr/>Colors</span><a href="#setcolors" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="setcolors-1"><span class="tsd-kind-call-signature">setColors</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">colors</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ArrayLike</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">componentCount</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">numVertices</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setcolors-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>정점 색상 배열을 설정합니다. 색상은 다음 형식으로 저장됩니다: <a href="../variables/TYPE_FLOAT32.html" class="tsd-kind-variable">TYPE_FLOAT32</a> 형식으로 저장되며, HDR 색상에 유용합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">colors</span>: <span class="tsd-signature-type">ArrayLike</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>색상을 담은 버텍스 데이터입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">componentCount</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = GeometryData.DEFAULT_COMPONENTS_COLORS</span></span>
+<div class="tsd-comment tsd-typography"><p>색상 요소 하나를 이루는 값의 수입니다. 지정하지 않으면 r, g, b, a에 해당하는 4입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">numVertices</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>데이터 배열에서 사용할 정점 수입니다. 지정하지 않으면 데이터 배열 전체를 사용합니다. 데이터 배열의 일부만 사용할 때 지정합니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L779">scene/mesh.js:779</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="setcolors32"><span>set<wbr/>Colors32</span><a href="#setcolors32" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="setcolors32-1"><span class="tsd-kind-call-signature">setColors32</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">colors</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ArrayLike</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">numVertices</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setcolors32-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>정점 색상 배열을 설정합니다. 색상은 다음 형식으로 저장됩니다: <a href="../variables/TYPE_UINT8.html" class="tsd-kind-variable">TYPE_UINT8</a> 형식으로 저장되며, LDR 색상에 유용합니다. 배열의 값은 [0..255] 범위여야 하며, 셰이더에서 [0..1] 범위로 매핑됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">colors</span>: <span class="tsd-signature-type">ArrayLike</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>색상을 담은 버텍스 데이터입니다. 배열은 정점마다 r, g, b, a에 해당하는 성분 4개를 담아야 합니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">numVertices</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>데이터 배열에서 사용할 정점 수입니다. 지정하지 않으면 데이터 배열 전체를 사용합니다. 데이터 배열의 일부만 사용할 때 지정합니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L793">scene/mesh.js:793</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="setindices"><span>set<wbr/>Indices</span><a href="#setindices" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="setindices-1"><span class="tsd-kind-call-signature">setIndices</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">indices</span><span class="tsd-signature-symbol">:</span><br/>        <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span><br/>        <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" class="tsd-signature-type external" target="_blank">Uint8Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span><br/>        <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint16Array" class="tsd-signature-type external" target="_blank">Uint16Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span><br/>        <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array" class="tsd-signature-type external" target="_blank">Uint32Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">numIndices</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setindices-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>인덱스 배열을 설정합니다. 인덱스는 기본적으로 16비트 형식으로 저장되며, 정점이 65535개를 넘으면 32비트 형식을 사용합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">indices</span>: <br/>    <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span><br/>    <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array" class="tsd-signature-type external" target="_blank">Uint8Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span><br/>    <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint16Array" class="tsd-signature-type external" target="_blank">Uint16Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span><br/>    <span class="tsd-signature-symbol">|</span> <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint32Array" class="tsd-signature-type external" target="_blank">Uint32Array</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">ArrayBufferLike</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>기본 요소(선, 삼각형 등)를 정의하는 인덱스의 배열입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">numIndices</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>데이터 배열에서 사용할 인덱스 수입니다. 지정하지 않으면 데이터 배열 전체를 사용합니다. 데이터 배열의 일부만 사용할 때 지정합니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L806">scene/mesh.js:806</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="setnormals"><span>set<wbr/>Normals</span><a href="#setnormals" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="setnormals-1"><span class="tsd-kind-call-signature">setNormals</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">normals</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ArrayLike</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">componentCount</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">numVertices</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setnormals-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>정점 노멀 배열을 설정합니다. 노멀은 다음 형식으로 저장됩니다: <a href="../variables/TYPE_FLOAT32.html" class="tsd-kind-variable">TYPE_FLOAT32</a> 형식으로 저장됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">normals</span>: <span class="tsd-signature-type">ArrayLike</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>노멀을 담은 버텍스 데이터입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">componentCount</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = GeometryData.DEFAULT_COMPONENTS_NORMAL</span></span>
+<div class="tsd-comment tsd-typography"><p>노멀 요소 하나를 이루는 값의 수입니다. 지정하지 않으면 x, y, z 방향에 해당하는 3입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">numVertices</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>데이터 배열에서 사용할 정점 수입니다. 지정하지 않으면 데이터 배열 전체를 사용합니다. 데이터 배열의 일부만 사용할 때 지정합니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L751">scene/mesh.js:751</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="setpositions"><span>set<wbr/>Positions</span><a href="#setpositions" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="setpositions-1"><span class="tsd-kind-call-signature">setPositions</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">positions</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ArrayLike</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">componentCount</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">numVertices</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setpositions-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>정점 위치 배열을 설정합니다. 정점은 다음 형식으로 저장됩니다: <a href="../variables/TYPE_FLOAT32.html" class="tsd-kind-variable">TYPE_FLOAT32</a> 형식으로 저장됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">positions</span>: <span class="tsd-signature-type">ArrayLike</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>위치를 담은 버텍스 데이터입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">componentCount</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = GeometryData.DEFAULT_COMPONENTS_POSITION</span></span>
+<div class="tsd-comment tsd-typography"><p>위치 요소 하나를 이루는 값의 수입니다. 지정하지 않으면 x, y, z 좌표에 해당하는 3입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">numVertices</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>데이터 배열에서 사용할 정점 수입니다. 지정하지 않으면 데이터 배열 전체를 사용합니다. 데이터 배열의 일부만 사용할 때 지정합니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L738">scene/mesh.js:738</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="setuvs"><span>set<wbr/>Uvs</span><a href="#setuvs" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="setuvs-1"><span class="tsd-kind-call-signature">setUvs</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">channel</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">uvs</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ArrayLike</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">componentCount</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">numVertices</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setuvs-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>정점 uv 배열을 설정합니다. uv는 다음 형식으로 저장됩니다: <a href="../variables/TYPE_FLOAT32.html" class="tsd-kind-variable">TYPE_FLOAT32</a> 형식으로 저장됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">channel</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>uv 채널입니다. [0..7] 범위입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">uvs</span>: <span class="tsd-signature-type">ArrayLike</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>uv 좌표를 담은 버텍스 데이터입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">componentCount</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = GeometryData.DEFAULT_COMPONENTS_UV</span></span>
+<div class="tsd-comment tsd-typography"><p>uv 요소 하나를 이루는 값의 수입니다. 지정하지 않으면 u, v 좌표에 해당하는 2입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">numVertices</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>데이터 배열에서 사용할 정점 수입니다. 지정하지 않으면 데이터 배열 전체를 사용합니다. 데이터 배열의 일부만 사용할 때 지정합니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L765">scene/mesh.js:765</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="setvertexstream"><span>set<wbr/>Vertex<wbr/>Stream</span><a href="#setvertexstream" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="setvertexstream-1"><span class="tsd-kind-call-signature">setVertexStream</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">semantic</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">data</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">ArrayLike</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">componentCount</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">numVertices</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">dataType</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">dataTypeNormalize</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">asInt</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setvertexstream-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>지원하는 모든 시맨틱의 버텍스 데이터를 설정합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">semantic</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>버텍스 요소의 의미입니다. 지원하는 시맨틱은 다음의 SEMANTIC_*을 참고하세요: <a href="VertexFormat.html" class="tsd-kind-class">VertexFormat</a>.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">data</span>: <span class="tsd-signature-type">ArrayLike</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>지정한 시맨틱의 버텍스 데이터입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">componentCount</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>버텍스 요소 하나를 이루는 값의 수입니다. 예를 들어 정점마다 3개의 수로 표현하는 3D 위치를 설정할 때는 3을 지정합니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">numVertices</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>데이터 배열에서 사용할 정점 수입니다. 지정하지 않으면 데이터 배열 전체를 사용합니다. 데이터 배열의 일부만 사용할 때 지정합니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">dataType</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = TYPE_FLOAT32</span></span>
+<div class="tsd-comment tsd-typography"><p>데이터를 다음 버퍼에 저장할 때의 형식입니다: <a href="VertexBuffer.html" class="tsd-kind-class">VertexBuffer</a>. 형식 이름은 <a href="VertexFormat.html" class="tsd-kind-class">VertexFormat</a>의 TYPE_*을 참고하세요. 지정하지 않으면 <a href="../variables/TYPE_FLOAT32.html" class="tsd-kind-variable">TYPE_FLOAT32</a>를 사용합니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">dataTypeNormalize</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = false</span></span>
+<div class="tsd-comment tsd-typography"><p>true이면 셰이더에 전달할 때 버텍스 어트리뷰트 데이터를 0~255 범위에서 0~1 범위로 매핑합니다. false이면 데이터를 그대로 둡니다. 이 프로퍼티를 지정하지 않으면 false로 간주합니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">asInt</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = false</span></span>
+<div class="tsd-comment tsd-typography"><p>true이면 셰이더 코드에서 버텍스 어트리뷰트 데이터를 정수로 접근할 수 있습니다. 기본값은 false이며, 이때는 부동 소수점 수로 접근합니다. INT 및 UINT 데이터 타입에서만 사용할 수 있습니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L666">scene/mesh.js:666</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="update"><span>update</span><a href="#update" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="update-1"><span class="tsd-kind-call-signature">update</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">primitiveType</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">updateBoundingBox</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#update-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>버텍스 스트림과 인덱스의 변경 사항을 메시에 적용합니다. 주어진 모든 버텍스와 인덱스에 맞도록 다음을 할당하거나 다시 할당하고 데이터를 채웁니다: <a href="#vertexbuffer" class="tsd-kind-property">vertexBuffer</a> 또는 <a href="#indexbuffer" class="tsd-kind-property">indexBuffer</a>.</p>
+<p>다음은 <a href="MeshInstance.html" class="tsd-kind-class">MeshInstance</a>가 메시를 지정받는 시점의 버텍스 스트림에 맞춰 셰이더를 설정합니다. 이미 메시 인스턴스에 지정된 메시의 버텍스 스트림(텍스처 좌표, 색상, 탠전트 등)을 갱신에서 추가하거나 제거했다면, 메시를 다시 지정하세요(<code>meshInstance.mesh = mesh</code>) 그러면 셰이더가 새 스트림을 사용합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">primitiveType</span>: <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = PRIMITIVE_TRIANGLES</span></span>
+<div class="tsd-comment tsd-typography"><p>렌더링할 기본 요소의 종류입니다. 다음 중 하나입니다:</p>
+<ul>
+<li><a href="../variables/PRIMITIVE_POINTS.html" class="tsd-kind-variable">PRIMITIVE_POINTS</a></li>
+<li><a href="../variables/PRIMITIVE_LINES.html" class="tsd-kind-variable">PRIMITIVE_LINES</a></li>
+<li><a href="../variables/PRIMITIVE_LINELOOP.html" class="tsd-kind-variable">PRIMITIVE_LINELOOP</a></li>
+<li><a href="../variables/PRIMITIVE_LINESTRIP.html" class="tsd-kind-variable">PRIMITIVE_LINESTRIP</a></li>
+<li><a href="../variables/PRIMITIVE_TRIANGLES.html" class="tsd-kind-variable">PRIMITIVE_TRIANGLES</a></li>
+<li><a href="../variables/PRIMITIVE_TRISTRIP.html" class="tsd-kind-variable">PRIMITIVE_TRISTRIP</a></li>
+<li><a href="../variables/PRIMITIVE_TRIFAN.html" class="tsd-kind-variable">PRIMITIVE_TRIFAN</a></li>
+</ul>
+<p>기본값은 <a href="../variables/PRIMITIVE_TRIANGLES.html" class="tsd-kind-variable">PRIMITIVE_TRIANGLES</a>.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">updateBoundingBox</span>: <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = true</span></span>
+<div class="tsd-comment tsd-typography"><p>경계 상자를 갱신하려면 true로 설정합니다. 경계 상자는 지난 update 호출 이후 위치가 설정되었고 <code>componentCount</code>의 위치 값이 3일 때만 갱신되며, 그렇지 않으면 갱신되지 않습니다. 다음을 참고하세요: <a href="#setpositions" class="tsd-kind-method">setPositions</a>. 지정하지 않으면 true입니다. 경계 상자 갱신을 피하려면 false로 설정하고 대신 aabb 프로퍼티로 지정하세요.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L927">scene/mesh.js:927</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="fromgeometry"><code class="tsd-tag">Static</code><span>from<wbr/>Geometry</span><a href="#fromgeometry" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="fromgeometry-1"><span class="tsd-kind-call-signature">fromGeometry</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">graphicsDevice</span><span class="tsd-signature-symbol">:</span> <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">geometry</span><span class="tsd-signature-symbol">:</span> <a href="Geometry.html" class="tsd-signature-type tsd-kind-class">Geometry</a><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">storageIndex</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">storageVertex</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">Mesh</a><a href="#fromgeometry-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>다음 객체로 새 메시 인스턴스를 만듭니다: <a href="Geometry.html" class="tsd-kind-class">Geometry</a>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">graphicsDevice</span>: <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a></span>
+<div class="tsd-comment tsd-typography"><p>이 메시를 관리하는 그래픽 장치입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">geometry</span>: <a href="Geometry.html" class="tsd-signature-type tsd-kind-class">Geometry</a></span>
+<div class="tsd-comment tsd-typography"><p>메시를 만들 지오메트리 객체입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">options</span>: <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-property">storageIndex</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span> <span class="tsd-kind-property">storageVertex</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol"> = {}</span></span>
+<div class="tsd-comment tsd-typography"><p>다음과 같은 선택 입력을 지정하는 객체입니다:</p>
+</div>
+<ul class="tsd-parameters">
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">storageIndex</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>메시의 인덱스 버퍼를 컴퓨트 셰이더의 저장소 버퍼로 쓸 수 있는지 정의합니다. 기본값은 false입니다. WebGPU에서만 지원됩니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">storageVertex</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">boolean</span></h5>
+<div class="tsd-comment tsd-typography"><p>메시의 버텍스 버퍼를 컴퓨트 셰이더의 저장소 버퍼로 쓸 수 있는지 정의합니다. 기본값은 false입니다. WebGPU에서만 지원됩니다.</p>
+</div></li></ul></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">Mesh</a></h4><p>새 메시입니다.</p>
+<aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/mesh.js#L337">scene/mesh.js:337</a></li></ul></aside></div></li></ul></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>목차</h3></summary>
+<div class="tsd-accordion-details"><a href="#메시-api"><span>메시 <wbr/>API</span></a>
+<ul>
+<li><a href="#간단한-메시-api"><span>간단한 메시 <wbr/>API</span></a></li>
+<li><a href="#버텍스-및-인덱스-버퍼-직접-갱신"><span>버텍스 및 인덱스 버퍼 직접 갱신</span></a></li></ul>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>생성자</summary>
+<div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>속성</summary>
+<div><a href="#indexbuffer"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>index<wbr/>Buffer</span></a><a href="#primitive"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>primitive</span></a><a href="#skin"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>skin</span></a><a href="#vertexbuffer"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>vertex<wbr/>Buffer</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>접근자</summary>
+<div><a href="#aabb"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>aabb</span></a><a href="#morph"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>morph</span></a><a href="#refcount" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>ref<wbr/>Count</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>메소드</summary>
+<div><a href="#clear"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>clear</span></a><a href="#decrefcount" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>dec<wbr/>Ref<wbr/>Count</span></a><a href="#destroy"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a><a href="#getcolors"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Colors</span></a><a href="#getindices"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Indices</span></a><a href="#getnormals"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Normals</span></a><a href="#getpositions"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Positions</span></a><a href="#getuvs"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Uvs</span></a><a href="#getvertexstream"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Vertex<wbr/>Stream</span></a><a href="#increfcount" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>inc<wbr/>Ref<wbr/>Count</span></a><a href="#setcolors"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Colors</span></a><a href="#setcolors32"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Colors32</span></a><a href="#setindices"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Indices</span></a><a href="#setnormals"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Normals</span></a><a href="#setpositions"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Positions</span></a><a href="#setuvs"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Uvs</span></a><a href="#setvertexstream"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Vertex<wbr/>Stream</span></a><a href="#update"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>update</span></a><a href="#fromgeometry"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>from<wbr/>Geometry</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

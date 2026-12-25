@@ -1,0 +1,457 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>XrView | PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 엔진 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">XrView</a></li></ul>
+<h1>클래스 XrView</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>XR 뷰입니다. 단안 환경(예: 휴대폰)에서는 화면, 양안 환경(예: 머리에 착용하는 디스플레이)에서는 각각의 눈에 해당합니다. 기반 AR 시스템의 기능에 따라 뷰의 색상 및 깊이 정보에 접근할 수 있습니다.</p>
+</div></section>
+<section class="tsd-panel tsd-hierarchy" data-refl="29978">
+<h4>계층 (<a href="../hierarchy.html#XrView">계층 요약 보기</a>)</h4>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><a href="RenderView.html" class="tsd-signature-type tsd-kind-class">RenderView</a>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">XrView</span></li></ul></li></ul></section><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-view.js#L18">framework/xr/xr-view.js:18</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">둘러보기</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="접근자">접근자<a href="#접근자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#depthfar" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Far</span></a>
+<a href="#depthnear" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Near</span></a>
+<a href="#depthprojectionmatrix" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Projection<wbr/>Matrix</span></a>
+<a href="#depthuvmatrix" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Uv<wbr/>Matrix</span></a>
+<a href="#depthvaluetometers" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Value<wbr/>To<wbr/>Meters</span></a>
+<a href="#depthworldtransform" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>World<wbr/>Transform</span></a>
+<a href="#eye" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>eye</span></a>
+<a href="#texturecolor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>texture<wbr/>Color</span></a>
+<a href="#texturedepth" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>texture<wbr/>Depth</span></a>
+<a href="#viewport" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>viewport</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="메소드">메소드<a href="#메소드" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#fire" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>fire</span></a>
+<a href="#getdepth" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Depth</span></a>
+<a href="#hasevent" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Event</span></a>
+<a href="#off" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>off</span></a>
+<a href="#on" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on</span></a>
+<a href="#once" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>once</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="events">Events<a href="#events" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#event_depthresize" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>DEPTHRESIZE</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="접근자-1">접근자<a href="#접근자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="depthfar"><span>depth<wbr/>Far</span><a href="#depthfar" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="depthfardepthfar"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">depthFar</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>깊이값을 깊이 버퍼에 저장하는 방식일 때 깊이 뷰에서 원거리 평면까지의 거리(미터)입니다. 참고: <a href="#depthnear" class="tsd-kind-accessor">depthNear</a>. Quest처럼 원거리 평면이 없으면 Infinity입니다. 깊이값이 선형이거나 아직 깊이 정보가 없으면 null입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-view.js#L318">framework/xr/xr-view.js:318</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="depthnear"><span>depth<wbr/>Near</span><a href="#depthnear" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="depthneardepthnear"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">depthNear</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>깊이 뷰에서 근거리 평면까지의 거리(미터)입니다. 깊이 뷰는 다음 속성을 참고하세요: <a href="#depthprojectionmatrix" class="tsd-kind-accessor">depthProjectionMatrix</a>. 이 값은 깊이값을 깊이 버퍼에 저장할 때, 즉 선형 깊이 대신 근거리 및 원거리 평면을 기준으로 저장할 때 적용됩니다. Quest Browser가 이 방식으로 깊이를 제공합니다. 깊이값 <code>d</code>를 가져오는 텍스처: <a href="#texturedepth" class="tsd-kind-accessor">textureDepth</a>. 값의 범위는 0~1이며 해당 지점은 깊이 뷰 방향을 따라 다음 거리(미터)에 있습니다: <code>depthNear * depthFar / (depthFar - d * (depthFar - depthNear))</code>. 원거리 평면이 무한대일 때의 거리(미터): <code>depthNear / (1 - d)</code>. 이때 다음 속성의 값이 무한대입니다: <a href="#depthfar" class="tsd-kind-accessor">depthFar</a>.</p>
+<p>WebXR Depth Sensing 사양과 같이 깊이값이 선형이면 null입니다. 이때 깊이값에 다음 계수를 곱하면 깊이(미터)를 얻을 수 있습니다: <a href="#depthvaluetometers" class="tsd-kind-accessor">depthValueToMeters</a>. 아직 깊이 정보가 없을 때도 null입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제">예제<a href="#예제" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">// the depth in meters of a value read from the depth texture</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">near</span><span class="hl-2"> = </span><span class="hl-4">view</span><span class="hl-2">.</span><span class="hl-4">depthNear</span><span class="hl-2">;</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">far</span><span class="hl-2"> = </span><span class="hl-4">view</span><span class="hl-2">.</span><span class="hl-4">depthFar</span><span class="hl-2">;</span><br/><span class="hl-1">let</span><span class="hl-2"> </span><span class="hl-4">meters</span><span class="hl-2">;</span><br/><span class="hl-8">if</span><span class="hl-2"> (</span><span class="hl-4">near</span><span class="hl-2"> === </span><span class="hl-1">null</span><span class="hl-2">) {</span><br/><span class="hl-2">    </span><span class="hl-4">meters</span><span class="hl-2"> = </span><span class="hl-4">value</span><span class="hl-2"> * </span><span class="hl-4">view</span><span class="hl-2">.</span><span class="hl-4">depthValueToMeters</span><span class="hl-2">;</span><br/><span class="hl-2">} </span><span class="hl-8">else</span><span class="hl-2"> </span><span class="hl-8">if</span><span class="hl-2"> (</span><span class="hl-4">far</span><span class="hl-2"> === </span><span class="hl-1">Infinity</span><span class="hl-2">) {</span><br/><span class="hl-2">    </span><span class="hl-4">meters</span><span class="hl-2"> = </span><span class="hl-4">near</span><span class="hl-2"> / (</span><span class="hl-6">1</span><span class="hl-2"> - </span><span class="hl-4">value</span><span class="hl-2">);</span><br/><span class="hl-2">} </span><span class="hl-8">else</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">meters</span><span class="hl-2"> = </span><span class="hl-4">near</span><span class="hl-2"> * </span><span class="hl-4">far</span><span class="hl-2"> / (</span><span class="hl-4">far</span><span class="hl-2"> - </span><span class="hl-4">value</span><span class="hl-2"> * (</span><span class="hl-4">far</span><span class="hl-2"> - </span><span class="hl-4">near</span><span class="hl-2">));</span><br/><span class="hl-2">}</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-view.js#L307">framework/xr/xr-view.js:307</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="depthprojectionmatrix"><span>depth<wbr/>Projection<wbr/>Matrix</span><a href="#depthprojectionmatrix" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="depthprojectionmatrixdepthprojectionmatrix"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">depthProjectionMatrix</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Mat4.html" class="tsd-signature-type tsd-kind-class">Mat4</a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>깊이를 감지한 뷰(깊이 뷰)의 투영 행렬입니다. 깊이 센서의 방향이 현재 뷰와 다르면 깊이 정보에 별도의 뷰가 포함될 수 있습니다. 방향이 같으면 깊이 뷰는 현재 뷰이고, 이 값도 현재 뷰의 투영 행렬입니다. 깊이 정보가 아직 없거나 세션에서 깊이 감지를 사용하지 않을 때도 깊이 뷰는 현재 뷰입니다. 중간 프레임에서 깊이 정보가 없으면 마지막으로 깊이를 감지한 뷰를 유지합니다.</p>
+<p>결합할 월드 변환: <a href="#depthworldtransform" class="tsd-kind-accessor">depthWorldTransform</a>. 이 두 행렬을 사용해 월드 공간에 배치할 깊이 정보의 텍스처: <a href="#texturedepth" class="tsd-kind-accessor">textureDepth</a>. 월드 공간의 한 점이 텍스처에서 어디에 있는지도 찾을 수 있습니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Mat4.html" class="tsd-signature-type tsd-kind-class">Mat4</a></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-1">예제<a href="#예제-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">// a shader that places depth in the world</span><br/><span class="hl-4">material</span><span class="hl-2">.</span><span class="hl-5">setParameter</span><span class="hl-2">(</span><span class="hl-7">&#39;matrix_depthProjection&#39;</span><span class="hl-2">, </span><span class="hl-4">view</span><span class="hl-2">.</span><span class="hl-4">depthProjectionMatrix</span><span class="hl-2">.</span><span class="hl-4">data</span><span class="hl-2">);</span><br/><span class="hl-4">material</span><span class="hl-2">.</span><span class="hl-5">setParameter</span><span class="hl-2">(</span><span class="hl-7">&#39;matrix_depthWorld&#39;</span><span class="hl-2">, </span><span class="hl-4">view</span><span class="hl-2">.</span><span class="hl-4">depthWorldTransform</span><span class="hl-2">.</span><span class="hl-4">data</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-view.js#L339">framework/xr/xr-view.js:339</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="depthuvmatrix"><span>depth<wbr/>Uv<wbr/>Matrix</span><a href="#depthuvmatrix" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="depthuvmatrixdepthuvmatrix"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">depthUvMatrix</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Mat4.html" class="tsd-signature-type tsd-kind-class">Mat4</a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>셰이더에서 깊이 텍스처의 UV를 정규화한 UV로 바꾸는 4×4 행렬입니다. 깊이 텍스처 크기가 바뀌면 갱신합니다. 참고: <a href="#event_depthresize" class="tsd-kind-property">EVENT_DEPTHRESIZE</a>.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Mat4.html" class="tsd-signature-type tsd-kind-class">Mat4</a></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-2">예제<a href="#예제-2" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">material</span><span class="hl-2">.</span><span class="hl-5">setParameter</span><span class="hl-2">(</span><span class="hl-7">&#39;matrix_depth_uv&#39;</span><span class="hl-2">, </span><span class="hl-4">view</span><span class="hl-2">.</span><span class="hl-4">depthUvMatrix</span><span class="hl-2">.</span><span class="hl-4">data</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-view.js#L265">framework/xr/xr-view.js:265</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="depthvaluetometers"><span>depth<wbr/>Value<wbr/>To<wbr/>Meters</span><a href="#depthvaluetometers" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="depthvaluetometersdepthvaluetometers"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">depthValueToMeters</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>깊이값이 선형이라면 이 계수에 원시 깊이값을 곱해 깊이(미터)를 얻습니다. 선형일 때 다음 속성의 값은 <a href="#depthnear" class="tsd-kind-accessor">depthNear</a>에서 null입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-3">예제<a href="#예제-3" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">material</span><span class="hl-2">.</span><span class="hl-5">setParameter</span><span class="hl-2">(</span><span class="hl-7">&#39;depth_to_meters&#39;</span><span class="hl-2">, </span><span class="hl-4">view</span><span class="hl-2">.</span><span class="hl-4">depthValueToMeters</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-view.js#L277">framework/xr/xr-view.js:277</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="depthworldtransform"><span>depth<wbr/>World<wbr/>Transform</span><a href="#depthworldtransform" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="depthworldtransformdepthworldtransform"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">depthWorldTransform</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Mat4.html" class="tsd-signature-type tsd-kind-class">Mat4</a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>깊이 뷰의 월드 변환입니다. 참고: <a href="#depthprojectionmatrix" class="tsd-kind-accessor">depthProjectionMatrix</a>. 일반 뷰와 마찬가지로 XR 카메라의 상위 엔티티 변환을 포함합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Mat4.html" class="tsd-signature-type tsd-kind-class">Mat4</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-view.js#L349">framework/xr/xr-view.js:349</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="eye"><span>eye</span><a href="#eye" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="eyeeye"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">eye</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이 뷰에 해당하는 눈입니다. 값은 다음 중 하나입니다.</p>
+<ul>
+<li><a href="../variables/XREYE_NONE.html" class="tsd-kind-variable">XREYE_NONE</a>: 눈을 구분하지 않습니다. 휴대폰 화면 등 단안 화면에 해당하는 뷰입니다.</li>
+<li><a href="../variables/XREYE_LEFT.html" class="tsd-kind-variable">XREYE_LEFT</a>: 왼쪽 눈에 해당하는 뷰입니다.</li>
+<li><a href="../variables/XREYE_RIGHT.html" class="tsd-kind-variable">XREYE_RIGHT</a>: 오른쪽 눈에 해당하는 뷰입니다.</li>
+</ul>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-view.js#L369">framework/xr/xr-view.js:369</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="texturecolor"><span>texture<wbr/>Color</span><a href="#texturecolor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="texturecolortexturecolor"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">textureColor</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이 뷰에서 카메라 색상에 해당하는 텍스처입니다. 카메라 색상을 사용할 수 없거나 지원하지 않으면 null입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-view.js#L207">framework/xr/xr-view.js:207</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="texturedepth"><span>texture<wbr/>Depth</span><a href="#texturedepth" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="texturedepthtexturedepth"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">textureDepth</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>기반 AR 시스템이 재구성한 깊이 정보를 압축해 저장하는 텍스처입니다. 실제 환경 지오메트리 재구성, 가상 객체 배치, 실제 환경 지오메트리로 가상 객체 가리기 등에 사용할 수 있습니다. 텍스처 형식은 다음 중 하나입니다: <code>PIXELFORMAT_LA8</code>, <a href="../variables/PIXELFORMAT_DEPTH.html" class="tsd-kind-variable">PIXELFORMAT_DEPTH</a> 또는 <a href="../variables/PIXELFORMAT_R32F.html" class="tsd-kind-variable">PIXELFORMAT_R32F</a>. 형식은 다음 속성에 따라 달라집니다: <a href="XrViews.html#depthpixelformat" class="tsd-kind-accessor">XrViews#depthPixelFormat</a>. 기반 AR 시스템에 맞춰 UV를 변환합니다. UV를 정규화하는 행렬: <a href="#depthuvmatrix" class="tsd-kind-accessor">depthUvMatrix</a>. 카메라 깊이를 지원하지 않으면 null입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-4">예제<a href="#예제-4" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">// GPU path, attaching texture to material</span><br/><span class="hl-4">material</span><span class="hl-2">.</span><span class="hl-5">setParameter</span><span class="hl-2">(</span><span class="hl-7">&#39;texture_depthSensingMap&#39;</span><span class="hl-2">, </span><span class="hl-4">view</span><span class="hl-2">.</span><span class="hl-4">textureDepth</span><span class="hl-2">);</span><br/><span class="hl-4">material</span><span class="hl-2">.</span><span class="hl-5">setParameter</span><span class="hl-2">(</span><span class="hl-7">&#39;matrix_depth_uv&#39;</span><span class="hl-2">, </span><span class="hl-4">view</span><span class="hl-2">.</span><span class="hl-4">depthUvMatrix</span><span class="hl-2">.</span><span class="hl-4">data</span><span class="hl-2">);</span><br/><span class="hl-4">material</span><span class="hl-2">.</span><span class="hl-5">setParameter</span><span class="hl-2">(</span><span class="hl-7">&#39;depth_to_meters&#39;</span><span class="hl-2">, </span><span class="hl-4">view</span><span class="hl-2">.</span><span class="hl-4">depthValueToMeters</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-5">예제<a href="#예제-5" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">// GLSL shader to unpack depth texture</span><br/><span class="hl-0">// when depth information is provided in form of LA8</span><br/><span class="hl-4">varying</span><span class="hl-2"> </span><span class="hl-4">vec2</span><span class="hl-2"> </span><span class="hl-4">vUv0</span><span class="hl-2">;</span><br/><br/><span class="hl-4">uniform</span><span class="hl-2"> </span><span class="hl-4">sampler2D</span><span class="hl-2"> </span><span class="hl-4">texture_depthSensingMap</span><span class="hl-2">;</span><br/><span class="hl-4">uniform</span><span class="hl-2"> </span><span class="hl-4">mat4</span><span class="hl-2"> </span><span class="hl-4">matrix_depth_uv</span><span class="hl-2">;</span><br/><span class="hl-4">uniform</span><span class="hl-2"> </span><span class="hl-4">float</span><span class="hl-2"> </span><span class="hl-4">depth_to_meters</span><span class="hl-2">;</span><br/><br/><span class="hl-1">void</span><span class="hl-2"> </span><span class="hl-5">main</span><span class="hl-2">(</span><span class="hl-1">void</span><span class="hl-2">) {</span><br/><span class="hl-2">    </span><span class="hl-0">// transform UVs using depth matrix</span><br/><span class="hl-2">    </span><span class="hl-4">vec2</span><span class="hl-2"> </span><span class="hl-4">texCoord</span><span class="hl-2"> = (</span><span class="hl-4">matrix_depth_uv</span><span class="hl-2"> * </span><span class="hl-5">vec4</span><span class="hl-2">(</span><span class="hl-4">vUv0</span><span class="hl-2">.</span><span class="hl-4">xy</span><span class="hl-2">, </span><span class="hl-6">0.0</span><span class="hl-2">, </span><span class="hl-6">1.0</span><span class="hl-2">)).</span><span class="hl-4">xy</span><span class="hl-2">;</span><br/><br/><span class="hl-2">    </span><span class="hl-0">// get luminance alpha components from depth texture</span><br/><span class="hl-2">    </span><span class="hl-4">vec2</span><span class="hl-2"> </span><span class="hl-4">packedDepth</span><span class="hl-2"> = </span><span class="hl-5">texture2D</span><span class="hl-2">(</span><span class="hl-4">texture_depthSensingMap</span><span class="hl-2">, </span><span class="hl-4">texCoord</span><span class="hl-2">).</span><span class="hl-4">ra</span><span class="hl-2">;</span><br/><br/><span class="hl-2">    </span><span class="hl-0">// unpack into single value in millimeters</span><br/><span class="hl-2">    </span><span class="hl-4">float</span><span class="hl-2"> </span><span class="hl-4">depth</span><span class="hl-2"> = </span><span class="hl-5">dot</span><span class="hl-2">(</span><span class="hl-4">packedDepth</span><span class="hl-2">, </span><span class="hl-5">vec2</span><span class="hl-2">(</span><span class="hl-6">255.0</span><span class="hl-2">, </span><span class="hl-6">256.0</span><span class="hl-2"> * </span><span class="hl-6">255.0</span><span class="hl-2">)) * </span><span class="hl-4">depth_to_meters</span><span class="hl-2">; </span><span class="hl-0">// m</span><br/><br/><span class="hl-2">    </span><span class="hl-0">// normalize: 0m to 8m distance</span><br/><span class="hl-2">    </span><span class="hl-4">depth</span><span class="hl-2"> = </span><span class="hl-5">min</span><span class="hl-2">(</span><span class="hl-4">depth</span><span class="hl-2"> / </span><span class="hl-6">8.0</span><span class="hl-2">, </span><span class="hl-6">1.0</span><span class="hl-2">); </span><span class="hl-0">// 0..1 = 0m..8m</span><br/><br/><span class="hl-2">    </span><span class="hl-0">// paint scene from black to white based on distance</span><br/><span class="hl-2">    </span><span class="hl-4">gl_FragColor</span><span class="hl-2"> = </span><span class="hl-5">vec4</span><span class="hl-2">(</span><span class="hl-4">depth</span><span class="hl-2">, </span><span class="hl-4">depth</span><span class="hl-2">, </span><span class="hl-4">depth</span><span class="hl-2">, </span><span class="hl-6">1.0</span><span class="hl-2">);</span><br/><span class="hl-2">}</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-view.js#L253">framework/xr/xr-view.js:253</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="viewport"><span>viewport</span><a href="#viewport" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="viewportviewport"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">viewport</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec4.html" class="tsd-signature-type tsd-kind-class">Vec4</a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>뷰포트를 나타내는 Vec4(x, y, width, height)입니다. 단안 화면에서는 전체 화면에 해당하고, 양안 뷰에서는 각 눈의 뷰가 차지하는 화면 영역에 해당합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec4.html" class="tsd-signature-type tsd-kind-class">Vec4</a></h4><aside class="tsd-sources">
+<p>상속받은 타입: RenderView.viewport</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/render-view.js#L93">scene/render-view.js:93</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="메소드-1">메소드<a href="#메소드-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="fire"><span>fire</span><a href="#fire" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="fire-1"><span class="tsd-kind-call-signature">fire</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg1</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg2</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg3</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg4</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg5</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg6</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg7</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg8</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a><a href="#fire-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트를 발생시킵니다. 추가 인수는 모두 이벤트 리스너로 전달합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>발생시킬 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg1</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 첫 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg2</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 두 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg3</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 세 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg4</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 네 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg5</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 다섯 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg6</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 여섯 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg7</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 일곱 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg8</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 여덟 번째 인수입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a></h4><p>메서드를 이어서 호출할 수 있도록 이 객체를 반환합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-6">예제<a href="#예제-6" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-7">&#39;This is the message&#39;</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderView.html">RenderView</a>.<a href="RenderView.html#fire">fire</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L288">core/event-handler.js:288</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="getdepth"><span>get<wbr/>Depth</span><a href="#getdepth" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="getdepth-1"><span class="tsd-kind-call-signature">getDepth</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">u</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">v</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><a href="#getdepth-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>깊이 정보에서 깊이값(미터)을 가져옵니다. UV의 범위는 0~1이며 원점은 깊이 텍스처의 왼쪽 위 모서리입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">u</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>깊이 텍스처 픽셀의 U 좌표입니다. 왼쪽에서 오른쪽으로 0.0~1.0입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">v</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>깊이 텍스처 픽셀의 V 좌표입니다. 위에서 아래로 0.0~1.0입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><p>깊이(미터)입니다. 현재 깊이 정보를 사용할 수 없으면 null입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-7">예제<a href="#예제-7" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">depth</span><span class="hl-2"> = </span><span class="hl-4">view</span><span class="hl-2">.</span><span class="hl-5">getDepth</span><span class="hl-2">(</span><span class="hl-4">u</span><span class="hl-2">, </span><span class="hl-4">v</span><span class="hl-2">);</span><br/><span class="hl-8">if</span><span class="hl-2"> (</span><span class="hl-4">depth</span><span class="hl-2"> !== </span><span class="hl-1">null</span><span class="hl-2">) {</span><br/><span class="hl-2">    </span><span class="hl-0">// depth in meters</span><br/><span class="hl-2">}</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-view.js#L524">framework/xr/xr-view.js:524</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="hasevent"><span>has<wbr/>Event</span><a href="#hasevent" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="hasevent-1"><span class="tsd-kind-call-signature">hasEvent</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#hasevent-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>지정한 이름의 이벤트에 연결된 핸들러가 있는지 확인합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>확인할 이벤트의 이름입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><p>이 객체에 지정한 이름의 이벤트와 연결된 핸들러가 있으면 <code>true</code>입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-8">예제<a href="#예제-8" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, () </span><span class="hl-1">=&gt;</span><span class="hl-2"> {}); </span><span class="hl-0">// bind an event to &#39;test&#39;</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">hasEvent</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">); </span><span class="hl-0">// returns true</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">hasEvent</span><span class="hl-2">(</span><span class="hl-7">&#39;hello&#39;</span><span class="hl-2">); </span><span class="hl-0">// returns false</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderView.html">RenderView</a>.<a href="RenderView.html#hasevent">hasEvent</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L342">core/event-handler.js:342</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="off"><span>off</span><a href="#off" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="off-1"><span class="tsd-kind-call-signature">off</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">?:</span> <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">scope</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a><a href="#off-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트에 연결된 핸들러를 해제합니다. callback을 생략하면 해당 이벤트의 모든 콜백을 해제합니다. scope를 생략하면 해당 콜백을 사용하는 모든 이벤트에서 해제합니다.</p>
+<p>이 형태는 이름이 일치하는 모든 리스너를 제거하는 데 사용합니다. 콜백과 스코프도 지정할 수 있습니다. 이미 알고 있는 구독 하나만 해제하려면 다음 핸들을 보관하세요: <a href="EventHandle.html" class="tsd-kind-class">EventHandle</a>. 반환하는 메서드: <a href="EventHandler.html#on" class="tsd-kind-method">EventHandler#on</a> / <a href="EventHandler.html#once" class="tsd-kind-method">EventHandler#once</a>. 이 핸들의 해제 메서드: <a href="EventHandle.html#off" class="tsd-kind-method">EventHandle#off</a>. 콜백 목록을 검색하지 않고 해당 구독만 해제하므로 더 빠릅니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>연결을 해제할 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">callback</span>: <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>연결을 해제할 함수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">scope</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생했을 때 <code>this</code>로 사용한 객체입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a></h4><p>메서드를 이어서 호출할 수 있도록 이 객체를 반환합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-9">예제<a href="#예제-9" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-5">handler</span><span class="hl-2"> = () </span><span class="hl-1">=&gt;</span><span class="hl-2"> {};</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-4">handler</span><span class="hl-2">);</span><br/><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(); </span><span class="hl-0">// Removes all events</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">); </span><span class="hl-0">// Removes all events called &#39;test&#39;</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-4">handler</span><span class="hl-2">); </span><span class="hl-0">// Removes all handler functions, called &#39;test&#39;</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-4">handler</span><span class="hl-2">, </span><span class="hl-1">this</span><span class="hl-2">); </span><span class="hl-0">// Removes all handler functions, called &#39;test&#39; with scope this</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderView.html">RenderView</a>.<a href="RenderView.html#off">off</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L168">core/event-handler.js:168</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="on"><span>on</span><a href="#on" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="on-1"><span class="tsd-kind-call-signature">on</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">scope</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a><a href="#on-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트에 핸들러를 연결합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>콜백을 등록할 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">callback</span>: <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생하면 호출할 함수입니다. 콜백은 인수를 최대 8개까지 받습니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">scope</span>: <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생할 때 <code>this</code>로 사용할 객체입니다. 기본값은 현재 <code>this</code>입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a></h4><p>이벤트 핸들입니다. 나중에 해제하려면 핸들을 보관한 뒤 다음 메서드를 호출하세요: <a href="EventHandle.html#off" class="tsd-kind-method">EventHandle#off</a>. 다음 메서드보다 빠릅니다: <a href="EventHandler.html#off" class="tsd-kind-method">EventHandler#off</a>(이름과 콜백을 전달하는 방식). 콜백 목록을 검색하지 않고 해당 구독만 해제합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-10">예제<a href="#예제-10" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, (</span><span class="hl-4">a</span><span class="hl-2">, </span><span class="hl-4">b</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-4">a</span><span class="hl-2"> + </span><span class="hl-4">b</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">2</span><span class="hl-2">); </span><span class="hl-0">// prints 3 to the console</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-11">예제<a href="#예제-11" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">// preferred removal: retain the handle and call off() on it</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">evt</span><span class="hl-2"> = </span><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, (</span><span class="hl-4">a</span><span class="hl-2">, </span><span class="hl-4">b</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-4">a</span><span class="hl-2"> + </span><span class="hl-4">b</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-0">// some time later</span><br/><span class="hl-4">evt</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">();</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderView.html">RenderView</a>.<a href="RenderView.html#on">on</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L117">core/event-handler.js:117</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="once"><span>once</span><a href="#once" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="once-1"><span class="tsd-kind-call-signature">once</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">scope</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a><a href="#once-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>이벤트에 핸들러를 연결합니다. 핸들러를 호출하기 전에 연결을 해제하므로, 같은 이벤트를 다시 발생시키거나 예외를 던져도 한 번만 실행합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>콜백을 등록할 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">callback</span>: <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생하면 호출할 함수입니다. 콜백은 인수를 최대 8개까지 받습니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">scope</span>: <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생할 때 <code>this</code>로 사용할 객체입니다. 기본값은 현재 <code>this</code>입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a></h4><p>이벤트 핸들입니다. 이벤트가 발생하기 전에 해제하려면 핸들을 보관한 뒤 다음 메서드를 호출하세요: <a href="EventHandle.html#off" class="tsd-kind-method">EventHandle#off</a>. 다음 메서드보다 빠릅니다: <a href="EventHandler.html#off" class="tsd-kind-method">EventHandler#off</a>(이름과 콜백을 전달하는 방식). 콜백 목록을 검색하지 않고 해당 구독만 해제하므로 더 빠릅니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-12">예제<a href="#예제-12" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">once</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, (</span><span class="hl-4">a</span><span class="hl-2">, </span><span class="hl-4">b</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-4">a</span><span class="hl-2"> + </span><span class="hl-4">b</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">2</span><span class="hl-2">); </span><span class="hl-0">// prints 3 to the console</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">2</span><span class="hl-2">); </span><span class="hl-0">// not going to get handled</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderView.html">RenderView</a>.<a href="RenderView.html#once">once</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L141">core/event-handler.js:141</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Events"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="events-1">Events<a href="#events-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_depthresize"><code class="tsd-tag">Static</code><span>EVENT_<wbr/>DEPTHRESIZE</span><a href="#event_depthresize" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_DEPTHRESIZE</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;depth:resize&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p>깊이 감지 텍스처의 크기가 달라지면 발생합니다. 관련 셰이더에서 갱신할 값: <a href="#depthuvmatrix" class="tsd-kind-accessor">depthUvMatrix</a>. 핸들러에는 새 깊이 텍스처의 너비와 높이(픽셀)를 전달합니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-13">예제<a href="#예제-13" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">view</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;depth:resize&#39;</span><span class="hl-2">, () </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">material</span><span class="hl-2">.</span><span class="hl-5">setParameter</span><span class="hl-2">(</span><span class="hl-7">&#39;matrix_depth_uv&#39;</span><span class="hl-2">, </span><span class="hl-4">view</span><span class="hl-2">.</span><span class="hl-4">depthUvMatrix</span><span class="hl-2">);</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/xr/xr-view.js#L30">framework/xr/xr-view.js:30</a></li></ul></aside></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>목차</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>접근자</summary>
+<div><a href="#depthfar"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Far</span></a><a href="#depthnear"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Near</span></a><a href="#depthprojectionmatrix"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Projection<wbr/>Matrix</span></a><a href="#depthuvmatrix"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Uv<wbr/>Matrix</span></a><a href="#depthvaluetometers"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>Value<wbr/>To<wbr/>Meters</span></a><a href="#depthworldtransform"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>depth<wbr/>World<wbr/>Transform</span></a><a href="#eye"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>eye</span></a><a href="#texturecolor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>texture<wbr/>Color</span></a><a href="#texturedepth"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>texture<wbr/>Depth</span></a><a href="#viewport" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>viewport</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>메소드</summary>
+<div><a href="#fire" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>fire</span></a><a href="#getdepth"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>get<wbr/>Depth</span></a><a href="#hasevent" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Event</span></a><a href="#off" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>off</span></a><a href="#on" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on</span></a><a href="#once" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>once</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Events"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Events</summary>
+<div><a href="#event_depthresize"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>DEPTHRESIZE</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>RenderPassShaderQuad | PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 엔진 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">RenderPassShaderQuad</a></li></ul>
+<h1>클래스 RenderPassShaderQuad</h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃에 셰이더로 쿼드를 그리는 렌더 패스입니다. 포스트 이펙트, 블러, 텍스처 생성처럼 대부분의 이미지
+처리가 이 방식으로 이루어집니다. 이때 셰이더는 쿼드가 덮는 픽셀마다 한 번씩
+실행됩니다. 이 패스는 자신의
+<a href="#shader" class="tsd-kind-accessor">RenderPassShaderQuad#shader</a>에 맞춰 쿼드를 만들고, 렌더 상태를 설정하고, 실행될 때 쿼드를 그립니다.
+셰이더를 직접 지정해 그대로 사용할 수도 있고, 셰이더를 만들고 매개변수를 설정하는 패스의
+기반 클래스로 사용할 수도 있습니다. 텍스처를 한 번 생성하는 것처럼 한 번만 그리려면
+<a href="../functions/drawQuadWithShader.html" class="tsd-kind-function">drawQuadWithShader</a>는 패스를 설정하지 않고 셰이더로 쿼드를 그립니다.</p>
+<h2 id="셰이더" class="tsd-anchor-link">셰이더<a href="#셰이더" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>버텍스 셰이더는 쿼드의 꼭짓점을 어트리뷰트로 받습니다. 시맨틱은 <a href="../variables/SEMANTIC_POSITION.html" class="tsd-kind-variable">SEMANTIC_POSITION</a>입니다. <code>quadVS</code> 셰이더 청크가 이를 구현하고, 쿼드의 uv
+좌표를 프래그먼트 셰이더의 <code>uv0</code> varying으로 전달합니다. 셰이더를 만들 때는
+<a href="ShaderUtils.html#createshader" class="tsd-kind-method">ShaderUtils.createShader</a>를 사용하고, 프래그먼트 셰이더를 GLSL과 WGSL 두 가지로 넘기세요. 그러면 이 패스가
+WebGL2와 WebGPU 모두에서 동작합니다. 패스는 셰이더를 파괴하지 않습니다. 셰이더는 공유되기 때문입니다.</p>
+<h2 id="셰이더-매개변수" class="tsd-anchor-link">셰이더 매개변수<a href="#셰이더-매개변수" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>셰이더의 텍스처와 유니폼은 그래픽 장치의 스코프에 설정됩니다. 관련 내용은
+<a href="GraphicsDevice.html#scope" class="tsd-kind-property">GraphicsDevice#scope</a> 문서를 참고하세요. 패스를 만들 때 한 번 찾아 두고, <a href="FramePass.html#execute" class="tsd-kind-method">FramePass#execute</a>를 재정의해 쿼드를 그리기 직전에 다음을 호출하며 값을 설정하세요:
+<code>super.execute()</code>. 같은 이름의 매개변수를 다른 패스에서도 설정할 수 있으므로, 앞서 설정한 값이 쿼드를 그릴 때의 값과
+다르게 적용될 수 있습니다.</p>
+<h2 id="렌더-상태와-그리는-영역" class="tsd-anchor-link">렌더 상태와 그리는 영역<a href="#렌더-상태와-그리는-영역" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>기본적으로 쿼드는 렌더 타깃 전체를 덮으며, 블렌딩, 깊이 테스트, 면 컬링 없이 그려져 렌더 타깃의 내용을 대체합니다. 그 내용이 필요 없어지므로, 렌더 타깃을 다음으로 지우면 <a href="RenderPass.html#setclearcolor" class="tsd-kind-method">RenderPass#setClearColor</a> 불러오는 작업을 줄일 수 있습니다. 대신 쿼드를 기존 내용과
+합치려면 다음을 설정하세요: <a href="#blendstate" class="tsd-kind-property">RenderPassShaderQuad#blendState</a>, 렌더 타깃의 깊이나 스텐실과
+비교하려면 다음을 설정하세요:
+<a href="#depthstate" class="tsd-kind-property">RenderPassShaderQuad#depthState</a> 또는 스텐실 매개변수를 설정하세요. 렌더 타깃의 일부에만
+그리려면 다음을 설정하세요: <a href="#viewport" class="tsd-kind-property">RenderPassShaderQuad#viewport</a>.</p>
+<h2 id="여러-쿼드-그리기" class="tsd-anchor-link">여러 쿼드 그리기<a href="#여러-쿼드-그리기" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>스프라이트처럼 인덱스로 읽는 데이터만 다른 쿼드를 많이 그리려면 다음을 설정해
+<a href="#numinstances" class="tsd-kind-property">RenderPassShaderQuad#numInstances</a> 인스턴스 드로 하나로 그립니다. 라이트마다 하나씩처럼 서로 다른 매개변수를 쓰는
+쿼드를 여러 개 그리려면 다음을 재정의하세요:
+<a href="FramePass.html#execute" class="tsd-kind-method">FramePass#execute</a>, 쿼드마다 매개변수나 뷰포트를 설정하고 다음을 호출하세요:
+<code>super.execute()</code>. 그러면 패스의 렌더 상태로 쿼드를 그립니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제">예제<a href="#예제" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="javascript"><span class="hl-0">// A pass drawing a texture into its render target, multiplied by a color</span><br/><span class="hl-1">class</span><span class="hl-2"> </span><span class="hl-9">TintPass</span><span class="hl-2"> </span><span class="hl-1">extends</span><span class="hl-2"> </span><span class="hl-9">RenderPassShaderQuad</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-1">constructor</span><span class="hl-2">(</span><span class="hl-4">device</span><span class="hl-2">, </span><span class="hl-4">sourceTexture</span><span class="hl-2">) {</span><br/><span class="hl-2">        </span><span class="hl-1">super</span><span class="hl-2">(</span><span class="hl-4">device</span><span class="hl-2">);</span><br/><span class="hl-2">        </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">name</span><span class="hl-2"> = </span><span class="hl-7">&#39;TintPass&#39;</span><span class="hl-2">;</span><br/><span class="hl-2">        </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">sourceTexture</span><span class="hl-2"> = </span><span class="hl-4">sourceTexture</span><span class="hl-2">;</span><br/><span class="hl-2">        </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">tint</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">Float32Array</span><span class="hl-2">([</span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">0.5</span><span class="hl-2">, </span><span class="hl-6">0.5</span><span class="hl-2">]);</span><br/><br/><span class="hl-2">        </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">shader</span><span class="hl-2"> = </span><span class="hl-4">ShaderUtils</span><span class="hl-2">.</span><span class="hl-5">createShader</span><span class="hl-2">(</span><span class="hl-4">device</span><span class="hl-2">, {</span><br/><span class="hl-2">            </span><span class="hl-4">uniqueName:</span><span class="hl-2"> </span><span class="hl-7">&#39;TintShader&#39;</span><span class="hl-2">,</span><br/><span class="hl-2">            </span><span class="hl-4">attributes:</span><span class="hl-2"> { </span><span class="hl-4">aPosition:</span><span class="hl-2"> </span><span class="hl-3">SEMANTIC_POSITION</span><span class="hl-2"> },</span><br/><span class="hl-2">            </span><span class="hl-4">vertexChunk:</span><span class="hl-2"> </span><span class="hl-7">&#39;quadVS&#39;</span><span class="hl-2">,</span><br/><span class="hl-2">            </span><span class="hl-4">fragmentGLSL:</span><span class="hl-2"> </span><span class="hl-7">`</span><br/><span class="hl-7">                uniform sampler2D sourceTexture;</span><br/><span class="hl-7">                uniform vec3 tint;</span><br/><span class="hl-7">                varying vec2 uv0;</span><br/><br/><span class="hl-7">                void main() {</span><br/><span class="hl-7">                    vec4 color = texture2D(sourceTexture, uv0);</span><br/><span class="hl-7">                    gl_FragColor = vec4(color.rgb * tint, color.a);</span><br/><span class="hl-7">                }</span><br/><span class="hl-7">            `</span><span class="hl-2">,</span><br/><span class="hl-2">            </span><span class="hl-4">fragmentWGSL:</span><span class="hl-2"> </span><span class="hl-7">`</span><br/><span class="hl-7">                var sourceTexture: texture_2d&lt;f32&gt;;</span><br/><span class="hl-7">                var sourceTextureSampler: sampler;</span><br/><span class="hl-7">                uniform tint: vec3f;</span><br/><span class="hl-7">                varying uv0: vec2f;</span><br/><br/><span class="hl-7">                @fragment fn fragmentMain(input: FragmentInput) -&gt; FragmentOutput {</span><br/><span class="hl-7">                    var output: FragmentOutput;</span><br/><span class="hl-7">                    let color = textureSample(sourceTexture, sourceTextureSampler, input.uv0);</span><br/><span class="hl-7">                    output.color = vec4f(color.rgb * uniform.tint, color.a);</span><br/><span class="hl-7">                    return output;</span><br/><span class="hl-7">                }</span><br/><span class="hl-7">            `</span><br/><span class="hl-2">        });</span><br/><br/><span class="hl-2">        </span><span class="hl-0">// resolve the shader parameters once</span><br/><span class="hl-2">        </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">sourceTextureId</span><span class="hl-2"> = </span><span class="hl-4">device</span><span class="hl-2">.</span><span class="hl-4">scope</span><span class="hl-2">.</span><span class="hl-5">resolve</span><span class="hl-2">(</span><span class="hl-7">&#39;sourceTexture&#39;</span><span class="hl-2">);</span><br/><span class="hl-2">        </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">tintId</span><span class="hl-2"> = </span><span class="hl-4">device</span><span class="hl-2">.</span><span class="hl-4">scope</span><span class="hl-2">.</span><span class="hl-5">resolve</span><span class="hl-2">(</span><span class="hl-7">&#39;tint&#39;</span><span class="hl-2">);</span><br/><span class="hl-2">    }</span><br/><br/><span class="hl-2">    </span><span class="hl-5">execute</span><span class="hl-2">() {</span><br/><span class="hl-2">        </span><span class="hl-0">// set the parameters right before the quad is drawn</span><br/><span class="hl-2">        </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">sourceTextureId</span><span class="hl-2">.</span><span class="hl-5">setValue</span><span class="hl-2">(</span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">sourceTexture</span><span class="hl-2">);</span><br/><span class="hl-2">        </span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">tintId</span><span class="hl-2">.</span><span class="hl-5">setValue</span><span class="hl-2">(</span><span class="hl-1">this</span><span class="hl-2">.</span><span class="hl-4">tint</span><span class="hl-2">);</span><br/><span class="hl-2">        </span><span class="hl-1">super</span><span class="hl-2">.</span><span class="hl-5">execute</span><span class="hl-2">();</span><br/><span class="hl-2">    }</span><br/><span class="hl-2">}</span><br/><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">pass</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">TintPass</span><span class="hl-2">(</span><span class="hl-4">device</span><span class="hl-2">, </span><span class="hl-4">sourceTexture</span><span class="hl-2">);</span><br/><span class="hl-4">pass</span><span class="hl-2">.</span><span class="hl-5">init</span><span class="hl-2">(</span><span class="hl-4">renderTarget</span><span class="hl-2">);</span><br/><br/><span class="hl-0">// the quad covers the whole render target, so clear it instead of loading its content</span><br/><span class="hl-4">pass</span><span class="hl-2">.</span><span class="hl-5">setClearColor</span><span class="hl-2">(</span><span class="hl-4">Color</span><span class="hl-2">.</span><span class="hl-3">BLACK</span><span class="hl-2">);</span><br/><span class="hl-4">pass</span><span class="hl-2">.</span><span class="hl-5">render</span><span class="hl-2">();</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-1">예제<a href="#예제-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">// Use the pass directly, to draw a shader into a 256x256 tile of a texture atlas. The atlas</span><br/><span class="hl-0">// is loaded and not cleared, so its other tiles keep their content.</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">pass</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">RenderPassShaderQuad</span><span class="hl-2">(</span><span class="hl-4">device</span><span class="hl-2">);</span><br/><span class="hl-4">pass</span><span class="hl-2">.</span><span class="hl-4">name</span><span class="hl-2"> = </span><span class="hl-7">&#39;AtlasTile&#39;</span><span class="hl-2">;</span><br/><span class="hl-4">pass</span><span class="hl-2">.</span><span class="hl-4">shader</span><span class="hl-2"> = </span><span class="hl-4">tileShader</span><span class="hl-2">;</span><br/><span class="hl-4">pass</span><span class="hl-2">.</span><span class="hl-5">init</span><span class="hl-2">(</span><span class="hl-4">atlasRenderTarget</span><span class="hl-2">);</span><br/><br/><span class="hl-4">pass</span><span class="hl-2">.</span><span class="hl-4">viewport</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">Vec4</span><span class="hl-2">(</span><span class="hl-6">256</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-6">256</span><span class="hl-2">, </span><span class="hl-6">256</span><span class="hl-2">);</span><br/><span class="hl-4">pass</span><span class="hl-2">.</span><span class="hl-5">render</span><span class="hl-2">();</span><br/><br/><span class="hl-0">// blend a second shader over the same tile</span><br/><span class="hl-4">pass</span><span class="hl-2">.</span><span class="hl-4">shader</span><span class="hl-2"> = </span><span class="hl-4">overlayShader</span><span class="hl-2">;</span><br/><span class="hl-4">pass</span><span class="hl-2">.</span><span class="hl-4">blendState</span><span class="hl-2"> = </span><span class="hl-4">BlendState</span><span class="hl-2">.</span><span class="hl-3">ALPHABLEND</span><span class="hl-2">;</span><br/><span class="hl-4">pass</span><span class="hl-2">.</span><span class="hl-5">render</span><span class="hl-2">();</span><br/><br/><span class="hl-4">pass</span><span class="hl-2">.</span><span class="hl-5">destroy</span><span class="hl-2">();</span>
+</code><button type="button">복사</button></pre>
+
+</div></div></section>
+<section class="tsd-panel tsd-hierarchy" data-refl="11470">
+<h4>계층 (<a href="../hierarchy.html#RenderPassShaderQuad">계층 요약 보기</a>)</h4>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><a href="RenderPass.html" class="tsd-signature-type tsd-kind-class">RenderPass</a>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">RenderPassShaderQuad</span></li></ul></li></ul></section><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/graphics/render-pass-shader-quad.js#L136">scene/graphics/render-pass-shader-quad.js:136</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">둘러보기</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="생성자">생성자<a href="#생성자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#constructor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="속성">속성<a href="#속성" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#afterpasses" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>after<wbr/>Passes</span></a>
+<a href="#beforepasses" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>before<wbr/>Passes</span></a>
+<a href="#blendstate" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>blend<wbr/>State</span></a>
+<a href="#cullmode" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cull<wbr/>Mode</span></a>
+<a href="#depthstate" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>depth<wbr/>State</span></a>
+<a href="#device" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>device</span></a>
+<a href="#executeenabled" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>execute<wbr/>Enabled</span></a>
+<a href="#frontface" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>front<wbr/>Face</span></a>
+<a href="#numinstances" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>num<wbr/>Instances</span></a>
+<a href="#onafter" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>on<wbr/>After</span></a>
+<a href="#onbefore" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>on<wbr/>Before</span></a>
+<a href="#rendertarget" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>render<wbr/>Target</span></a>
+<a href="#scissor" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>scissor</span></a>
+<a href="#stencilback" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>stencil<wbr/>Back</span></a>
+<a href="#stencilfront" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>stencil<wbr/>Front</span></a>
+<a href="#viewport" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>viewport</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="접근자">접근자<a href="#접근자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#enabled" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>enabled</span></a>
+<a href="#name" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>name</span></a>
+<a href="#resizesource" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>resize<wbr/>Source</span></a>
+<a href="#scalex" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>scale<wbr/>X</span></a>
+<a href="#scaley" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>scale<wbr/>Y</span></a>
+<a href="#shader" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>shader</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="메소드">메소드<a href="#메소드" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#after" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>after</span></a>
+<a href="#before" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>before</span></a>
+<a href="#destroy" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a>
+<a href="#execute" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>execute</span></a>
+<a href="#frameupdate" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>frame<wbr/>Update</span></a>
+<a href="#init" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>init</span></a>
+<a href="#ondisable" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Disable</span></a>
+<a href="#onenable" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Enable</span></a>
+<a href="#postinit" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>post<wbr/>Init</span></a>
+<a href="#render" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>render</span></a>
+<a href="#setclearcolor" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Clear<wbr/>Color</span></a>
+<a href="#setcleardepth" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Clear<wbr/>Depth</span></a>
+<a href="#setclearstencil" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Clear<wbr/>Stencil</span></a>
+<a href="#setgeneratemipmaps" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Generate<wbr/>Mipmaps</span></a>
+<a href="#setstorecolor" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Store<wbr/>Color</span></a>
+<a href="#setstoredepth" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Store<wbr/>Depth</span></a>
+<a href="#setstorestencil" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Store<wbr/>Stencil</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="생성자-1">생성자<a href="#생성자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="constructor"><span>constructor</span><a href="#constructor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="constructorrenderpassshaderquad"><span class="tsd-signature-keyword">new</span> <span class="tsd-kind-constructor-signature">RenderPassShaderQuad</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">graphicsDevice</span><span class="tsd-signature-symbol">:</span> <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-class">RenderPassShaderQuad</a><a href="#constructorrenderpassshaderquad" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>FramePass 인스턴스를 만듭니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">graphicsDevice</span>: <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a></span>
+<div class="tsd-comment tsd-typography"><p>그래픽 장치입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="" class="tsd-signature-type tsd-kind-class">RenderPassShaderQuad</a></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#constructor">constructor</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/frame-pass.js#L141">platform/graphics/frame-pass.js:141</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="속성-1">속성<a href="#속성-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="afterpasses"><span>after<wbr/>Passes</span><a href="#afterpasses" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">afterPasses</span><span class="tsd-signature-symbol">:</span> <a href="FramePass.html" class="tsd-signature-type tsd-kind-class">FramePass</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol"> = []</span></div>
+<div class="tsd-comment tsd-typography"><p>이 패스가 끝난 뒤 실행할 프레임 패스입니다. 이 패스는 목록에 있는 패스를 소유하거나 해제하지 않습니다. 각 패스를 목록에 추가한 코드가 해당 패스를 해제해야 합니다.</p>
+</div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#afterpasses">afterPasses</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/frame-pass.js#L109">platform/graphics/frame-pass.js:109</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="beforepasses"><span>before<wbr/>Passes</span><a href="#beforepasses" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">beforePasses</span><span class="tsd-signature-symbol">:</span> <a href="FramePass.html" class="tsd-signature-type tsd-kind-class">FramePass</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol"> = []</span></div>
+<div class="tsd-comment tsd-typography"><p>이 패스가 시작되기 전에 실행할 프레임 패스입니다. 엔진은 이 목록을 변경하지 않으므로 이 패스가 실행되는 프레임마다 목록에 있는 패스를 실행합니다. 이 패스는 목록의 패스를 소유하거나 해제하지 않습니다. 각 패스를 목록에 추가한 코드가 해당 패스를 해제해야 합니다.</p>
+</div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#beforepasses">beforePasses</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/frame-pass.js#L101">platform/graphics/frame-pass.js:101</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="blendstate"><span>blend<wbr/>State</span><a href="#blendstate" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">blendState</span><span class="tsd-signature-symbol">:</span> <a href="BlendState.html" class="tsd-signature-type tsd-kind-class">BlendState</a><span class="tsd-signature-symbol"> = BlendState.NOBLEND</span></div>
+<div class="tsd-comment tsd-typography"><p>쿼드를 렌더링할 때 사용할 블렌드 상태입니다. 기본값은 <a href="BlendState.html#noblend" class="tsd-kind-property">BlendState.NOBLEND</a>.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/graphics/render-pass-shader-quad.js#L166">scene/graphics/render-pass-shader-quad.js:166</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="cullmode"><span>cull<wbr/>Mode</span><a href="#cullmode" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">cullMode</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = CULLFACE_NONE</span></div>
+<div class="tsd-comment tsd-typography"><p>쿼드를 렌더링할 때 사용할 컬링 모드입니다. 기본값은 <a href="../variables/CULLFACE_NONE.html" class="tsd-kind-variable">CULLFACE_NONE</a>.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/graphics/render-pass-shader-quad.js#L154">scene/graphics/render-pass-shader-quad.js:154</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="depthstate"><span>depth<wbr/>State</span><a href="#depthstate" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">depthState</span><span class="tsd-signature-symbol">:</span> <a href="DepthState.html" class="tsd-signature-type tsd-kind-class">DepthState</a><span class="tsd-signature-symbol"> = DepthState.NODEPTH</span></div>
+<div class="tsd-comment tsd-typography"><p>쿼드를 렌더링할 때 사용할 깊이 상태입니다. 기본값은 <a href="DepthState.html#nodepth" class="tsd-kind-property">DepthState.NODEPTH</a>.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/graphics/render-pass-shader-quad.js#L173">scene/graphics/render-pass-shader-quad.js:173</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="device"><span>device</span><a href="#device" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">device</span><span class="tsd-signature-symbol">:</span> <a href="GraphicsDevice.html" class="tsd-signature-type tsd-kind-class">GraphicsDevice</a></div>
+<div class="tsd-comment tsd-typography"><p>그래픽 장치입니다.</p>
+</div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#device">device</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/frame-pass.js#L40">platform/graphics/frame-pass.js:40</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="executeenabled"><span>execute<wbr/>Enabled</span><a href="#executeenabled" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">executeEnabled</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol"> = true</span></div>
+<div class="tsd-comment tsd-typography"><p>패스의 execute 함수를 호출할지 지정합니다. 패스가 활성화되어 있고 이 플래그가 true일 때만 execute를 호출합니다. 비활성화하지 않은 패스에서는 이 플래그와 관계없이 before와 after를 호출합니다. 프레임 그래프가 이 값을 보고 패스 병합 여부를 결정하므로 렌더링 전에, 늦어도 frameUpdate에서 설정하세요.</p>
+</div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#executeenabled">executeEnabled</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/frame-pass.js#L70">platform/graphics/frame-pass.js:70</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="frontface"><span>front<wbr/>Face</span><a href="#frontface" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">frontFace</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol"> = FRONTFACE_CCW</span></div>
+<div class="tsd-comment tsd-typography"><p>쿼드를 렌더링할 때 사용할 앞면 방향입니다. 기본값은 <a href="../variables/FRONTFACE_CCW.html" class="tsd-kind-variable">FRONTFACE_CCW</a>.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/graphics/render-pass-shader-quad.js#L159">scene/graphics/render-pass-shader-quad.js:159</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="numinstances"><span>num<wbr/>Instances</span><a href="#numinstances" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">numInstances</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></div>
+<div class="tsd-comment tsd-typography"><p>인스턴스 드로를 사용해 그릴 쿼드의 인스턴스 수입니다. undefined이면 인스턴싱 없이
+쿼드 하나를 그립니다. 각 인스턴스는 자신의 인덱스를 <code>gl_InstanceID</code>(GLSL)
+또는 <code>pcInstanceIndex</code>(WGSL)로 읽어 자신의 쿼드 데이터를 가져올 수 있습니다. 예를 들어 위치를 정할 때 사용합니다. 0이면
+아무것도 그리지 않지만 패스는 계속 렌더링하므로 렌더 타깃은 그대로 지워집니다.
+기본값은 undefined입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/graphics/render-pass-shader-quad.js#L214">scene/graphics/render-pass-shader-quad.js:214</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="onafter"><span>on<wbr/>After</span><a href="#onafter" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">onAfter</span><span class="tsd-signature-symbol">:</span> (<span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">pass</span><span class="tsd-signature-symbol">:</span> <a href="FramePass.html" class="tsd-signature-type tsd-kind-class">FramePass</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span>) <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></div>
+<div class="tsd-comment tsd-typography"><p>패스가 실행된 직후 호출하는 콜백입니다. 렌더 패스에서는 GPU 렌더 패스가 끝나고 <a href="FramePass.html#after" class="tsd-kind-method">FramePass#after</a>가 끝난 뒤 호출합니다. 읽기를 요청하는 즉시 복사를 기록하므로 여기서 요청하면 패스의 결과를 패스 직후에 읽어올 수 있습니다. 즉시 읽기 옵션을 쓰면 그 시점까지 기록한 프레임 작업을 바로 제출하므로 이 옵션을 쓰지 마세요. after와 마찬가지로 <a href="FramePass.html#executeenabled" class="tsd-kind-property">FramePass#executeEnabled</a>가 false여도 호출하지만 패스가 비활성화된 경우에는 호출하지 않습니다. 이 콜백이 있는 렌더 패스는 다음 패스와 하나의 GPU 렌더 패스로 병합하지 않습니다. 따라서 콜백은 GPU 렌더 패스 밖에서 실행됩니다.</p>
+</div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#onafter">onAfter</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/frame-pass.js#L134">platform/graphics/frame-pass.js:134</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="onbefore"><span>on<wbr/>Before</span><a href="#onbefore" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">onBefore</span><span class="tsd-signature-symbol">:</span> (<span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">pass</span><span class="tsd-signature-symbol">:</span> <a href="FramePass.html" class="tsd-signature-type tsd-kind-class">FramePass</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span>) <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></div>
+<div class="tsd-comment tsd-typography"><p>패스가 실행되기 직전에 호출하는 콜백입니다. <a href="FramePass.html#before" class="tsd-kind-method">FramePass#before</a>가 끝난 뒤에 호출합니다. 렌더 패스에서는 GPU 렌더 패스가 시작되기 전입니다. 패스의 매개변수 설정이나 출력 버퍼 지우기처럼 여기서 기록한 작업은 패스 직전에 실행됩니다. before와 마찬가지로 <a href="FramePass.html#executeenabled" class="tsd-kind-property">FramePass#executeEnabled</a>가 false여도 호출하지만 패스가 비활성화된 경우에는 호출하지 않습니다. 이 콜백이 있는 렌더 패스는 앞선 패스와 하나의 GPU 렌더 패스로 병합하지 않습니다. 따라서 콜백은 GPU 렌더 패스 밖에서 실행됩니다.</p>
+</div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#onbefore">onBefore</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/frame-pass.js#L121">platform/graphics/frame-pass.js:121</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="rendertarget"><span>render<wbr/>Target</span><a href="#rendertarget" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">renderTarget</span><span class="tsd-signature-symbol">:</span> <a href="RenderTarget.html" class="tsd-signature-type tsd-kind-class">RenderTarget</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></div>
+<div class="tsd-comment tsd-typography"><p>패스가 그리는 렌더 타깃입니다. 백 버퍼에 그리는 경우 null입니다. <a href="RenderPass.html#init" class="tsd-kind-method">RenderPass#init</a>는 렌더 타깃의 어태치먼트에 맞게 패스를 설정합니다. 어태치먼트 구성이 다른 렌더 타깃으로 바꾸려면 이 메서드를 다시 호출해야 합니다. 렌더 타깃을 직접 할당하려면 색상 버퍼와 포맷, 깊이 및 스텐실 버퍼, 샘플 수 구성이 같아야 합니다. 예를 들어 두 렌더 타깃의 구성이 같으면 프레임마다 번갈아 사용할 수 있습니다. 렌더 타깃에 그리지 않는 작업에는 <a href="FramePass.html" class="tsd-kind-class">FramePass</a>를 사용하세요. 패스를 초기화하기 전에는 undefined입니다. 렌더 패스는 렌더 타깃을 소유하거나 해제하지 않습니다.</p>
+</div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#rendertarget">renderTarget</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L279">platform/graphics/render-pass.js:279</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="scissor"><span>scissor</span><a href="#scissor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">scissor</span><span class="tsd-signature-symbol">:</span> <a href="Vec4.html" class="tsd-signature-type tsd-kind-class">Vec4</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></div>
+<div class="tsd-comment tsd-typography"><p>선택 사항인 시저 사각형(x, y, 너비, 높이)입니다. 지정하면 이 영역 밖의 픽셀은
+버립니다. 뷰포트도 설정한 경우에만 사용합니다. 지정하지 않으면 뷰포트를 따릅니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/graphics/render-pass-shader-quad.js#L203">scene/graphics/render-pass-shader-quad.js:203</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="stencilback"><span>stencil<wbr/>Back</span><a href="#stencilback" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">stencilBack</span><span class="tsd-signature-symbol">:</span> <a href="StencilParameters.html" class="tsd-signature-type tsd-kind-class">StencilParameters</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></div>
+<div class="tsd-comment tsd-typography"><p>쿼드를 렌더링할 때 뒷면에 사용할 스텐실 매개변수입니다. 기본값은 null입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/graphics/render-pass-shader-quad.js#L187">scene/graphics/render-pass-shader-quad.js:187</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="stencilfront"><span>stencil<wbr/>Front</span><a href="#stencilfront" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">stencilFront</span><span class="tsd-signature-symbol">:</span> <a href="StencilParameters.html" class="tsd-signature-type tsd-kind-class">StencilParameters</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></div>
+<div class="tsd-comment tsd-typography"><p>쿼드를 렌더링할 때 앞면에 사용할 스텐실 매개변수입니다. 기본값은 null입니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/graphics/render-pass-shader-quad.js#L180">scene/graphics/render-pass-shader-quad.js:180</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="viewport"><span>viewport</span><a href="#viewport" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">viewport</span><span class="tsd-signature-symbol">:</span> <a href="Vec4.html" class="tsd-signature-type tsd-kind-class">Vec4</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></div>
+<div class="tsd-comment tsd-typography"><p>선택 사항인 뷰포트 사각형(x, y, 너비, 높이)입니다. 지정하면 쿼드는 이 영역에만
+그려지고, 렌더링이 끝나면 원래 뷰포트가 복원됩니다.</p>
+</div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/graphics/render-pass-shader-quad.js#L195">scene/graphics/render-pass-shader-quad.js:195</a></li></ul></aside></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="접근자-1">접근자<a href="#접근자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="enabled"><span>enabled</span><a href="#enabled" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="enabledenabled"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">enabled</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>프레임 패스가 활성화되어 있는지 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: RenderPass.enabled</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/frame-pass.js#L195">platform/graphics/frame-pass.js:195</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="enabledenabled-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">enabled</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>프레임 패스를 활성화할지 설정합니다. 비활성화된 패스는 프레임을 구성할 때 건너뜁니다. 해당 패스의 <a href="FramePass.html#beforepasses" class="tsd-kind-property">FramePass#beforePasses</a>와 <a href="FramePass.html#afterpasses" class="tsd-kind-property">FramePass#afterPasses</a>도 건너뛰고 frameUpdate도 호출하지 않습니다. 이 패스와 선행·후행 패스는 계속 업데이트하되 이 패스의 실행만 건너뛰려면 <a href="FramePass.html#executeenabled" class="tsd-kind-property">FramePass#executeEnabled</a>를 사용하세요. 값을 바꾸려면 프레임을 구성하기 전에 변경해야 합니다. 패스 자신이나 선행 패스의 frameUpdate에서는 해당 패스를 비활성화할 수 없습니다. 기본값은 true입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: RenderPass.enabled</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/frame-pass.js#L179">platform/graphics/frame-pass.js:179</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="name"><span>name</span><a href="#name" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="namename"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">name</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>패스의 이름을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">string</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: RenderPass.name</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/frame-pass.js#L162">platform/graphics/frame-pass.js:162</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="namename-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">name</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>디버그 출력, GPU 프로파일링 및 그래픽 디버거에서 패스를 식별할 이름을 설정합니다. 기본값은 클래스 이름입니다. 코드를 압축한 빌드에서는 이 이름이 짧아질 수 있으므로 읽기 쉬운 이름을 직접 지정하세요.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: RenderPass.name</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/frame-pass.js#L153">platform/graphics/frame-pass.js:153</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="resizesource"><span>resize<wbr/>Source</span><a href="#resizesource" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="resizesourceresizesource"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">resizeSource</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <a href="RenderTarget.html" class="tsd-signature-type tsd-kind-class">RenderTarget</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>패스의 렌더 타깃 크기를 맞출 소스를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <a href="RenderTarget.html" class="tsd-signature-type tsd-kind-class">RenderTarget</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: RenderPass.resizeSource</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L375">platform/graphics/render-pass.js:375</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="resizesourceresizesource-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">resizeSource</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <a href="RenderTarget.html" class="tsd-signature-type tsd-kind-class">RenderTarget</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>패스가 매 프레임 렌더 타깃 크기를 맞출 대상을 설정합니다. 텍스처나 렌더 타깃을 지정하면 그 크기에 <a href="RenderPass.html#scalex" class="tsd-kind-accessor">RenderPass#scaleX</a>와 <a href="RenderPass.html#scaley" class="tsd-kind-accessor">RenderPass#scaleY</a>를 적용합니다. null이면 백 버퍼의 크기에 맞춥니다. 기본값인 undefined이면 현재 크기를 유지합니다. <a href="RenderPass.html#init" class="tsd-kind-method">RenderPass#init</a>의 옵션으로 지정할 수 있습니다. init을 호출하면 초기화되므로 패스를 초기화한 뒤에 설정하세요. 패스가 처리하는 텍스처가 교체되는 등 다른 텍스처의 크기에 맞춰야 할 때 이 값을 변경하세요.</p>
+<p>프레임을 구성하는 중 <a href="RenderPass.html#frameupdate" class="tsd-kind-method">RenderPass#frameUpdate</a>에서 렌더 타깃의 크기를 조정합니다. 새 크기는 해당 프레임에서 이 패스가 업데이트된 뒤에만 적용됩니다. 크기가 바뀌는 프레임에서 이 패스보다 먼저 업데이트되는 패스에는 이전 크기가 보입니다. 예를 들어 이 패스가 다른 패스의 선행 패스이면, 그 다른 패스는 선행 패스들보다 먼저 업데이트되므로 이전 크기를 봅니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <a href="RenderTarget.html" class="tsd-signature-type tsd-kind-class">RenderTarget</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: RenderPass.resizeSource</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L360">platform/graphics/render-pass.js:360</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="scalex"><span>scale<wbr/>X</span><a href="#scalex" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="scalexscalex"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">scaleX</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃 너비의 배율을 가져옵니다. 크기 조정이 비활성화되어 있으면 1입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: RenderPass.scaleX</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L399">platform/graphics/render-pass.js:399</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="scalexscalex-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">scaleX</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>크기 조정 소스에 대한 렌더 타깃 너비의 배율을 설정합니다. <a href="RenderPass.html#resizesource" class="tsd-kind-accessor">RenderPass#resizeSource</a> 문서를 참고하세요. 크기 조정이 활성화된 동안에만 유효합니다. 기본값은 1입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: RenderPass.scaleX</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L386">platform/graphics/render-pass.js:386</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="scaley"><span>scale<wbr/>Y</span><a href="#scaley" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="scaleyscaley"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">scaleY</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃 높이의 배율을 가져옵니다. 크기 조정이 비활성화되어 있으면 1입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: RenderPass.scaleY</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L423">platform/graphics/render-pass.js:423</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="scaleyscaley-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">scaleY</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>크기 조정 소스에 대한 렌더 타깃 높이의 배율을 설정합니다. <a href="RenderPass.html#resizesource" class="tsd-kind-accessor">RenderPass#resizeSource</a> 문서를 참고하세요. 크기 조정이 활성화된 동안에만 유효합니다. 기본값은 1입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: RenderPass.scaleY</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L410">platform/graphics/render-pass.js:410</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="shader"><span>shader</span><a href="#shader" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="shadershader"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">shader</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Shader.html" class="tsd-signature-type tsd-kind-class">Shader</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>쿼드를 렌더링하는 데 사용하는 셰이더를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Shader.html" class="tsd-signature-type tsd-kind-class">Shader</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/graphics/render-pass-shader-quad.js#L246">scene/graphics/render-pass-shader-quad.js:246</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="shadershader-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">shader</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">shader</span><span class="tsd-signature-symbol">:</span> <a href="Shader.html" class="tsd-signature-type tsd-kind-class">Shader</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>쿼드를 렌더링하는 데 사용할 셰이더를 설정합니다. null이면 아무것도 렌더링하지 않습니다. 버텍스 셰이더는
+쿼드의 꼭짓점을 다음 시맨틱의 어트리뷰트로 받으며 <a href="../variables/SEMANTIC_POSITION.html" class="tsd-kind-variable">SEMANTIC_POSITION</a>이고, <code>quadVS</code> 셰이더 청크를 사용하면 됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">shader</span>: <a href="Shader.html" class="tsd-signature-type tsd-kind-class">Shader</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/graphics/render-pass-shader-quad.js#L223">scene/graphics/render-pass-shader-quad.js:223</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="메소드-1">메소드<a href="#메소드-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="after"><span>after</span><a href="#after" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="after-1"><span class="tsd-kind-call-signature">after</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#after-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>패스를 렌더링하는 동안 다음 메서드 뒤에 호출됩니다: <a href="FramePass.html#execute" class="tsd-kind-method">FramePass#execute</a>. <a href="FramePass.html#executeenabled" class="tsd-kind-property">FramePass#executeEnabled</a>가 false여서 패스가 실행되지 않아도 호출합니다. 실행 결과를 사용하는 오버라이드에서는 executeEnabled가 false인 동안 그 작업을 건너뛸 수 있습니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#after">after</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/frame-pass.js#L248">platform/graphics/frame-pass.js:248</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="before"><span>before</span><a href="#before" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="before-1"><span class="tsd-kind-call-signature">before</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#before-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>패스를 렌더링하는 동안 다음 메서드 전에 호출됩니다: <a href="FramePass.html#execute" class="tsd-kind-method">FramePass#execute</a>. <a href="FramePass.html#executeenabled" class="tsd-kind-property">FramePass#executeEnabled</a>가 false여서 패스가 실행되지 않아도 호출합니다. 실행에 필요한 준비만 하는 오버라이드에서는 executeEnabled가 false인 동안 그 작업을 건너뛸 수 있습니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#before">before</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/frame-pass.js#L231">platform/graphics/frame-pass.js:231</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="destroy"><span>destroy</span><a href="#destroy" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="destroy-1"><span class="tsd-kind-call-signature">destroy</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#destroy-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>쿼드를 렌더링하는 데 사용한 리소스를 해제합니다. 셰이더는 파괴하지 않습니다. 예를 들어 같은 고유 이름으로 만든 패스끼리
+셰이더를 공유하기 때문입니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>오버라이드 대상: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#destroy">destroy</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/graphics/render-pass-shader-quad.js#L254">scene/graphics/render-pass-shader-quad.js:254</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="execute"><span>execute</span><a href="#execute" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="execute-1"><span class="tsd-kind-call-signature">execute</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#execute-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>패스의 작업을 기록합니다. 프레임을 렌더링하는 동안 <a href="FramePass.html#before" class="tsd-kind-method">FramePass#before</a>와 <a href="FramePass.html#after" class="tsd-kind-method">FramePass#after</a> 사이에 호출합니다. <a href="FramePass.html#executeenabled" class="tsd-kind-property">FramePass#executeEnabled</a>가 true일 때만 호출합니다. <a href="RenderPass.html" class="tsd-kind-class">RenderPass</a>에서는 GPU 렌더 패스 안에서 실행되며, GPU 렌더 패스는 이 메서드의 호출 직전에 시작합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>오버라이드 대상: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#execute">execute</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/scene/graphics/render-pass-shader-quad.js#L259">scene/graphics/render-pass-shader-quad.js:259</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="frameupdate"><span>frame<wbr/>Update</span><a href="#frameupdate" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="frameupdate-1"><span class="tsd-kind-call-signature">frameUpdate</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#frameupdate-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>크기 조정이 활성화되어 있으면 소스 크기에 <a href="RenderPass.html#scalex" class="tsd-kind-accessor">RenderPass#scaleX</a>와 <a href="RenderPass.html#scaley" class="tsd-kind-accessor">RenderPass#scaleY</a>를 적용해 렌더 타깃의 크기를 조정합니다. 크기 조정 소스는 <a href="RenderPass.html#resizesource" class="tsd-kind-accessor">RenderPass#resizeSource</a>에서 지정합니다. <a href="FramePass.html#frameupdate" class="tsd-kind-method">FramePass#frameUpdate</a> 문서를 참고하세요. 이 메서드를 오버라이드하는 서브클래스는 크기 조정을 유지하기 위해 <code>super.frameUpdate()</code>을 호출합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#frameupdate">frameUpdate</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L571">platform/graphics/render-pass.js:571</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="init"><span>init</span><a href="#init" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="init-1"><span class="tsd-kind-call-signature">init</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">renderTarget</span><span class="tsd-signature-symbol">?:</span> <a href="RenderTarget.html" class="tsd-signature-type tsd-kind-class">RenderTarget</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span><br/>        <span class="tsd-kind-property">resizeSource</span><span class="tsd-signature-symbol">?:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <a href="RenderTarget.html" class="tsd-signature-type tsd-kind-class">RenderTarget</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">scaleX</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-kind-property">scaleY</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#init-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃이나 백 버퍼에 그리도록 패스를 초기화합니다. 렌더링을 하기 전이나 지우기, 저장 및 밉맵 설정을 바꾸기 전에 먼저 패스를 초기화해야 합니다. 관련 설정 메서드는 <a href="RenderPass.html#setclearcolor" class="tsd-kind-method">RenderPass#setClearColor</a>, <a href="RenderPass.html#setstorecolor" class="tsd-kind-method">RenderPass#setStoreColor</a>, <a href="RenderPass.html#setgeneratemipmaps" class="tsd-kind-method">RenderPass#setGenerateMipmaps</a> 등입니다. 각 렌더 타깃 어태치먼트의 동작을 기본값으로 설정하므로, 지우기 값을 설정하기 전에는 어태치먼트가 지워지지 않습니다.</p>
+<p>구성이 다른 어태치먼트를 가진 렌더 타깃으로 바꾸려면 이 메서드를 다시 호출하세요. 지우기, 저장, 밉맵 설정이 모두 기본값으로 돌아갑니다. 구성이 같다면 대상만 <a href="RenderPass.html#rendertarget" class="tsd-kind-property">RenderPass#renderTarget</a>에 직접 할당해도 됩니다.</p>
+<p>옵션을 전달하면 매 프레임 <a href="RenderPass.html#frameupdate" class="tsd-kind-method">RenderPass#frameUpdate</a>에서 크기 조정 소스를 기준으로 <a href="RenderPass.html#scalex" class="tsd-kind-accessor">RenderPass#scaleX</a>와 <a href="RenderPass.html#scaley" class="tsd-kind-accessor">RenderPass#scaleY</a>를 적용해 렌더 타깃의 크기를 조정합니다. 옵션을 생략하면 크기가 바뀌지 않습니다. 옵션 객체는 복사하므로 나중에 원본을 수정해도 반영되지 않습니다. 설정을 바꾸려면 <a href="RenderPass.html#resizesource" class="tsd-kind-accessor">RenderPass#resizeSource</a>, scaleX, scaleY를 사용하세요.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">renderTarget</span>: <a href="RenderTarget.html" class="tsd-signature-type tsd-kind-class">RenderTarget</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol"> = null</span></span>
+<div class="tsd-comment tsd-typography"><p>그릴 렌더 타깃입니다. 백 버퍼에 그리려면 null을 지정합니다. 기본값은 null입니다. 렌더 패스는 렌더 타깃의 소유권을 갖지 않습니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">options</span>: <span class="tsd-signature-symbol">{</span><br/>    <span class="tsd-kind-property">resizeSource</span><span class="tsd-signature-symbol">?:</span> <a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <a href="RenderTarget.html" class="tsd-signature-type tsd-kind-class">RenderTarget</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">scaleX</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-kind-property">scaleY</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></span>
+<div class="tsd-comment tsd-typography"><p>선택적 인수를 전달하는 객체입니다.</p>
+</div>
+<ul class="tsd-parameters">
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">resizeSource</span><span class="tsd-signature-symbol">?: </span><a href="Texture.html" class="tsd-signature-type tsd-kind-class">Texture</a> <span class="tsd-signature-symbol">|</span> <a href="RenderTarget.html" class="tsd-signature-type tsd-kind-class">RenderTarget</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h5>
+<div class="tsd-comment tsd-typography"><p>렌더 타깃의 크기를 맞출 기준 텍스처 또는 렌더 타깃입니다. 백 버퍼를 기준으로 하려면 null을 지정합니다. 기본값은 null입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">scaleX</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>렌더 타깃 너비의 배율입니다. 기본값은 1입니다.</p>
+</div></li>
+<li class="tsd-parameter">
+<h5><code class="tsd-tag">선택 사항</code><span class="tsd-kind-property">scaleY</span><span class="tsd-signature-symbol">?: </span><span class="tsd-signature-type">number</span></h5>
+<div class="tsd-comment tsd-typography"><p>렌더 타깃 높이의 배율입니다. 기본값은 1입니다.</p>
+</div></li></ul></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#init">init</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L479">platform/graphics/render-pass.js:479</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="ondisable"><span>on<wbr/>Disable</span><a href="#ondisable" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="ondisable-1"><span class="tsd-kind-call-signature">onDisable</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#ondisable-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>패스를 비활성화할 때 호출합니다. <a href="FramePass.html#enabled" class="tsd-kind-accessor">FramePass#enabled</a>가 true인 상태에서 false로 바꾸면 호출합니다. 비활성화된 동안 필요 없는 렌더 타깃 등의 리소스를 해제하려면 오버라이드하세요.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#ondisable">onDisable</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/frame-pass.js#L211">platform/graphics/frame-pass.js:211</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="onenable"><span>on<wbr/>Enable</span><a href="#onenable" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="onenable-1"><span class="tsd-kind-call-signature">onEnable</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#onenable-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>패스를 활성화할 때 호출합니다. <a href="FramePass.html#enabled" class="tsd-kind-accessor">FramePass#enabled</a>가 false인 상태에서 true로 바꾸면 호출합니다. <a href="FramePass.html#ondisable" class="tsd-kind-method">FramePass#onDisable</a>에서 해제한 리소스를 다시 만들려면 오버라이드하세요.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#onenable">onEnable</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/frame-pass.js#L203">platform/graphics/frame-pass.js:203</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="postinit"><span>post<wbr/>Init</span><a href="#postinit" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="postinit-1"><span class="tsd-kind-call-signature">postInit</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#postinit-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 타깃에 맞게 패스를 설정한 뒤 <a href="RenderPass.html#init" class="tsd-kind-method">RenderPass#init</a>의 마지막에 호출됩니다. 패스에서 사용할 지우기 값 설정 등 초기화 마무리 작업을 하려면 오버라이드하세요.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#postinit">postInit</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L562">platform/graphics/render-pass.js:562</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="render"><span>render</span><a href="#render" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="render-1"><span class="tsd-kind-call-signature">render</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#render-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p><a href="FramePass.html#render" class="tsd-kind-method">FramePass#render</a> 문서에 설명된 대로 패스를 렌더링합니다. GPU 렌더 패스는 <a href="FramePass.html#execute" class="tsd-kind-method">FramePass#execute</a> 직전에 시작하고 직후에 끝납니다. 프레임 그래프가 같은 렌더 타깃에 그리는 인접 패스와 병합하면 두 패스가 GPU 렌더 패스 하나를 공유합니다. 렌더링 전에 <a href="RenderPass.html#init" class="tsd-kind-method">RenderPass#init</a>를 호출해 패스를 초기화해야 합니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#render">render</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L765">platform/graphics/render-pass.js:765</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="setclearcolor"><span>set<wbr/>Clear<wbr/>Color</span><a href="#setclearcolor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="setclearcolor-1"><span class="tsd-kind-call-signature">setClearColor</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">color</span><span class="tsd-signature-symbol">:</span> <a href="Color.html" class="tsd-signature-type tsd-kind-class">Color</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">index</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setclearcolor-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 패스가 색상 버퍼 전체를 지우도록 설정합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">color</span>: <a href="Color.html" class="tsd-signature-type tsd-kind-class">Color</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></span>
+<div class="tsd-comment tsd-typography"><p>버퍼를 채울 색상입니다. undefined이면 기존 내용을 유지합니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">index</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>변경할 색상 어태치먼트의 인덱스입니다. 생략하면 모든 색상 어태치먼트를 변경합니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#setclearcolor">setClearColor</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L590">platform/graphics/render-pass.js:590</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="setcleardepth"><span>set<wbr/>Clear<wbr/>Depth</span><a href="#setcleardepth" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="setcleardepth-1"><span class="tsd-kind-call-signature">setClearDepth</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">depthValue</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setcleardepth-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 패스가 깊이 버퍼 전체를 지우도록 설정합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">depthValue</span>: <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></span>
+<div class="tsd-comment tsd-typography"><p>버퍼를 채울 깊이 값입니다. undefined이면 기존 내용을 유지합니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#setcleardepth">setClearDepth</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L617">platform/graphics/render-pass.js:617</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="setclearstencil"><span>set<wbr/>Clear<wbr/>Stencil</span><a href="#setclearstencil" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="setclearstencil-1"><span class="tsd-kind-call-signature">setClearStencil</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">stencilValue</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setclearstencil-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>렌더 패스가 스텐실 버퍼 전체를 지우도록 설정합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">stencilValue</span>: <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span></span>
+<div class="tsd-comment tsd-typography"><p>버퍼를 채울 스텐실 값입니다. undefined이면 기존 내용을 유지합니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#setclearstencil">setClearStencil</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L634">platform/graphics/render-pass.js:634</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="setgeneratemipmaps"><span>set<wbr/>Generate<wbr/>Mipmaps</span><a href="#setgeneratemipmaps" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="setgeneratemipmaps-1"><span class="tsd-kind-call-signature">setGenerateMipmaps</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">generate</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">index</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setgeneratemipmaps-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>패스가 렌더링한 뒤 색상 어태치먼트의 밉맵을 생성할지 설정합니다. 기본적으로 밉맵이 있는 색상 버퍼에는 밉맵을 생성합니다. 단, 렌더 타깃이 단일 밉 레벨에 렌더링하거나(<a href="RenderTarget.html#miplevel" class="tsd-kind-accessor">RenderTarget#mipLevel</a> 참고) 버퍼가 정수 포맷을 사용하면 생성하지 않습니다. 여러 패스가 같은 렌더 타깃에 그리면 마지막 패스가 끝난 뒤에만 밉맵이 필요합니다. 이전 패스에서는 이 설정을 끄면 밉맵을 중복 생성하지 않습니다. 패스를 초기화한 뒤에 설정하세요. <a href="RenderPass.html#init" class="tsd-kind-method">RenderPass#init</a>를 다시 호출하면 설정이 초기화됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">generate</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>true이면 밉맵을 지원하는 색상 버퍼에서 밉맵을 생성하고, false이면 생성하지 않습니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">index</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>변경할 색상 어태치먼트의 인덱스입니다. 생략하면 모든 색상 어태치먼트를 변경합니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#setgeneratemipmaps">setGenerateMipmaps</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L722">platform/graphics/render-pass.js:722</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="setstorecolor"><span>set<wbr/>Store<wbr/>Color</span><a href="#setstorecolor" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="setstorecolor-1"><span class="tsd-kind-call-signature">setStoreColor</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">store</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">index</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setstorecolor-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>패스가 렌더링한 뒤 색상 어태치먼트를 저장할지 설정합니다. 저장하면 이후 패스가 그 내용을 불러올 수 있습니다. 기본적으로 단일 샘플 색상 버퍼는 저장합니다. 멀티샘플 색상 버퍼는 리졸브 버퍼가 없을 때만 개별 샘플을 저장합니다. 리졸브 버퍼가 있으면 리졸브한 색상이 패스의 출력입니다. 같은 프레임 안에서는 프레임 그래프가 같은 렌더 타깃의 후속 패스에서 불러올 어태치먼트도 저장합니다. 따라서 이 설정은 단독으로 렌더링하는 패스에 필요합니다(<a href="FramePass.html#render" class="tsd-kind-method">FramePass#render</a> 참고). 단일 샘플 색상 버퍼를 저장하지 않으면 패스가 해당 버퍼에 렌더링한 결과가 사라집니다. 패스를 초기화한 뒤에 설정하세요. <a href="RenderPass.html#init" class="tsd-kind-method">RenderPass#init</a>를 다시 호출하면 설정이 초기화됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">store</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>true이면 어태치먼트를 저장하고, false이면 버립니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">index</span>: <span class="tsd-signature-type">number</span></span>
+<div class="tsd-comment tsd-typography"><p>변경할 색상 어태치먼트의 인덱스입니다. 생략하면 모든 색상 어태치먼트를 변경합니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#setstorecolor">setStoreColor</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L659">platform/graphics/render-pass.js:659</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="setstoredepth"><span>set<wbr/>Store<wbr/>Depth</span><a href="#setstoredepth" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="setstoredepth-1"><span class="tsd-kind-call-signature">setStoreDepth</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">store</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setstoredepth-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>패스가 렌더링한 뒤 깊이 어태치먼트를 저장할지 설정합니다. 저장하면 이후 패스가 이를 불러올 수 있습니다. 기본적으로 렌더 타깃의 깊이 버퍼 텍스처는 저장하지만 렌더 타깃이 내부에서 만든 깊이 버퍼는 버립니다. 프레임 안에서는 프레임 그래프가 같은 렌더 타깃의 후속 패스에서 불러올 깊이도 저장합니다. 따라서 이 설정은 단독 렌더링 패스에 필요합니다(<a href="FramePass.html#render" class="tsd-kind-method">FramePass#render</a> 참고). 패스를 초기화한 뒤에 설정하세요. <a href="RenderPass.html#init" class="tsd-kind-method">RenderPass#init</a>를 다시 호출하면 설정이 초기화됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">store</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>true이면 깊이를 저장하고, false이면 버립니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#setstoredepth">setStoreDepth</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L686">platform/graphics/render-pass.js:686</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="setstorestencil"><span>set<wbr/>Store<wbr/>Stencil</span><a href="#setstorestencil" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="setstorestencil-1"><span class="tsd-kind-call-signature">setStoreStencil</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">store</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#setstorestencil-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>패스가 렌더링한 뒤 스텐실 어태치먼트를 저장할지 설정합니다. 저장하면 이후 패스가 이를 불러올 수 있습니다. 기본적으로 스텐실은 버립니다. 프레임 안에서는 프레임 그래프가 같은 렌더 타깃의 후속 패스에서 불러올 스텐실도 저장합니다. 따라서 이 설정은 단독 렌더링 패스에 필요합니다(<a href="FramePass.html#render" class="tsd-kind-method">FramePass#render</a> 참고). 패스를 초기화한 뒤에 설정하세요. <a href="RenderPass.html#init" class="tsd-kind-method">RenderPass#init</a>를 다시 호출하면 설정이 초기화됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">store</span>: <span class="tsd-signature-type">boolean</span></span>
+<div class="tsd-comment tsd-typography"><p>true이면 스텐실을 저장하고, false이면 버립니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: <a href="RenderPass.html">RenderPass</a>.<a href="RenderPass.html#setstorestencil">setStoreStencil</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/platform/graphics/render-pass.js#L702">platform/graphics/render-pass.js:702</a></li></ul></aside></div></li></ul></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>목차</h3></summary>
+<div class="tsd-accordion-details"><a href="#셰이더"><span>셰이더</span></a><a href="#셰이더-매개변수"><span>셰이더 매개변수</span></a><a href="#렌더-상태와-그리는-영역"><span>렌더 상태와 그리는 영역</span></a><a href="#여러-쿼드-그리기"><span>여러 쿼드 그리기</span></a>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-생성자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>생성자</summary>
+<div><a href="#constructor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="생성자"><use href="../assets/icons.svg#icon-512"></use></svg><span>constructor</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>속성</summary>
+<div><a href="#afterpasses" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>after<wbr/>Passes</span></a><a href="#beforepasses" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>before<wbr/>Passes</span></a><a href="#blendstate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>blend<wbr/>State</span></a><a href="#cullmode"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>cull<wbr/>Mode</span></a><a href="#depthstate"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>depth<wbr/>State</span></a><a href="#device" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>device</span></a><a href="#executeenabled" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>execute<wbr/>Enabled</span></a><a href="#frontface"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>front<wbr/>Face</span></a><a href="#numinstances"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>num<wbr/>Instances</span></a><a href="#onafter" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>on<wbr/>After</span></a><a href="#onbefore" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>on<wbr/>Before</span></a><a href="#rendertarget" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>render<wbr/>Target</span></a><a href="#scissor"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>scissor</span></a><a href="#stencilback"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>stencil<wbr/>Back</span></a><a href="#stencilfront"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>stencil<wbr/>Front</span></a><a href="#viewport"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>viewport</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>접근자</summary>
+<div><a href="#enabled" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>enabled</span></a><a href="#name" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>name</span></a><a href="#resizesource" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>resize<wbr/>Source</span></a><a href="#scalex" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>scale<wbr/>X</span></a><a href="#scaley" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>scale<wbr/>Y</span></a><a href="#shader"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>shader</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>메소드</summary>
+<div><a href="#after" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>after</span></a><a href="#before" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>before</span></a><a href="#destroy"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>destroy</span></a><a href="#execute"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>execute</span></a><a href="#frameupdate" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>frame<wbr/>Update</span></a><a href="#init" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>init</span></a><a href="#ondisable" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Disable</span></a><a href="#onenable" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Enable</span></a><a href="#postinit" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>post<wbr/>Init</span></a><a href="#render" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>render</span></a><a href="#setclearcolor" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Clear<wbr/>Color</span></a><a href="#setcleardepth" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Clear<wbr/>Depth</span></a><a href="#setclearstencil" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Clear<wbr/>Stencil</span></a><a href="#setgeneratemipmaps" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Generate<wbr/>Mipmaps</span></a><a href="#setstorecolor" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Store<wbr/>Color</span></a><a href="#setstoredepth" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Store<wbr/>Depth</span></a><a href="#setstorestencil" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>set<wbr/>Store<wbr/>Stencil</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

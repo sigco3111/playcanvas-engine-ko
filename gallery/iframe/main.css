@@ -1,0 +1,26 @@
+@font-face {
+    font-family: 'PlayCanvas Korean';
+    src: url('../fonts/NotoSansKR.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+* {
+    -webkit-user-select: none;      /* iOS Safari */
+    user-select: none;              /* Other browsers */
+    -webkit-touch-callout: none;    /* Prevents text selection popups on iOS */
+    -webkit-user-drag: none;        /* Prevents dragging images on iOS */
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    font-family: "PlayCanvas Korean", system-ui, sans-serif;
+}
+
+#application-canvas {
+    width: 100%;
+    height: 100%;
+}

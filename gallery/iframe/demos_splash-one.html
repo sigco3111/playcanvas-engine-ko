@@ -1,0 +1,50 @@
+<!-- N.B. All single quote strings starting with '@' and are in all caps denote placeholders for replacement code  -->
+<html lang="ko">
+    <head><meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+        <base href="../static/" />
+        <link rel="stylesheet" href="../iframe/main.css" />
+        <title>데모: 스플래시 원</title>
+    </head>
+    <body>
+        <div id="app">
+            <div id="appInner">
+                <canvas id="application-canvas"></canvas>
+            </div>
+        </div>
+        <script type="importmap">
+            {
+                "imports": {
+                    "playcanvas": "../iframe/playcanvas.mjs",
+                    "playcanvas/scripts/": "./scripts/",
+                    "@playcanvas/inspector": "../modules/inspector/index.js",
+                    "3d-tiles-renderer/playcanvas": "../modules/3d-tiles-renderer/index.playcanvas.js",
+                    "examples/assets/": "./assets/",
+                    "examples/context": "../iframe/context.mjs"
+                }
+            }
+        </script>
+        <script type="module">
+            import { ExampleLoader } from '../iframe/loader.mjs';
+            const loader = new ExampleLoader();
+
+            Object.defineProperty(window, 'ready', { get: () => loader.ready });
+
+            window.addEventListener('requestFiles', () => loader.sendRequestedFiles());
+            window.addEventListener('stats', (event) => loader.setMiniStats(!!event.detail?.state));
+            window.addEventListener('inspector', (event) => loader.setInspector(!!event.detail?.state));
+            window.addEventListener('hotReload', () => loader.hotReload());
+            window.addEventListener('reloadFiles', (event) => loader.reloadFiles(event.detail));
+            window.addEventListener('destroy', () => loader.destroy());
+            window.addEventListener('beforeunload', () => loader.exit(), false);
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loader.start({
+                    engineUrl: "../iframe/playcanvas.mjs",
+                    fileNames: ["atmosphere.mjs","audio.mjs","effects.mjs","example.mjs","hud.mjs","models.mjs","terrain.mjs"],
+                    config: {"CREDITS_HIDDEN":true,"CREDITS":[{"title":"Aerial Grass Rock","author":"Rob Tuytel","source":"https://polyhaven.com/a/aerial_grass_rock","license":"CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)"},{"title":"Sparse Grass","author":"Amal Kumar","source":"https://polyhaven.com/a/sparse_grass","license":"CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)"},{"title":"Dirt Aerial 02","author":"Rob Tuytel","source":"https://polyhaven.com/a/dirt_aerial_02","license":"CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)"},{"title":"Aerial Rocks 02","author":"Rob Tuytel","source":"https://polyhaven.com/a/aerial_rocks_02","license":"CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)"},{"title":"Aerial Beach 01","author":"Rob Tuytel","source":"https://polyhaven.com/a/aerial_beach_01","license":"CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)"},{"title":"Rock Face 03","author":"Dario Barresi and Rico Cilliers","source":"https://polyhaven.com/a/rock_face_03","license":"CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)"},{"title":"Afterburner sound.wav","author":"StoneyJ","source":"https://freesound.org/people/StoneyJ/sounds/104883/","license":"CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)"},{"title":"Afterburner","author":"TiesWijnen","source":"https://freesound.org/people/TiesWijnen/sounds/413312/","license":"CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)"},{"title":"missile lock on sound","author":"Alxy","source":"https://freesound.org/people/Alxy/sounds/189327/","license":"CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)"}]},
+                });
+            });
+        </script>
+    </body>
+</html>

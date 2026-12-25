@@ -1,0 +1,50 @@
+<!-- N.B. All single quote strings starting with '@' and are in all caps denote placeholders for replacement code  -->
+<html lang="ko">
+    <head><meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+        <base href="../static/" />
+        <link rel="stylesheet" href="../iframe/main.css" />
+        <title>테스트: 역방향 Z</title>
+    </head>
+    <body>
+        <div id="app">
+            <div id="appInner">
+                <canvas id="application-canvas"></canvas>
+            </div>
+        </div>
+        <script type="importmap">
+            {
+                "imports": {
+                    "playcanvas": "../iframe/playcanvas.mjs",
+                    "playcanvas/scripts/": "./scripts/",
+                    "@playcanvas/inspector": "../modules/inspector/index.js",
+                    "3d-tiles-renderer/playcanvas": "../modules/3d-tiles-renderer/index.playcanvas.js",
+                    "examples/assets/": "./assets/",
+                    "examples/context": "../iframe/context.mjs"
+                }
+            }
+        </script>
+        <script type="module">
+            import { ExampleLoader } from '../iframe/loader.mjs';
+            const loader = new ExampleLoader();
+
+            Object.defineProperty(window, 'ready', { get: () => loader.ready });
+
+            window.addEventListener('requestFiles', () => loader.sendRequestedFiles());
+            window.addEventListener('stats', (event) => loader.setMiniStats(!!event.detail?.state));
+            window.addEventListener('inspector', (event) => loader.setInspector(!!event.detail?.state));
+            window.addEventListener('hotReload', () => loader.hotReload());
+            window.addEventListener('reloadFiles', (event) => loader.reloadFiles(event.detail));
+            window.addEventListener('destroy', () => loader.destroy());
+            window.addEventListener('beforeunload', () => loader.exit(), false);
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loader.start({
+                    engineUrl: "../iframe/playcanvas.mjs",
+                    fileNames: ["controls.jsx","example.mjs"],
+                    config: {"HIDDEN":true,"WEBGL_DISABLED":true,"DESCRIPTION":"근거리 클리핑 0.1, 원거리 클리핑 100만을 설정하고 거리 1m부터 300km까지 일반 깊이 버퍼(왼쪽)와 리버스 Z(오른쪽, `CameraComponent#reverseZ`)를 비교합니다. 리버스 Z의 효과를 보려면 부동소수점 깊이 버퍼가 필요합니다. 32비트 부동소수점에서는 300km까지 정확하지만 고정소수점에서는 차이가 작습니다.\n패널의 사각형 간격은 거리가 멀어질수록 벌어집니다(가까이서는 1cm). 깊이 버퍼로 개선할 수 없는 32비트 정점 좌표의 정밀도보다 크게 잡기 위해서입니다. WebGPU는 24비트 형식의 저장 방식을 GPU에 맡기며 일부 GPU는 부동소수점으로 저장합니다."},
+                });
+            });
+        </script>
+    </body>
+</html>

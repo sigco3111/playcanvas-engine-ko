@@ -1,0 +1,1088 @@
+<!DOCTYPE html><html class="default" lang="ko" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>JointComponent | PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</title><link rel="icon" href="../assets/favicon.ico"/><meta name="description" content="Documentation for PlayCanvas 엔진 API 레퍼런스"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><link rel="stylesheet" href="../assets/custom.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<div id="tsd-toolbar-links"><a href="https://developer.playcanvas.com/">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/">공식 블로그</a><a href="https://forum.playcanvas.com/">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine">원작 GitHub</a></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="검색"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="검색"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="문서 검색" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>검색 색인 준비 중...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="메뉴"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="" aria-current="page">JointComponent</a></li></ul>
+<h1>클래스 JointComponent<code class="tsd-tag">Alpha</code></h1></div>
+<section class="tsd-panel tsd-comment">
+<div class="tsd-comment tsd-typography"><p>JointComponent는 두 강체의 상대 운동을 제한합니다. 이 컴포넌트를 가진 엔티티 자체의 운동은 제한하지 않습니다. 대신 그 월드 트랜스폼으로 제약에 사용할 조인트 기준 좌표계(앵커 위치와 축)를 정합니다. 제약을 받는 강체를 지정하는 프로퍼티는 <a href="#entitya" class="tsd-kind-accessor">entityA</a> 및 <a href="#entityb" class="tsd-kind-accessor">entityB</a>입니다. 두 엔티티 모두 다음 컴포넌트가 있어야 합니다: <a href="RigidBodyComponent.html" class="tsd-kind-class">RigidBodyComponent</a>. 단, <a href="#entityb" class="tsd-kind-accessor">entityB</a>가 null이면 <a href="#entitya" class="tsd-kind-accessor">entityA</a>의 운동을 월드 공간의 고정점을 기준으로 제한합니다.</p>
+<p>조인트의 주축은 조인트 엔티티의 로컬 X축입니다. 힌지는 X축을 중심으로 회전하고, 슬라이더는 X축을 따라 이동하며, 볼 조인트는 X축을 중심으로 비틀립니다. 조인트의 방향을 바꾸려면 조인트 엔티티를 회전하세요. 흔히 조인트 엔티티를 회전 중심에 놓고 다음 엔티티의 자식으로 둡니다: <a href="#entitya" class="tsd-kind-accessor">entityA</a>.</p>
+<p>내부 제약을 생성할 때 조인트의 기준 좌표계를 기록합니다. 보통 컴포넌트를 켜고 두 강체가 물리 시뮬레이션에 있을 때 생성합니다. 나중에 조인트 엔티티를 움직여도 기존 제약에는 영향이 없습니다. 좌표계를 다시 기록하려면 다음 메서드를 호출하세요: <a href="#refreshframes" class="tsd-kind-method">refreshFrames</a>. 현재 월드 트랜스폼을 사용해 좌표계를 다시 기록합니다. 강체와 마찬가지로 엔티티의 스케일은 무시합니다.</p>
+<p>생성 직후 두 조인트 기준 좌표계는 일치하므로 모든 자유도 값이 0입니다. 제한과 평형 값은 두 강체의 초기 상대 자세를 기준으로 측정하며, 조인트 엔티티의 트랜스폼이나 두 강체 사이의 절대 거리를 기준으로 삼지 않습니다. 선형 자유도에서 움직이는 쪽은 <a href="#entityb" class="tsd-kind-accessor">entityB</a>입니다. 단, <a href="#entityb" class="tsd-kind-accessor">entityB</a>가 null이면 월드 앵커를 사용합니다. 이쪽이 조인트 축의 양의 방향으로 움직이면 값이 양수입니다. 움직임을 측정할 기준은 <a href="#entitya" class="tsd-kind-accessor">entityA</a>입니다. 반대로 각 자유도에서 회전하는 쪽은 <a href="#entitya" class="tsd-kind-accessor">entityA</a>입니다. 축의 양의 끝에서 봤을 때 반시계 방향으로 회전하면 양수입니다(오른손 좌표계). 회전의 기준은 <a href="#entityb" class="tsd-kind-accessor">entityB</a> 또는 월드 앵커입니다. 아래 문 경첩 예제에서 제한 범위 <code>[0, 110]</code>은 문이 초기 자세에서 최대 110도까지 반시계 방향으로 열리게 합니다(위에서 본 기준).</p>
+<p>여러 프로퍼티는 특정 조인트 유형에만 적용됩니다. 각 설명에서 적용 유형을 확인하세요. 제한을 따로 명시하지 않은 프로퍼티는 모든 유형에 적용됩니다(예: <a href="#entitya" class="tsd-kind-accessor">entityA</a>, <a href="#enablecollision" class="tsd-kind-accessor">enableCollision</a> 및 <a href="#breakimpulse" class="tsd-kind-accessor">breakImpulse</a>).</p>
+<p>JointComponent를 다음 타입의 객체 <a href="Entity.html" class="tsd-kind-class">Entity</a>에 추가하려면 다음 메서드를 사용합니다: <a href="Entity.html#addcomponent" class="tsd-kind-method">Entity#addComponent</a>:</p>
+<pre><code class="javascript"><span class="hl-0">// Create a door hinge: the joint entity&#39;s position is the hinge point and its</span><br/><span class="hl-0">// local X axis (rotated here to point up) is the hinge axis</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">hinge</span><span class="hl-2"> = </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">Entity</span><span class="hl-2">(</span><span class="hl-7">&#39;hinge&#39;</span><span class="hl-2">);</span><br/><span class="hl-4">hinge</span><span class="hl-2">.</span><span class="hl-5">setPosition</span><span class="hl-2">(</span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">);</span><br/><span class="hl-4">hinge</span><span class="hl-2">.</span><span class="hl-5">setEulerAngles</span><span class="hl-2">(</span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-6">90</span><span class="hl-2">);</span><br/><span class="hl-4">hinge</span><span class="hl-2">.</span><span class="hl-5">addComponent</span><span class="hl-2">(</span><span class="hl-7">&#39;joint&#39;</span><span class="hl-2">, {</span><br/><span class="hl-2">    </span><span class="hl-4">type:</span><span class="hl-2"> </span><span class="hl-3">JOINTTYPE_HINGE</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">entityA:</span><span class="hl-2"> </span><span class="hl-4">door</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">entityB:</span><span class="hl-2"> </span><span class="hl-4">doorFrame</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">enableLimits:</span><span class="hl-2"> </span><span class="hl-1">true</span><span class="hl-2">,</span><br/><span class="hl-2">    </span><span class="hl-4">limits:</span><span class="hl-2"> </span><span class="hl-1">new</span><span class="hl-2"> </span><span class="hl-5">Vec2</span><span class="hl-2">(</span><span class="hl-6">0</span><span class="hl-2">, </span><span class="hl-6">110</span><span class="hl-2">)</span><br/><span class="hl-2">});</span><br/><span class="hl-4">app</span><span class="hl-2">.</span><span class="hl-4">root</span><span class="hl-2">.</span><span class="hl-5">addChild</span><span class="hl-2">(</span><span class="hl-4">hinge</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></section>
+<section class="tsd-panel tsd-hierarchy" data-refl="18652">
+<h4>계층 (<a href="../hierarchy.html#JointComponent">계층 요약 보기</a>)</h4>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><a href="Component.html" class="tsd-signature-type tsd-kind-class">Component</a>
+<ul class="tsd-hierarchy">
+<li class="tsd-hierarchy-item"><span class="tsd-hierarchy-target">JointComponent</span></li></ul></li></ul></section><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L110">framework/components/joint/component.js:110</a></li></ul></aside>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">둘러보기</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="속성">속성<a href="#속성" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#entity" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>entity</span></a>
+<a href="#system" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>system</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="접근자">접근자<a href="#접근자" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#angulardamping" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Damping</span></a>
+<a href="#angularequilibrium" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Equilibrium</span></a>
+<a href="#angularlimitsx" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Limits<wbr/>X</span></a>
+<a href="#angularlimitsy" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Limits<wbr/>Y</span></a>
+<a href="#angularlimitsz" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Limits<wbr/>Z</span></a>
+<a href="#angularmotionx" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Motion<wbr/>X</span></a>
+<a href="#angularmotiony" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Motion<wbr/>Y</span></a>
+<a href="#angularmotionz" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Motion<wbr/>Z</span></a>
+<a href="#angularstiffness" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Stiffness</span></a>
+<a href="#breakimpulse" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>break<wbr/>Impulse</span></a>
+<a href="#enablecollision" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>enable<wbr/>Collision</span></a>
+<a href="#enabled" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>enabled</span></a>
+<a href="#enablelimits" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>enable<wbr/>Limits</span></a>
+<a href="#entitya" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>entity<wbr/>A</span></a>
+<a href="#entityb" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>entity<wbr/>B</span></a>
+<a href="#isbroken" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>is<wbr/>Broken</span></a>
+<a href="#limits" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>limits</span></a>
+<a href="#lineardamping" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Damping</span></a>
+<a href="#linearequilibrium" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Equilibrium</span></a>
+<a href="#linearlimitsx" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Limits<wbr/>X</span></a>
+<a href="#linearlimitsy" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Limits<wbr/>Y</span></a>
+<a href="#linearlimitsz" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Limits<wbr/>Z</span></a>
+<a href="#linearmotionx" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Motion<wbr/>X</span></a>
+<a href="#linearmotiony" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Motion<wbr/>Y</span></a>
+<a href="#linearmotionz" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Motion<wbr/>Z</span></a>
+<a href="#linearstiffness" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Stiffness</span></a>
+<a href="#maxmotorforce" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>max<wbr/>Motor<wbr/>Force</span></a>
+<a href="#motorspeed" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>motor<wbr/>Speed</span></a>
+<a href="#swinglimity" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>swing<wbr/>Limit<wbr/>Y</span></a>
+<a href="#swinglimitz" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>swing<wbr/>Limit<wbr/>Z</span></a>
+<a href="#twistlimit" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>twist<wbr/>Limit</span></a>
+<a href="#type" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>type</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="메소드">메소드<a href="#메소드" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#fire" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>fire</span></a>
+<a href="#hasevent" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Event</span></a>
+<a href="#off" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>off</span></a>
+<a href="#on" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on</span></a>
+<a href="#onbeforeremove" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Before<wbr/>Remove</span></a>
+<a href="#once" class="tsd-index-link tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>once</span></a>
+<a href="#refreshframes" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>refresh<wbr/>Frames</span></a>
+</div></section>
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="events">Events<a href="#events" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#event_break" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>BREAK</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="속성-1">속성<a href="#속성-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="entity"><code class="tsd-tag">Alpha</code><span>entity</span><a href="#entity" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">entity</span><span class="tsd-signature-symbol">:</span> <a href="Entity.html" class="tsd-signature-type tsd-kind-class">Entity</a></div>
+<div class="tsd-comment tsd-typography"><p>이 컴포넌트가 연결된 <code>Entity</code>입니다.</p>
+</div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="Component.html">Component</a>.<a href="Component.html#entity">entity</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/component.js#L99">framework/components/component.js:99</a></li></ul></aside></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="system"><code class="tsd-tag">Alpha</code><span>system</span><a href="#system" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">system</span><span class="tsd-signature-symbol">:</span> <a href="ComponentSystem.html" class="tsd-signature-type tsd-kind-class">ComponentSystem</a></div>
+<div class="tsd-comment tsd-typography"><p>이 컴포넌트를 만든 <code>ComponentSystem</code>입니다.</p>
+</div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="Component.html">Component</a>.<a href="Component.html#system">system</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/component.js#L92">framework/components/component.js:92</a></li></ul></aside></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="접근자-1">접근자<a href="#접근자-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="angulardamping"><span>angular<wbr/>Damping</span><a href="#angulardamping" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="angulardampingangulardamping"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">angularDamping</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트의 X, Y, Z축을 중심으로 회전할 때 적용되는 스프링의 감쇠를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L1000">framework/components/joint/component.js:1000</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="angulardampingangulardamping-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">angularDamping</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트의 X, Y, Z축을 중심으로 회전할 때 적용되는 스프링의 감쇠를 설정합니다. 6자유도 조인트에만 적용됩니다. 기본값은 <code>[1, 1, 1]</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L989">framework/components/joint/component.js:989</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="angularequilibrium"><span>angular<wbr/>Equilibrium</span><a href="#angularequilibrium" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="angularequilibriumangularequilibrium"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">angularEquilibrium</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트의 X, Y, Z축을 중심으로 회전할 때 적용되는 스프링의 평형 각도를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L1023">framework/components/joint/component.js:1023</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="angularequilibriumangularequilibrium-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">angularEquilibrium</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트의 X, Y, Z축을 중심으로 회전할 때 적용되는 스프링의 평형 각도를 도 단위로 설정합니다. 제약을 생성했을 때의 초기 자세를 기준으로 다음 프로퍼티와 같은 규칙을 사용합니다: <a href="#angularlimitsx" class="tsd-kind-accessor">angularLimitsX</a>, <a href="#angularlimitsy" class="tsd-kind-accessor">angularLimitsY</a> 및 <a href="#angularlimitsz" class="tsd-kind-accessor">angularLimitsZ</a>. 6자유도 조인트에만 적용됩니다. 기본값은 <code>[0, 0, 0]</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L1012">framework/components/joint/component.js:1012</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="angularlimitsx"><span>angular<wbr/>Limits<wbr/>X</span><a href="#angularlimitsx" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="angularlimitsxangularlimitsx"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">angularLimitsX</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 X축을 중심으로 한 회전의 하한과 상한을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L909">framework/components/joint/component.js:909</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="angularlimitsxangularlimitsx-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">angularLimitsX</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 X축을 중심으로 한 회전의 하한과 상한을 도 단위로 설정합니다. 제약을 생성했을 때의 초기 자세를 기준으로 합니다. 양의 방향으로 회전하는 쪽은 <a href="#entitya" class="tsd-kind-accessor">entityA</a>입니다. 축의 양의 끝에서 볼 때 반시계 방향(오른손 좌표계)이 양수입니다. 회전의 기준은 <a href="#entityb" class="tsd-kind-accessor">entityB</a>입니다. 안정성을 위해 -180도에서 180도 사이로 설정하세요. 6자유도 조인트에서 다음 상태일 때만 적용됩니다: <a href="#angularmotionx" class="tsd-kind-accessor">angularMotionX</a> = <a href="../variables/MOTION_LIMITED.html" class="tsd-kind-variable">MOTION_LIMITED</a>. 기본값은 <code>[0, 0]</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L898">framework/components/joint/component.js:898</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="angularlimitsy"><span>angular<wbr/>Limits<wbr/>Y</span><a href="#angularlimitsy" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="angularlimitsyangularlimitsy"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">angularLimitsY</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Y축을 중심으로 한 회전의 하한과 상한을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L933">framework/components/joint/component.js:933</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="angularlimitsyangularlimitsy-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">angularLimitsY</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Y축을 중심으로 한 회전의 하한과 상한을 도 단위로 설정합니다. 제약을 생성했을 때의 초기 자세를 기준으로 합니다. 양의 방향으로 회전하는 쪽은 <a href="#entitya" class="tsd-kind-accessor">entityA</a>입니다. 축의 양의 끝에서 볼 때 반시계 방향(오른손 좌표계)이 양수입니다. 회전의 기준은 <a href="#entityb" class="tsd-kind-accessor">entityB</a>입니다. 안정성을 위해 -90도에서 90도 사이로 설정하세요. 6자유도 조인트에서 다음 상태일 때만 적용됩니다: <a href="#angularmotiony" class="tsd-kind-accessor">angularMotionY</a> = <a href="../variables/MOTION_LIMITED.html" class="tsd-kind-variable">MOTION_LIMITED</a>. 기본값은 <code>[0, 0]</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L922">framework/components/joint/component.js:922</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="angularlimitsz"><span>angular<wbr/>Limits<wbr/>Z</span><a href="#angularlimitsz" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="angularlimitszangularlimitsz"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">angularLimitsZ</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Z축을 중심으로 한 회전의 하한과 상한을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L957">framework/components/joint/component.js:957</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="angularlimitszangularlimitsz-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">angularLimitsZ</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Z축을 중심으로 한 회전의 하한과 상한을 도 단위로 설정합니다. 제약을 생성했을 때의 초기 자세를 기준으로 합니다. 양의 방향으로 회전하는 쪽은 <a href="#entitya" class="tsd-kind-accessor">entityA</a>입니다. 축의 양의 끝에서 볼 때 반시계 방향(오른손 좌표계)이 양수입니다. 회전의 기준은 <a href="#entityb" class="tsd-kind-accessor">entityB</a>입니다. 안정성을 위해 -180도에서 180도 사이로 설정하세요. 6자유도 조인트에서 다음 상태일 때만 적용됩니다: <a href="#angularmotionz" class="tsd-kind-accessor">angularMotionZ</a> = <a href="../variables/MOTION_LIMITED.html" class="tsd-kind-variable">MOTION_LIMITED</a>. 기본값은 <code>[0, 0]</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L946">framework/components/joint/component.js:946</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="angularmotionx"><span>angular<wbr/>Motion<wbr/>X</span><a href="#angularmotionx" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="angularmotionxangularmotionx"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">angularMotionX</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 X축을 중심으로 허용하는 회전 방식을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L839">framework/components/joint/component.js:839</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="angularmotionxangularmotionx-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">angularMotionX</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 X축을 중심으로 허용하는 회전 방식을 설정합니다. 지정할 수 있는 값은 <a href="../variables/MOTION_LOCKED.html" class="tsd-kind-variable">MOTION_LOCKED</a>, <a href="../variables/MOTION_LIMITED.html" class="tsd-kind-variable">MOTION_LIMITED</a> 또는 <a href="../variables/MOTION_FREE.html" class="tsd-kind-variable">MOTION_FREE</a>. 6자유도 조인트에만 적용됩니다. 기본값은 <a href="../variables/MOTION_LOCKED.html" class="tsd-kind-variable">MOTION_LOCKED</a>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L827">framework/components/joint/component.js:827</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="angularmotiony"><span>angular<wbr/>Motion<wbr/>Y</span><a href="#angularmotiony" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="angularmotionyangularmotiony"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">angularMotionY</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Y축을 중심으로 허용하는 회전 방식을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L862">framework/components/joint/component.js:862</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="angularmotionyangularmotiony-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">angularMotionY</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Y축을 중심으로 허용하는 회전 방식을 설정합니다. 지정할 수 있는 값은 <a href="../variables/MOTION_LOCKED.html" class="tsd-kind-variable">MOTION_LOCKED</a>, <a href="../variables/MOTION_LIMITED.html" class="tsd-kind-variable">MOTION_LIMITED</a> 또는 <a href="../variables/MOTION_FREE.html" class="tsd-kind-variable">MOTION_FREE</a>. 6자유도 조인트에만 적용됩니다. 기본값은 <a href="../variables/MOTION_LOCKED.html" class="tsd-kind-variable">MOTION_LOCKED</a>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L850">framework/components/joint/component.js:850</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="angularmotionz"><span>angular<wbr/>Motion<wbr/>Z</span><a href="#angularmotionz" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="angularmotionzangularmotionz"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">angularMotionZ</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Z축을 중심으로 허용하는 회전 방식을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L885">framework/components/joint/component.js:885</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="angularmotionzangularmotionz-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">angularMotionZ</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Z축을 중심으로 허용하는 회전 방식을 설정합니다. 지정할 수 있는 값은 <a href="../variables/MOTION_LOCKED.html" class="tsd-kind-variable">MOTION_LOCKED</a>, <a href="../variables/MOTION_LIMITED.html" class="tsd-kind-variable">MOTION_LIMITED</a> 또는 <a href="../variables/MOTION_FREE.html" class="tsd-kind-variable">MOTION_FREE</a>. 6자유도 조인트에만 적용됩니다. 기본값은 <a href="../variables/MOTION_LOCKED.html" class="tsd-kind-variable">MOTION_LOCKED</a>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L873">framework/components/joint/component.js:873</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="angularstiffness"><span>angular<wbr/>Stiffness</span><a href="#angularstiffness" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="angularstiffnessangularstiffness"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">angularStiffness</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트의 X, Y, Z축을 중심으로 회전할 때 적용되는 스프링의 강성을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L979">framework/components/joint/component.js:979</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="angularstiffnessangularstiffness-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">angularStiffness</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트의 X, Y, Z축을 중심으로 회전할 때 적용되는 스프링의 강성을 설정합니다. 각 축의 강성 성분이 0보다 크면 그 축에 스프링이 작용합니다. 6자유도 조인트에만 적용됩니다. 기본값은 <code>[0, 0, 0]</code>입니다(스프링 없음).</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L968">framework/components/joint/component.js:968</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="breakimpulse"><span>break<wbr/>Impulse</span><a href="#breakimpulse" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="breakimpulsebreakimpulse"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">breakImpulse</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트가 끊어지는 충격량의 임계값을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L415">framework/components/joint/component.js:415</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="breakimpulsebreakimpulse-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">breakImpulse</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">impulse</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트가 끊어지는 충격량의 임계값을 뉴턴초로 설정합니다. 끊어진 조인트는 더 이상 강체의 운동을 제한하지 않고 'break' 이벤트를 발생시키며 <a href="#isbroken" class="tsd-kind-accessor">isBroken</a>가 true로 바뀝니다. 대략적으로, 힘이 일정할 때 힘과 시뮬레이션 시간 간격을 곱한 값이 이 임계값을 넘으면 조인트가 끊어집니다. 기본값은 Infinity(끊어지지 않음)입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">impulse</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L394">framework/components/joint/component.js:394</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="enablecollision"><span>enable<wbr/>Collision</span><a href="#enablecollision" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="enablecollisionenablecollision"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">enableCollision</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>제약을 받는 두 강체가 서로 충돌할 수 있는지 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L382">framework/components/joint/component.js:382</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="enablecollisionenablecollision-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">enableCollision</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">enableCollision</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>제약을 받는 두 강체가 서로 충돌할 수 있는지 설정합니다. 기본값은 false입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">enableCollision</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L369">framework/components/joint/component.js:369</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="enabled"><span>enabled</span><a href="#enabled" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li>
+<div class="tsd-signature" id="enabledenabled"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">enabled</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>컴포넌트가 활성 상태인지 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: Component.enabled</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/component.js#L224">framework/components/component.js:224</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="enabledenabled-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">enabled</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>컴포넌트의 활성화 여부를 설정합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<p>상속받은 타입: Component.enabled</p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/component.js#L213">framework/components/component.js:213</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="enablelimits"><span>enable<wbr/>Limits</span><a href="#enablelimits" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="enablelimitsenablelimits"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">enableLimits</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트의 운동 제한이 켜져 있는지 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L464">framework/components/joint/component.js:464</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="enablelimitsenablelimits-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">enableLimits</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트의 운동 제한을 켤지 설정합니다. 힌지 조인트는 조인트 X축을 중심으로 한 회전을 다음 프로퍼티로 제한합니다: <a href="#limits" class="tsd-kind-accessor">limits</a>. 슬라이더 조인트는 조인트 X축을 따라 이동하는 거리를 다음 프로퍼티로 제한합니다: <a href="#limits" class="tsd-kind-accessor">limits</a>. 볼 조인트는 회전을 다음 프로퍼티로 제한합니다: <a href="#swinglimity" class="tsd-kind-accessor">swingLimitY</a>, <a href="#swinglimitz" class="tsd-kind-accessor">swingLimitZ</a> 및 <a href="#twistlimit" class="tsd-kind-accessor">twistLimit</a>. 고정 조인트와 6자유도 조인트에서는 사용하지 않습니다. 기본값은 false입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L452">framework/components/joint/component.js:452</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="entitya"><span>entity<wbr/>A</span><a href="#entitya" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="entityaentitya"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">entityA</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Entity.html" class="tsd-signature-type tsd-kind-class">Entity</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>이 조인트에 제약된 첫 번째 엔티티를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Entity.html" class="tsd-signature-type tsd-kind-class">Entity</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L339">framework/components/joint/component.js:339</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="entityaentitya-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">entityA</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <a href="Entity.html" class="tsd-signature-type tsd-kind-class">Entity</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>이 조인트에 제약될 첫 번째 엔티티를 설정합니다. 이 엔티티에는 다음 컴포넌트가 있어야 합니다: <a href="RigidBodyComponent.html" class="tsd-kind-class">RigidBodyComponent</a>. 다음 타입의 객체인 <a href="Entity.html" class="tsd-kind-class">Entity</a> 또는 엔티티의 GUID를 지정합니다. 두 엔티티의 강체가 모두 시뮬레이션에 추가되면 제약이 생성됩니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <a href="Entity.html" class="tsd-signature-type tsd-kind-class">Entity</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L330">framework/components/joint/component.js:330</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="entityb"><span>entity<wbr/>B</span><a href="#entityb" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="entitybentityb"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">entityB</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Entity.html" class="tsd-signature-type tsd-kind-class">Entity</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>이 조인트에 제약된 두 번째 엔티티를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Entity.html" class="tsd-signature-type tsd-kind-class">Entity</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L360">framework/components/joint/component.js:360</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="entitybentityb-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">entityB</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <a href="Entity.html" class="tsd-signature-type tsd-kind-class">Entity</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>이 조인트에 제약될 두 번째 엔티티를 설정합니다. 이 엔티티에는 다음 컴포넌트가 있어야 합니다: <a href="RigidBodyComponent.html" class="tsd-kind-class">RigidBodyComponent</a>. 다음 타입의 객체인 <a href="Entity.html" class="tsd-kind-class">Entity</a> 또는 엔티티의 GUID를 지정합니다. null이면 <a href="#entitya" class="tsd-kind-accessor">entityA</a>의 운동을 월드 공간의 고정점을 기준으로 제한합니다. 기본값은 null입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <a href="Entity.html" class="tsd-signature-type tsd-kind-class">Entity</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">null</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L351">framework/components/joint/component.js:351</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="isbroken"><span>is<wbr/>Broken</span><a href="#isbroken" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="isbrokenisbroken"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">isBroken</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>가해진 충격량이 다음 임계값을 넘어서 조인트가 끊어졌는지 가져옵니다: <a href="#breakimpulse" class="tsd-kind-accessor">breakImpulse</a>. 조인트를 다시 연결하려면 다음 메서드를 호출하거나 <a href="#refreshframes" class="tsd-kind-method">refreshFrames</a>를 껐다 켜거나 다음 프로퍼티 중 하나를 변경하세요: <a href="Component.html#enabled" class="tsd-kind-accessor">Component#enabled</a>, <a href="#type" class="tsd-kind-accessor">type</a>, <a href="#entitya" class="tsd-kind-accessor">entityA</a> 또는 <a href="#entityb" class="tsd-kind-accessor">entityB</a>.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L439">framework/components/joint/component.js:439</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="limits"><span>limits</span><a href="#limits" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="limitslimits"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">limits</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 주 자유도의 하한과 상한을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L492">framework/components/joint/component.js:492</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="limitslimits-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">limits</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 주 자유도의 하한과 상한을 설정합니다. 두 강체의 상대 자세를 기준으로 하며, 제약 생성 시점에 값은 0입니다. 힌지 조인트에서는 조인트 X축을 중심으로 한 회전 각도를 도 단위로 설정합니다. 회전하는 쪽은 <a href="#entitya" class="tsd-kind-accessor">entityA</a>이며, 축의 양의 끝에서 볼 때 반시계 방향(오른손 좌표계)이 양수입니다. 회전의 기준은 <a href="#entityb" class="tsd-kind-accessor">entityB</a>입니다. 슬라이더 조인트에서는 조인트 X축의 이동 거리를 미터 단위로 설정합니다. 이동하는 쪽은 <a href="#entityb" class="tsd-kind-accessor">entityB</a>이며, X축의 양의 방향으로 이동할 때 값이 양수입니다. 이동의 기준은 <a href="#entitya" class="tsd-kind-accessor">entityA</a>입니다. 힌지와 슬라이더 조인트에서 다음 프로퍼티가 true일 때만 사용합니다: <a href="#enablelimits" class="tsd-kind-accessor">enableLimits</a>. (볼 조인트는 다음 프로퍼티로 운동을 제한합니다: <a href="#swinglimity" class="tsd-kind-accessor">swingLimitY</a>, <a href="#swinglimitz" class="tsd-kind-accessor">swingLimitZ</a> 및 <a href="#twistlimit" class="tsd-kind-accessor">twistLimit</a>. 6자유도 조인트는 다음 프로퍼티 등을 사용합니다: <a href="#linearlimitsx" class="tsd-kind-accessor">linearLimitsX</a> 및 <a href="#angularlimitsx" class="tsd-kind-accessor">angularLimitsX</a>.) 기본값은 <code>[-45, 45]</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L481">framework/components/joint/component.js:481</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="lineardamping"><span>linear<wbr/>Damping</span><a href="#lineardamping" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="lineardampinglineardamping"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">linearDamping</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트의 X, Y, Z축을 따라 이동할 때 적용되는 스프링의 감쇠를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L792">framework/components/joint/component.js:792</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="lineardampinglineardamping-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">linearDamping</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트의 X, Y, Z축을 따라 이동할 때 적용되는 스프링의 감쇠를 설정합니다. 6자유도 조인트에만 적용됩니다. 기본값은 <code>[1, 1, 1]</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L781">framework/components/joint/component.js:781</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="linearequilibrium"><span>linear<wbr/>Equilibrium</span><a href="#linearequilibrium" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="linearequilibriumlinearequilibrium"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">linearEquilibrium</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트의 X, Y, Z축을 따라 이동할 때 적용되는 스프링의 평형 위치를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L816">framework/components/joint/component.js:816</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="linearequilibriumlinearequilibrium-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">linearEquilibrium</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트의 X, Y, Z축을 따라 이동할 때 적용되는 스프링의 평형 위치를 미터 단위로 설정합니다. 제약을 생성했을 때의 초기 자세를 기준으로 다음 프로퍼티와 같은 규칙을 사용합니다: <a href="#linearlimitsx" class="tsd-kind-accessor">linearLimitsX</a>, <a href="#linearlimitsy" class="tsd-kind-accessor">linearLimitsY</a> 및 <a href="#linearlimitsz" class="tsd-kind-accessor">linearLimitsZ</a>. 6자유도 조인트에만 적용됩니다. 기본값은 <code>[0, 0, 0]</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L804">framework/components/joint/component.js:804</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="linearlimitsx"><span>linear<wbr/>Limits<wbr/>X</span><a href="#linearlimitsx" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="linearlimitsxlinearlimitsx"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">linearLimitsX</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 X축을 따라 이동할 수 있는 거리의 하한과 상한을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L703">framework/components/joint/component.js:703</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="linearlimitsxlinearlimitsx-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">linearLimitsX</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 X축을 따라 이동할 수 있는 거리의 하한과 상한을 미터 단위로 설정합니다. 제약을 생성했을 때의 초기 자세를 기준으로 합니다. 이동하는 쪽은 <a href="#entityb" class="tsd-kind-accessor">entityB</a>이며, X축의 양의 방향으로 이동하면 값이 양수입니다. 이동의 기준은 <a href="#entitya" class="tsd-kind-accessor">entityA</a>입니다. 6자유도 조인트에서 다음 상태일 때만 적용됩니다: <a href="#linearmotionx" class="tsd-kind-accessor">linearMotionX</a> = <a href="../variables/MOTION_LIMITED.html" class="tsd-kind-variable">MOTION_LIMITED</a>. 기본값은 <code>[0, 0]</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L692">framework/components/joint/component.js:692</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="linearlimitsy"><span>linear<wbr/>Limits<wbr/>Y</span><a href="#linearlimitsy" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="linearlimitsylinearlimitsy"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">linearLimitsY</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Y축을 따라 이동할 수 있는 거리의 하한과 상한을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L726">framework/components/joint/component.js:726</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="linearlimitsylinearlimitsy-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">linearLimitsY</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Y축을 따라 이동할 수 있는 거리의 하한과 상한을 미터 단위로 설정합니다. 제약을 생성했을 때의 초기 자세를 기준으로 합니다. 이동하는 쪽은 <a href="#entityb" class="tsd-kind-accessor">entityB</a>이며, Y축의 양의 방향으로 이동하면 값이 양수입니다. 이동의 기준은 <a href="#entitya" class="tsd-kind-accessor">entityA</a>입니다. 6자유도 조인트에서 다음 상태일 때만 적용됩니다: <a href="#linearmotiony" class="tsd-kind-accessor">linearMotionY</a> = <a href="../variables/MOTION_LIMITED.html" class="tsd-kind-variable">MOTION_LIMITED</a>. 기본값은 <code>[0, 0]</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L715">framework/components/joint/component.js:715</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="linearlimitsz"><span>linear<wbr/>Limits<wbr/>Z</span><a href="#linearlimitsz" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="linearlimitszlinearlimitsz"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">linearLimitsZ</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Z축을 따라 이동할 수 있는 거리의 하한과 상한을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L749">framework/components/joint/component.js:749</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="linearlimitszlinearlimitsz-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">linearLimitsZ</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Z축을 따라 이동할 수 있는 거리의 하한과 상한을 미터 단위로 설정합니다. 제약을 생성했을 때의 초기 자세를 기준으로 합니다. 이동하는 쪽은 <a href="#entityb" class="tsd-kind-accessor">entityB</a>이며, Z축의 양의 방향으로 이동하면 값이 양수입니다. 이동의 기준은 <a href="#entitya" class="tsd-kind-accessor">entityA</a>입니다. 6자유도 조인트에서 다음 상태일 때만 적용됩니다: <a href="#linearmotionz" class="tsd-kind-accessor">linearMotionZ</a> = <a href="../variables/MOTION_LIMITED.html" class="tsd-kind-variable">MOTION_LIMITED</a>. 기본값은 <code>[0, 0]</code>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <a href="Vec2.html" class="tsd-signature-type tsd-kind-class">Vec2</a></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L738">framework/components/joint/component.js:738</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="linearmotionx"><span>linear<wbr/>Motion<wbr/>X</span><a href="#linearmotionx" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="linearmotionxlinearmotionx"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">linearMotionX</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 X축을 따라 허용하는 이동 방식을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L634">framework/components/joint/component.js:634</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="linearmotionxlinearmotionx-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">linearMotionX</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 X축을 따라 허용하는 이동 방식을 설정합니다. 지정할 수 있는 값은 <a href="../variables/MOTION_LOCKED.html" class="tsd-kind-variable">MOTION_LOCKED</a>, <a href="../variables/MOTION_LIMITED.html" class="tsd-kind-variable">MOTION_LIMITED</a> 또는 <a href="../variables/MOTION_FREE.html" class="tsd-kind-variable">MOTION_FREE</a>. 6자유도 조인트에만 적용됩니다. 기본값은 <a href="../variables/MOTION_LOCKED.html" class="tsd-kind-variable">MOTION_LOCKED</a>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L622">framework/components/joint/component.js:622</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="linearmotiony"><span>linear<wbr/>Motion<wbr/>Y</span><a href="#linearmotiony" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="linearmotionylinearmotiony"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">linearMotionY</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Y축을 따라 허용하는 이동 방식을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L657">framework/components/joint/component.js:657</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="linearmotionylinearmotiony-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">linearMotionY</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Y축을 따라 허용하는 이동 방식을 설정합니다. 지정할 수 있는 값은 <a href="../variables/MOTION_LOCKED.html" class="tsd-kind-variable">MOTION_LOCKED</a>, <a href="../variables/MOTION_LIMITED.html" class="tsd-kind-variable">MOTION_LIMITED</a> 또는 <a href="../variables/MOTION_FREE.html" class="tsd-kind-variable">MOTION_FREE</a>. 6자유도 조인트에만 적용됩니다. 기본값은 <a href="../variables/MOTION_LOCKED.html" class="tsd-kind-variable">MOTION_LOCKED</a>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L645">framework/components/joint/component.js:645</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="linearmotionz"><span>linear<wbr/>Motion<wbr/>Z</span><a href="#linearmotionz" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="linearmotionzlinearmotionz"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">linearMotionZ</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Z축을 따라 허용하는 이동 방식을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L680">framework/components/joint/component.js:680</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="linearmotionzlinearmotionz-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">linearMotionZ</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 Z축을 따라 허용하는 이동 방식을 설정합니다. 지정할 수 있는 값은 <a href="../variables/MOTION_LOCKED.html" class="tsd-kind-variable">MOTION_LOCKED</a>, <a href="../variables/MOTION_LIMITED.html" class="tsd-kind-variable">MOTION_LIMITED</a> 또는 <a href="../variables/MOTION_FREE.html" class="tsd-kind-variable">MOTION_FREE</a>. 6자유도 조인트에만 적용됩니다. 기본값은 <a href="../variables/MOTION_LOCKED.html" class="tsd-kind-variable">MOTION_LOCKED</a>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <span class="tsd-signature-type">&quot;free&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;limited&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;locked&quot;</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L668">framework/components/joint/component.js:668</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="linearstiffness"><span>linear<wbr/>Stiffness</span><a href="#linearstiffness" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="linearstiffnesslinearstiffness"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">linearStiffness</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트의 X, Y, Z축을 따라 이동할 때 적용되는 스프링의 강성을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L771">framework/components/joint/component.js:771</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="linearstiffnesslinearstiffness-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">linearStiffness</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트의 X, Y, Z축을 따라 이동할 때 적용되는 스프링의 강성을 설정합니다. 각 축의 강성 성분이 0보다 크면 그 축에 스프링이 작용합니다. 6자유도 조인트에만 적용됩니다. 기본값은 <code>[0, 0, 0]</code>입니다(스프링 없음).</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <a href="Vec3.html" class="tsd-signature-type tsd-kind-class">Vec3</a></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L760">framework/components/joint/component.js:760</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="maxmotorforce"><span>max<wbr/>Motor<wbr/>Force</span><a href="#maxmotorforce" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="maxmotorforcemaxmotorforce"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">maxMotorForce</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 모터가 가할 수 있는 최대 힘을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L542">framework/components/joint/component.js:542</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="maxmotorforcemaxmotorforce-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">maxMotorForce</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>다음 목표 속도에 도달하기 위해 모터가 가할 수 있는 최대 힘을 설정합니다: <a href="#motorspeed" class="tsd-kind-accessor">motorSpeed</a>. 힌지 조인트에서는 뉴턴미터 단위의 토크, 슬라이더 조인트에서는 뉴턴 단위의 힘입니다. 값이 0이면 모터가 꺼집니다. 모터를 켜려면 0보다 큰 값을 지정하세요. 힌지와 슬라이더 조인트에만 적용됩니다. 기본값은 0입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L530">framework/components/joint/component.js:530</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="motorspeed"><span>motor<wbr/>Speed</span><a href="#motorspeed" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="motorspeedmotorspeed"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">motorSpeed</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>모터의 목표 속도를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L518">framework/components/joint/component.js:518</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="motorspeedmotorspeed-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">motorSpeed</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>모터의 목표 속도를 설정합니다. 힌지 조인트는 초당 도 단위의 각속도, 슬라이더 조인트는 초당 미터 단위의 선속도입니다. 속도가 양수이면 조인트의 자유도 값이 양의 방향으로 커집니다. 방향의 정의는 다음 프로퍼티를 참고하세요: <a href="#limits" class="tsd-kind-accessor">limits</a>. 모터가 켜지는 조건은 다음 프로퍼티가 <a href="#maxmotorforce" class="tsd-kind-accessor">maxMotorForce</a> 0보다 큰 경우입니다. 최대 힘이 양수이고 목표 속도가 0이면 모터가 브레이크처럼 작용해 조인트를 정지 상태로 유지합니다. 힌지와 슬라이더 조인트에만 적용됩니다. 기본값은 0입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L506">framework/components/joint/component.js:506</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="swinglimity"><span>swing<wbr/>Limit<wbr/>Y</span><a href="#swinglimity" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="swinglimityswinglimity"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">swingLimitY</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>볼 조인트가 Y축 방향으로 기울어질 수 있는 최대 각도를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L565">framework/components/joint/component.js:565</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="swinglimityswinglimity-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">swingLimitY</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>볼 조인트가 Y축 방향으로 기울어질 수 있는 최대 각도를 도 단위로 설정합니다. 조인트 X축 양옆의 반각을 지정합니다. 볼 조인트에서 다음 프로퍼티가 <a href="#enablelimits" class="tsd-kind-accessor">enableLimits</a> true일 때만 적용됩니다. 기본값은 45입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L553">framework/components/joint/component.js:553</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="swinglimitz"><span>swing<wbr/>Limit<wbr/>Z</span><a href="#swinglimitz" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="swinglimitzswinglimitz"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">swingLimitZ</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>볼 조인트가 Z축 방향으로 기울어질 수 있는 최대 각도를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L588">framework/components/joint/component.js:588</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="swinglimitzswinglimitz-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">swingLimitZ</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>볼 조인트가 Z축 방향으로 기울어질 수 있는 최대 각도를 도 단위로 설정합니다. 조인트 X축 양옆의 반각을 지정합니다. 볼 조인트에서 다음 프로퍼티가 <a href="#enablelimits" class="tsd-kind-accessor">enableLimits</a> true일 때만 적용됩니다. 기본값은 45입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L576">framework/components/joint/component.js:576</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="twistlimit"><span>twist<wbr/>Limit</span><a href="#twistlimit" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="twistlimittwistlimit"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">twistLimit</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>볼 조인트가 X축을 중심으로 비틀릴 수 있는 최대 각도를 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">number</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L611">framework/components/joint/component.js:611</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="twistlimittwistlimit-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">twistLimit</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">arg</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>볼 조인트가 X축을 중심으로 비틀릴 수 있는 최대 각도를 도 단위로 설정합니다. 초기 방향 양옆의 반각을 지정합니다. 볼 조인트에서 다음 프로퍼티가 <a href="#enablelimits" class="tsd-kind-accessor">enableLimits</a> true일 때만 적용됩니다. 기본값은 20입니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">arg</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L599">framework/components/joint/component.js:599</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="type"><span>type</span><a href="#type" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li>
+<div class="tsd-signature" id="typetype"><span class="tsd-signature-keyword">get</span> <span class="tsd-kind-get-signature">type</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;fixed&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;ball&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;hinge&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;slider&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;6dof&quot;</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 유형을 가져옵니다.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">&quot;fixed&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;ball&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;hinge&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;slider&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;6dof&quot;</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L319">framework/components/joint/component.js:319</a></li></ul></aside></div></li>
+<li>
+<div class="tsd-signature" id="typetype-1"><span class="tsd-signature-keyword">set</span> <span class="tsd-kind-set-signature">type</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">type</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;fixed&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;ball&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;hinge&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;slider&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;6dof&quot;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>조인트 유형을 설정합니다. 다음 중 하나를 지정할 수 있습니다.</p>
+<ul>
+<li><a href="../variables/JOINTTYPE_FIXED.html" class="tsd-kind-variable">JOINTTYPE_FIXED</a>: 두 강체를 서로 움직이지 않게 고정합니다.</li>
+<li><a href="../variables/JOINTTYPE_BALL.html" class="tsd-kind-variable">JOINTTYPE_BALL</a>: 볼과 소켓 방식으로, 앵커를 중심으로 자유롭게 회전합니다. 기울기와 비틀림을 제한할 수 있습니다.</li>
+<li><a href="../variables/JOINTTYPE_HINGE.html" class="tsd-kind-variable">JOINTTYPE_HINGE</a>: 조인트의 X축을 중심으로 회전합니다. 회전 제한과 모터를 사용할 수 있습니다.</li>
+<li><a href="../variables/JOINTTYPE_SLIDER.html" class="tsd-kind-variable">JOINTTYPE_SLIDER</a>: 조인트의 X축을 따라 이동합니다. 이동 제한과 모터를 사용할 수 있습니다.</li>
+<li><a href="../variables/JOINTTYPE_6DOF.html" class="tsd-kind-variable">JOINTTYPE_6DOF</a>: 각 축의 이동과 회전을 독립적으로 고정하거나 제한하거나 자유롭게 둘 수 있습니다. 스프링도 사용할 수 있습니다.</li>
+</ul>
+<p>기본값은 <a href="../variables/JOINTTYPE_FIXED.html" class="tsd-kind-variable">JOINTTYPE_FIXED</a>.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">type</span>: <span class="tsd-signature-type">&quot;fixed&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;ball&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;hinge&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;slider&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;6dof&quot;</span></span></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L301">framework/components/joint/component.js:301</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="메소드-1">메소드<a href="#메소드-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="fire"><span>fire</span><a href="#fire" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="fire-1"><span class="tsd-kind-call-signature">fire</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg1</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg2</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg3</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg4</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg5</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg6</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg7</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">arg8</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a><a href="#fire-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>이벤트를 발생시킵니다. 추가 인수는 모두 이벤트 리스너로 전달합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>발생시킬 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg1</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 첫 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg2</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 두 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg3</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 세 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg4</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 네 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg5</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 다섯 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg6</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 여섯 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg7</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 일곱 번째 인수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">arg8</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트 핸들러에 전달하는 여덟 번째 인수입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a></h4><p>메서드를 이어서 호출할 수 있도록 이 객체를 반환합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제">예제<a href="#예제" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-7">&#39;This is the message&#39;</span><span class="hl-2">);</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="Component.html">Component</a>.<a href="Component.html#fire">fire</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L288">core/event-handler.js:288</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="hasevent"><span>has<wbr/>Event</span><a href="#hasevent" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="hasevent-1"><span class="tsd-kind-call-signature">hasEvent</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><a href="#hasevent-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>지정한 이름의 이벤트에 연결된 핸들러가 있는지 확인합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>확인할 이벤트의 이름입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">boolean</span></h4><p>이 객체에 지정한 이름의 이벤트와 연결된 핸들러가 있으면 <code>true</code>입니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-1">예제<a href="#예제-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, () </span><span class="hl-1">=&gt;</span><span class="hl-2"> {}); </span><span class="hl-0">// bind an event to &#39;test&#39;</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">hasEvent</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">); </span><span class="hl-0">// returns true</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">hasEvent</span><span class="hl-2">(</span><span class="hl-7">&#39;hello&#39;</span><span class="hl-2">); </span><span class="hl-0">// returns false</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="Component.html">Component</a>.<a href="Component.html#hasevent">hasEvent</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L342">core/event-handler.js:342</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="off"><span>off</span><a href="#off" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="off-1"><span class="tsd-kind-call-signature">off</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">?:</span> <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">scope</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a><a href="#off-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>이벤트에 연결된 핸들러를 해제합니다. callback을 생략하면 해당 이벤트의 모든 콜백을 해제합니다. scope를 생략하면 해당 콜백을 사용하는 모든 이벤트에서 해제합니다.</p>
+<p>이 형태는 이름이 일치하는 모든 리스너를 제거하는 데 사용합니다. 콜백과 스코프도 지정할 수 있습니다. 이미 알고 있는 구독 하나만 해제하려면 다음 핸들을 보관하세요: <a href="EventHandle.html" class="tsd-kind-class">EventHandle</a>. 반환하는 메서드: <a href="EventHandler.html#on" class="tsd-kind-method">EventHandler#on</a> / <a href="EventHandler.html#once" class="tsd-kind-method">EventHandler#once</a>. 이 핸들의 해제 메서드: <a href="EventHandle.html#off" class="tsd-kind-method">EventHandle#off</a>. 콜백 목록을 검색하지 않고 해당 구독만 해제하므로 더 빠릅니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>연결을 해제할 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">callback</span>: <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>연결을 해제할 함수입니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">scope</span>: <span class="tsd-signature-type">any</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생했을 때 <code>this</code>로 사용한 객체입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandler.html" class="tsd-signature-type tsd-kind-class">EventHandler</a></h4><p>메서드를 이어서 호출할 수 있도록 이 객체를 반환합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-2">예제<a href="#예제-2" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-5">handler</span><span class="hl-2"> = () </span><span class="hl-1">=&gt;</span><span class="hl-2"> {};</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-4">handler</span><span class="hl-2">);</span><br/><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(); </span><span class="hl-0">// Removes all events</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">); </span><span class="hl-0">// Removes all events called &#39;test&#39;</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-4">handler</span><span class="hl-2">); </span><span class="hl-0">// Removes all handler functions, called &#39;test&#39;</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-4">handler</span><span class="hl-2">, </span><span class="hl-1">this</span><span class="hl-2">); </span><span class="hl-0">// Removes all handler functions, called &#39;test&#39; with scope this</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="Component.html">Component</a>.<a href="Component.html#off">off</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L168">core/event-handler.js:168</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="on"><span>on</span><a href="#on" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="on-1"><span class="tsd-kind-call-signature">on</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">scope</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a><a href="#on-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>이벤트에 핸들러를 연결합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>콜백을 등록할 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">callback</span>: <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생하면 호출할 함수입니다. 콜백은 인수를 최대 8개까지 받습니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">scope</span>: <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생할 때 <code>this</code>로 사용할 객체입니다. 기본값은 현재 <code>this</code>입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a></h4><p>이벤트 핸들입니다. 나중에 해제하려면 핸들을 보관한 뒤 다음 메서드를 호출하세요: <a href="EventHandle.html#off" class="tsd-kind-method">EventHandle#off</a>. 다음 메서드보다 빠릅니다: <a href="EventHandler.html#off" class="tsd-kind-method">EventHandler#off</a>(이름과 콜백을 전달하는 방식). 콜백 목록을 검색하지 않고 해당 구독만 해제합니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-3">예제<a href="#예제-3" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, (</span><span class="hl-4">a</span><span class="hl-2">, </span><span class="hl-4">b</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-4">a</span><span class="hl-2"> + </span><span class="hl-4">b</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">2</span><span class="hl-2">); </span><span class="hl-0">// prints 3 to the console</span>
+</code><button type="button">복사</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-4">예제<a href="#예제-4" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-0">// preferred removal: retain the handle and call off() on it</span><br/><span class="hl-1">const</span><span class="hl-2"> </span><span class="hl-3">evt</span><span class="hl-2"> = </span><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, (</span><span class="hl-4">a</span><span class="hl-2">, </span><span class="hl-4">b</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-4">a</span><span class="hl-2"> + </span><span class="hl-4">b</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-0">// some time later</span><br/><span class="hl-4">evt</span><span class="hl-2">.</span><span class="hl-5">off</span><span class="hl-2">();</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="Component.html">Component</a>.<a href="Component.html#on">on</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L117">core/event-handler.js:117</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="onbeforeremove"><span>on<wbr/>Before<wbr/>Remove</span><a href="#onbeforeremove" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="onbeforeremove-1"><span class="tsd-kind-call-signature">onBeforeRemove</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#onbeforeremove-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L1367">framework/components/joint/component.js:1367</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member tsd-is-inherited">
+<h3 class="tsd-anchor-link" id="once"><span>once</span><a href="#once" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures tsd-is-inherited">
+<li class="tsd-is-inherited">
+<div class="tsd-signature tsd-anchor-link" id="once-1"><span class="tsd-kind-call-signature">once</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">name</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">scope</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a><a href="#once-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>이벤트에 핸들러를 연결합니다. 핸들러를 호출하기 전에 연결을 해제하므로, 같은 이벤트를 다시 발생시키거나 예외를 던져도 한 번만 실행합니다.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">매개변수</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">name</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>콜백을 등록할 이벤트의 이름입니다.</p>
+</div></li>
+<li><span><span class="tsd-kind-parameter">callback</span>: <a href="../types/HandleEventCallback.html" class="tsd-signature-type tsd-kind-type-alias">HandleEventCallback</a></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생하면 호출할 함수입니다. 콜백은 인수를 최대 8개까지 받습니다.</p>
+</div></li>
+<li><span><code class="tsd-tag">선택 사항</code><span class="tsd-kind-parameter">scope</span>: <span class="tsd-signature-type">any</span><span class="tsd-signature-symbol"> = ...</span></span>
+<div class="tsd-comment tsd-typography"><p>이벤트가 발생할 때 <code>this</code>로 사용할 객체입니다. 기본값은 현재 <code>this</code>입니다.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">반환 형식: <a href="EventHandle.html" class="tsd-signature-type tsd-kind-class">EventHandle</a></h4><p>이벤트 핸들입니다. 이벤트가 발생하기 전에 해제하려면 핸들을 보관한 뒤 다음 메서드를 호출하세요: <a href="EventHandle.html#off" class="tsd-kind-method">EventHandle#off</a>. 다음 메서드보다 빠릅니다: <a href="EventHandler.html#off" class="tsd-kind-method">EventHandler#off</a>(이름과 콜백을 전달하는 방식). 콜백 목록을 검색하지 않고 해당 구독만 해제하므로 더 빠릅니다.</p>
+
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-5">예제<a href="#예제-5" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">once</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, (</span><span class="hl-4">a</span><span class="hl-2">, </span><span class="hl-4">b</span><span class="hl-2">) </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-4">a</span><span class="hl-2"> + </span><span class="hl-4">b</span><span class="hl-2">);</span><br/><span class="hl-2">});</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">2</span><span class="hl-2">); </span><span class="hl-0">// prints 3 to the console</span><br/><span class="hl-4">obj</span><span class="hl-2">.</span><span class="hl-5">fire</span><span class="hl-2">(</span><span class="hl-7">&#39;test&#39;</span><span class="hl-2">, </span><span class="hl-6">1</span><span class="hl-2">, </span><span class="hl-6">2</span><span class="hl-2">); </span><span class="hl-0">// not going to get handled</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<p>상속받은 타입: <a href="Component.html">Component</a>.<a href="Component.html#once">once</a></p>
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/core/event-handler.js#L141">core/event-handler.js:141</a></li></ul></aside></div></li></ul></section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="refreshframes"><span>refresh<wbr/>Frames</span><a href="#refreshframes" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="refreshframes-1"><span class="tsd-kind-call-signature">refreshFrames</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><a href="#refreshframes-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description"><code class="tsd-tag">Alpha</code>
+<div class="tsd-comment tsd-typography"><p>내부 제약을 제거하고 다시 만듭니다. 조인트 엔티티와 다음 강체 엔티티의 현재 월드 트랜스폼을 사용해 기준 좌표계를 다시 기록합니다: <a href="#entitya" class="tsd-kind-accessor">entityA</a> 및 <a href="#entityb" class="tsd-kind-accessor">entityB</a>. 조인트 엔티티를 움직인 뒤 앵커를 다시 지정하거나 끊어진 조인트를 다시 연결할 때 호출하세요.</p>
+</div>
+<h4 class="tsd-returns-title">반환 형식: <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L1033">framework/components/joint/component.js:1033</a></li></ul></aside></div></li></ul></section></section></details>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Events"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="events-1">Events<a href="#events-1" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="event_break"><code class="tsd-tag">Static</code> <code class="tsd-tag">Alpha</code><span>EVENT_<wbr/>BREAK</span><a href="#event_break" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">EVENT_BREAK</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol"> = &#39;break&#39;</span></div>
+<div class="tsd-comment tsd-typography"><p>조인트에 가해진 충격량이 다음 임계값을 넘어 제약이 끊어질 때 발생합니다: <a href="#breakimpulse" class="tsd-kind-accessor">breakImpulse</a>. 끊어진 조인트는 더 이상 강체의 운동을 제한하지 않으며 <a href="#isbroken" class="tsd-kind-accessor">isBroken</a>가 true로 바뀝니다. 다시 연결하려면 다음 메서드를 호출하세요: <a href="#refreshframes" class="tsd-kind-method">refreshFrames</a>. 제약 상태를 노출하지 않는 Ammo 빌드에서는 6자유도 조인트가 끊어졌는지 감지할 수 없어 이 이벤트가 발생하지 않습니다. 다른 조인트 유형에는 영향이 없습니다.</p>
+</div>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="예제-6">예제<a href="#예제-6" aria-label="링크" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="ts"><span class="hl-4">entity</span><span class="hl-2">.</span><span class="hl-4">joint</span><span class="hl-2">.</span><span class="hl-5">on</span><span class="hl-2">(</span><span class="hl-7">&#39;break&#39;</span><span class="hl-2">, () </span><span class="hl-1">=&gt;</span><span class="hl-2"> {</span><br/><span class="hl-2">    </span><span class="hl-4">console</span><span class="hl-2">.</span><span class="hl-5">log</span><span class="hl-2">(</span><span class="hl-7">&#39;The joint broke&#39;</span><span class="hl-2">);</span><br/><span class="hl-2">});</span>
+</code><button type="button">복사</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>정의 위치: <a href="https://github.com/playcanvas/engine/blob/a120f836c050ffe9c4c40fbee27e77f4452ee593/src/framework/components/joint/component.js#L124">framework/components/joint/component.js:124</a></li></ul></aside></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>설정</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">필터</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">테마</label><select id="tsd-theme"><option value="os">시스템</option><option value="light">라이트</option><option value="dark">다크</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>목차</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-속성"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>속성</summary>
+<div><a href="#entity" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>entity</span></a><a href="#system" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>system</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-접근자"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>접근자</summary>
+<div><a href="#angulardamping"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Damping</span></a><a href="#angularequilibrium"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Equilibrium</span></a><a href="#angularlimitsx"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Limits<wbr/>X</span></a><a href="#angularlimitsy"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Limits<wbr/>Y</span></a><a href="#angularlimitsz"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Limits<wbr/>Z</span></a><a href="#angularmotionx"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Motion<wbr/>X</span></a><a href="#angularmotiony"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Motion<wbr/>Y</span></a><a href="#angularmotionz"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Motion<wbr/>Z</span></a><a href="#angularstiffness"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>angular<wbr/>Stiffness</span></a><a href="#breakimpulse"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>break<wbr/>Impulse</span></a><a href="#enablecollision"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>enable<wbr/>Collision</span></a><a href="#enabled" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>enabled</span></a><a href="#enablelimits"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>enable<wbr/>Limits</span></a><a href="#entitya"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>entity<wbr/>A</span></a><a href="#entityb"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>entity<wbr/>B</span></a><a href="#isbroken"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>is<wbr/>Broken</span></a><a href="#limits"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>limits</span></a><a href="#lineardamping"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Damping</span></a><a href="#linearequilibrium"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Equilibrium</span></a><a href="#linearlimitsx"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Limits<wbr/>X</span></a><a href="#linearlimitsy"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Limits<wbr/>Y</span></a><a href="#linearlimitsz"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Limits<wbr/>Z</span></a><a href="#linearmotionx"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Motion<wbr/>X</span></a><a href="#linearmotiony"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Motion<wbr/>Y</span></a><a href="#linearmotionz"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Motion<wbr/>Z</span></a><a href="#linearstiffness"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>linear<wbr/>Stiffness</span></a><a href="#maxmotorforce"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>max<wbr/>Motor<wbr/>Force</span></a><a href="#motorspeed"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>motor<wbr/>Speed</span></a><a href="#swinglimity"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>swing<wbr/>Limit<wbr/>Y</span></a><a href="#swinglimitz"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>swing<wbr/>Limit<wbr/>Z</span></a><a href="#twistlimit"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>twist<wbr/>Limit</span></a><a href="#type"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="접근자"><use href="../assets/icons.svg#icon-262144"></use></svg><span>type</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-메소드"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>메소드</summary>
+<div><a href="#fire" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>fire</span></a><a href="#hasevent" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>has<wbr/>Event</span></a><a href="#off" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>off</span></a><a href="#on" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on</span></a><a href="#onbeforeremove"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>on<wbr/>Before<wbr/>Remove</span></a><a href="#once" class="tsd-is-inherited"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>once</span></a><a href="#refreshframes"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="메소드"><use href="../assets/icons.svg#icon-2048"></use></svg><span>refresh<wbr/>Frames</span></a></div></details>
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Events"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Events</summary>
+<div><a href="#event_break"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="속성"><use href="../assets/icons.svg#icon-1024"></use></svg><span>EVENT_<wbr/>BREAK</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav id="tsd-sidebar-links" class="tsd-navigation"><a href="https://developer.playcanvas.com/" class="tsd-nav-link">공식 개발자 사이트</a><a href="https://blog.playcanvas.com/" class="tsd-nav-link">공식 블로그</a><a href="https://forum.playcanvas.com/" class="tsd-nav-link">커뮤니티 포럼</a><a href="https://github.com/playcanvas/engine" class="tsd-nav-link">원작 GitHub</a></nav>
+<nav class="tsd-navigation"><a href="../index.html">PlayCanvas 엔진 API 레퍼런스 - v2.26.0-beta.3</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>불러오는 중...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator"><a href="https://typedoc.org/" target="_blank">TypeDoc</a>으로 생성됨</p></footer>
+<div class="overlay"></div></body></html>

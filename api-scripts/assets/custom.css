@@ -1,0 +1,14 @@
+@font-face {
+    font-family: 'PlayCanvas Korean Docs';
+    src: url('./NotoSansKR.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+html[lang="ko"] body {
+    font-family: 'PlayCanvas Korean Docs', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+}
+
+html[lang="ko"] code.tsd-tag {
+    font-family: 'PlayCanvas Korean Docs', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+}

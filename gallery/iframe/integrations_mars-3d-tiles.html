@@ -1,0 +1,50 @@
+<!-- N.B. All single quote strings starting with '@' and are in all caps denote placeholders for replacement code  -->
+<html lang="ko">
+    <head><meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+        <base href="../static/" />
+        <link rel="stylesheet" href="../iframe/main.css" />
+        <title>외부 도구 연동: 화성 3D 타일</title>
+    </head>
+    <body>
+        <div id="app">
+            <div id="appInner">
+                <canvas id="application-canvas"></canvas>
+            </div>
+        </div>
+        <script type="importmap">
+            {
+                "imports": {
+                    "playcanvas": "../iframe/playcanvas.mjs",
+                    "playcanvas/scripts/": "./scripts/",
+                    "@playcanvas/inspector": "../modules/inspector/index.js",
+                    "3d-tiles-renderer/playcanvas": "../modules/3d-tiles-renderer/index.playcanvas.js",
+                    "examples/assets/": "./assets/",
+                    "examples/context": "../iframe/context.mjs"
+                }
+            }
+        </script>
+        <script type="module">
+            import { ExampleLoader } from '../iframe/loader.mjs';
+            const loader = new ExampleLoader();
+
+            Object.defineProperty(window, 'ready', { get: () => loader.ready });
+
+            window.addEventListener('requestFiles', () => loader.sendRequestedFiles());
+            window.addEventListener('stats', (event) => loader.setMiniStats(!!event.detail?.state));
+            window.addEventListener('inspector', (event) => loader.setInspector(!!event.detail?.state));
+            window.addEventListener('hotReload', () => loader.hotReload());
+            window.addEventListener('reloadFiles', (event) => loader.reloadFiles(event.detail));
+            window.addEventListener('destroy', () => loader.destroy());
+            window.addEventListener('beforeunload', () => loader.exit(), false);
+
+            document.addEventListener('DOMContentLoaded', () => {
+                loader.start({
+                    engineUrl: "../iframe/playcanvas.mjs",
+                    fileNames: ["controls.jsx","example.mjs"],
+                    config: {"CREDITS":[{"title":"Dingo Gap 3D Tiles","author":"NASA/JPL-Caltech","source":"https://github.com/NASA-AMMOS/3DTilesSampleData","license":"JPL Image Use Policy (https://www.jpl.nasa.gov/jpl-image-use-policy)"},{"title":"Curiosity Rover","author":"NASA/JPL-Caltech","source":"https://github.com/nasa/NASA-3D-Resources","license":"NASA Media Usage Guidelines (https://www.nasa.gov/nasa-brand-center/images-and-media)"}],"DESCRIPTION":"화성의 딩고 갭을 [3DTilesRendererJS](https://github.com/NASA-AMMOS/3DTilesRendererJS)로 {accent:3D Tiles} 스트리밍합니다. 2014년 이 모래 언덕을 지난 큐리오시티 탐사차의 사진에서 지형을 재구성했으며, 탐사차 모델은 전개와 주행 애니메이션을 재생합니다."},
+                });
+            });
+        </script>
+    </body>
+</html>
